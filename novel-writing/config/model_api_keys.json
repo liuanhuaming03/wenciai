@@ -1,0 +1,10 @@
+{
+  "_comment": "模型API密钥配置文件 — 优先级：环境变量 > 此文件 > 脚本内硬编码兜底",
+
+  "volcengine": {
+    "_comment": "火山引擎 ARK 平台，使用 /responses 接口",
+    "api_key": "65b936d0-321e-4e2c-ae07-56bf76586734",
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+    "model_id": "deepseek-v3-2-251201"
+  }
+}

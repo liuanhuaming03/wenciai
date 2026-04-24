@@ -1,0 +1,27 @@
+.DS_Store
+
+# Python environments
+.venv/
+venv/
+env/
+env
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime files
+*.pid
+
+# Editor and local metadata
+.vscode/
+.idea/
+.baycode/
+
+# Large local data and generated outputs
+novel-writing/data/rag_db/
+novel-writing/outputs/
+novel-splitter/input/
