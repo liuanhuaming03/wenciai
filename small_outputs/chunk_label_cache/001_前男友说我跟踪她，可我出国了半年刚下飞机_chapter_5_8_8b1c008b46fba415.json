@@ -1,0 +1,102 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::8",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "调查结束，转向关键信息查询",
+      "confidence": 0.9,
+      "evidence": "站在小区门口，我给徐可发了条消息。“贷款的放款账户查到了吗？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::9",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "揭露放款账户关键信息",
+      "confidence": 0.95,
+      "evidence": "徐可秒回。“查到了。放款账户开户行在朝阳区，持有人叫……你坐稳了。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::10",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "role_in_story": "确认身份被冒用开卡贷款",
+      "confidence": 0.99,
+      "evidence": "“持有人叫宋知予。”又是我的名字。有人用我的身份证开了银行卡，再用这张卡申请了网贷。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::11",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "role_in_story": "揭露取款记录与位置关联",
+      "confidence": 0.95,
+      "evidence": "“分三次取的，全是ATM。我查了取款机的位置——三次都在同一家银行，朝阳区的一个支行。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::12",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "确认取款点距离，情绪累积",
+      "confidence": 0.9,
+      "evidence": "“步行八分钟。”那天晚上，我躺在徐可家的沙发上，盯着天花板。手机号被人抢注。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::13",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "梳理所有线索，锁定嫌疑人范围",
+      "confidence": 0.9,
+      "evidence": "所有的一切都指向我。而能拿到我身份证复印件的人，只有那个圈子里的人。方逸铭家。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::14",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "role_in_story": "锁定嫌疑人并展现主角理性",
+      "confidence": 0.95,
+      "evidence": "江小蔓。但我没有证据。猜测不等于事实，愤怒不等于力量。我在新加坡做了半年网络安全项目，最清楚一件",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::15",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Paywall",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "章尾卡点，宣告下一步行动",
+      "confidence": 0.99,
+      "evidence": "我需要证据。铁的证据。能让她哭不出来的那种。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

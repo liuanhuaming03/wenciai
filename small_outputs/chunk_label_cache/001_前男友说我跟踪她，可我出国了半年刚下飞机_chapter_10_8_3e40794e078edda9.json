@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "迅速引发广泛传播与舆论反转，江小蔓的粉丝量暴跌",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“月薪八千天天晒LV，钱哪来的不言自明。”“方母也不是什么好东西，明知道汇款账户名不对也不问。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "下午，方母打来电话，语气软化地请求宋知予删除文章，并试图推卸责任",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "下午两点，方母打来电话。“小宋，你那篇文章……能不能删了？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "下午，方母打来电话，语气软化地请求宋知予删除文章，并试图推卸责任",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "她的语气不像之前那么居高临下了，甚至带了一点讨好。“你也知道，这件事传出去对铭铭的影响不好。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "下午，方母打来电话，语气软化地请求宋知予删除文章，并试图推卸责任",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "“我……我不懂这些，我以为小蔓用的是自己的卡——” “一个叫’宋知予’的账户给你打钱，你以为是江",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "下午，方母打来电话，语气软化地请求宋知予删除文章，并试图推卸责任",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "“钱阿姨，那十二万，您打算怎么还？”“这……这不应该找小蔓要吗？关我什么事？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::13",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "下午，方母打来电话，语气软化地请求宋知予删除文章，并试图推卸责任",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "“钱在您账户里，是您收的。法律上这叫不当得利，我律师说可以起诉。”“十二万，一个月内还清，我不追",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "labels": [
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::16::0",
+      "scene_summary": "傅安宁回家发现母亲一直暗中关心她，为她备好一切。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "傅安宁回到家中，感受到母亲暗中为她付出的心思，卧室保持原样",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "傅安宁回到娘家。",
+      "outcome": "得知母亲五年来的默默关注与自责，内心酸楚。",
+      "role_in_story": "情感铺垫与关系修复",
+      "confidence": 0.95,
+      "evidence": "空了五年的卧室依旧如新，衣柜里摆满了我的衣服。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::16::1",
+      "scene_summary": "傅安宁睡醒后，母亲强硬要求她去公司帮忙。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "次日，母亲强硬要求傅安宁去公司帮忙，她虽不自信但接受了总裁助理的职位",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "母亲要求傅安宁去公司。",
+      "outcome": "傅安宁虽不自信，但接受了安排。",
+      "role_in_story": "开启职场新阶段",
+      "confidence": 0.9,
+      "evidence": "我妈跟我说，让我去公司帮忙。我有些惊讶：“我、我吗？我不行。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::16::2",
+      "scene_summary": "母亲以凶悍方式激励傅安宁，傅安宁接受总裁助理职位。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "次日，母亲强硬要求傅安宁去公司帮忙，她虽不自信但接受了总裁助理的职位",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "傅安宁表示自己能力不行。",
+      "outcome": "傅安宁接受总裁助理职位，开始工作。",
+      "role_in_story": "人物互动与决定",
+      "confidence": 0.92,
+      "evidence": "我妈双眉倒竖：“你什么意思，准备在这个家吃白饭？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::16::3",
+      "scene_summary": "傅安宁与顾承安在民政局见面，顾承安质问离婚原因。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "开始忙碌工作，一个月后，离婚手续推进，傅安宁与顾承安在民政局见面，苏婉陪同顾承安",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "离婚手续办完，顾承安拉住傅安宁质问。",
+      "outcome": "傅安宁用苏婉的存在回击顾承安。",
+      "role_in_story": "离婚现场对峙",
+      "confidence": 0.96,
+      "evidence": "领完证出来，他终是没忍住，拉着我问：“傅安宁，我不明白，你为什么非要离婚？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::16::4",
+      "scene_summary": "程珩出现接傅安宁，亲密举动刺激顾承安。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "眼神敌视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "傅安宁说“我的情人等不及了”。",
+      "outcome": "程珩出现并亲密搂住傅安宁，顾承安破防。",
+      "role_in_story": "反击与打脸",
+      "confidence": 0.98,
+      "evidence": "他搂住我的腰，故意挨我极近。顾承安瞬间破防：“这男人是谁？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::16::5",
+      "scene_summary": "傅安宁潇洒离去并拉黑顾承安，获得内心安宁。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "眼神敌视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "顾承安大叫傅安宁给他戴绿帽子。",
+      "outcome": "傅安宁拉黑顾承安，感到世界安宁。",
+      "role_in_story": "情绪高潮与收尾",
+      "confidence": 0.97,
+      "evidence": "我反手把顾承安拉黑，这个世界终于变得安宁。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

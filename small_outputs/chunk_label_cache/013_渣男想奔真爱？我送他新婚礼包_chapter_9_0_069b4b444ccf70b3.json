@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "陈悦办理新号码、辞职并利用顾云深的资源在新城市开始了新生活",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我去营业厅办理了新号码，同时向公司提交了辞呈。利用顾云深承诺的资源和人脉，无缝衔接了一份在另一个",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她在美容院敷面膜时，王莉莉突然闯入，哭诉张铭给了她二十万和离婚协议",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我美滋滋地躺在美容院里敷着贵比黄金的海藻泥膜。就在我昏昏欲睡时，一阵吵闹声打破了宁静。“陈悦！你",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她在美容院敷面膜时，王莉莉突然闯入，哭诉张铭给了她二十万和离婚协议",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "屏幕上，是张铭发给她的转账记录，整整二十万。以及一封言辞冰冷决绝的离婚协议扫描件。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她在美容院敷面膜时，王莉莉突然闯入，哭诉张铭给了她二十万和离婚协议",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“他凭什么？！这可是他的种！”王莉莉哭得妆都花了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "要求她打掉孩子，陈悦以过来人的口吻平静回应，暗示张铭可能又爱上了别人",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "隔着那层绿色的泥膜，我的声音显得有些瓮声瓮气： “哦。那可能……是他又爱上别人了吧。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "要求她打掉孩子，陈悦以过来人的口吻平静回应，暗示张铭可能又爱上了别人",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“毕竟，当时我也是这么被离婚的。流程都差不多，习惯就好。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "王莉莉愤怒地要去对峙，却意识到张铭已失联",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“对峙？找谁对峙？他现在人在哪儿，你自己不清楚吗？”她当然清楚，张铭失联好几天了，就像人间蒸发。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "此时王莉莉手机收到顾云深发来的张铭与其他男性的亲密视频，真相大白",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "就在这时，她手机突然疯狂震动起来。一连串的消息提示音。她低头一看，脸色是难以置信的惨白。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

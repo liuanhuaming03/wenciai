@@ -1,0 +1,99 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::8",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "没有提及微博事件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角冷静地运用专业技能，通过调查江小蔓微博的注册IP找到了第一条关键线索。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "counterattack_execute",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "action_reaction"
+      ],
+      "confidence": 0.8,
+      "evidence": "我打开电脑，登录了我最擅长的领域。三个小时后，我查到了第一条关键信息。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::9",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "没有提及微博事件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角发现江小蔓发布的跟踪照片EXIF信息未删，并锁定了拍摄设备型号和序列号。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "action_reaction"
+      ],
+      "confidence": 0.9,
+      "evidence": "但她发的那些“被跟踪”照片，图片的EXIF信息没有删干净。其中一张拍摄于十月十四号，地点定位在某",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::10",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "没有提及微博事件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角通过比对设备信息，发现跟踪照片与江小蔓日常自拍使用的是同一部手机。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.9,
+      "evidence": "拍摄设备都是同一台iPhone15ProMax。同一台手机。拍“跟踪者”照片的手机，和她日常自拍",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "没有提及微博事件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角分析照片拍摄角度过于稳定，且拍摄时间与地点存在不合理之处，指向摆拍。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "setting_support"
+      ],
+      "confidence": 0.85,
+      "evidence": "那些“跟踪者”的照片，拍摄角度太稳了。不像是惊慌失措中偷偷拍的，更像是——提前找好角度，让“跟踪",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::12",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "没有提及微博事件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角根据天气与穿着矛盾，推断跟踪者是伪装的，并整理证据联系警方准备下一步行动。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "decision_commit",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "action_reaction"
+      ],
+      "confidence": 0.9,
+      "evidence": "谁会在二十二度的天气穿羽绒服？除非那个人需要把自己裹严实，让别人只能看到身形轮廓。像是在演戏。我",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

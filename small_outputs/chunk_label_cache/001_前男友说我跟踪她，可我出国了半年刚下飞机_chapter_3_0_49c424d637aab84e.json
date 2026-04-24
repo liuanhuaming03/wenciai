@@ -1,0 +1,156 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "宋知予没有坐下，方逸铭将手机推过来，指控她跟踪骚扰江小蔓五个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "方逸铭当面指控宋知予跟踪骚扰江小蔓，并出示了包含报警回执在内的证据文件夹。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "trigger_abnormal",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.9,
+      "evidence": "“证据都在这里。”他把手机推过来。屏幕上是一个文件夹，里面按月份分类：照片、短信截图、通话记录、",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并出示了包含报警回执在内的证据，宋知予得知他们已报警，且嫌疑人信息准确无误",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "方逸铭确认已报警并威胁走法律程序，江小蔓则开始表演委屈和恐惧。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "relationship_tension"
+      ],
+      "confidence": 0.85,
+      "evidence": "江小蔓抬起头，眼泪汪汪的。“知予姐，我知道你放不下逸铭，但我们在一起是认真的，你这样真的让我很害",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并出示了包含报警回执在内的证据，宋知予得知他们已报警，且嫌疑人信息准确无误",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予确认报警回执上嫌疑人信息准确无误，正是自己的身份证号。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "emotion_pressure"
+      ],
+      "confidence": 0.8,
+      "evidence": "嫌疑人一栏写着：宋知予，身份证号码3208……我的身份证号。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "她冷静反驳，指出骚扰电话来自她已注销的旧号码",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予指出骚扰电话来自她已注销的旧号码，但遭到方母的质疑和嘲讽。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "probe_questioning",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "evidence_logic"
+      ],
+      "confidence": 0.9,
+      "evidence": "“那个号码是我出国前注销的旧卡。”方母嗤了一声。“注销了还能打电话？你当我们是傻子？”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并质疑照片中的人是否真的是她，江小蔓声称在停车场见过宋知予",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予解释号码可被重投后，转而质疑照片中人是否真是自己，方逸铭转述江小蔓的指认。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "probe_questioning",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "evidence_logic"
+      ],
+      "confidence": 0.85,
+      "evidence": "“方逸铭，那些照片里的人，你确定是我？”他犹豫了一下。“身高体型都像，而且——”“小蔓说她有一次",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "宋知予随即出示了事发当日她在新加坡的合影和出入境记录作为不在场证明",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予观察江小蔓的表演后，针对其指认的日期地点，出示了当日自己在新加坡的合影作为不在场证明。",
+      "story_phase_tag": "first_counter",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "action_reaction"
+      ],
+      "confidence": 0.95,
+      "evidence": "“上个月十八号，公司停车场。”我掏出手机，打开相册。翻到上个月十八号的照片——我在新加坡同事的送",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "宋知予随即出示了事发当日她在新加坡的合影和出入境记录作为不在场证明",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予出示证据后，方母质疑照片可改时间，宋知予则反问出入境记录是否也可伪造。",
+      "story_phase_tag": "first_counter",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "evidence_logic"
+      ],
+      "confidence": 0.8,
+      "evidence": "“照片可以改时间。”方母先开口。“出入境记录也可以改吗？”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "方母坚称证据可伪造，但方逸铭陷入沉默",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予进一步出示出入境记录截图，证明自己半年前出境昨日才归，方母仍称伪造，方逸铭陷入沉默。",
+      "story_phase_tag": "first_counter",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "relationship_tension"
+      ],
+      "confidence": 0.9,
+      "evidence": "我打开手机上的移民局小程序，把出入境记录截图放大。出境：九月十五日。入境：三月十六日。也就是昨天",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

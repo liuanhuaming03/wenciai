@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::2::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "办公室内，拿到高额奖金的同事李娜等人兴奋庆祝，故意冷落并嘲讽陈霖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "李娜踩着一双崭新的亮红色高跟鞋，手里拎着一个logo大到晃眼的奢侈品牌新包，袅袅婷婷地从我面前走",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::2::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "办公室内，拿到高额奖金的同事李娜等人兴奋庆祝，故意冷落并嘲讽陈霖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "李娜的笑容僵了一下，随即又拔高了音量，对周围的同事喊道：“姐妹们，为了庆祝咱们今年大丰收，我请大",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::2::2",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "办公室内，拿到高额奖金的同事李娜等人兴奋庆祝，故意冷落并嘲讽陈霖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "自始至终，没有人问过我一句“你要喝点什么”。我像一个透明人，被自动隔绝在这场与我无关的庆功宴之外",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::2::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "老板张伟召开庆功会，鼓吹“奋斗有回报”却无视陈霖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "老板张伟挺着他那标志性的啤酒肚，满面红光地出现在办公室。“同事们，静一静！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::2::4",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "老板张伟召开庆功会，鼓吹“奋斗有回报”却无视陈霖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "他激情澎רוב地画着大饼，那双精明的眼睛，却像刻意安排好的一样，完美地避开了我的方向。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::2::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "会后单独给陈霖画饼PUA，陈霖表面顺从，实则私下将包含客户核心人脉与喜好的“维护手册”加密备份",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "关上门，张伟脸上的笑容收敛了些，换上了一副语重心长的表情。“陈霖啊，”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::2::6",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "会后单独给陈霖画饼PUA，陈霖表面顺从，实则私下将包含客户核心人脉与喜好的“维护手册”加密备份",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“但是你要明白，你的成功，很大程度上是依托于公司的平台。没有创科这个金字招牌，那些大客户怎么会认",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::2::7",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "会后单独给陈霖画饼PUA，陈霖表面顺从，实则私下将包含客户核心人脉与喜好的“维护手册”加密备份",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我点点头，露出恰到好处的感激与顺从：“我明白的，张总。我会再接再厉。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

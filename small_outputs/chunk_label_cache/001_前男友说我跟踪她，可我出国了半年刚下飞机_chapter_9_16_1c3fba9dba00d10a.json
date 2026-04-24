@@ -1,0 +1,130 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::16",
+      "scene_summary": "我怕你还想着她",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，江小蔓扑到方逸铭身上哭诉，坚称是我在挑拨离间",
+      "trigger": "我怕你还想着她",
+      "outcome": "因为谎话已经圆不下去了，只剩下真话这一条路",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "我怕你还想着她。只要你恨她，你就不会回头找她了。”她终于说了实话。不是出",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::17",
+      "scene_summary": "方逸铭站在那里",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，江小蔓扑到方逸铭身上哭诉，坚称是我在挑拨离间",
+      "trigger": "方逸铭站在那里",
+      "outcome": "”他的声音忽然低了下去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "方逸铭站在那里。咖啡厅里的其他客人都在偷偷看这边。他大概这辈子没这么丢过",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::18",
+      "scene_summary": "“每天半夜接到骚扰电话，我以为是宋知予",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，江小蔓扑到方逸铭身上哭诉，坚称是我在挑拨离间",
+      "trigger": "“每天半夜接到骚扰电话，我以为是宋知予",
+      "outcome": "只有一秒，又转开了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "“每天半夜接到骚扰电话，我以为是宋知予。我怀疑过自己是不是做了特别过分的",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::19",
+      "scene_summary": "“结果呢，从头到尾都是一场戏",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，江小蔓扑到方逸铭身上哭诉，坚称是我在挑拨离间",
+      "trigger": "“结果呢，从头到尾都是一场戏",
+      "outcome": "”江小蔓被方逸铭拉起来带走了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "“结果呢，从头到尾都是一场戏。”“我的前女友在替你背黑锅，我是你手里的道",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::20",
+      "scene_summary": "整个过程中她一直在哭，在求，在解释",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，江小蔓扑到方逸铭身上哭诉，坚称是我在挑拨离间",
+      "trigger": "整个过程中她一直在哭，在求，在解释",
+      "outcome": "咖啡凉了，我没喝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "整个过程中她一直在哭，在求，在解释。方逸铭一句话都没回。咖啡厅恢复了安静",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::21",
+      "scene_summary": "手机震了一下，是徐可发来的消息",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，江小蔓扑到方逸铭身上哭诉，坚称是我在挑拨离间",
+      "trigger": "手机震了一下，是徐可发来的消息",
+      "outcome": "她最新一条是今天上午十点发的，配了一张方逸铭送的",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "手机震了一下，是徐可发来的消息。“全程录像搞定，需要的时候发给郑警官。”",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::22",
+      "scene_summary": "“今天也是被偏爱的一天",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，江小蔓扑到方逸铭身上哭诉，坚称是我在挑拨离间",
+      "trigger": "“今天也是被偏爱的一天",
+      "outcome": "我截了张图，关掉了屏幕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "“今天也是被偏爱的一天。”底下粉丝在祝福她。我截了张图，关掉了屏幕。",
+      "label_source": "fallback_rule"
+    }
+  ]
+}

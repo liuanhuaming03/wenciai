@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::16",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“他不需要一个人站。”他说。“他有你。”“也有我。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::17",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "他说。“他有你。”“也有我。”我没有回答。风从窗户吹进来，阳台上的栀子花开了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::18",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我趴在栏杆上，看着楼下的马路。有人推着婴儿车散步。有人遛狗。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::19",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "平凡的日子。我以前觉得，这种日子离我很远。现在觉得，其实一直都在。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::20",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "是韩征发来的消息。“楼下新开了一家辅食店，评价不错。周末带江屿去看看？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::21",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "然后打了三个字。“好，几点？”这是我搬出赵家之后，第一朵属于我自己的花。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

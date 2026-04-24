@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::4::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "几天后，女主角发现自己月经推迟，验孕后确认怀孕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "发现怀孕是在几天后，我发现月经来迟了两个月，于是买了验孕棒。哈，真中了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::4::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她茫然无措，从律师事务所出来后不知不觉走到医院做检查，医生告知她宫壁薄",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "做了检查，医生跟我说，我宫壁薄，这大概是我这辈子唯一一个孩子。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::4::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "此时在走廊听到林薇薇娇弱的声音和宋明书的关切",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我下意识想起身离开，却撞上了从拐角出来的他们。宋明书扶着林薇薇，动作小心翼翼。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::4::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "她慌忙想离开，却迎面撞见扶着林薇薇的宋明书",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“晚晴，你怎么在这里？哪里不舒服？”他的眼神里有真实的关切。我慌忙将孕检单放到包里。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::4::4",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宋明书上前询问，她谎称例行体检，将孕检单藏入包中，但被林薇薇看见",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“例行体检罢了。”我不想让他知道。宋明书没看到我这个举动，但林薇薇看见了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::4::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宋明书上前询问，她谎称例行体检，将孕检单藏入包中，但被林薇薇看见",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "宋明书看看我，又看看她，犹豫了一下：“好，你在这里等我。”他走后，林薇薇脸上的温柔瞬间消失。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::4::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宋明书上前询问，她谎称例行体检，将孕检单藏入包中，但被林薇薇看见",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "她挡住我的去路，目光落在我放孕检单的包上：“你怀孕了是吧？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::4::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宋明书上前询问，她谎称例行体检，将孕检单藏入包中，但被林薇薇看见",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "她的声音突然变得恶狠狠，“打掉。”我冷道：“这是我的事。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

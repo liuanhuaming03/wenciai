@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::4::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "在医院手术室外，江停云不顾自身高烧，固执守候，脸色惨白，精神濒临崩溃",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我像是没听见，只是摇头，眼睛死死盯着手术室。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::4::9",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "叶意暂时离开准备食物时，沈静澜向其打探江停云及孩子的背景，被叶意冷处理",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "沈静澜不知道什么时候跟了上来，脸色不佳地跟叶意打听着消息",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::4::10",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "叶意暂时离开准备食物时，沈静澜向其打探江停云及孩子的背景，被叶意冷处理",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "惹得沈静澜不由地焦躁，问出了最核心的问题：“这孩子生的什么病？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::4::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "叶意暂时离开准备食物时，沈静澜向其打探江停云及孩子的背景，被叶意冷处理",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "叶意强忍住把手里的粥，泼到沈静澜脸上的冲动，抬腿就要绕过她往回走。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::4::12",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "叶意暂时离开准备食物时，沈静澜向其打探江停云及孩子的背景，被叶意冷处理",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "手术室门口的护士，突然惊恐地喊道：“江先生！”“江先生，醒醒！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::4::13",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "叶意暂时离开准备食物时，沈静澜向其打探江停云及孩子的背景，被叶意冷处理",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "叶意一惊，猛地上前一把拦住。“不行！”“她是直系亲属，不能输血！”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

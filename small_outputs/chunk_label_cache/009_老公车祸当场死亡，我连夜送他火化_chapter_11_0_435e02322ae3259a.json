@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::11::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "几天后，婆婆发来消息，邀请“我”去商量遗产分配",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "几天后，再收到消息，竟是婆婆发来的。说让我过去，商量一下遗产分配问题。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::11::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "“我”虽然不情愿，但最终还是去了公寓",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "想了想，我答应下来。到了公寓后，他们三人并没有我想象中那般和睦的模样。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::11::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "现场气氛微妙，婆婆在厨房沏茶，而李倩和公公在沙发上显得过分亲昵",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "李倩和公公坐在沙发上，两人之间没有一丝空隙，虽然没有亲密的肢体动作，却带着说不出的亲昵。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::11::3",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "很可能是因为她知道贺峰在那里藏了黄金，但黄金早已被“我”取走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "只有一个可能，李倩知道贺峰买黄金的事情，也知道他把黄金藏在那套老破小里。不过很可惜，那些金条早就",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::11::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "其他遗产则全部折现给她，“我”立刻意识到，李倩反常地索要那套不值钱的房子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "对于她，我可不会全然信任。我将合同一张张拍照，发给张律。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::11::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "这与婆婆往日的性格极不相符，李倩提出，她和公公只要目前居住的公寓和一套偏远的“老破小”房产",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "可眼睛看向李倩和公公的时候，分明带着强烈的恨意。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::11::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "这与婆婆往日的性格极不相符，李倩提出，她和公公只要目前居住的公寓和一套偏远的“老破小”房产",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "婆婆在对面低着头，好似对这一幕视若无睹。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::4::16",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宋明书上前询问，她谎称例行体检，将孕检单藏入包中，但被林薇薇看见",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我不想再看见他，含着泪转过头去。他的声音有些发颤：“晚晴，你别这样，你看看我，求求你了，是我不好",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::4::17",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宋明书上前询问，她谎称例行体检，将孕检单藏入包中，但被林薇薇看见",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "就在这时，他的手机响了起来。他抹了一把眼泪，接起了电话。房间里很安静，能听到电话那头法院工作人员",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::4::18",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宋明书上前询问，她谎称例行体检，将孕检单藏入包中，但被林薇薇看见",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“你起诉和我离婚……？”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

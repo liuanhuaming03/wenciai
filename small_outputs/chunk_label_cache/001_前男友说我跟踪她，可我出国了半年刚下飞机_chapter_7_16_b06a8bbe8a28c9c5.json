@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::16",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "她决心要让江小蔓在方逸铭和方母等人面前亲口承认一切",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "均价八万五一平。方逸铭那套房子大约九十平。总价七百多万。“徐可，你还记得方母叫江小蔓什么吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::17",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "她决心要让江小蔓在方逸铭和方母等人面前亲口承认一切",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“她叫她’儿媳’。”一年前方母嫌我家境不够好。现在她对江小蔓满口“儿媳”。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::18",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "她决心要让江小蔓在方逸铭和方母等人面前亲口承认一切",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“我猜，”我慢慢说，“江小蔓给了方家一笔钱。或者答应出一笔钱。可能是房子首付的一部分，也可能是其",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::19",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "她决心要让江小蔓在方逸铭和方母等人面前亲口承认一切",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“掏不起了，所以用我的身份贷款来填窟窿。”“因为，”我睁开眼，“她自己的征信可能早就花了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::20",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "她决心要让江小蔓在方逸铭和方母等人面前亲口承认一切",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "一切都说得通了。她需要钱讨好方母。她需要我的身份来贷钱。她需要“疯狂前女友”的人设来巩固自己的位",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::21",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "她决心要让江小蔓在方逸铭和方母等人面前亲口承认一切",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“所以，”徐可咽了口咖啡，“你打算怎么办？”我把所有资料收进文件夹。“让她自己演一场最后的好戏。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

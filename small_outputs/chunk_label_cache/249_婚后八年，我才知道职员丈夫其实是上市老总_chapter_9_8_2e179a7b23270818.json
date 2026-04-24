@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::9::8",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "但遭到她冰冷而残酷的拒绝，她列举过往伤痛并断言他爱的只有自己",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "苏晚晴列举过往伤痛并断言他爱的从来只有自己",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::9::9",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "但遭到她冰冷而残酷的拒绝，她列举过往伤痛并断言他爱的只有自己",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "苏晚晴让他去经历一遍她经历过的一切，包括孩子变成一摊血水",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::9::10",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "但遭到她冰冷而残酷的拒绝，她列举过往伤痛并断言他爱的只有自己",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“做不到，对吗？因为你爱的从来只有自己。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::9::11",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "五年后的深秋，宋明书在一家洗车行工作，苏晚晴驾驶宾利前来洗车",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "五年后。深秋，洗车行。宋明书正弯腰擦车。一辆黑色宾利缓缓驶入。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::9::12",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "五年后的深秋，宋明书在一家洗车行工作，苏晚晴驾驶宾利前来洗车",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "车窗降下，驾驶座上的女人摘下墨镜。洗车行的人议论像不像苏晚晴。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::9::13",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "她仅以对待普通客户的平淡态度吩咐了一句，全程再无交流",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "她的目光终于落在他身上，但也只有一瞬。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::9::14",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "她仅以对待普通客户的平淡态度吩咐了一句，全程再无交流",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“麻烦洗仔细点，后备箱有点脏。”她重新戴上墨镜，升起车窗。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::9::15",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "车子离开后，两人仿佛从未相识",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "从头到尾她只说了那么一句话。就好像，他俩从未认识过。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

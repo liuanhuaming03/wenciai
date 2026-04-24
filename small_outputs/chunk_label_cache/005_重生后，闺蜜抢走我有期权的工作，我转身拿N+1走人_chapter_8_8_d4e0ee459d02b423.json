@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::8::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宣布收购其公司并将其开除且不予赔偿，命保安将其拖走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "保安进来，像拖死狗一样把前司老板拖了出去。清理门户开始。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::8::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宣布收购其公司并将其开除且不予赔偿，命保安将其拖走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "就在我们事业如日中天的时候，监狱那边传来了消息。苏曼妮保外就医了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::8::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宣布收购其公司并将其开除且不予赔偿，命保安将其拖走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "出来的第一件事，就是在网上开直播卖惨。她剃着光头，穿着破烂，哭得梨花带雨。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::8::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宣布收购其公司并将其开除且不予赔偿，命保安将其拖走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "现在的网友就爱看这种反转大瓜。加上有人推波助澜，舆论风向竟然开始有点偏了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::8::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宣布收购其公司并将其开除且不予赔偿，命保安将其拖走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "看着满屏的恶评，我关掉了直播。顾宴州拿着车钥匙走过来。“去哪？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::8::13",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宣布收购其公司并将其开除且不予赔偿，命保安将其拖走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“去直播现场。”我整理了一下衣领，眼神锐利。“既然她想死得更难看点，我就成全她。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

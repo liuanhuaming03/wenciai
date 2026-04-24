@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::72",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "岑暖暖指着直播屏幕，委屈的哭喊：“云舟，计划都是你设计的，咱们不是说好，你要让我踩着陈文萱，更上",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::73",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "主任殷勤满满，亲自小心翼翼将我从麻绳里解放出来。“傅夫人，您没事吧？刚才我被那群该死的粉丝堵在外",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::74",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "直播对面的傅云舟跟疯了一样，低吼。“文萱！？文萱这到底是怎么回事？我究竟做了什么？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::75",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "十五天一到，傅云舟对于情人的记忆就会跟着一并消失。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::76",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我对着镜头，冷冷一笑，道：“傅云舟，我们离婚了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::77",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "举起屏幕碎裂的手机。上面律师发过来的离婚证，鲜红刺目。“看见了？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::78",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "前夫哥，也麻烦请你未来不要再恶心我的人生，感谢。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::79",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "傅云舟还在岑暖暖的直播间里发疯。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::10::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "得知已三十六周后，他意识到自己提离婚时叶青已怀孕八个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "也就是说他提离婚的时候，我已经怀孕整整八个月。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::10::9",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "而自己竟毫无察觉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "他什么都没发现。因为他根本没看。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::10::10",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "在苏漫的阻拦下，江屿仍坚持蹲到叶青面前，声音发颤地询问孕期",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“什么时候告诉你？”“你在书房打游戏的时候？还是你陪你妈和白露吃饭的时候？还是你开口说离婚的时候",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::10::11",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "在苏漫的阻拦下，江屿仍坚持蹲到叶青面前，声音发颤地询问孕期",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“叶青，对不起。”“不用道歉。”我扶着桌沿站起来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::10::12",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "在苏漫的阻拦下，江屿仍坚持蹲到叶青面前，声音发颤地询问孕期",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“我不离了。”他站起来，声音提高了一个度。“叶青，我不离了！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::10::13",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "在苏漫的阻拦下，江屿仍坚持蹲到叶青面前，声音发颤地询问孕期",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "“江屿，你不离，我离。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::8",
+      "scene_summary": "徐可揭露骚扰电话的固定模式，并告知宋清有网贷逾期。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "次日联系江小蔓的固定模式，旨在同时激怒两人并嫁祸于她",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "徐可调查通话记录和征信",
+      "outcome": "宋清得知骚扰模式和网贷逾期，真相进一步揭露",
+      "role_in_story": "揭露嫁祸模式与网贷",
+      "confidence": 0.95,
+      "evidence": "先用深夜来电骚扰方逸铭...第二天再打给江小蔓，让她有“被骚扰”的证据。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::9",
+      "scene_summary": "宋清得知被冒名贷款十二万，情绪激动，攥紧手机。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "徐可还查出有人冒用宋清身份办理了十二万网贷且已逾期",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "徐可告知网贷逾期",
+      "outcome": "宋清确认身份被冒用贷款十二万，情绪紧绷",
+      "role_in_story": "揭露贷款事实",
+      "confidence": 0.98,
+      "evidence": "“三个月前，用你的身份信息在一个平台上借了十二万，一期都没还。”十二万。我攥紧了手机。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::10",
+      "scene_summary": "宋清委托徐可追查贷款去向，挂电话后站在派出所外。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "她请求调取办卡监控后，接到徐可电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Setting"
+      ],
+      "trigger": "得知被冒名贷款",
+      "outcome": "委托徐可追查放款账户，独自面对恶劣环境",
+      "role_in_story": "推进调查与情绪渲染",
+      "confidence": 0.85,
+      "evidence": "“徐可，帮我查一下这个贷款的放款账户。钱打到哪张卡上了。”“我试试。”挂了电话，我站在派出所门口",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::11",
+      "scene_summary": "宋清内心独白，控诉身份名誉被窃，却被污名化为疯女人。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "下午两点，宋清前往派出所报案身份被冒用",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "接连遭受打击，身处派出所外",
+      "outcome": "内心充满被窃与不公的愤怒，点明核心冲突",
+      "role_in_story": "情绪爆发与主题点题",
+      "confidence": 0.9,
+      "evidence": "有人偷了我的身份，偷了我的手机号，偷了我的钱，偷了我的名誉。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

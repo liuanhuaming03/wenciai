@@ -1,0 +1,122 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::16",
+      "scene_summary": "江若为孩子取名江屿，韩征表示孩子有父母，不必独自站立。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "江若为孩子取名江屿，并解释其寓意。",
+      "outcome": "韩征表达共同抚养的责任与情感。",
+      "role_in_story": "展现人物关系与内心成长",
+      "confidence": 0.95,
+      "evidence": "“我希望他一个人也能站得住。”韩征看着我。那个眼神很复杂，有心疼，有愧疚，有别的什么。“他不需要",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::17",
+      "scene_summary": "韩征明确表示孩子有父母双方，江若沉默，栀子花开。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "韩征说出“他有你”“也有我”。",
+      "outcome": "江若未回应，但新花开放象征新开始。",
+      "role_in_story": "情感触动与关系确认",
+      "confidence": 0.9,
+      "evidence": "他说。“他有你。”“也有我。”我没有回答。风从窗户吹进来，阳台上的栀子花开了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::18",
+      "scene_summary": "江若观察楼下平凡生活，感受新生活的开始。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [],
+      "trigger": "新种的栀子花和阳台的视角。",
+      "outcome": "江若开始观察并意识到平凡生活的存在。",
+      "role_in_story": "内心释然与生活观察",
+      "confidence": 0.9,
+      "evidence": "我趴在栏杆上，看着楼下的马路。有人推着婴儿车散步。有人遛狗。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::19",
+      "scene_summary": "江若反思过去错误关系，认识到平凡生活一直存在。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "看到楼下平凡的生活景象。",
+      "outcome": "江若意识到自己曾被错误关系蒙蔽。",
+      "role_in_story": "主角内心成长与释怀",
+      "confidence": 0.95,
+      "evidence": "平凡的日子。我以前觉得，这种日子离我很远。现在觉得，其实一直都在。只是我被困在一段错误的关系里，",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::20",
+      "scene_summary": "韩征发消息邀请周末带孩子看辅食店，江若思考。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "韩征发来关于新辅食店的消息邀请。",
+      "outcome": "江若看着消息，陷入思考。",
+      "role_in_story": "关系推进的契机出现",
+      "confidence": 0.85,
+      "evidence": "手机响了。是韩征发来的消息。“楼下新开了一家辅食店，评价不错。周末带江屿去看看？”我看着那条消息",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::21",
+      "scene_summary": "江若最终同意韩征的邀请，并珍藏象征新生的花瓣。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "经过长时间思考韩征的邀请。",
+      "outcome": "江若同意邀请，并珍藏象征独立与新生的花瓣。",
+      "role_in_story": "情感回报与新生象征",
+      "confidence": 0.95,
+      "evidence": "想了很久。然后打了三个字。“好，几点？”...这是我搬出赵家之后，第一朵属于我自己的花。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

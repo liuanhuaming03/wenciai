@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "韩征推过来一个深蓝色绒布袋，里面装着一只左耳珍珠耳环",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我解开袋口的绳子，倒出来一个东西。珍珠耳环。左耳的。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "与江若右耳上戴着的完全一样，韩征告诉她，这是去年十一月十五日晚上",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“去年十一月十五号晚上，我在君悦酒店1206房间的床头柜上发现的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::10",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“我也喝了酒，记忆是断片的。我只记得房间里有一个女人。第二天醒来，人已经不在了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "只留下了这只耳环。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::12",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“支持韩征与被检测儿童之间存在亲生血缘关系，概率99.99%。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::13",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "99.99%。我的孩子。是韩征的。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::14",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“我没有记忆。”我的声音在发抖。“那天晚上我完全没有记忆。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::15",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "“我也是。这不正常。两个人同时断片，不是因为酒。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

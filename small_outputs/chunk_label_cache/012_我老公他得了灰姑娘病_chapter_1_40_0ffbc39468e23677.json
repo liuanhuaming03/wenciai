@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::40",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "她随即联系律师，要求十五天内拿到离婚证，并让傅云舟净身出户",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "律师发来消息。——【大小姐，还有七天，您就能拿到离婚证，离开了。】",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::41",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "备注：【十五天后，送给前夫的礼物三号！】",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::42",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "岑暖暖，靠着傅云舟的资源，一路高歌猛进。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::43",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "等傅云舟再度恢复记忆，再亲自拆开我送他的那份大礼时，会是怎样一副光景呢？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::44",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我反而更期待新的苦情剧上演！",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::45",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "车子开回公寓。还没进车库。电视台的主任就打电话过来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::46",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "傅总的意思，让你临时回来，采访岑暖暖。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::47",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "最后，我浅浅一笑，自然道：“好啊，这个活，告诉傅云舟，我陈文萱接了。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

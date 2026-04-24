@@ -1,0 +1,156 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "赵铭轩看到我签完离婚协议后松了口气，赵母催促我今天搬走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江若签下离婚协议后，赵铭轩母子立刻催促她搬走并提及新欢要装修房子。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.95,
+      "evidence": "赵铭轩看到我签完字，明显松了口气。“东西今天就搬走，房子下周要重新装修。”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并提及新女友柳曼要重新装修房子，我沉默地走进卧室收拾行李，在衣柜里发现柳曼的红裙子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江若听到第三者名字后强忍情绪，默默走进卧室准备收拾行李。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "action_reaction"
+      ],
+      "confidence": 0.9,
+      "evidence": "我听到“柳曼”两个字的时候，手指攥紧了。我没有说话，进卧室拖行李箱。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并提及新女友柳曼要重新装修房子，我沉默地走进卧室收拾行李，在衣柜里发现柳曼的红裙子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江若在衣柜中发现第三者柳曼的红裙子，并回忆起丈夫之前的谎言。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "trigger_abnormal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "relationship_tension"
+      ],
+      "confidence": 0.85,
+      "evidence": "中间隔着一件大红色连衣裙。柳曼的。它挂在我的衣柜里至少两个月了。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "想起过去发现时的隐忍，我艰难地将几件旧衣服塞进行行李箱，挺着八个月的肚子费力拉上拉链",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江若回忆起更多出轨证据，并艰难地将自己寥寥几件旧衣服塞进行李箱。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "action_reaction"
+      ],
+      "confidence": 0.9,
+      "evidence": "第二次发现的时候，口袋里有一张电影票。我把几件衣服塞进行李箱，拉链差点拉不上。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "赵铭轩冷漠地问是否需要搬家公司，我拒绝后拖着箱子经过客厅",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江若挺着大肚子收拾行李，赵铭轩冷漠地询问是否需要搬家公司。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "identity_status"
+      ],
+      "confidence": 0.95,
+      "evidence": "肚子太大了，弯腰的时候喘不上气。赵铭轩靠在门框上看着我。“要不要叫个搬家公司？”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "听见赵母正与柳曼语音通话，柳曼亲昵地称呼她“妈”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江若拖着箱子经过客厅，听见赵母正与柳曼通话商量购买昂贵沙发。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.95,
+      "evidence": "屏幕上是柳曼的微信头像，正在语音通话。我听见柳曼的声音从手机里飘出来。“妈，沙发我看好了，三万二",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "听见赵母正与柳曼语音通话，柳曼亲昵地称呼她“妈”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江若听到柳曼亲昵地称呼赵母为“妈”，停顿一秒后决绝地拖着箱子离开。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "relationship_tension",
+        "emotion_pressure"
+      ],
+      "confidence": 0.9,
+      "evidence": "妈。她叫她妈。我停了一秒。只一秒。然后拖着箱子出了门。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我独自离开，在电梯里查看银行卡余额仅剩87.63元",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江若在电梯里查看银行卡，发现三年婚姻仅剩87.63元，并联系闺蜜求助。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "identity_status",
+        "emotion_pressure"
+      ],
+      "confidence": 0.95,
+      "evidence": "电梯里，我掏出手机看了一眼银行卡余额。87.63元。现在这张卡上只剩87块6毛3。",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

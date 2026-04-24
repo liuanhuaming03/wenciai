@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::1::16",
+      "scene_summary": "林浅为顾宴州支付违约金后，顾宴州不解地质问她的动机。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/本章拍点外",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "林浅为顾宴州支付了五十万违约金。",
+      "outcome": "顾宴州困惑质问，林浅将所剩无几的银行卡拍给他。",
+      "role_in_story": "展现主角决断与投资眼光",
+      "confidence": 0.9,
+      "evidence": "“为什么？”“你图什么？”我看着他，把那张余额只剩几百块的卡拍在他手里。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::1::17",
+      "scene_summary": "林浅向顾宴州摊牌，直言需要他的技术头脑，邀其入伙。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/本章拍点外",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Hook"
+      ],
+      "trigger": "顾宴州质问林浅的意图。",
+      "outcome": "林浅明确招募顾宴州，反派苏曼妮在楼上嘲讽。",
+      "role_in_story": "提出合作，开启新篇章",
+      "confidence": 0.95,
+      "evidence": "“我不图你的人，也不图你的钱。”“顾宴州，我要你的脑子。”“跟我干。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::1::18",
+      "scene_summary": "林浅无视苏曼妮的嘲讽，向顾宴州发出充满野心的行动号召。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/本章拍点外",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Paywall",
+      "secondary_narrative_tags": [
+        "Hook"
+      ],
+      "trigger": "苏曼妮发朋友圈嘲讽林浅与顾宴州。",
+      "outcome": "林浅邀请顾宴州共同开启宏大事业。",
+      "role_in_story": "章尾悬念与野心宣告",
+      "confidence": 0.85,
+      "evidence": "我收起手机，对顾宴州笑了笑。“走吧，去把天捅个窟窿。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

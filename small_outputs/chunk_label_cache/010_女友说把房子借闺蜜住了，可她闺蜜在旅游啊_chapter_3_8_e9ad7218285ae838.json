@@ -1,0 +1,158 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::3::8",
+      "scene_summary": "男主被柳芸的激烈反应堵得无话可说，只能同意让“闺蜜”赶紧走。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "柳芸的激烈反应让“我”的火气无处可发",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [],
+      "trigger": "柳芸在电话中表现得比男主更激动气愤，主动要赶人。",
+      "outcome": "男主火气无处发泄，只能接受现状，让对方赶紧走。",
+      "role_in_story": "情绪压制与无力感",
+      "confidence": 0.95,
+      "evidence": "她这么生气，这么主动要赶人。我也没办法再去说什么。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::3::9",
+      "scene_summary": "张昊在收拾垃圾时发现一张指向性可疑的外卖小票。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或章节大纲未明确拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "张昊在收拾客厅垃圾时发现一张外卖小票。",
+      "outcome": "发现昨晚八点送往男主家的外卖小票，地址明确。",
+      "role_in_story": "关键证据浮现",
+      "confidence": 0.9,
+      "evidence": "张昊在旁边收拾垃圾，突然举起一张小票。“哥们儿，你看这个。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::3::10",
+      "scene_summary": "发现外卖下单人姓“柳”，与闺蜜姓氏不符，两人震惊。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或章节大纲未明确拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "看到外卖小票上“下单人：柳女士”。",
+      "outcome": "意识到下单人姓氏与闺蜜“王依依”不符，产生重大怀疑。",
+      "role_in_story": "揭露关键矛盾点",
+      "confidence": 0.95,
+      "evidence": "下单人写着：柳女士。我手一抖。“依依姓王……”张昊也愣住了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::3::11",
+      "scene_summary": "男主与张昊对视沉默，男主开始怀疑女友柳芸本人。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或章节大纲未明确拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "外卖下单人姓“柳”与闺蜜姓“王”的矛盾。",
+      "outcome": "男主内心将怀疑目标从闺蜜转向了女友柳芸。",
+      "role_in_story": "怀疑对象转移",
+      "confidence": 0.9,
+      "evidence": "我们俩对视一眼，空气突然安静下来。我脑子嗡嗡作响。柳女士……不会是柳芸吧？",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::3::12",
+      "scene_summary": "男主自我否定后又决定直接质问柳芸关于外卖单的事。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或章节大纲未明确拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "trigger": "怀疑柳女士就是柳芸，但又觉得她在老家不可能点外卖。",
+      "outcome": "将小票拍照发给柳芸，直接质问她。",
+      "role_in_story": "主动求证",
+      "confidence": 0.85,
+      "evidence": "我把小票拍照发给柳芸。“这什么情况？下单人怎么是柳女士？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::3::13",
+      "scene_summary": "柳芸秒回语音解释，并迅速提供转账截图作为“证据”。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或章节大纲未明确拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "男主发图质问外卖单上下单人为何是“柳女士”。",
+      "outcome": "柳芸迅速给出看似合理的解释（闺蜜手机欠费，用其账号），并提供转账",
+      "role_in_story": "反派快速圆谎",
+      "confidence": 0.95,
+      "evidence": "柳芸秒回一条语音。“哎呀，依依手机欠费了，用我账号点的，钱都转给我了。不信我截图给你看。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::3::14",
+      "scene_summary": "男主看到“证据”后再次泄气，认为自己多疑，陷入沮丧。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或章节大纲未明确拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "看到柳芸发来的“王依依”转账截图。",
+      "outcome": "男主怀疑被打消，感到泄气和无力，再次陷入自我怀疑。",
+      "role_in_story": "情绪跌落与自我否定",
+      "confidence": 0.9,
+      "evidence": "我看着那张截图，整个人像泄了气的皮球。很合理，又是我瞎想了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::3::15",
+      "scene_summary": "张昊提议报警，但男主认为理由不足而拒绝。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或章节大纲未明确拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "看到男主沮丧泄气，张昊试图寻找解决办法。",
+      "outcome": "男主认为现有“证据”无法构成案件，放弃报警，决定收拾屋子。",
+      "role_in_story": "放弃报警，暂缓冲突",
+      "confidence": 0.85,
+      "evidence": "“要不……咱们报警？”我摇摇头。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

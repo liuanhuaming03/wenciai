@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::3::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "周五中午，“我”来到周言公司后面的小公园，在一个角落坐下等待",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "周五中午，我去了周言公司后面的小公园。找了个角落坐下，等着。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::3::1",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "他在五十米外的长椅前停下，长椅上坐着长发白裙、瘦弱的苏薇",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "他往前走了大概五十米，停在一张长椅前。那张长椅上坐着一个女人。长发，白裙子，瘦得像一阵风能吹走。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::3::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "周言在她身旁坐下，拿出便当盒，里面是糖醋排骨，还准备了紫菜蛋花汤",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.97,
+      "evidence": "他打开保温袋，拿出一个便当盒。“今天做了你爱吃的糖醋排骨。”他说。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::3::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "苏薇接过筷子，两人对话间，苏薇问及“你老婆知道吗”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "“周言，”苏薇忽然说，“你老婆知道吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::3::4",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "周言回答“她不知道”，并解释与妻子结婚五年早已没感情",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "周言愣了一下，然后摇头。“她不知道。”“那你打算瞒到什么时候？”“不是瞒……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::3::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "周言回答“她不知道”，并解释与妻子结婚五年早已没感情",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "周言叹了口气，“我和她结婚五年了，早就没感情了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::3::6",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "只是离婚“还不是时候”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“现在还不是时候。”“什么时候是时候？”周言沉默了一会儿。“等你身体好一点，等公司的项目做完……",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::3::7",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "只是离婚“还不是时候”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“等、等、等。”苏薇放下筷子，“周言，我等你三年了。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::8",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.0,
+      "evidence": "服务器一台接一台地停转。公司里人心惶惶，甚至有刚招进来的员工开始偷偷投简历。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::9",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.0,
+      "evidence": "我坐在主位上，手指轻轻敲击着桌面。“慌什么。”我看向旁边空着的座位。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::10",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.0,
+      "evidence": "有人窃窃私语：“顾总是不是跑路了？”“毕竟是富二代，玩票性质的，遇到困难肯定先撤啊。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::11",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.0,
+      "evidence": "就在这时，会议室的大门被推开了。顾宴州风尘仆仆地走了进来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::12",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.0,
+      "evidence": "“另外，准备一下收购合同。”所有人都愣住了。“收购谁？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::13",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.0,
+      "evidence": "“京圈顾家，注资一百亿。”“跟我比烧钱？他们也配？”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

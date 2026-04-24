@@ -1,0 +1,108 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::8",
+      "primary_outline_tag": "characters",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "role_in_story": "揭露反派表演细节",
+      "confidence": 0.9,
+      "evidence": "哭了这么久，妆容完好无损。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::9",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "role_in_story": "出示关键不在场证明",
+      "confidence": 0.95,
+      "evidence": "翻到上个月十八号的照片——我在新加坡同事的送别晚餐上，时间戳清清楚楚。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::10",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "对峙中各方反应",
+      "confidence": 0.85,
+      "evidence": "江小蔓的手指在桌面下攥紧了。很快又松开。“照片可以改时间。”方母先开口。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::11",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "role_in_story": "出示更强力证据",
+      "confidence": 0.95,
+      "evidence": "我打开手机上的移民局小程序，把出入境记录截图放大。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::12",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "role_in_story": "主角反击并准备离开",
+      "confidence": 0.9,
+      "evidence": "“但我没有义务自证清白。该查的是你们——到底是谁在冒充我。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::13",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "冲突升级与方母施压",
+      "confidence": 0.9,
+      "evidence": "“站住！”方母拍了一下桌子，“你别以为出国一趟就能把自己摘干净！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::14",
+      "primary_outline_tag": "characters",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "主角内心刺痛与对比",
+      "confidence": 0.9,
+      "evidence": "一年前她嫌我家境不够好，把我赶走。现在她有了新的儿媳。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::15",
+      "primary_outline_tag": "selling_point",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "主角完成反击并潇洒离开",
+      "confidence": 0.95,
+      "evidence": "“现在看来，更好的，也不过如此。”我推开门走了出去。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

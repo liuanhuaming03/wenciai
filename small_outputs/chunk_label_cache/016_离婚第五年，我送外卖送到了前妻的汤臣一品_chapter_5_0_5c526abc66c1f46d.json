@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::5::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "空气，仿佛在这一刻都凝固了，沈静澜僵在原地，而叶意则急促地指挥护士安置“我”并注射葡萄糖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "空气，仿佛在这一刻都凝固了。沈静澜挽着袖子的手还悬在半空，整个人僵在原地。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::5::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "空气，仿佛在这一刻都凝固了，沈静澜僵在原地，而叶意则急促地指挥护士安置“我”并注射葡萄糖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“血源我来解决！”她的语速又快又急。说完，一边掏出手机开始打电话，一边朝着走廊另一头奔跑而去。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::5::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "随即跑去打电话解决血源问题，与此同时，“我”在留观病房中从一场关于安安病危和死亡的噩梦中惊醒",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我睡得极不安稳。我梦见自己终于拿起了笔，想签字申诉自己是无辜的。结果签下的，却是安安的病危通知书",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::5::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "随即跑去打电话解决血源问题，与此同时，“我”在留观病房中从一场关于安安病危和死亡的噩梦中惊醒",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "而变成了死亡通知书。下面，姓名栏里，赫然是“许予安”。安安小小的身体，盖着白布，被推着，从我面前",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::5::4",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "随即跑去打电话解决血源问题，与此同时，“我”在留观病房中从一场关于安安病危和死亡的噩梦中惊醒",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“啊！”我猛地从床上弹坐起来，胸口剧烈起伏，冷汗瞬间浸透了单薄的病号服。是梦。眼前是医院的留观病",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::5::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "惊恐地拔掉针头冲向门口，门恰好被叶意从外推开，她将“我”堵住，并立刻告知安安手术成功",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我什么也顾不上了，猛地掀开身上的被子，另一只手粗暴地扯掉了手背上正在输液的针头。身体还虚软得打晃",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::5::6",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "惊恐地拔掉针头冲向门口，门恰好被叶意从外推开，她将“我”堵住，并立刻告知安安手术成功",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“停云！你干什么！”门被从外面推开，叶意快步走了进来，恰好将我堵在门口。“我……”我急得声音发颤",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::5::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "情况已控制的好消息，“我”悬着的心终于落地，在叶意的安抚和劝说下重新躺回病床输液休息",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“手术很成功，大出血止住了，感染源也清除了，情况已经控制住。”听到叶意的回答。我那颗高悬在喉咙口",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::6::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "林悦在得知亲子鉴定结果后，冷静回顾之前的线索",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "知道结果，再往前推线索，果然处处都是破绽。想起之前他们三人过来的时候。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::6::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "发现李倩与公公之间从站姿到肢体接触都存在超越寻常社交边界的破绽",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "这种行为已经打破了寻常的社交边界，而两人根本没察觉到半点不对。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::6::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "要求当面对质重做鉴定，李倩果然中计，认为林悦方寸大乱，得意地接受了挑战",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "果然，她很快回复：【林悦，你就嫉妒我吧...你要是不死心，那就做好了】",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

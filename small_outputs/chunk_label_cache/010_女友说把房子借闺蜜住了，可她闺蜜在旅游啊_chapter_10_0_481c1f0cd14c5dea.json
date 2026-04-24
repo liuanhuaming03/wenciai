@@ -1,0 +1,158 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::0",
+      "scene_summary": "男主在警察离开后独自回想，意识到自己差点被长期蒙骗。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "“我”在警察离开后独自梳理事件，通过仔细比对柳芸的聊天记录，照片和视频",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "警察离开，事件暂时告一段落",
+      "outcome": "男主开始后怕并梳理事件",
+      "role_in_story": "事件收尾与情绪沉淀",
+      "confidence": 0.9,
+      "evidence": "警察走后，我坐在沙发上，脑子里一遍遍回放这几天的事。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::1",
+      "scene_summary": "男主开始翻查女友的聊天记录和早餐照片。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "“我”在警察离开后独自梳理事件，通过仔细比对柳芸的聊天记录，照片和视频",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "trigger": "意识到可能被长期蒙骗",
+      "outcome": "开始系统性地检查证据",
+      "role_in_story": "调查取证开始",
+      "confidence": 0.95,
+      "evidence": "我打开柳芸的微信，翻出那些聊天记录。打开那张在家吃早餐的照片。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::2",
+      "scene_summary": "男主观察照片细节，发现角度奇怪，并想起去年旧照。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "发现她所谓回老家的证据全是伪造——早餐照片是去年旧照",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "放大照片背景发现异常",
+      "outcome": "怀疑照片是旧照，准备翻查记录",
+      "role_in_story": "发现第一个伪造证据",
+      "confidence": 0.95,
+      "evidence": "但仔细看，照片角度有点奇怪。我突然想起来，柳芸去年回家过一次，发过很多照片。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::3",
+      "scene_summary": "男主找到去年同角度照片，确认早餐照是旧照，感到震惊。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "发现她所谓回老家的证据全是伪造——早餐照片是去年旧照",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "翻出去年聊天记录对比",
+      "outcome": "确认早餐照片是去年旧照",
+      "role_in_story": "揭露证据伪造",
+      "confidence": 0.99,
+      "evidence": "找到了。去年三月，同样的角度，同样的背景。连桌上的那碗肠粉，摆盘都一模一样。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::4",
+      "scene_summary": "男主回忆视频细节，检查发现背景日历显示去年日期。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "视频背景日历显示去年日期，转账截图也是P的",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "对早餐照的怀疑延伸到视频",
+      "outcome": "发现视频背景日历是去年的",
+      "role_in_story": "揭露视频也是伪造",
+      "confidence": 0.99,
+      "evidence": "墙上贴着的日历，显示的是去年的日期。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::5",
+      "scene_summary": "男主得出结论，所有证据均为伪造，并意识到骗局之深。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "这证实她一直在本地与姚琛厮混，并精心编造了依依借住的谎言",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "发现视频和转账截图均为伪造",
+      "outcome": "确认女友精心编造了整个骗局",
+      "role_in_story": "揭露完整骗局",
+      "confidence": 0.99,
+      "evidence": "她早就提前录了视频、还P好了转账截图、编造依依借住的故事…",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::6",
+      "scene_summary": "男主庆幸兄弟发现真相，并回想起女友虚伪的求饶。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "这证实她一直在本地与姚琛厮混，并精心编造了依依借住的谎言",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "意识到骗局差点成功",
+      "outcome": "产生后怕与对女友虚伪的厌恶",
+      "role_in_story": "情绪爆发与人物塑造",
+      "confidence": 0.9,
+      "evidence": "我想起她跪在地上求我的样子。“老公，看在两年感情份上…”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::7",
+      "scene_summary": "男主细数为女友的付出，与她的背叛形成鲜明对比。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "这证实她一直在本地与姚琛厮混，并精心编造了依依借住的谎言",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "回想起“两年感情”的虚伪",
+      "outcome": "强化了男主被背叛的愤怒与不甘",
+      "role_in_story": "塑造男主付出与揭露背叛",
+      "confidence": 0.95,
+      "evidence": "我为她辞掉了大厂的工作，支持她开店。倒闭了也是我走关系，让她免遭赔款。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::11::0",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "而是大声叫来楼上的顾承安和苏婉，顾承安裤子拉链没拉，两人显然刚从亲密状态中出来",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我只是对着空气大喊：“顾承安。”好半天，楼上两人才出来。苏婉嘴巴有些红，顾承安裤链都没拉上。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::11::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "顾釉之大声向“我”喊肚子疼，但“我”没有像过去一样立刻行动",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "顾釉之只好又大声重复了声：“妈妈，我肚子不舒服。”这要是过去，我一定会着急忙慌拿车钥匙。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::11::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "要求他这个父亲承担照顾儿子的责任，并讽刺他带女人回家却没能力照顾孩子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "我翻了个白眼：“你有本事往家里带女人，却没本事照顾好儿子，顾承安，你算什么男人。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::11::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "顾承安愤怒地拉着顾釉之离开，过程中顾釉之还摔了一跤",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "顾承安气的拉着顾釉之就往外走。因为力气太大，顾釉之还摔了一下。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::11::4",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "“我”精心打扮，丛之称赞“我”漂亮",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "换了身小裙子，撸了个粉嫩的妆容。丛之看到，不由张大嘴：“妈妈，你现在好漂亮啊。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::11::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "他们走后，小儿子丛之安慰“我”，“我”则决定带他出去玩",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "带着他和程珩会合后，程珩带着我俩去了一个游戏基地。一行三人玩的不亦乐乎。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::11::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "他们走后，小儿子丛之安慰“我”，“我”则决定带他出去玩",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "索性关了机，玩个痛快。顾丛之站在坦克模型上，喜滋滋喊：“妈妈，以后我要当兵，开坦克打坏人。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::11::7",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "顾釉之大声向“我”喊肚子疼，但“我”没有像过去一样立刻行动",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "我拿出纸巾，想给他擦。程珩弯下腰：“那姐姐，你帮我。”眉眼弯弯的样子，无比动人。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

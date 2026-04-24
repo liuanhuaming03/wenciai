@@ -1,0 +1,98 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::0",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "主角主动报案，开启调查",
+      "confidence": 0.95,
+      "evidence": "下午两点，我去了派出所。不是因为方逸铭威胁我，而是我要报案。报的是身份被冒用。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::1",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "与警方核实关键信息",
+      "confidence": 0.9,
+      "evidence": "“那个尾号3307的手机号，确实是你之前使用过的？”“是，出国前在营业厅注销的，有注销凭证。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::2",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "role_in_story": "揭露冒用身份办卡事实",
+      "confidence": 0.95,
+      "evidence": "“宋女士，我这边查到，用你的旧号码重新办卡的人，使用的身份信息……也是你的。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::3",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "主角意识到身份信息泄露",
+      "confidence": 0.9,
+      "evidence": "我坐在塑料椅子上，背脊发凉。身份证。我的身份证一直在我自己手里，跟着我去了新加坡。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::4",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "推理出身份证复印件来源",
+      "confidence": 0.95,
+      "evidence": "分手的时候，方逸铭家的抽屉里有一份我的身份证复印件，是当初我帮他家装修签合同时留的。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::5",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Transition"
+      ],
+      "role_in_story": "请求调取证据并转场",
+      "confidence": 0.85,
+      "evidence": "“郑警官，我想调取那张卡的办理监控。”“这个需要走流程，我帮你申请。”从派出所出来，徐可打来电话",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::6",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "role_in_story": "揭露通话记录模式",
+      "confidence": 0.95,
+      "evidence": "“你猜怎么着？那个3307的号码，过去五个月打出去的电话只有两类。一类是打给江小蔓的，另一类——",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::7",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "role_in_story": "揭露骚扰电话的固定模式",
+      "confidence": 0.95,
+      "evidence": "“打给方逸铭的电话全在深夜，每次通话不超过十秒。而且——每次深夜打完方逸铭的电话，第二天白天就会",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

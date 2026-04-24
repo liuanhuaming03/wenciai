@@ -1,0 +1,117 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::16",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予通过查询方逸铭小区的房价，推测江小蔓与方母关系转变的金钱原因。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "truth_reveal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "relationship_tension"
+      ],
+      "confidence": 0.7,
+      "evidence": "均价八万五一平。方逸铭那套房子大约九十平。总价七百多万。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::17",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予指出方母对江小蔓态度的巨大转变，质疑其背后动机。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "probe_questioning",
+      "semantic_focus_tags": [
+        "relationship_tension",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.8,
+      "evidence": "一年前方母嫌我家境不够好。现在她对江小蔓满口“儿媳”。方母凭什么这么满意？",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::18",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予推测江小蔓通过给方家出钱来讨好方母，从而获得认可。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "truth_reveal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "relationship_tension"
+      ],
+      "confidence": 0.8,
+      "evidence": "除非江小蔓在别的方面让方母很满意。比如——出了钱。“我猜，”我慢慢说，“江小蔓给了方家一笔钱。”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::19",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予推断江小蔓因自身掏不出钱且征信已花，才盗用她的身份贷款。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "truth_reveal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.9,
+      "evidence": "“因为，”我睁开眼，“她自己的征信可能早就花了。”如果她本身就有负债，还拿不出让方母满意的钱，就",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::20",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予完整推理出江小蔓冒用身份、贷款、制造跟踪假象的完整动机链条。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "truth_reveal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "relationship_tension"
+      ],
+      "confidence": 0.9,
+      "evidence": "一切都说得通了。她需要钱讨好方母。她需要我的身份来贷钱。她需要“疯狂前女友”的人设来巩固自己的位",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::21",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "她决心要让江小蔓在方逸铭和方母等人面前亲口承认一切",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予决定不满足于法律程序，要设局让江小蔓在众人面前亲自演一出好戏。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "decision_commit",
+      "semantic_focus_tags": [
+        "dialogue_conflict"
+      ],
+      "confidence": 0.95,
+      "evidence": "“所以，”徐可咽了口咖啡，“你打算怎么办？”我把所有资料收进文件夹。“让她自己演一场最后的好戏。",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

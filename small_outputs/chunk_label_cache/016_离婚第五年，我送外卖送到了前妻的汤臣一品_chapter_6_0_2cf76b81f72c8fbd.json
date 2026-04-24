@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::6::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在医院花园的僻静角落，沈静澜向叶意询问安安是否真是自己的孩子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.3,
+      "evidence": "沈静澜的眉头死死拧着，声音沙哑：“他怎么样了？烧退……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::6::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在医院花园的僻静角落，沈静澜向叶意询问安安是否真是自己的孩子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.4,
+      "evidence": "沈静澜点了点头。又看向叶意，开口道：“我们聊聊。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::6::2",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在医院花园的僻静角落，沈静澜向叶意询问安安是否真是自己的孩子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "两个人走到了医院花园的一处僻静地。叶意领着沈静澜走到一处僻静的角落，停下脚步。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::6::3",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在医院花园的僻静角落，沈静澜向叶意询问安安是否真是自己的孩子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "猩红的火点在寒风中明明灭灭，等着沈静澜发问。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::6::4",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在医院花园的僻静角落，沈静澜向叶意询问安安是否真是自己的孩子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“安安……真的是我的孩子吗？”“我记得当初那个孩子不是已经因为白血病死……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::6::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "叶意没有立刻回答，而是抽完一整根烟，然后阴森地看了沈静澜一眼",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "然后，叶意抬起了头。她阴森森地看了沈静澜一眼。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::6::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "突然狠狠一拳打在沈静澜脸上，指责这一拳是替江停云和安安打的",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“砰！”叶意猛地挥拳。那一拳又狠又重，结结实实地砸在沈静澜的颧骨上。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::6::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "突然狠狠一拳打在沈静澜脸上，指责这一拳是替江停云和安安打的",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“这一拳，是替停云，和里面那个差点没了命的安安。”“打你的！”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

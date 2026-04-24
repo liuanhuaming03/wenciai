@@ -1,0 +1,28 @@
+{
+  "labels": [
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::8::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "许安然见她出现，试图上前，却被护主的大黄低吼警告",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "许安然伸手就要来拽我胳膊，大黄猛地扑上去，一口咬在他小腿。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::8::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "许安然见她出现，试图上前，却被护主的大黄低吼警告",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "许安然面对邻居们的指指点点，再也说不出一句话。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

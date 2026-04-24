@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::18::0",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "被主角以男友会介意为由拒绝，并明确表示只会支付抚养费且不再见面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我摇头：“不方便，我男朋友会介意。”“你告诉他，既然选了爸爸，就要承担起这个后果，以后我们不要再",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::18::1",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "内心已判定其产品不合格但暂不点破",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "虽然大概率，他们的产品匹配不上。但，我不打算这么快就让顾承安知道。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::18::2",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "晚上回家后，主角陪丛之写作业时接到釉之的陌生来电",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "晚上回到家，陪丛之写作业时，手机忽然响了。一个陌生号码打过来，接通后，却没有声音。我刚想挂断，釉",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::18::3",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "釉之带着哭腔询问母亲何时回家，主角冷静地告知自己不会回去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“你什么时候回来。”“妈妈不会回来。”“为什么？”“釉之，我和爸爸已经离婚了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::18::4",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "并指出是釉之当初选择了父亲，通话在釉之的沉默中挂断，丛之握住主角的手安慰她",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“那我呢？你也不要我了吗？”“釉之，是你不要我的。”自己生的孩子，如果不是心凉透了，又怎么会放弃",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::18::5",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "并指出是釉之当初选择了父亲，通话在釉之的沉默中挂断，丛之握住主角的手安慰她",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "挂了电话后，丛之悄悄握住我的手。“妈妈，你别难过，哥哥是爱你的。”是吗？也许是吧，但我不在乎了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

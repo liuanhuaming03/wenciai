@@ -1,0 +1,102 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::8",
+      "scene_summary": "主角冷静应对网络攻击，从专业角度开始调查江小蔓微博信息。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章候选拍点未明确包含此调查动作",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "网络攻击与辱骂升级，父母可能知情",
+      "outcome": "主角启动专业调查，查到江小蔓微博注册IP",
+      "role_in_story": "主角专业反击启动",
+      "confidence": 0.95,
+      "evidence": "我打开电脑，登录了我最擅长的领域。三个小时后，我查到了第一条关键信息。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::9",
+      "scene_summary": "发现江小蔓“被跟踪”照片的EXIF信息未删，暴露拍摄设备。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章候选拍点未明确包含此证据发现",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "调查江小蔓微博照片信息",
+      "outcome": "发现拍摄设备为iPhone15ProMax，序列号可追踪",
+      "role_in_story": "关键物证发现",
+      "confidence": 0.98,
+      "evidence": "但她发的那些“被跟踪”照片，图片的EXIF信息没有删干净。其中一张拍摄于十月十四号，地点定位在某",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::10",
+      "scene_summary": "确认拍摄“跟踪者”照片的手机与江小蔓日常自拍手机为同一台。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章候选拍点未明确包含此证据发现",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "对比江小蔓不同微博照片的拍摄设备",
+      "outcome": "确认所有照片均出自同一台手机，引发疑点",
+      "role_in_story": "证据链关键环节",
+      "confidence": 0.97,
+      "evidence": "拍摄设备都是同一台iPhone15ProMax。同一台手机。拍“跟踪者”照片的手机，和她日常自拍",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::11",
+      "scene_summary": "分析“跟踪者”照片角度稳定，且拍摄时间与穿着存在矛盾。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章候选拍点未明确包含此推理分析",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "发现照片拍摄角度异常",
+      "outcome": "推断照片是摆拍，拍摄者与“跟踪者”可能合作",
+      "role_in_story": "逻辑推理揭露伪造",
+      "confidence": 0.96,
+      "evidence": "那些“跟踪者”的照片，拍摄角度太稳了。不像是惊慌失措中偷偷拍的，更像是——提前找好角度，让“跟踪",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::12",
+      "scene_summary": "指出十月中旬穿羽绒服不合常理，推断是演戏，并决定联系警方。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章候选拍点未明确包含此结论与行动",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "发现照片中“跟踪者”穿着与季节矛盾",
+      "outcome": "得出江小蔓伪造证据的结论，并启动报警程序",
+      "role_in_story": "调查结论与行动决策",
+      "confidence": 0.99,
+      "evidence": "谁会在二十二度的天气穿羽绒服？除非那个人需要把自己裹严实，让别人只能看到身形轮廓。像是在演戏。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

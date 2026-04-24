@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::8::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "婚礼风波迅速发酵，舆论几乎一边倒地谴责林宇和李梦婷",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "婚礼上发生的事儿，以飞快的速度传了出去。几乎所有人都在骂林宇和李梦婷蠢的",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::8::1",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "但“我”以详尽的孕前检查和“不可能比林宇更蠢”的调侃回应，内心笃定",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“怀孕前，我去医院做过全套的检查，医生说我身体很健康，没问题的。”至于她说的另一个问题，我就更不",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::8::2",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "明确表达了希望孩子只属于自己一个人的意愿",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我意有所指的说道，“我希望这是我一个人的孩子。”他脸色瞬间变得灰白",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::8::3",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "对方闻言神色灰败，最终在次日提交了调往三百公里外二线城市的申请",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "第二天，我收到了他的调动申请。江浙的二线城市，离沪市三百多公里，他要去那里开新店。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

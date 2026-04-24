@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::6::0",
+      "scene_summary": "林悦回顾李倩与公公相处细节，发现两人行为越界破绽。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "发现李倩与公公之间从站姿到肢体接触都存在超越寻常社交边界的破绽",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "得知亲子鉴定结果后，冷静回顾线索。",
+      "outcome": "发现李倩与公公行为越界，印证心中怀疑。",
+      "role_in_story": "线索揭露与推理",
+      "confidence": 0.95,
+      "evidence": "李倩便自动站到公公身边，半点没有男女避险的意思。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::6::1",
+      "scene_summary": "林悦确认破绽，并点开微信准备向李倩发难。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "印证了她心中的怀疑，她主动出击，通过微信向李倩发难",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "意识到答案已贴在眼前。",
+      "outcome": "决定向李倩发信息，要求重做鉴定。",
+      "role_in_story": "主动设局开端",
+      "confidence": 0.92,
+      "evidence": "如今看来，那时答案就已经贴在我眼前了。我点开李倩的微信，给她发了一条信息。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::6::2",
+      "scene_summary": "林悦以嫉妒口吻激将李倩，李倩中计同意明日鉴定。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "要求当面对质重做鉴定，李倩果然中计，认为林悦方寸大乱，得意地接受了挑战",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "林悦发出挑衅信息，质疑李倩。",
+      "outcome": "李倩中计回复同意，林悦成功设下圈套。",
+      "role_in_story": "激将成功与设局",
+      "confidence": 0.98,
+      "evidence": "果然，她很快回复：【林悦，你就嫉妒我吧...你要是不死心，那就做好了】",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

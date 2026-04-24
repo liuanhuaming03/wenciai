@@ -1,0 +1,118 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::16",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "显示骚扰电话与短信模式不一致的通话记录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角出示通话记录，证明骚扰方逸铭和江小蔓的电话来自同一个号码。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.9,
+      "evidence": "“尾号3307，这个号码过去五个月的通话记录。每次先在深夜打给方逸铭，第二天再打给你。”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::17",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "显示骚扰电话与短信模式不一致的通话记录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角指出短信只发给方逸铭的逻辑漏洞，使方逸铭开始怀疑江小蔓。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.85,
+      "evidence": "“这个号码唯一发过的短信，收件人只有你。而江小蔓从来没收到过短信。”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::18",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "江小蔓从最初的惊慌转为委屈哭诉，指责我伪造证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江小蔓因证据而手指发抖并斥责主角，主角则准备拿出更致命的证据。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "pressure_escalation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "action_reaction"
+      ],
+      "confidence": 0.8,
+      "evidence": "江小蔓的手指开始发抖。“这都是巧合！你在胡说八道！”“那这个也是巧合？”我抽出第三张纸。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::19",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "以及用我身份申请、最终流向方母账户的网贷记录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角出示网贷记录，指出有人冒用其身份贷款，且取款地点在方逸铭家楼下。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "identity_status"
+      ],
+      "confidence": 0.9,
+      "evidence": "“三个月前，有人用我的身份信息申请了十二万网贷，分三次从ATM取出。三次取款的ATM都在你家楼下",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::20",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "以及用我身份申请、最终流向方母账户的网贷记录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角揭露贷款资金流向方母账户，导致方逸铭震惊并开始质问江小蔓。",
+      "story_phase_tag": "paywall_turn",
+      "scene_function_tag": "truth_reveal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "relationship_tension"
+      ],
+      "confidence": 0.95,
+      "evidence": "“取完之后，当月就有一笔等额的转账进入了方母的账户。”方逸铭慢慢转过头。“小蔓，这是怎么回事？”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::21",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "江小蔓从最初的惊慌转为委屈哭诉，指责我伪造证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江小蔓情绪崩溃，尖声否认并流泪，但其反应反而证实了主角的指控。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "pressure_escalation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "action_reaction"
+      ],
+      "confidence": 0.9,
+      "evidence": "“她伪造证据陷害我！”江小蔓的声音尖了起来，眼泪涌出来了。这次是真的。",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

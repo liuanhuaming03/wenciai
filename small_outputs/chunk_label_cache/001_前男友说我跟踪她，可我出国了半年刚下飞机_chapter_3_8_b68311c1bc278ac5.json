@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::8",
+      "scene_summary": "宋知予质问江小蔓目击跟踪的具体时间地点，江小蔓给出答案。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并质疑照片中的人是否真的是她，江小蔓声称在停车场见过宋知予",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "江小蔓声称看到跟踪者摘口罩是宋知予",
+      "outcome": "江小蔓给出具体目击时间地点，宋知予获得反驳目标",
+      "role_in_story": "锁定矛盾焦点",
+      "confidence": 0.95,
+      "evidence": "“江小蔓，你看到的那个人，是在什么时候什么地方？”“上个月十八号，公司停车场。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::9",
+      "scene_summary": "宋知予出示事发当日在新加坡的照片，提供不在场证明。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "宋知予随即出示了事发当日她在新加坡的合影和出入境记录作为不在场证明",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "江小蔓指认上个月十八号在公司停车场看到宋知予",
+      "outcome": "宋知予拿出有力证据，证明自己当时在国外",
+      "role_in_story": "关键证据揭露",
+      "confidence": 0.98,
+      "evidence": "翻到上个月十八号的照片——我在新加坡同事的送别晚餐上，背景是滨海湾的夜景，时间戳清清楚楚。“上个",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::10",
+      "scene_summary": "方逸铭审视证据，江小蔓紧张，方母质疑照片可改时间。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "宋知予随即出示了事发当日她在新加坡的合影和出入境记录作为不在场证明",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "宋知予出示不在场证明照片",
+      "outcome": "方逸铭动摇，江小蔓紧张，方母开始狡辩",
+      "role_in_story": "对峙情绪变化",
+      "confidence": 0.9,
+      "evidence": "方逸铭盯着那张照片看了很久。江小蔓的手指在桌面下攥紧了。很快又松开。“照片可以改时间。”方母先开",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::11",
+      "scene_summary": "宋知予出示出入境记录，证明自己半年不在国内。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "宋知予随即出示了事发当日她在新加坡的合影和出入境记录作为不在场证明",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "方母质疑照片时间可伪造",
+      "outcome": "宋知予出示更权威的出入境记录，证据链加强",
+      "role_in_story": "追加铁证",
+      "confidence": 0.98,
+      "evidence": "“出入境记录也可以改吗？”我打开手机上的移民局小程序，把出入境记录截图放大。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::12",
+      "scene_summary": "方母坚持指控伪造，方逸铭沉默，宋知予拒绝自证清白。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "方母坚称证据可伪造，但方逸铭陷入沉默",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "宋知予出示出入境记录",
+      "outcome": "方母无理否认，方逸铭动摇沉默，宋知予准备离开",
+      "role_in_story": "冲突僵持与转折",
+      "confidence": 0.92,
+      "evidence": "“伪造的。”方母扭过头去。方逸铭没说话，他看着我手机上的截图，眉头拧在一起。“你可以去出入境管理",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::13",
+      "scene_summary": "宋知予指出问题核心是有人冒充她，欲离开时被方母喝止。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "方母坚称证据可伪造，但方逸铭陷入沉默",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "宋知予完成反驳，准备结束对峙",
+      "outcome": "宋知予点明真相方向，方母拍桌阻止并升级指控",
+      "role_in_story": "点明核心与冲突升级",
+      "confidence": 0.93,
+      "evidence": "该查的是你们——到底是谁在冒充我。”我转身要走。“站住！”方母拍了一下桌子，“你别以为出国一趟就",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::14",
+      "scene_summary": "宋知予因方母称呼江小蔓为“儿媳”而停顿，内心刺痛。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "方母坚称证据可伪造，但方逸铭陷入沉默",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "方母称江小蔓为“儿媳”",
+      "outcome": "宋知予停下脚步，内心被往事刺痛",
+      "role_in_story": "情绪爆发前兆",
+      "confidence": 0.88,
+      "evidence": "儿媳。她叫江小蔓“儿媳”。一年前她嫌我家境不够好，把我赶走。现在她有了新的儿媳。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::15",
+      "scene_summary": "宋知予用讽刺回击方母，然后决然离开咖啡馆。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "方母坚称证据可伪造，但方逸铭陷入沉默",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "方母的势利与偏袒激怒宋知予",
+      "outcome": "宋知予完成情绪反击，潇洒离开对峙现场",
+      "role_in_story": "情绪反击与离场",
+      "confidence": 0.95,
+      "evidence": "“你说，铭铭配得上更好的。”“现在看来，更好的，也不过如此。”我推开门走了出去。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

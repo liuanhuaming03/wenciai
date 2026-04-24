@@ -1,0 +1,86 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::104",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.9,
+      "evidence": "直到这一刻，他才真正地、发自肺腑地明白，他当初看不起的，不是陈霖一个人，而是“价值”本身。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::105",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "在一个下着冷雨的深夜，他失魂落魄地走到“价值共创”所在的那栋摩天大楼下。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::106",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "几经波折，她才在一家名不见经传的小公司里找到一份打杂的工作，薪水只有过去的三分之一。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::107",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "一股无法抑制的嫉妒和悔恨，像毒蛇一样啃噬着她的心。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::108",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "一年后，“价值共创”的年度盛典在全城最豪华的酒店宴会厅举行。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::109",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "“我永远不会忘记，也永远会提醒自己，一个真心付出的奋斗者，应该得到怎样的尊重和回报。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::110",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "因为他们选择了一个，也共同创造了一个，懂得并尊重价值的地方。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::111",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "真正的价值，或许会被一时蒙蔽，但永远不会被彻底埋没。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::80",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "最后剩下的5家大客户的解约函，由快递员准时送到了公司前台。至此，由陈霖负责维护的120家核心客户",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::81",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.99,
+      "evidence": "巨大的恐惧攫住了张伟。他现在唯一的念头，就是找到陈霖，不惜一切代价，把他请回来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::82",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "他被拉黑了。此时的陈霖，正坐在“价值共创”焕然一新的办公室里。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::83",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "陈霖的手机在桌上震动了一下，他瞥了一眼那个无比熟悉的号码，神情没有丝毫变化，只是平静地伸手，按下",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::84",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "他冲出办公室，指着瑟瑟发抖的李娜和其他员工，歇斯底里地咆哮：“废物！通通都是废物！养你们有什么用",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::85",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.99,
+      "evidence": "就在这片混乱之中，张伟的手机响了。他看到来电显示的名字，像一个溺水的人抓住了最后一根救命稻草，他",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::86",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.99,
+      "evidence": "电话那头，是华盛集团的陈建华。他的声音不再有往日的温和，而是像西伯利亚的寒流一样冰冷刺骨。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::87",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "“做生意，先要做人。做老板，要讲良心。陈霖为你们公司创造了多少价值，我们这些客户看得一清二楚。你",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

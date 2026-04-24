@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::3::8",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "冷静期第五天，江屿回家，站在主卧门口询问叶青是否真要搬走及去向",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "冷静期第五天。江屿回来过一次。他站在主卧门口，看着地上摊开的行李箱，没进来。“你真要搬？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::3::9",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "冷静期第五天，江屿回家，站在主卧门口询问叶青是否真要搬走及去向",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "他靠在门框上，像是在等什么。我继续收拾……他忽然说：“叶青，你是不是觉得我对不起你？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::3::10",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "冷静期第五天，江屿回家，站在主卧门口询问叶青是否真要搬走及去向",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我直起腰，看着他。“江屿，离婚是你提的。”他没接话。过了很久，他说：“我妈说你最近……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::3::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "冷静期第五天，江屿回家，站在主卧门口询问叶青是否真要搬走及去向",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“重要的是你自己怎么想。”他张了张嘴——不，他没说出来。他转身走了。门带上的声音很轻。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

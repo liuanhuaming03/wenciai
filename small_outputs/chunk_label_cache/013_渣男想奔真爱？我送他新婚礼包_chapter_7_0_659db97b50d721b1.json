@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::7::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在顾总的提议下，四人一同前往西餐厅用餐",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "于是一行四人，气氛诡异地走进了一家西餐厅。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::7::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在顾总的提议下，四人一同前往西餐厅用餐",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“好呀！是我们的荣幸！正好也让顾总见证一下我们的幸福嘛！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::7::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "席间，王莉莉炫耀戒指并让张铭剥虾，却发现张铭未戴婚戒",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "王莉莉伸手晃着那枚钻戒……却发现张铭左手空空如也！",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::7::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "席间，王莉莉炫耀戒指并让张铭剥虾，却发现张铭未戴婚戒",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“你戒指呢？！”张铭眼神慌乱：“早上洗手摘下来忘戴了……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::7::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "顾总借机展示项链，并透露是“对象”所送，令张铭失态",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "衬衫领口处，一条项链滑了出来……“顾总，您这项链真别致，好看！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::7::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "顾总借机展示项链，并透露是“对象”所送，令张铭失态",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "“谢谢。是……我对象送的。”张铭手里的叉子“哐当”一声掉在盘子里。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::7::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "王莉莉转而试图贬低“我”并为顾总介绍对象，遭顾总以有对象为由拒绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "她拼命想打压我……“顾总，您这么优秀还单身……可以介绍给您认识。”老板干脆利落地拒绝她：“不必。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::7::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "张铭不堪压力离席去洗手间，顾总随后也借故离开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "张铭像是终于承受不住这压力，猛地站起来：“我……我去下洗手间！”他前脚刚走，我老板便优雅地用餐巾",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

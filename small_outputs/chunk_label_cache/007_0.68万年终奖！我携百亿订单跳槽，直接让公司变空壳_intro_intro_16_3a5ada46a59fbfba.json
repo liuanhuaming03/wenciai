@@ -1,0 +1,148 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::16",
+      "scene_summary": "李娜炫耀高额年终奖和新包，故意在陈霖面前挑衅。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "李娜拿到高额年终奖，陈霖仅得6800元。",
+      "outcome": "陈霖被孤立，办公室氛围形成鲜明对比。",
+      "role_in_story": "同事挑衅与主角隐忍",
+      "confidence": 0.95,
+      "evidence": "李娜故意在我工位旁停下，将那个包“不经意”地放在我的桌角",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::17",
+      "scene_summary": "陈霖无视李娜的炫耀，李娜转而请客孤立陈霖。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "李娜故意询问陈霖对新包的看法。",
+      "outcome": "陈霖被排除在集体庆祝之外，孤立感加剧。",
+      "role_in_story": "主角被刻意孤立",
+      "confidence": 0.9,
+      "evidence": "自始至终，没有人问过我一句“你要喝点什么”。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::18",
+      "scene_summary": "办公室沉浸在庆祝中，陈霖被彻底当作透明人。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "李娜请客庆祝，众人簇拥。",
+      "outcome": "陈霖的贡献被无视，不公氛围达到顶点。",
+      "role_in_story": "强化主角憋屈情绪",
+      "confidence": 0.85,
+      "evidence": "我像一个透明人，被自动隔绝在这场与我无关的庆功宴之外。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::19",
+      "scene_summary": "老板张伟发表庆功讲话，赞扬高奖金员工。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "公司取得好成绩，老板召集讲话。",
+      "outcome": "老板公开定义“奋斗者”，将陈霖排除在外。",
+      "role_in_story": "老板画饼与不公定性",
+      "confidence": 0.9,
+      "evidence": "他声如洪钟，目光扫过李娜和其他几个拿到高额奖金的员工，脸上是赞许的微笑",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::20",
+      "scene_summary": "张伟激情画饼，但目光刻意避开核心功臣陈霖。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "老板继续鼓吹公司不亏待奋斗者。",
+      "outcome": "彻底暴露公司对陈霖价值的无视和压榨本质。",
+      "role_in_story": "揭露老板虚伪与不公",
+      "confidence": 0.95,
+      "evidence": "那双精明的眼睛，却像刻意安排好的一样，完美地避开了我的方向。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::21",
+      "scene_summary": "张伟单独召见陈霖，准备进行安抚和PUA。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "公开讲话后，老板单独找陈霖谈话。",
+      "outcome": "双方进入一对一的交锋前奏。",
+      "role_in_story": "老板与主角单独对峙开端",
+      "confidence": 0.8,
+      "evidence": "关上门，张伟脸上的笑容收敛了些，换上了一副语重心长的表情。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::22",
+      "scene_summary": "张伟开始PUA话术，贬低陈霖个人价值，强调平台作用。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "老板试图为不公的年终奖找理由。",
+      "outcome": "老板的压榨逻辑和虚伪面目完全展现。",
+      "role_in_story": "老板实施PUA与价值贬低",
+      "confidence": 0.95,
+      "evidence": "但是你要明白，你的成功，很大程度上是依托于公司的平台。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::23",
+      "scene_summary": "陈霖表面顺从，麻痹老板，内心已彻底决断。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "老板画完大饼，等待陈霖反应。",
+      "outcome": "陈霖成功伪装，为后续离职计划争取时间。",
+      "role_in_story": "主角隐忍与伪装",
+      "confidence": 0.9,
+      "evidence": "我点点头，露出恰到好处的感激与顺从：“我明白的，张总。我会再接再厉。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

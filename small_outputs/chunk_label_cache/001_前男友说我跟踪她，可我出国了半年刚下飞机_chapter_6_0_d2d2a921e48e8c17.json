@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::0",
+      "scene_summary": "主角发现微博被江小蔓粉丝翻出并开始遭受网络攻击。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "第四天早上，我打开手机发现微博被人翻出",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "第四天早上打开手机",
+      "outcome": "发现微博被翻出并开始被评论攻击",
+      "role_in_story": "网络攻击爆发开端",
+      "confidence": 0.95,
+      "evidence": "早上我打开手机，发现我的微博被人翻了出来。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::1",
+      "scene_summary": "网络攻击升级，手机号泄露，收到大量辱骂短信。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "在我所有新加坡旅游照下留下上千条辱骂评论，我的手机号也被泄露",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "微博被扒出后粉丝或水军行动",
+      "outcome": "评论上千条，手机号泄露，收到辱骂短信",
+      "role_in_story": "网络暴力升级",
+      "confidence": 0.95,
+      "evidence": "两个小时，评论涌进来上千条。我的手机号不知道被谁扒了出来，短信一条接一条。全是辱骂。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::2",
+      "scene_summary": "徐可得知父亲朋友圈有人转发江小蔓微博，暗示消息扩散。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "不断收到辱骂短信，我关掉手机，中午徐可接到母亲电话，得知她父亲朋友圈有人转发了江小蔓的微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "徐可接到母亲电话",
+      "outcome": "得知小城市消息传得快，父母可能看到",
+      "role_in_story": "舆论扩散至亲友圈",
+      "confidence": 0.9,
+      "evidence": "“我妈打来的，说我爸的朋友圈里有人转了江小蔓的微博。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::3",
+      "scene_summary": "主角担心父母看到消息，决定给母亲打电话。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "暗示小城市消息传得很快，我父母也可能看到",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "担心父母看到微博事件",
+      "outcome": "重新开机，拨通母亲电话",
+      "role_in_story": "亲情试探与担忧",
+      "confidence": 0.85,
+      "evidence": "我爸妈也会看到。我重新开了手机，拨了我妈的号码。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::4",
+      "scene_summary": "与母亲通话，母亲声音温和，未提及微博事件。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我重新开机给母亲打电话，母亲声音温和如常，只问工作是否顺利",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "拨通母亲电话",
+      "outcome": "母亲未提微博，可能没看到或选择不问",
+      "role_in_story": "亲情互动与压抑",
+      "confidence": 0.9,
+      "evidence": "她没提微博的事。要么是没看到，要么是看到了，选择不问。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::5",
+      "scene_summary": "主角理解母亲性格，通话在平静中结束。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "没有提及微博事件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "母亲选择不问微博事件",
+      "outcome": "通话结束，主角理解母亲心意",
+      "role_in_story": "刻画母亲性格与主角压抑",
+      "confidence": 0.85,
+      "evidence": "我妈一直是这样的人。她觉得只要不提，女儿就不会伤心。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::6",
+      "scene_summary": "挂电话后主角独坐窗台，回想回国憧憬与现状反差。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "第四天早上，我打开手机发现微博被人翻出",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Setting"
+      ],
+      "trigger": "与母亲通话结束",
+      "outcome": "陷入对回国憧憬与残酷现状的对比",
+      "role_in_story": "情绪沉淀与内心独白",
+      "confidence": 0.9,
+      "evidence": "挂了电话，我坐在窗台上。楼下是北京三环的车流，红色尾灯连成一条线。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::7",
+      "scene_summary": "主角生活被彻底破坏，但决定不哭，转向专业调查。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "第四天早上，我打开手机发现微博被人翻出",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "生活被江小蔓彻底破坏",
+      "outcome": "主角冷静决定用专业能力调查反击",
+      "role_in_story": "主角性格刻画与行动转折",
+      "confidence": 0.95,
+      "evidence": "可现在，我的生活被一个跟他有关的女人炸成了碎片。我没有哭。查日志才有用。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

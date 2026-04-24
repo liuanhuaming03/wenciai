@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::6::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "此时姚琛冷笑一声，从柳芸身后走出，直言摊牌",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "姚琛直言摊牌，说“我和柳芸打算结婚了，这房子你开个价，我们买了”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

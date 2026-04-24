@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "另一段宴会厅监控证实，柳曼曾同时端过两杯酒，一杯放在韩征位置附近",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "一杯给韩征。一杯给我。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "一杯递给了“我”，韩征透露酒杯残液检测出迷药成分，完整揭示了柳曼下药，取得房卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "检测出了微量的γ-丁内酯。”“迷药。”“是。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "将“我”送入韩征房间的算计",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "然后把意识不清的我送进了那个房间。房间里有同样被药效控制的韩征。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "将“我”送入韩征房间的算计",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "他知道。他一直都知道。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::12",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，韩征向“我”展示了关键证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "韩征从公文包里拿出一个厚厚的文件袋。“赵铭轩和柳曼的关系，不是你离婚之后才开始的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::13",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，韩征向“我”展示了关键证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "最早的一条记录—— 是我和赵铭轩蜜月旅行回来后的第三天。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::14",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，韩征向“我”展示了关键证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“年会的事，是柳曼策划的。”韩征继续说。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::15",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，韩征向“我”展示了关键证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“第二，如果有了我和别的男人的把柄，赵铭轩离婚的时候，我连争都没法争。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

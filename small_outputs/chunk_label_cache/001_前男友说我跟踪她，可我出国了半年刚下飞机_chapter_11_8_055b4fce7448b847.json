@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "问题的根源在于他一年前的选择以及始终缺乏独立思考的能力",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "你的问题是你从来没有替任何人想过——包括你自己。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "明确拒绝了他任何形式的邀约与复合可能，并挂断了这最后一通电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "“不能。”我没等他说完。“别约我吃饭，别约我见面。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::10",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "明确拒绝了他任何形式的邀约与复合可能，并挂断了这最后一通电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "“我们没有任何需要叙的旧，也没有任何重新开始的可能。”“再见，方逸铭。”我挂了电话。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::11",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "四月底，“我”的征信恢复，生活回归正轨，搬进了朝阳区的新家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "五月的第一天，公司通知我升职了。新加坡项目因为我的主导而提前两个月上线。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::12",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "四月底，“我”的征信恢复，生活回归正轨，搬进了朝阳区的新家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "出了公司大门，我走进一家新开的面馆。炸酱面，大份，加鸡蛋。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::13",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "四月底，“我”的征信恢复，生活回归正轨，搬进了朝阳区的新家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "但我站起来了。是靠自己。不是靠谁替我出头，不是靠贵人从天而降。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::14",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "四月底，“我”的征信恢复，生活回归正轨，搬进了朝阳区的新家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "出门的时候风很暖。北京终于入夏了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::16",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "role_in_story": "揭露表演漏洞",
+      "confidence": 0.95,
+      "evidence": "江小蔓哭了整整二十分钟……那张纸巾上没有一点湿的痕迹。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

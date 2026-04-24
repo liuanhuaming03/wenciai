@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "婆婆拍桌维护苏薇，林烟转而揭露婆婆长久以来对自己的嫌弃以及对苏薇的偏爱",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“现在好了，来了一个身体不好、温柔体贴、还能给您儿子做小伏低的苏薇。”“您满意了？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::9",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "明确指出婆婆早已视苏薇为理想儿媳",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我站起来。“所以我成全你们。”“离婚协议我已经拟好了，财产平分，房子我不要，车归我，加上补偿款三",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::10",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "明确指出婆婆早已视苏薇为理想儿媳",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“三十万多吗？”我看着她。“您儿子出轨三年，我忍了三年。”“三年的青春，三年的付出，三年的自我欺",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "明确指出婆婆早已视苏薇为理想儿媳",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“您要是觉得贵，”我说，“那咱们法庭见。”“到时候就不是三十万的问题了。”我拿起包，走到门口。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

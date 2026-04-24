@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::6::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "冷静期第十五天，叶青去营业厅更换了手机号码，旧号停机",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "冷静期第十五天。我去营业厅换了手机号。旧号码欠费停机的那一刻，手机屏幕黑下来，像一扇门被关上了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::6::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "新号只告知了苏漫和父母，苏漫事后告知，江屿在停机当天连续拨打了二十三个电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "苏漫后来告诉我，停机当天江屿打了二十三个电话。全是空号提示。他找到了苏漫的公司，堵在前台。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::6::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "并找到苏漫公司前台追问叶青下落，苏漫以冷漠态度回应，质问江屿当初提离婚时的理由，江屿无言以对",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "他找到了苏漫的公司……苏漫坐在办公桌后面，头都没抬。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::6::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "并找到苏漫公司前台追问叶青下落，苏漫以冷漠态度回应，质问江屿当初提离婚时的理由，江屿无言以对",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“江屿，你当初提离婚的时候，问过她为什么吗？”他愣住了。苏漫把眼镜戴回去，低头继续看文件。“门在",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::6::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "在前台枯坐两小时后离开，同一天，江屿前往叶青父母家，在门外长时间呼喊",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "他没走，在前台的沙发上坐了两个小时。苏漫全程没再看他一眼。最后他自己站起来走了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::6::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "在前台枯坐两小时后离开，同一天，江屿前往叶青父母家，在门外长时间呼喊",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "同一天，江屿去了我爸妈家。我妈后来打电话跟我说的。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::6::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "叶青母亲开门严词拒绝后将其关在门外",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "是我妈开了门。开门不是让他进来，是为了说一句话。“你不配叫我们爸妈。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::6::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "叶青从母亲处得知此事，叮嘱父母不要透露自己的行踪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我听完，沉默了一阵。“妈，你们别让他知道我在哪。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::intro::intro::0",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.99,
+      "evidence": "老公出车祸当场死亡。我连夜把他送去火化。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

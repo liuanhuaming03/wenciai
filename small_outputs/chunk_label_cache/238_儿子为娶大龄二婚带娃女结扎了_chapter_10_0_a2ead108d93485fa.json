@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::10::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "本章开场于“我”在驱车赶往医院的路上，内心充满了对儿子林宇自杀的恐慌",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "可现在听到他在抢救，生死未知，我感到前所未有的心慌。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::10::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "本章开场于“我”在驱车赶往医院的路上，内心充满了对儿子林宇自杀的恐慌",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "无边的悔意从心头涌起，我猛踩油门往医院疾驰而去，路上连闯了好几个红灯。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::10::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "自责与悔恨，抵达医院后，护士告知林宇已无生命危险，并带“我”前往病房",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "护士赶紧说道，“你放心吧，你儿子没事了。”...护士带我去林宇所在的病房。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::10::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "在病房门口，“我”正准备推门进入时，无意中听到了林宇与人的通话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "到了病房门口...我鼓足勇气正准备推门进去，儿子的声音传了出来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::10::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "林宇在电话中透露，他的自杀是一场精心策划的苦肉计",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我感觉自己像被扔进了冰窟，整个人从里到外的发冷。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

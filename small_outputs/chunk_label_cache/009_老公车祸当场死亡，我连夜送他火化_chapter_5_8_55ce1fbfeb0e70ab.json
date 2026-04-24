@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::5::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "一个可怕的联想让她立刻摇头否定，认为自己过于捕风捉影",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我真是迫不及待想要看到尖酸刻薄的婆婆得知真相的那一刻。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

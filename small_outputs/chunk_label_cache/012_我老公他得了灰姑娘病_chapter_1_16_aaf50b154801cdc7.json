@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::16",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "傅云舟第十二次失忆第一天，陈文萱撞见丈夫与闺蜜岑暖暖在主卧厮混",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "保镖得到示意，立刻上前将我摁在地上，粗暴残忍。“可你绑架暖暖，就是在突破我的底线。”“动手！",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::17",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "傅云舟第十二次失忆第一天，陈文萱撞见丈夫与闺蜜岑暖暖在主卧厮混",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "好好教训一下夫人，她什么时候肯说出暖暖的下落，什么时候停手。”拳头如雨点一样落下。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::18",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "傅云舟第十二次失忆第一天，陈文萱撞见丈夫与闺蜜岑暖暖在主卧厮混",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "最后一拳落下。我喉咙一紧，吐了满地的血。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::19",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "傅云舟第十二次失忆第一天，陈文萱撞见丈夫与闺蜜岑暖暖在主卧厮混",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "蓦的，傅云舟手机一震。他才看了一眼来电显示，立刻激动的接起。“暖暖？好好好，我马上过去，你别怕，",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::20",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我编辑，保存。备注：【十五天后，送给前夫的礼物一号！】",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::21",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "傅云舟第十二次失忆第一天，陈文萱撞见丈夫与闺蜜岑暖暖在主卧厮混",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "傅云舟为了进一步惩罚我，直接断掉我所有的卡，甚至还通知电视台，让我暂时停职。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::22",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "傅云舟第十二次失忆第一天，陈文萱撞见丈夫与闺蜜岑暖暖在主卧厮混",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "可这份每六个月就要血粼粼上演的爱。我真的有些疲惫了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::23",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "同样的覆辙，我没打算走老路！",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

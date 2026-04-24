@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::16",
+      "scene_summary": "男主发朋友圈告别过去，兄弟点赞，窗外烟花响起。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无直接对应拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "清理完旧物，发布断舍离朋友圈。",
+      "outcome": "获得兄弟支持，内心释然，迎接新年。",
+      "role_in_story": "情绪释放与新生",
+      "confidence": 0.85,
+      "evidence": "配图是干净整洁的客厅。阳光透过落地窗洒进来，一切都是新的。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::17",
+      "scene_summary": "男主独自举杯，向烟花和过去的自己致敬。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无直接对应拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "新年第一天，独自在家，内心平静。",
+      "outcome": "与过去和解，明确告别旧我。",
+      "role_in_story": "内心独白与成长确认",
+      "confidence": 0.9,
+      "evidence": "我一个人，但很自由。我端起酒杯，敬了敬窗外的烟花。“新年快乐。”敬过去那个傻傻的自己。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::18",
+      "scene_summary": "男主宣告彻底摆脱过去，准备轻装前行。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无直接对应拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "完成对过去和未来的致敬。",
+      "outcome": "内心彻底解脱，获得新生。",
+      "role_in_story": "章末总结与新生宣言",
+      "confidence": 0.95,
+      "evidence": "那些垃圾，终于被扔掉了。而我。终于可以轻装上阵了。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

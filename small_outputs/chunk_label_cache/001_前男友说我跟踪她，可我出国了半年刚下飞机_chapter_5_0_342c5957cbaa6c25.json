@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::0",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "公司收到举报，危机升级",
+      "confidence": 0.95,
+      "evidence": "“知予，有人向公司举报你在海外出差期间涉嫌违法骚扰”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::1",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "主角确认对手并回应危机",
+      "confidence": 0.9,
+      "evidence": "方母说过“走法律程序”，我以为她只是说说。她动了真格。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::2",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "role_in_story": "愤怒累积并明确调查方向",
+      "confidence": 0.9,
+      "evidence": "挂了电话，我的手在发抖。不是因为害怕，是因为愤怒。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::3",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "前往目标小区展开调查",
+      "confidence": 0.85,
+      "evidence": "那天下午，我去了方逸铭家的小区。不是去找他。是去找物业。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::4",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "尝试从物业获取关键信息",
+      "confidence": 0.85,
+      "evidence": "“过去半年，有没有一个年轻女生频繁出入1402？二十五六岁，扎马尾”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::5",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Transition",
+      "secondary_narrative_tags": [],
+      "role_in_story": "调查受阻，转向其他渠道",
+      "confidence": 0.8,
+      "evidence": "“这个……我不能透露业主隐私。”“那请问你们小区的快递柜在哪里？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::6",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Setting"
+      ],
+      "role_in_story": "转换地点，寻找新信息源",
+      "confidence": 0.85,
+      "evidence": "我去了东门快递柜旁边的便利店。买了一瓶水，跟老板聊天。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::7",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "role_in_story": "获得嫌疑人关键生活规律",
+      "confidence": 0.95,
+      "evidence": "“你说那个小姑娘啊，头几个月天天来，最近干脆搬进去了。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::10::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "一年后，“我”的物流车队已颇具规模",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "时间过得飞快，转眼又是一年。我的“默运物流”已经从当初的两辆车，发展到了拥有五辆重卡的标准车队。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::10::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "一次在物流园附近的小饭馆吃饭时，“我”无意中从邻桌司机的闲聊里",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“你们听说了吗？王浩又被老板给开了。”一个司机喝了口酒，满脸不屑。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::10::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "再次听到了王浩的消息，司机们议论着王浩因偷卖雇主汽油被开除，如今在劳务市场蹲零活",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“还能为啥，手脚不干净呗。他现在给一个小老板开车，偷偷卖了几十升油，被人家抓了个正着，当场就让他",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::10::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "还到处声称是被兄弟所坑，成为众人笑柄",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "另一个司机接话道：“他活该！我听说他现在到处跟人说，他是被他兄弟坑了，才落到今天这地步的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::10::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "“我”平静地听着，仿佛事不关己，此时，刘燕端菜从后厨走出，她穿着油腻围裙，面容憔悴",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我坐在不远处，安静地吃着碗里的面……这时，刘燕端着一盘菜，从后厨走了出来。她穿着一件油腻腻的围裙",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::10::5",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "“我”这才得知她与王浩早已离婚，沦落在此当服务员",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我这才知道，原来她和王浩早就离婚了……没想到，她居然会在这里当一个服务员。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::10::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "看到“我”后神情僵硬，眼神躲闪，匆匆返回后厨",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "而王浩，众叛亲离，成了一个人人避之不及的笑话。他想靠近我的车队，想上前和我说句话，却连那份勇气都",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::10::7",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "“我”这才得知她与王浩早已离婚，沦落在此当服务员",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "这就是对他最好的惩罚。让他清醒地看着，他是如何一步步失去一切的。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

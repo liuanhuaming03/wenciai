@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "婆婆带着苏薇再次出面，试图劝说林烟放弃离婚",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "婆婆再次出面了。这次她带来了一个人——苏薇。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "婆婆以“为家好”为由劝解，被林烟直接反驳",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“都是为了这个家好嘛。”婆婆说，“你别总想着离婚，离了婚对谁都没好处。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "苏薇辩称自己与周言只是普通朋友，并未破坏婚姻",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "苏薇开口了。“林烟，我没想破坏你们的婚姻。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "苏薇辩称自己与周言只是普通朋友，并未破坏婚姻",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“我是说真的，”她说，“我和周言之间，真的只是普通朋友。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "林烟则一针见血地指出苏薇享受周言付出时无视其婚姻本质",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“但你在享受他的付出的时候，有没有想过，这些付出，原本应该给谁？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并质问其作为成年人明知对方有家室却接受特殊照顾的行为",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“你有老婆，你知道。”“他给你做饭、给你送礼物、陪你去医院——你觉得这正常吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "婆婆拍桌维护苏薇，林烟转而揭露婆婆长久以来对自己的嫌弃以及对苏薇的偏爱",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“林烟！”婆婆拍了下桌子，“你怎么说话的！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::8::7",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "明确指出婆婆早已视苏薇为理想儿媳",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“她是您未来的儿媳妇吧？”婆婆愣住了。“别以为我不知道，”我说，“您早就看我不顺眼了。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

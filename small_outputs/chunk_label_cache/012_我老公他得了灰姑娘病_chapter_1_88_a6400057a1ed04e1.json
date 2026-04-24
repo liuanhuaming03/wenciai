@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::88",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "视频正源源不断上传到网络上。还有关于岑暖暖……恶心的视频，一览无遗！",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::89",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "层出不穷的黑料。让火了不到十五天的温暖女神，分分钟坠入地狱。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::90",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "一旦让他们抓到岑暖暖这个贱人，必定让她吃不了兜着走。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::91",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“可我已经狠狠教训了岑暖暖，让她自食恶果。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::92",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "傅云舟就开始悬赏一千万来寻我的下落。“呵，男人，真的好无聊。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::93",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "岑暖暖被卸掉了双腿，丢出傅家别墅，自生自灭。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::94",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“随便处理，不会有人报警抓你们的！”一字一顿，凉薄至极。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::95",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "一辆面包车呼啸而至。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::2::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在一个寒冷的下午，温南雁回忆起五年前结婚纪念日当天撞见丈夫陆戍北出轨的场景",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "突然想起五年前那个同样寒冷的下午。我和陆戍北的结婚三周年纪念日。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::2::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她提前结束工作，带着蛋糕和红酒回家，却在玄关发现陌生高跟鞋",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "门开了。玄关处，一双陌生的高跟鞋。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::2::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "随后在二楼主卧目睹陆戍北与自己的表妹温南风在床上亲热",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "从二楼主卧传来的，女人的笑声。“……戍北哥，你别闹……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::2::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "蛋糕摔落在地，她推开门，面对两人的慌乱与辩解",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "蛋糕盒从手里滑落，“啪”地摔在地上。我一步一步走上楼梯。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::2::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "随后在二楼主卧目睹陆戍北与自己的表妹温南风在床上亲热",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "我看见床上有两个人。陆戍北背对着门，他身下压着一个女人，而那个女人，是我的表妹，温南风。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::2::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "蛋糕摔落在地，她推开门，面对两人的慌乱与辩解",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "陆戍北猛地回头，看见我脸上血色尽失。他慌乱地扯过被子盖住温南风。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::2::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "蛋糕摔落在地，她推开门，面对两人的慌乱与辩解",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我没说话。只是看着温南风。“表姐……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::2::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "陆戍北试图解释却反责备她吓到了温南风，温南雁在绝望与愤怒中冷静提出离婚",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“南雁，你听我解释——”陆戍北想下床，却被温南风拉住。“戍北哥，我害怕……”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

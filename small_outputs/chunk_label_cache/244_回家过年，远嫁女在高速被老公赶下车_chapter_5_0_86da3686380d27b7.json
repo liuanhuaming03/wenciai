@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::5::0",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "弟弟许安国和妹妹许安玲立刻围上来询问嫂子去向，许安然甩上车门",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "车刚停稳，弟弟许安国和妹妹许安玲就围了上来。许安然“嘭”地甩上车门",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::5::1",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "弟弟对此表示赞同，认为女人需要立规矩",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "弟弟咧嘴笑：“狠啥？我哥做得对！女人就得立规矩，不然得上房揭瓦。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::5::2",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "父母迎出，母亲张桂芳对儿媳未归略有微词，父亲许大山则招呼大家进屋",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "父母也迎了出来。母亲张桂芳手里还抓着把瓜子，瞥了眼空荡荡的副驾：“真没带回来？大过年的，像什么话",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::5::3",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "红光满面地详细描述如何命令妻子“滚下车”以及对方不敢反抗的窘态",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "许安然灌了口白酒，脸上泛起红光，开始绘声绘色讲起来。“你们是没看见，我让她下车，她当时那表情都傻",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::5::4",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "红光满面地详细描述如何命令妻子“滚下车”以及对方不敢反抗的窘态",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "弟弟附和：“就是，哥你早该这么治治她。嫁鸡随鸡，嫁狗随狗，回咱家过年天经地义，惯的她！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::5::5",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "红光满面地详细描述如何命令妻子“滚下车”以及对方不敢反抗的窘态",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "母亲慢悠悠道：“要我说，安然这事办得对。娶来的媳妇买来的马，任我骑来任我打。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::5::6",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "红光满面地详细描述如何命令妻子“滚下车”以及对方不敢反抗的窘态",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "许安然胸有成竹：“爸，妈，你们放心。晾一晾她，最多几天，她保准哭着打电话求我接她。离了我，她活不",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

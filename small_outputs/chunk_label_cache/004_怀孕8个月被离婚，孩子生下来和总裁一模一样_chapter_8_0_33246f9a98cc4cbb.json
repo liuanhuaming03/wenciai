@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在咖啡厅里，韩征向“我”展示了关键证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我盯着那张监控截图看了整整两分钟。柳曼。是柳曼把我送上了那个楼层。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::1",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "四分钟后扶着意识不清的“我”进入电梯",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "那柳曼为什么会在凌晨零点二十三分扶着我进电梯？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "监控截图显示，年会当晚柳曼在凌晨零点十九分持1206房卡从12楼下来",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "凌晨零点十九分……柳曼。她从12楼下来，手里拿着一张房卡。1206的房卡。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "监控截图显示，年会当晚柳曼在凌晨零点十九分持1206房卡从12楼下来",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“她先去了你的房间。”……柳曼先拿了房卡去了房间。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "四分钟后扶着意识不清的“我”进入电梯",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "四分钟后带着我上去。房间里有韩征。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "另一段宴会厅监控证实，柳曼曾同时端过两杯酒，一杯放在韩征位置附近",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "年会上我的酒杯一直在手里。但中途……旁边有人递了一杯新的给我。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "另一段宴会厅监控证实，柳曼曾同时端过两杯酒，一杯放在韩征位置附近",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "画面是宴会厅的角落。一个女人端着两杯红酒……她把其中一杯放在了吧台上——正对着韩征的位置。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "一杯递给了“我”，韩征透露酒杯残液检测出迷药成分，完整揭示了柳曼下药，取得房卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "然后她端着另一杯，走向了人群中。走向了我。柳曼。两杯酒。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::3::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "林宇回家后，直接质问母亲在他结扎一事上是否打算对李梦婷发火",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "林宇回来时...不太高兴的问道，“妈，今天梦婷说到我结扎时，如果不是我打断，你是不是要生气？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::3::1",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "母亲内心完全不信这套说辞，但不再纠结于此，而是最后一次郑重询问儿子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我定定的看着他，无比郑重的问他，“林宇，我最后再问你一次，如果我还是不同意，你还要坚持和李梦婷结",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::3::2",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "若她仍反对，他是否坚持结婚，林宇情绪激动地站起来，宣称此生非李梦婷不娶，甚至以死相逼",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“要是不能和她结婚，我宁愿去死！”“妈，你别让我恨你！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::3::3",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并说出“别让我恨你”的狠话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "听到林宇这句“别让我恨你”，我心里嗤笑一声，彻底把心里那点侥幸放下了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::3::4",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并说出“别让我恨你”的狠话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "几乎是瞬间，我就做好了决定，就他了。我拿出手机给他发消息。【今天晚上我去你那里过夜。】",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

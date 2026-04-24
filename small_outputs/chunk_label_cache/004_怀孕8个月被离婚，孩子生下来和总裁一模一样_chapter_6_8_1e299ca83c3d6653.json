@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::8",
+      "scene_summary": "江若发现工位上有一束只有自己才有的神秘小雏菊。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "上班第一天，她的工位上出现一束无人认领的小雏菊",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "上班第一天发现工位上有花",
+      "outcome": "确认花是单独送给她的，来源不明",
+      "role_in_story": "埋下神秘伏笔",
+      "confidence": 0.85,
+      "evidence": "问了一圈，没人知道谁放的。我看了看其他人的工位。没有花。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::9",
+      "scene_summary": "江若在电梯里与韩征频繁偶遇，互动逐渐增多。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "第一周内，她在电梯里三次偶遇韩征，互动从点头到简单询问",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "在韩氏集团工作，与总裁同楼",
+      "outcome": "与韩征有了初步接触和观察",
+      "role_in_story": "制造接触机会",
+      "confidence": 0.9,
+      "evidence": "但第一周，我在电梯里遇到了他三次。第一次，他看了我一眼，点了点头。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::10",
+      "scene_summary": "韩征为江若按电梯门，江若注意到他手上的疤痕并心跳加速。",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "再到他为其按住电梯门，江若注意到韩征左手无名指的疤痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "韩征在电梯里替她按住开门键",
+      "outcome": "江若注意到疤痕并产生强烈生理反应",
+      "role_in_story": "关键细节揭露",
+      "confidence": 0.95,
+      "evidence": "左手无名指上，有一道极淡的疤痕。不知道为什么，我的心跳突然快了一拍。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::11",
+      "scene_summary": "江若发现儿子皱眉的样子与韩征一模一样，内心震动。",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "再到他为其按住电梯门，江若注意到韩征左手无名指的疤痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion",
+        "Plot"
+      ],
+      "trigger": "给儿子洗澡时看到他皱眉",
+      "outcome": "将儿子的表情与韩征联系起来，产生可怕联想",
+      "role_in_story": "亲子关联发现",
+      "confidence": 0.95,
+      "evidence": "那个皱眉的样子—— 我在电梯里见过。韩征看文件的时候，眉心会微微蹙起，和我儿子一模一样。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::12",
+      "scene_summary": "江若内心否认却又无法回避地回想起九个月前的夜晚。",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "再到他为其按住电梯门，江若注意到韩征左手无名指的疤痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "发现儿子与韩征的相似之处",
+      "outcome": "内心剧烈挣扎，被迫回忆关键夜晚",
+      "role_in_story": "内心挣扎与回忆触发",
+      "confidence": 0.9,
+      "evidence": "心跳越来越快。不可能的。我告诉自己不可能。可是。九个月前的那个夜晚。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::13",
+      "scene_summary": "江若串联起所有异常线索，并开始寻找证据。",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "再到他为其按住电梯门，江若注意到韩征左手无名指的疤痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "对真相的怀疑和恐惧",
+      "outcome": "决定翻看旧照片寻找线索",
+      "role_in_story": "线索串联与行动",
+      "confidence": 0.9,
+      "evidence": "缺失的记忆。不对的血型。不像赵铭轩的长相。还有那只丢失的珍珠耳环。我打开手机相册，翻到去年十一月",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::14",
+      "scene_summary": "江若翻看年会照片，发现一张不记得拍过的走廊照片。",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "再到他为其按住电梯门，江若注意到韩征左手无名指的疤痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "在相册中寻找线索",
+      "outcome": "发现一张可疑的、记忆之外的走廊照片",
+      "role_in_story": "关键证据浮现",
+      "confidence": 0.85,
+      "evidence": "年会的照片只有三张。……第三张是模糊的走廊。走廊。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::15",
+      "scene_summary": "江若放大照片，看到走廊尽头的人影，双手发抖。",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "再到他为其按住电梯门，江若注意到韩征左手无名指的疤痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Paywall",
+      "secondary_narrative_tags": [
+        "Reveal",
+        "Emotion"
+      ],
+      "trigger": "发现可疑的走廊照片",
+      "outcome": "看到模糊人影，情绪濒临崩溃",
+      "role_in_story": "章尾悬念高潮",
+      "confidence": 0.95,
+      "evidence": "走廊尽头有一个模糊的人影。高，黑色西装，灰色围巾。我的手开始发抖。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

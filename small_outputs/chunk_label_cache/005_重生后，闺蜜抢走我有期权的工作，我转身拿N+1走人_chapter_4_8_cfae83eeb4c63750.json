@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::4::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "林浅不为所动，表示站着看戏就好，发布会开始，苏曼妮在台上意气风发地吹嘘盗取的技术，按下演示按钮",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "苏曼妮按下了演示按钮。“下面，请大家见证奇迹的时刻！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::4::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "林浅不为所动，表示站着看戏就好，发布会开始，苏曼妮在台上意气风发地吹嘘盗取的技术，按下演示按钮",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "就在进度条走到99%的那一刻，原本应该出现的高科技界面突然卡住了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::4::10",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "林浅不为所动，表示站着看戏就好，发布会开始，苏曼妮在台上意气风发地吹嘘盗取的技术，按下演示按钮",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "就在这时，黑掉的屏幕突然亮起。一只粉红色的佩奇猪出现在屏幕中央。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::4::11",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "林浅不为所动，表示站着看戏就好，发布会开始，苏曼妮在台上意气风发地吹嘘盗取的技术，按下演示按钮",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "所有人的目光，都集中在了台上脸色惨白如纸的苏曼妮身上。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

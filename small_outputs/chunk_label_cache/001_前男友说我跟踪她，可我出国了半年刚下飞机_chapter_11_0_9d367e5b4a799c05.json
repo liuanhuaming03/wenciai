@@ -1,0 +1,162 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::0",
+      "scene_summary": "江小蔓被正式逮捕判刑，宋知予未去旁听，得知其法庭表现。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "四月中旬，江小蔓因冒用身份信息罪和贷款诈骗被判刑，方母退还了网贷本金",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "法院对江小蔓的审判",
+      "outcome": "江小蔓被判刑，宋知予得知判决结果。",
+      "role_in_story": "反派结局收束",
+      "confidence": 0.95,
+      "evidence": "四月中旬，江小蔓因涉嫌冒用身份信息罪和贷款诈骗被正式逮捕。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::1",
+      "scene_summary": "判决具体结果公布，方母退还本金，方逸铭挂断其电话。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "四月中旬，江小蔓因冒用身份信息罪和贷款诈骗被判刑，方母退还了网贷本金",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "trigger": "江小蔓被判刑",
+      "outcome": "方母退还钱款，方逸铭与母亲关系出现裂痕。",
+      "role_in_story": "交代判决与赔偿",
+      "confidence": 0.95,
+      "evidence": "有期徒刑一年六个月，罚金两万。附带民事赔偿，退还十二万网贷本金。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::2",
+      "scene_summary": "方逸铭状态颓废，宋知予征信恢复，生活开始回归正轨。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "四月底，“我”的征信恢复，生活回归正轨，搬进了朝阳区的新家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "事件尘埃落定",
+      "outcome": "宋知予征信恢复，方逸铭陷入消沉。",
+      "role_in_story": "主角恢复与配角状态",
+      "confidence": 0.9,
+      "evidence": "四月底，我的征信记录恢复正常。他瘦不瘦，跟我没关系了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::3",
+      "scene_summary": "舆论平息，宋知予搬入新家，在阳台静观生活景象。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "四月底，“我”的征信恢复，生活回归正轨，搬进了朝阳区的新家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "租好新房子并搬家",
+      "outcome": "宋知予在新家阳台感受平静的日常。",
+      "role_in_story": "新生活场景描写",
+      "confidence": 0.85,
+      "evidence": "我重新租了房子，在朝阳区一个老小区。搬进去那天下午，我在阳台上站了很久。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::4",
+      "scene_summary": "方逸铭来电，宋知予犹豫后接听，听到他沙哑的声音。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "方逸铭打来电话，声音沙哑地道歉，“我”冷静地指出他道歉的方向错误",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "方逸铭主动来电",
+      "outcome": "电话接通，对话开始。",
+      "role_in_story": "关键对话启动",
+      "confidence": 0.9,
+      "evidence": "手机响了。方逸铭。我犹豫了两秒，接了。“知予。”他的声音哑了很多。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::5",
+      "scene_summary": "方逸铭为宋知予所受委屈道歉，并将过错归咎于自己。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "方逸铭打来电话，声音沙哑地道歉，“我”冷静地指出他道歉的方向错误",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "电话接通后",
+      "outcome": "方逸铭表达了自责和歉意。",
+      "role_in_story": "前男友道歉铺垫",
+      "confidence": 0.9,
+      "evidence": "“对不起。”……“这半年你受的所有委屈，都是因为我。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::6",
+      "scene_summary": "宋知予打断方逸铭，指出其道歉方向错误，不应为江小蔓顶罪。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "方逸铭打来电话，声音沙哑地道歉，“我”冷静地指出他道歉的方向错误",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "方逸铭将过错揽到自己身上",
+      "outcome": "宋知予纠正了方逸铭的认知偏差。",
+      "role_in_story": "纠正错误认知",
+      "confidence": 0.95,
+      "evidence": "“方逸铭。”我打断他。“你道歉的方向不对。”“你不应该为江小蔓做的事道歉。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::7",
+      "scene_summary": "宋知予要求方逸铭为一年前的选择道歉，指出那是他自己的责任。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "问题的根源在于他一年前的选择以及始终缺乏独立思考的能力",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "宋知予指出道歉方向错误后",
+      "outcome": "方逸铭沉默，宋知予开始剖析问题根源。",
+      "role_in_story": "揭示问题本质",
+      "confidence": 0.95,
+      "evidence": "“你应该道歉的是一年前。”……“那是你的选择，我不怪你。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

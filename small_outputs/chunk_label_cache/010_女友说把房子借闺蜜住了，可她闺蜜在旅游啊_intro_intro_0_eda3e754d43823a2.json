@@ -1,0 +1,38 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::intro::intro::0",
+      "scene_summary": "男主在老家接到供暖公司电话，发现家中暖气被报修，意识到异常。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [],
+      "trigger": "接到供暖公司关于已解决暖气问题的电话",
+      "outcome": "男主意识到家中可能进了外人，产生怀疑",
+      "role_in_story": "抛出异常，引发悬念",
+      "confidence": 0.95,
+      "evidence": "我根本没反映过暖气不热。而且我腊月二十五就回老家了，女朋友腊月二十六也回南方了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::intro::intro::1",
+      "scene_summary": "男主收到女友声称在南方老家的照片，决定立刻订票返京。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "女友发来声称在南方老家吃早餐的照片",
+      "outcome": "男主决定立刻订票返回北京调查",
+      "role_in_story": "发现矛盾，决定行动",
+      "confidence": 0.9,
+      "evidence": "一张照片，配文：“在家吃早餐，我妈做的肠粉真香。”我深吸了口气...订了最早一班回北京的高铁",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

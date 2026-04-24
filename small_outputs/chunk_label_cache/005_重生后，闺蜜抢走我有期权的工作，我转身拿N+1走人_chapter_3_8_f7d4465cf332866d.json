@@ -1,0 +1,124 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::8",
+      "scene_summary": "苏曼妮威胁后离开，顾宴州珍视显卡，林浅对他改观。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "苏曼妮恼羞成怒，威胁林浅后离开，回程中，顾宴州珍视地抱着显卡，林浅道谢却被他否认",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "苏曼妮被羞辱后发出威胁",
+      "outcome": "苏曼妮离开，林浅对顾宴州产生好感",
+      "role_in_story": "冲突收尾与关系升温",
+      "confidence": 0.85,
+      "evidence": "我看着他的侧脸，突然觉得这个男人顺眼多了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::9",
+      "scene_summary": "林浅道谢被顾宴州否认，两人回到工作室，气氛紧迫。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "苏曼妮恼羞成怒，威胁林浅后离开，回程中，顾宴州珍视地抱着显卡，林浅道谢却被他否认",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Transition"
+      ],
+      "trigger": "林浅向顾宴州道谢",
+      "outcome": "顾宴州否认救人，两人回到工作室",
+      "role_in_story": "人物互动与场景转换",
+      "confidence": 0.8,
+      "evidence": "顾宴州哼了一声：“我是在救那块卡，不是救你。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::10",
+      "scene_summary": "林浅推测苏曼妮找到捷径，当晚公司内网遭攻击。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "回到工作室，两人因苏曼妮的威胁而感紧迫",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Hook"
+      ],
+      "trigger": "苏曼妮的威胁让林浅警觉",
+      "outcome": "内网被攻击，证实了林浅的推测",
+      "role_in_story": "新危机爆发",
+      "confidence": 0.9,
+      "evidence": "果然，当晚凌晨三点。我们的防火墙红灯狂闪。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::11",
+      "scene_summary": "顾宴州发现前公司IP攻击，准备反击时被林浅阻止。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "回到工作室，两人因苏曼妮的威胁而感紧迫",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "前公司IP扫描端口试图偷代码",
+      "outcome": "顾宴州被林浅阻止反击",
+      "role_in_story": "网络对峙与策略分歧",
+      "confidence": 0.85,
+      "evidence": "他刚要按下回车键反击，我按住了他的手。“别拦。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::12",
+      "scene_summary": "林浅阻止顾宴州，并拿出内含逻辑炸弹的假代码包。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "回到工作室，两人因苏曼妮的威胁而感紧迫",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "顾宴州质疑林浅保护心血",
+      "outcome": "林浅提出反制计划，拿出假代码",
+      "role_in_story": "揭露反击策略",
+      "confidence": 0.95,
+      "evidence": "我打开了一个隐藏文件夹，里面躺着一份看起来完美无缺，实际上全是逻辑炸弹的代码包。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::13",
+      "scene_summary": "林浅指示将假代码放入蜜罐，顾宴州领会并调侃她心黑。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "回到工作室，两人因苏曼妮的威胁而感紧迫",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "林浅提出具体反制操作",
+      "outcome": "顾宴州理解并配合，两人达成默契",
+      "role_in_story": "布局反击与默契建立",
+      "confidence": 0.9,
+      "evidence": "顾宴州愣了一下，随即反应过来。“你这个女人，心真黑。”“彼此彼此。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

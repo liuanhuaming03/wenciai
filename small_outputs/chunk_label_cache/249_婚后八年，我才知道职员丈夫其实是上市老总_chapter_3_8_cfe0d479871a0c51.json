@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::3::8",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "林薇薇此时出现，询问宋明书是否仍陪她去晚上的游轮拍卖会",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "林薇薇看向我，嘴角噙着笑。“那种高档场合，苏小姐怕是没去过吧？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::3::9",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "并出言讥讽晚晴不适合那种高档场合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "宋明书回头向我解释：“晚晴，我不是不想带你去。只是那种场合都是生意伙伴……我怕你不适应，万一说错",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::3::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "晚晴却决绝地让他带着东西永远离开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我冷冷的打断他：“说完了吗？”……我指着门口，“说完了就滚，滚出我的房子！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::3::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "晚晴却决绝地让他带着东西永远离开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "这是我的。月租是我交的，水电煤气是我付的，家具家电是我买的。你除了在这里住了八年，还付出了什么？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::3::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "晚晴却决绝地让他带着东西永远离开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "他语气冷下来：“好，我走，但你别后悔！”“滚！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::3::13",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "晚晴却决绝地让他带着东西永远离开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "房门被重重的合上，房间里突然安静下来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::3::14",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "并出言讥讽晚晴不适合那种高档场合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "酒店的大床上，宋明书熟睡的脸，林薇薇贴在他胸口，对着镜头比了个胜利的手势。照片下面有一行字：“谢",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::3::15",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "并出言讥讽晚晴不适合那种高档场合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "给我送证据。……这会对我起诉离婚，拿到更多的财产产生阻碍。好在，现在有了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

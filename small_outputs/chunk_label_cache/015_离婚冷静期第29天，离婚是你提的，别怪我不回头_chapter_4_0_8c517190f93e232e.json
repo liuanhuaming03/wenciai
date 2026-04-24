@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::4::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "冷静期第七天，叶青独自用搬家公司面包车搬离了与江屿共住的小区，东西很少",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "冷静期第七天。搬家公司的面包车停在小区门口，两个箱子加一袋书，连后备箱都没装满。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::4::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她注意到十七楼的灯没亮，确认江屿不在家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "十七楼的灯没亮。江屿不在家。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::4::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "好友苏漫将她接到城西一套两室一厅的新公寓，月租四千二，家具齐全",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "两室一厅，六十八平，在城西的一个新小区。月租四千二。她三个月前就帮我看好了，押一付三，连家具都配",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::4::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "房东还送了微波炉，苏漫注意到叶青怀孕的身体负担",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "她的目光落在我的肚子上。大衣脱了之后，宽松的毛衣也遮不住那个弧度了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::4::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "在公寓里，苏漫将办好的公司文件交给叶青",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.92,
+      "evidence": "苏漫从包里掏出一沓文件放在茶几上。“营业执照、银行开户、税务登记，全办好了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::4::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "新公司名为“锦时文化传媒有限公司”，法定代表人是叶青，注册资本五十万",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“锦时文化传媒有限公司，法定代表人叶青，注册资本五十万。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::4::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "新公司名为“锦时文化传媒有限公司”，法定代表人是叶青，注册资本五十万",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "五十万。是我这三年攒下的全部积蓄。江屿不知道我有这笔钱。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::4::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "新公司名为“锦时文化传媒有限公司”，法定代表人是叶青，注册资本五十万",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "那些私单都是深夜做的——等江屿睡着之后，我在厨房的餐桌上打开笔记本电脑，给客户写方案、改PPT、",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::14::0",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "李梦婷不死心，在大冬天抱着未裹包被、冻得直哭的刚满月儿子来堵我",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "李梦婷不死心，抱着儿子来堵我。大冬天的，刚满月的孩子连包被都没带，冻得直哭。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::14::1",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "她作势要将孩子塞给我，我严词拒绝并斥责她把孩子当工具",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "李梦婷眼里闪过得逞的笑容，作势就要把孩子往我手里放。我退后一大步，“李梦婷，他是你儿子，不是你达",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::14::2",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "看着地上哭声渐弱、嘴唇发紫的孩子，我最终叹了口气将他抱起，并立即报警",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我看着地上的孩子，冻的太久嘴唇都发紫了，哭声也越来越弱。我叹了口气，弯腰把他抱了起来，然后拿出手",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::14::3",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "他们通知了林宇，并将孩子带回派出所",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "警察通知了林宇，然后抱着孩子回了派出所。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

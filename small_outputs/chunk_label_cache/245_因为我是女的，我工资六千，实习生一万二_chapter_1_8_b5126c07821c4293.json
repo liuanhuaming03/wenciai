@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "李姐在沉默后说出“谁让你是女的呢”，并解释公司因女性未来婚育成本而压薪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“而且网上都说了，女性结婚后，智力会下降。”“老板担心你到时候无法平衡事业和家庭，所以才……你也",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "李姐在沉默后说出“谁让你是女的呢”，并解释公司因女性未来婚育成本而压薪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "李姐撇撇嘴，轻飘飘地回复： “八千，但王总是我表哥。”一句话，把我的质问统统打了回去。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "李姐在沉默后说出“谁让你是女的呢”，并解释公司因女性未来婚育成本而压薪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我努力了那么久，吃了那么多苦，到头来，抵不过老板嘴里的一句： 你是个女的。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "李姐在沉默后说出“谁让你是女的呢”，并解释公司因女性未来婚育成本而压薪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "这一切都只是因为，我胯下少了个器官。我忽然笑了。“行，”我站起身，“我明白了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "李姐在沉默后说出“谁让你是女的呢”，并解释公司因女性未来婚育成本而压薪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我明白了，这家公司，从六年前开始，就该烂了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

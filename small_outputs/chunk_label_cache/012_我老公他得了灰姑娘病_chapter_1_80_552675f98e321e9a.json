@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::80",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "我却视若无睹，直接关掉手机，丢给主任一封辞职信，转身就走。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::81",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "金发碧眼，却混着东方特色的封臣朝我展开一个巨大的怀抱，过分自来熟。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::82",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“年薪税后三千万，10%平台干股，成为执行CEO的聘用合同。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::83",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "婚离了，我也自由了。豪车驶离电视台大厦。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::84",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我翻白眼，在合同上签字。入夜。傅家别墅。地下室。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::85",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "岑暖暖一只手的五根手指，已经被一根根剁掉。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::86",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“傅先生，我求求您了，我知道错了，我不该当小三，不该勾引您。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::chapter::1::87",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "同时，她开始准备一份“惊喜”，等待傅云舟恢复记忆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“你觉得，只这一点点惩罚，就够让我的宝贝老婆消气，回到我身边的？”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

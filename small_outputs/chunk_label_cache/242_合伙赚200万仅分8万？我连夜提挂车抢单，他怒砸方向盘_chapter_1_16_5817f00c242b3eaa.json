@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::1::16",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "他意识到自己用血汗摸透的路线和客户资源，在对方眼中只值微薄的“情分”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "从今天起，路，要我自己走了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

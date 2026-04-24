@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::16",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并将一叠钞票砸向他脸颊，锋利边角划出血痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "沈静澜鄙夷的目光落在我脸上的那道血痕上。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::17",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并将一叠钞票砸向他脸颊，锋利边角划出血痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "面对沈静澜的冷漠，我的眼眶一下子就红了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::18",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并将一叠钞票砸向他脸颊，锋利边角划出血痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我捡完了钱，悄无声息地就走了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::19",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并将一叠钞票砸向他脸颊，锋利边角划出血痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "助理迟疑的声音，透过听筒传了过来： “沈总，我们查到点情况。”“江先生似乎……有一个孩子，在医院",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

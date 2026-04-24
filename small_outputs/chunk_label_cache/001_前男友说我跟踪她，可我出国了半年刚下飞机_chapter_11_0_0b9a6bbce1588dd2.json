@@ -1,0 +1,118 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::0",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "role_in_story": "反派结局揭露",
+      "confidence": 0.95,
+      "evidence": "江小蔓因涉嫌冒用身份信息罪和贷款诈骗被正式逮捕。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::1",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "role_in_story": "判决结果与赔偿",
+      "confidence": 0.9,
+      "evidence": "有期徒刑一年六个月，罚金两万。附带民事赔偿，退还十二万网贷本金。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::2",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "征信恢复与方逸铭近况",
+      "confidence": 0.85,
+      "evidence": "四月底，我的征信记录恢复正常。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::3",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "background"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [
+        "Transition"
+      ],
+      "role_in_story": "新生活场景过渡",
+      "confidence": 0.8,
+      "evidence": "我重新租了房子，在朝阳区一个老小区。不大，五十平，朝南。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::4",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "前男友来电",
+      "confidence": 0.9,
+      "evidence": "手机响了。方逸铭。我犹豫了两秒，接了。“知予。”他的声音哑了很多。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::5",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "role_in_story": "方逸铭道歉",
+      "confidence": 0.85,
+      "evidence": "“对不起。”我靠在阳台的栏杆上，没说话。“这半年你受的所有委屈，都是因为我。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::6",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "打断并纠正道歉",
+      "confidence": 0.95,
+      "evidence": "“方逸铭。”我打断他。“你道歉的方向不对。”“什么？”“你不应该为江小蔓做的事道歉。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::7",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "指出问题根源",
+      "confidence": 0.95,
+      "evidence": "“你应该道歉的是一年前。”他沉默了。“一年前你妈说我配不上你，你选了她。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

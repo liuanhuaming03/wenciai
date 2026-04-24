@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::11::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "离婚后三个月，林烟收到了前夫周言的消息，请求见面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "离婚后三个月，我收到了一条消息。是周言发的。“林烟，我能见你一面吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::11::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "两人约在一家咖啡厅，周言看起来憔悴消瘦",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我们约在一家咖啡厅。周言瘦了很多，眼睛下面有很重的黑眼圈。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::11::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "他向林烟道歉，坦言自己过去三年里，将林烟的独立懂事视为理所当然",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“我想跟你道歉。”“这几个月我想了很多……”“我想通了我是个混蛋。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::11::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "他向林烟道歉，坦言自己过去三年里，将林烟的独立懂事视为理所当然",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“林烟，”他看着我，“我对不起你。”“三年，我给苏薇做了三年饭。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::11::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "把所有心思都放在了身体不好的苏薇身上，认为她需要照顾，而林烟不需要",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“但其实不是。”“是我觉得……你不需要。”“你那么独立，那么能干，什么都能自己解决。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::11::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "他承认自己错了，是“从来不给”，而非林烟“不需要”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“现在我才知道，我错了。”“你不是不需要，是我从来不给。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::11::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "林烟听完后，平静地表示，这些话如果在三个月前说，她或许会难过",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“这些话如果你三个月前说，我可能还会难过。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::11::7",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "但现在她已经无所谓了，她接受了道歉，但表明自己已经不在乎了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“但现在——”“我无所谓了。”“因为我已经不在乎了。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

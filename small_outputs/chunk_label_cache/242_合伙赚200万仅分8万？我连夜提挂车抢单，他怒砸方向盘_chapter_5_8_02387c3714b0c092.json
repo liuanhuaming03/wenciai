@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "自己仅得三十万的事实，并列举具体运单的利润与分成细节，揭露王浩的剥削",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“好，那我们就说说纯利。”我向前一步，气势上完全压倒了他。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "自己仅得三十万的事实，并列举具体运单的利润与分成细节，揭露王浩的剥削",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我清晰地报出几笔关键运单的利润和我的分成，周围的司机们一片哗然。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "自己仅得三十万的事实，并列举具体运单的利润与分成细节，揭露王浩的剥削",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "那已经不是剥削，那是抢劫。看着王浩那张因羞耻和愤怒而扭曲的脸，我继续说道。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "自己仅得三十万的事实，并列举具体运单的利润与分成细节，揭露王浩的剥削",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“我林默，拿的是我应得的，甚至，是我应得的一小部分。”“我抢你生意？王浩，是你自己把路走绝了！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::12",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "围观司机们哗然，纷纷指责王浩，王浩恼羞成怒想动手，被厂区保安架住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "周围的议论声更大了。“我操，这也太黑了，一年两百万给八万，打发要饭的呢？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::13",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "围观司机们哗然，纷纷指责王浩，王浩恼羞成怒想动手，被厂区保安架住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "恼羞成怒之下，他挥起拳头就想朝我脸上砸过来。张总工厂的两个保安，像铁塔一样架住了他的胳膊。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::14",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "围观司机们哗然，纷纷指责王浩，王浩恼羞成怒想动手，被厂区保安架住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "王浩挣扎着，却无法撼动分毫。他像一条被扼住喉咙的疯狗，只能发出无能的咆哮。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::15",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "围观司机们哗然，纷纷指责王浩，王浩恼羞成怒想动手，被厂区保安架住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我整理了一下自己的衣领，转身对还在发愣的装卸工说。“师傅们，麻烦继续，注意轻放。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::5::8",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "两人走到我家门口，柳芸掏出钥匙",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "柳芸正要把钥匙插进锁孔，我冷冷开口。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::5::9",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "两人走到我家门口，柳芸掏出钥匙",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "柳芸的手僵在半空。钥匙掉在地上，发出清脆的声响。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::5::10",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "两人走到我家门口，柳芸掏出钥匙",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我举着手机，镜头对准他们。“别紧张，继续啊，刚才不是聊得挺开心吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::5::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "提到用“依依借住”的谎言就能继续蒙骗我",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“蠢？依依这招好使？来，再说一遍，我录着呢。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::5::12",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "两人走到我家门口，柳芸掏出钥匙",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“柳芸，咱们进去聊聊？”我指了指家门。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

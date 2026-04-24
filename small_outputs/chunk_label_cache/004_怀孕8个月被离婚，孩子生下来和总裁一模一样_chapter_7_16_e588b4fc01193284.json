@@ -1,0 +1,28 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::16",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“我让人去君悦酒店调了那天晚上的监控。大部分已经被覆盖了，但电梯间的监控有备份。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::17",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "不是赵铭轩。是一个女人。穿着白色连衣裙，高跟鞋，长卷发。柳曼。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

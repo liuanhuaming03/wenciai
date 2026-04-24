@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::6::8",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "通过极致的服务和可靠性来巩固核心业务，最终获得张总的公开认可",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "王浩听到消息，在电话那头破口大骂，但无济于D。那批生鲜对时效性要求极高，晚到一天，货损就无法估量",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::6::9",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "通过极致的服务和可靠性来巩固核心业务，最终获得张总的公开认可",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "王浩陷入了彻底的绝境。他开始打电话给我认识的那些车主朋友，想要借钱或者找人帮忙。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::6::10",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "通过极致的服务和可靠性来巩固核心业务，最终获得张总的公开认可",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "没有人愿意去帮一个背信弃义、压榨兄弟的小人。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::6::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "通过极致的服务和可靠性来巩固核心业务，最终获得张总的公开认可",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我握着电话，沉默了许久。我只是感到一种宿命般的平静。这条路，是他自己选的。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

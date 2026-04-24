@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::2::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "我租下破旧的出租屋作为宿舍兼工作室，客厅堆满二手服务器",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我租了个两室一厅的老破小，既当宿舍又当工作室。客厅里堆满了二手的服务器机箱。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::2::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "顾宴州一语道破我资金窘迫的现状，我以泡面果腹，并故意激将他能否吃苦",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我从包里掏出一桶泡面，撕开盖子。“怎么，顾大少爷吃不了苦？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::2::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "他冷淡指出公司新项目存在他故意留下的致命后门",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“新部门的项目，是个坑。”顾宴州突然开口，语气冷淡。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::2::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我不仅道破后门详情，更当着他的面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“我知道。而且我还知道，你那个后门其实是个死循环，一旦触发，连硬件都会烧毁。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::2::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我不仅道破后门详情，更当着他的面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我没解释，直接坐到电脑前。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::2::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "仅用十分钟就敲出了他未来三年才完善的核心算法代码",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "十分钟后，我敲下回车。屏幕上跳出一个绿色的“SUCCESS”。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::2::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "顾宴州震惊不已，眼中重燃斗志，我们达成合作",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“这……这是我想了半年都没想通的逻辑闭环……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::2::7",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "决心在半个月内将项目做成SaaS平台",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“这个项目，我要做成SaaS平台，一个月内上线。”“只要电费够，半个月我就能搞定。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

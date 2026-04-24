@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::6::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "陈梦回到家洗去疲惫后，发现男友陆沉打来二十七个未接电话并发送多条微信",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "回到家，我舒舒服服地洗了个热水澡...我发现手机屏幕亮着，二十七个未接来电，无一例外全是陆沉打来",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::6::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "陆沉指责她连累自己，以年龄和就业压力为由逼迫她向王总道歉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "【王总这次真的动怒了...你都快三十了...明天去给王总道个歉，这事就算过去了。】",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::6::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "最终只回复了一个“滚”字便调静音准备休息",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我拿起手机，敲了个字发过去：【滚。】然后把手机调成静音，扔在沙发上。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::6::3",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "点开才发现当晚签约仪式上王总歧视女性的言行被全程录像并传到网上",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "点开微博，才发现原来是今晚签约仪式上发生的事被人拍下来发到了网上。王总那些歧视女性的话，被毫无保",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::6::4",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "迅速引爆热搜",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "视频一出，立刻占据了热搜头条，网友们很快扒到了王总的公司，评论已经炸了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::6::5",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "迅速引爆热搜",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "评论已经炸了...我一条条往下翻，手指有点抖。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::6::6",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "迅速引爆热搜",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "深夜，王总的公司官方微博发了声明，但评论区早已沦陷，要求当事人公开道歉的呼声越来越高",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::6::7",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "迅速引爆热搜",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "快凌晨一点时，一个陌生号码打了进来...居然是盛世集团邀请我入职的消息。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

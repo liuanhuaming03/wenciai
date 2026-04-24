@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::16",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "因在保外就医期间造谣诽谤被警察带走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "我泪如雨下，紧紧握住他的手。“没有下次了。”“顾宴州，这辈子，我们都要长命百岁。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

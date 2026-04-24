@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::4::0",
+      "scene_summary": "林悦领取鉴定报告，公公抢先查看并露出笑容。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "公公抢先接过报告，翻开后笑容满面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "前往鉴定中心领取亲缘鉴定报告。",
+      "outcome": "公公看到报告后笑容满面，林悦发现结果异常。",
+      "role_in_story": "报告结果异常揭露",
+      "confidence": 0.95,
+      "evidence": "公公抢先拿了过去。翻开报告看了一眼，顿时笑容满面。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::4::1",
+      "scene_summary": "林悦看到报告结果，内心震惊并回忆丈夫无精症事实。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "林悦凑近查看，发现报告赫然写着“支持被鉴定人之间存在亲缘关系”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "看到报告显示存在亲缘关系。",
+      "outcome": "林悦内心产生巨大疑惑和震惊。",
+      "role_in_story": "核心矛盾揭露与内心冲击",
+      "confidence": 0.98,
+      "evidence": "上面清清楚楚写着：支持被鉴定人之间存在亲缘关系。怎么会这样？我低头沉思。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::4::2",
+      "scene_summary": "林悦快速分析报告结果异常的各种可能性。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "深知多院同时误诊的可能性极低，她迅速排除了李倩有能力在正规鉴定机构造假的可能性",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "报告结果与丈夫无精症事实矛盾。",
+      "outcome": "排除了误诊、造假和样本替换等常见可能性。",
+      "role_in_story": "主角逻辑推理与排除法",
+      "confidence": 0.9,
+      "evidence": "一家医院有可能误诊，这么多家医院同时误诊的可能性极小。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::4::3",
+      "scene_summary": "婆婆和李倩借报告结果得意挑衅，林悦冷静应对。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "林悦沉默不语，婆婆和李倩以为胜券在握。",
+      "outcome": "婆婆和李倩言语羞辱，林悦冷笑准备反击。",
+      "role_in_story": "言语对峙与情绪对抗",
+      "confidence": 0.92,
+      "evidence": "婆婆插着腰耀武扬威：“林悦，看到了吗，小宝就是我的亲孙子！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::4::4",
+      "scene_summary": "林悦亮明法律立场，公公转而打感情牌试图软化。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "婆婆和李倩的嚣张挑衅。",
+      "outcome": "林悦坚持依法办事，公公改变策略打感情牌。",
+      "role_in_story": "法律立场对峙与策略转变",
+      "confidence": 0.88,
+      "evidence": "“我是贺峰合法的妻子，享有继承权，且是第一顺位继承人。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::4::5",
+      "scene_summary": "林悦拒绝公公的软攻势，婆婆气急想动手被拦。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "公公打感情牌请求林悦让步。",
+      "outcome": "林悦软硬不吃，婆婆情绪失控欲动手。",
+      "role_in_story": "冲突升级与情绪爆发",
+      "confidence": 0.85,
+      "evidence": "婆婆一时气急，想要上来打我，被公公拦住。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::4::6",
+      "scene_summary": "工作人员警告，公公拉走婆婆并扬言找律师。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Transition",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "婆婆欲在司法机构动手。",
+      "outcome": "公公制止冲突，决定通过法律途径解决。",
+      "role_in_story": "冲突暂缓与转场",
+      "confidence": 0.8,
+      "evidence": "“行了。”公公恶狠狠看了我一眼，接着拉着婆婆往外走。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::4::7",
+      "scene_summary": "林悦表面轻松送走三人，内心决定追查真相。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Paywall",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "对手离开，表面冲突暂告段落。",
+      "outcome": "林悦笑容消失，决心查明亲缘鉴定背后的真相。",
+      "role_in_story": "章尾悬念与下步行动铺垫",
+      "confidence": 0.95,
+      "evidence": "我看着三人的身影消失在走廊，笑容一垮。我得尽快搞清楚，到底是怎么一回事。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

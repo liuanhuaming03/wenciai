@@ -1,0 +1,154 @@
+{
+  "labels": [
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::0",
+      "scene_summary": "介绍傅家男性周期性失忆并爱上他人的遗传怪病。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [
+        "Setting"
+      ],
+      "trigger": "无",
+      "outcome": "抛出核心设定与悬念，奠定故事基调。",
+      "role_in_story": "开篇抛出核心设定",
+      "confidence": 0.95,
+      "evidence": "傅家的男人结婚后，每隔六个月，就要失去记忆十五天。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::1",
+      "scene_summary": "傅云舟第一次失忆，为死对头绑架女主致其断腿封杀。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "傅云舟第一次失忆，爱上女主死对头。",
+      "outcome": "女主被毁掉事业，死对头上位。",
+      "role_in_story": "展示首次伤害模式",
+      "confidence": 0.9,
+      "evidence": "他在我最重要的新闻直播的当天将我绑架，打断了我两条腿。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::2",
+      "scene_summary": "傅云舟恢复记忆后哭晕并残忍报复死对头。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "十五天结束，傅云舟恢复记忆。",
+      "outcome": "死对头被大卸八块失踪，傅云舟极度悔恨。",
+      "role_in_story": "揭示恢复后的疯狂报复",
+      "confidence": 0.9,
+      "evidence": "恢复记忆的傅云舟直接哭晕在我的面前。然后派人将死对头大卸八块。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::3",
+      "scene_summary": "第二次失忆，女主被扔红灯区羞辱，女佣被卖缅北。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "傅云舟第二次失忆，爱上小女佣。",
+      "outcome": "女主被公开羞辱，女佣被卖缅北折磨。",
+      "role_in_story": "展示伤害升级模式",
+      "confidence": 0.9,
+      "evidence": "傅云舟就将我扔去红灯区被羞辱，拍视频全网宣传。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::4",
+      "scene_summary": "最狠一次，傅云舟为养妹亲手剖出女主六个月胎儿。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "傅云舟失忆期间为养妹行事。",
+      "outcome": "女主差点一尸两命，傅云舟恢复后上吊自杀。",
+      "role_in_story": "展示伤害的极致残忍",
+      "confidence": 0.95,
+      "evidence": "他为了我的养妹，亲手剖出我六个月大的孩子，差一点一尸两命。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::5",
+      "scene_summary": "第十二次失忆开始，女主对傅云舟发出死亡诅咒。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "第十二次失忆，闺蜜上位。",
+      "outcome": "女主态度剧变，从隐忍转为诅咒与决裂。",
+      "role_in_story": "态度转折与本章开场",
+      "confidence": 0.95,
+      "evidence": "“傅云舟，你TM要是有病，能不能趁早去死？我想丧偶，继承家产！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::6",
+      "scene_summary": "闺蜜岑暖暖依偎着傅云舟，对女主进行虚伪说教与炫耀。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "女主发出诅咒后，闺蜜回应。",
+      "outcome": "闺蜜嚣张示威，女主冷眼旁观。",
+      "role_in_story": "闺蜜挑衅与对峙",
+      "confidence": 0.9,
+      "evidence": "“云舟爱的人是我，你要接受这个现实，而不是诅咒自己的老公去死啊。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::7",
+      "scene_summary": "女主冷静确认失忆第一天，并讽刺提醒闺蜜注意安全。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "面对闺蜜的挑衅与炫耀。",
+      "outcome": "女主展现极度冷静与预知，埋下复仇伏笔。",
+      "role_in_story": "女主冷静性格与伏笔",
+      "confidence": 0.95,
+      "evidence": "“套要是不够用，第二层抽屉里还有。”“想生孩子，麻烦提前通知我”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

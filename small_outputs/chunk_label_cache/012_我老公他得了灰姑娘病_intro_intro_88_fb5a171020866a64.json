@@ -1,0 +1,90 @@
+{
+  "labels": [
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::88",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.3,
+      "evidence": "摄像机调整。视频正源源不断上传到网络上。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::89",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.3,
+      "evidence": "让火了不到十五天的温暖女神，分分钟坠入地狱。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::90",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.3,
+      "evidence": "之前偏执维护她的疯狂大粉更是扬言。一旦让他们抓到岑暖暖这个贱人，必定让她吃不了兜着走。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::91",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.3,
+      "evidence": "“可我已经狠狠教训了岑暖暖，让她自食恶果。”“我求你了，回来好不好？我们不要离婚，我傅云舟不可以",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::92",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.3,
+      "evidence": "傅云舟就开始悬赏一千万来寻我的下落。“呵，男人，真的好无聊。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::93",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.3,
+      "evidence": "岑暖暖被卸掉了双腿，丢出傅家别墅，自生自灭。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::94",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.3,
+      "evidence": "她嘶哑着声音，无助嘶吼，“傅云舟，为什么？到底为什么？为什么你只爱我十五天？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::95",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.3,
+      "evidence": "一辆面包车呼啸而至。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

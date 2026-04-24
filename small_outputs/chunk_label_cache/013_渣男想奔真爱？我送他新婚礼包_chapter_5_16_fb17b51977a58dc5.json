@@ -1,0 +1,28 @@
+{
+  "labels": [
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::5::16",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "他匆忙给王莉莉回电并催促主角签署离婚协议，随后仓皇逃离",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "脑海里浮现出张铭那狼狈别扭的走路姿势和破裂的嘴角。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::5::17",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "他匆忙给王莉莉回电并催促主角签署离婚协议，随后仓皇逃离",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我这前夫的屁股…还真是值钱啊！好卖！还想卖！",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

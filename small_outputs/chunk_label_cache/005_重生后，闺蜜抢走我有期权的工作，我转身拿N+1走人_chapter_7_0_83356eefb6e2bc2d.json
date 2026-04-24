@@ -1,0 +1,162 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::0",
+      "scene_summary": "林浅探监，看到苏曼妮已剃光头、形销骨立，情绪激动。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "林浅前往监狱探视苏曼妮，隔着防爆玻璃看到昔日对手已经剃光头发，形销骨立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "林浅前来探视苏曼妮。",
+      "outcome": "林浅看到苏曼妮的惨状，苏曼妮情绪激动。",
+      "role_in_story": "探监开场，呈现对手惨状",
+      "confidence": 0.95,
+      "evidence": "隔着厚厚的防爆玻璃，我差点没认出苏曼妮。她剃了个光头，穿着灰色的囚服，瘦得皮包骨头。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::1",
+      "scene_summary": "苏曼妮指控林浅故意陷害，林浅平静反驳。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "苏曼妮情绪激动地指控林浅故意陷害",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [],
+      "trigger": "苏曼妮看到林浅，情绪爆发。",
+      "outcome": "林浅平静回应，指出责任在苏曼妮自身。",
+      "role_in_story": "对峙开始，正面交锋",
+      "confidence": 0.98,
+      "evidence": "“林浅！你早就知道那是坑对不对！你故意害我！”我拿着话筒，语气平静。“坑是你自己跳的。代码是你自",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::2",
+      "scene_summary": "林浅继续指出苏曼妮的贪婪，苏曼妮不服，质问林浅运气。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "林浅平静地指出一切都是苏曼妮自身贪婪所致",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "林浅指出苏曼妮的贪婪是根源。",
+      "outcome": "苏曼妮不服，将林浅的成功归咎于运气。",
+      "role_in_story": "深化冲突，揭示嫉妒",
+      "confidence": 0.96,
+      "evidence": "“苏曼妮，你贪婪，所以你活该。”苏曼妮喘着粗气，死死盯着我。“我不服！凭什么你运气那么好！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::3",
+      "scene_summary": "苏曼妮猜测核心技术来源，并懊悔没带走顾宴州。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "苏曼妮不甘心地提到顾宴州，认为林浅只是运气好",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "苏曼妮不服，追问林浅运气好的原因。",
+      "outcome": "苏曼妮意识到顾宴州的价值，并感到懊悔。",
+      "role_in_story": "揭露对手认知局限",
+      "confidence": 0.97,
+      "evidence": "“凭什么你能捡到顾宴州那个宝！”“我知道了！那个核心技术是顾宴州写的是不是！我就差一点！如果我当",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::4",
+      "scene_summary": "林浅指出苏曼妮失败根源是看不起顾宴州。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "林浅则点破苏曼妮失败的根本原因在于认知和选择",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "苏曼妮懊悔没带走顾宴州。",
+      "outcome": "林浅一针见血指出苏曼妮的认知缺陷和傲慢。",
+      "role_in_story": "点明失败本质",
+      "confidence": 0.99,
+      "evidence": "我笑了。“你带不走。”“因为你看不起他。在你眼里，他是垃圾，是废柴。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::5",
+      "scene_summary": "林浅阐述运气本质是认知变现，苏曼妮彻底崩溃。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "苏曼妮最终崩溃痛哭，探监结束后，林浅与等候的顾宴州会合，两人短暂享受了平静时光",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "林浅说出核心观点“运气是认知的变现”。",
+      "outcome": "苏曼妮心理防线被击溃，绝望痛哭。",
+      "role_in_story": "完成诛心，对手崩溃",
+      "confidence": 0.98,
+      "evidence": "“苏曼妮，这世上没有无缘无故的运气，所有的运气，都是认知的变现。”苏曼妮愣住了。随后…捂着脸痛哭",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::6",
+      "scene_summary": "林浅走出监狱，与顾宴州会合，享受片刻宁静。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "苏曼妮最终崩溃痛哭，探监结束后，林浅与等候的顾宴州会合，两人短暂享受了平静时光",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Transition",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "探监结束，林浅走出监狱。",
+      "outcome": "林浅与顾宴州会合，气氛转为平静温馨。",
+      "role_in_story": "场景转换，情绪缓冲",
+      "confidence": 0.94,
+      "evidence": "走出监狱，阳光正好。顾宴州靠在车边等我，手里拿着两杯奶茶。“解决了？”“嗯。”我接过奶茶，吸了一",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::7",
+      "scene_summary": "公司产品成功引巨头围剿，算力被切断，危机爆发。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章后续新冲突的引子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "产品“浅州AI”日活爆炸，动了行业巨头蛋糕。",
+      "outcome": "前司老板联合巨头围剿，切断了公司的算力供应。",
+      "role_in_story": "抛出新危机钩子",
+      "confidence": 0.96,
+      "evidence": "然而，平静的日子并没有持续太久…前司那个苟延残喘的老板，联合了几家行业大佬，对我们发起了围剿。他",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::1::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "要求拿回女儿陆雁书的抚养权，传票将在三日内寄达",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "通话结束。我把手机放回口袋，最后看了一眼长明灯。我转身，走出长明殿。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::1::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "要求拿回女儿陆雁书的抚养权，传票将在三日内寄达",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "律师的话在耳边循环播放。“抚养权诉讼。”“精神状况不稳定。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::1::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "要求拿回女儿陆雁书的抚养权，传票将在三日内寄达",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "“经济条件不足。”……",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

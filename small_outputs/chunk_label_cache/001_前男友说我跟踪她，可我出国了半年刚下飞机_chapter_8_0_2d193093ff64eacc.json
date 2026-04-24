@@ -1,0 +1,108 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::0",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "布局第一步，观察对手弱点",
+      "confidence": 0.9,
+      "evidence": "我用了五天布局。第一步，我用另一个账号关注了江小蔓的微博，观察她的动态规律。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::1",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "布局第二步，约前男友到场",
+      "confidence": 0.9,
+      "evidence": "第二步，我给方逸铭发了一条短信。“方逸铭，我手里有你想知道的东西，周六下午三点，望京SOHO一楼",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::2",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "role_in_story": "分析前男友性格，确保其到场",
+      "confidence": 0.85,
+      "evidence": "我赌他会来。因为方逸铭这个人最大的特点是，他拒绝不了好奇心。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::3",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "布局第三步关键，引出反派",
+      "confidence": 0.95,
+      "evidence": "第三步，也是最关键的一步——我需要江小蔓也来。但我不能直接约她。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::4",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "设计诱饵，引江小蔓上钩",
+      "confidence": 0.95,
+      "evidence": "“蔓蔓你好，我是自媒体博主，关注你被跟踪骚扰的经历很久了。想做一期专访，帮你维权。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::5",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "敲定会面地点，完成陷阱设置",
+      "confidence": 0.9,
+      "evidence": "她发了一个定位。望京SOHO旁边的一家甜品店。距离我约方逸铭的咖啡厅步行两分钟。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::6",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "布局第四步，通知警方预留后手",
+      "confidence": 0.9,
+      "evidence": "第四步，我给郑警官打了个电话。“郑警官，周六下午三点，我可能会给您一段很有价值的录像。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::7",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "background"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "role_in_story": "提前到场布置，营造对峙氛围",
+      "confidence": 0.85,
+      "evidence": "周六下午两点半，我提前到了咖啡厅。选了靠门的位置，背对门坐。桌上放了一个文件袋，里面是打印好的证",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

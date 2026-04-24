@@ -1,0 +1,160 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::0",
+      "scene_summary": "江若满月后坚持找工作，因不愿花闺蜜钱，发现闺蜜生活降级。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "江若满月后开始找工作，唐可反对但江若坚持",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "江若满月后不愿再依赖闺蜜的经济支持。",
+      "outcome": "江若决定找工作，并察觉到闺蜜为她牺牲。",
+      "role_in_story": "展现主角坚韧与闺蜜情谊",
+      "confidence": 0.95,
+      "evidence": "“不能一直花你的钱。”她冰箱里的牛奶从进口的换成了国产的。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::1",
+      "scene_summary": "江若投递大量简历，但因哺乳期身份屡遭拒绝。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她投递了大量简历，因哺乳期身份屡遭拒绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "江若开始投递简历寻找工作。",
+      "outcome": "投递大多石沉大海，哺乳期身份成为求职障碍。",
+      "role_in_story": "展现求职困境与主角处境",
+      "confidence": 0.98,
+      "evidence": "有三家回复了，一看到“哺乳期”三个字就没了下文。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::2",
+      "scene_summary": "江若意外获得韩氏集团设计部的面试机会。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "最终意外获得韩氏集团设计部的面试机会",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "trigger": "江若向韩氏集团投递了简历。",
+      "outcome": "两天后接到韩氏集团设计部的面试通知。",
+      "role_in_story": "关键情节推进，进入主线场景",
+      "confidence": 0.99,
+      "evidence": "没想到两天后就接到了面试通知。面试那天，唐可帮我带孩子。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::3",
+      "scene_summary": "江若穿着不合身西装参加面试，面试官是设计总监方女士。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "面试时，她穿着不合身的西装，被设计总监方女士简单询问后直接录用",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Setting"
+      ],
+      "trigger": "江若前往韩氏集团参加面试。",
+      "outcome": "面试开始，江若的窘迫与面试官身份被交代。",
+      "role_in_story": "塑造人物处境与面试场景",
+      "confidence": 0.9,
+      "evidence": "我穿了唐可借我的一件黑色西装外套，大了一号，用别针在腰后别了一下。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::4",
+      "scene_summary": "面试官询问江若工作经历，并肯定其设计功底。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "面试时，她穿着不合身的西装，被设计总监方女士简单询问后直接录用",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [],
+      "trigger": "面试官查看江若作品集并提出问题。",
+      "outcome": "面试官认可江若的专业能力。",
+      "role_in_story": "展现主角专业背景与能力",
+      "confidence": 0.92,
+      "evidence": "“你的版式功底很扎实。”“谢谢。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::5",
+      "scene_summary": "面试官当场决定录用江若，告知其入职信息。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "面试时，她穿着不合身的西装，被设计总监方女士简单询问后直接录用",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "面试官对江若能力表示认可。",
+      "outcome": "江若被当场录用，下周入职韩氏集团。",
+      "role_in_story": "关键情节推进，获得工作",
+      "confidence": 0.98,
+      "evidence": "“下周一来上班吧。”就这么简单？我愣了一下。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::6",
+      "scene_summary": "江若面试后经过总裁办公室，与韩征短暂对视。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "面试后经过总裁办公室，江若与韩征短暂对视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "江若离开面试间，经过总裁办公室。",
+      "outcome": "江若与韩征目光交汇，她加快脚步离开。",
+      "role_in_story": "关键人物首次正式相遇",
+      "confidence": 0.97,
+      "evidence": "我从面试间出来的时候，经过了总裁办公室。里面坐着韩征。他抬头，看见我了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::7",
+      "scene_summary": "江若上班第一天，工位出现一束无人认领的小雏菊。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "上班第一天，她的工位上出现一束无人认领的小雏菊",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "江若正式入职韩氏集团上班。",
+      "outcome": "江若工位出现神秘花束，无人承认。",
+      "role_in_story": "埋下悬念，推动情节发展",
+      "confidence": 0.96,
+      "evidence": "上班第一天，我在工位上发现了一束小雏菊。没有卡片。问了一圈，没人知道谁放的。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

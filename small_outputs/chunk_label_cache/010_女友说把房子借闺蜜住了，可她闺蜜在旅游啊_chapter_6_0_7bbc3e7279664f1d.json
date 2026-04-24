@@ -1,0 +1,162 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::6::0",
+      "scene_summary": "柳芸见男主突然出现，迅速将情夫拽到身前并堆笑解释。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "柳芸见到我后反应极快，立刻将姚琛拽到身前挡住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "男主突然出现在家门口",
+      "outcome": "柳芸迅速做出反应，试图掩饰",
+      "role_in_story": "对峙开场",
+      "confidence": 0.95,
+      "evidence": "柳芸反应极快。她一把拽过姚琛，挡在身前，堆起笑脸。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::6::1",
+      "scene_summary": "柳芸编造谎言，称姚琛是刚失恋来帮忙打扫卫生的同学。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "堆起笑脸解释姚琛是刚失恋的大学同学，来帮忙打扫卫生",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "男主质问为何在此",
+      "outcome": "柳芸抛出精心准备的谎言",
+      "role_in_story": "谎言对峙",
+      "confidence": 0.95,
+      "evidence": "依依他们刚走，这是姚琛，我大学同学。他刚失恋，没地方去，我就……就带他来帮忙打扫卫生！",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::6::2",
+      "scene_summary": "男主内心嘲讽柳芸仍在编造，并开始质问楼道里的亲密行为。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "我直接戳穿她在楼道里搂腰亲热的事实，柳芸脸色发白，辩称是开玩笑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "柳芸的打扫卫生谎言",
+      "outcome": "男主开始正面戳穿其谎言",
+      "role_in_story": "正面戳穿",
+      "confidence": 0.9,
+      "evidence": "我差点笑出声。到了这时候，还在编。“打扫卫生？”我看着她，一字一句。“刚才在楼道里喊谁蠢？",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::6::3",
+      "scene_summary": "男主质问打扫为何需要搂腰亲热，柳芸脸色发白，辩称是开玩笑。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "我直接戳穿她在楼道里搂腰亲热的事实，柳芸脸色发白，辩称是开玩笑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "男主对楼道亲密行为的质问",
+      "outcome": "柳芸脸色发白，用开玩笑搪塞",
+      "role_in_story": "谎言被揭穿",
+      "confidence": 0.9,
+      "evidence": "打扫卫生需要搂着腰亲？”柳芸脸色一白。“那……那是开玩笑！",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::6::4",
+      "scene_summary": "柳芸越说越急，坚称闺蜜住过，要打电话让闺蜜作证。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并要打电话让依依作证，我随即掏出手机，将依依在哈尔滨穿着羽绒服的合影截图怼到她面前",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [],
+      "trigger": "被逼问得无法自圆其说",
+      "outcome": "柳芸试图搬出闺蜜作最后一搏",
+      "role_in_story": "垂死挣扎",
+      "confidence": 0.85,
+      "evidence": "我跟姚琛关系好，开玩笑而已！”她越说越急。“真的，依依真住过！不信我给她打电话！她可以作证！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::6::5",
+      "scene_summary": "男主掏出闺蜜在哈尔滨的截图证据，柳芸盯着屏幕哑口无言。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "让她打电话圆谎，柳芸盯着屏幕哑口无言",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "柳芸要打电话让闺蜜作证",
+      "outcome": "柳芸被铁证堵得哑口无言",
+      "role_in_story": "关键证据揭露",
+      "confidence": 0.95,
+      "evidence": "我掏出手机，调出那张截图，直接怼到她脸上。柳芸盯着屏幕，嘴唇哆嗦，一个字都说不出来。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::6::6",
+      "scene_summary": "姚琛冷笑让柳芸别演了，从她身后走出，直言摊牌。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "此时姚琛冷笑一声，从柳芸身后走出，直言摊牌",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "柳芸谎言被彻底揭穿，无法应对",
+      "outcome": "姚琛主动打破僵局，要求摊牌",
+      "role_in_story": "冲突升级",
+      "confidence": 0.95,
+      "evidence": "姚琛看了一眼，冷笑一声。“行了柳芸，别演了。”他从她身后走出来。“老弟，既然你看见了，咱们就摊开",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::6::7",
+      "scene_summary": "姚琛坐下宣布与柳芸结婚，并嚣张要求男主打折卖房。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "此时姚琛冷笑一声，从柳芸身后走出，直言摊牌",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Hook"
+      ],
+      "trigger": "姚琛决定摊牌",
+      "outcome": "姚琛提出极其嚣张的买房要求，冲突激化",
+      "role_in_story": "嚣张挑衅",
+      "confidence": 0.9,
+      "evidence": "我和柳芸打算结婚了，这房子你开个价，我们买了。当然，按原价打八折。毕竟被我睡过了，嫌脏吧？”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

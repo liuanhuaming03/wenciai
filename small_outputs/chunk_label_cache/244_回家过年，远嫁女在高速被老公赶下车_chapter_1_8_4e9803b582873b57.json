@@ -1,0 +1,28 @@
+{
+  "labels": [
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::1::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "最终，在丈夫的怒吼与驱赶下，妻子抱着狗下了车，许安然驾车扬长而去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我闭上眼睛，深吸一口气，抱起大黄下了车。许安然一脚油门，绝尘而去。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::1::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "最终，在丈夫的怒吼与驱赶下，妻子抱着狗下了车，许安然驾车扬长而去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我蹲在地上放声大哭。我知道，我活该！",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

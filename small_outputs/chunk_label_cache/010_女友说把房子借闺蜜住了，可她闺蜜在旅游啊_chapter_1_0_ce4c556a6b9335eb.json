@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "高铁上，我回忆着暖气报修电话里陌生男人的声音，发现家中无人却有人入住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "高铁上，我越想越不对劲。暖气报修那个电话，声音是个年轻男的，不是我。我和柳芸都回老家了，谁在我家",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "我查看智能门锁记录，发现腊月二十六晚上门锁被开启",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "结果现在，我家里住着不知道是谁的人。我打开智能门锁的app，手指抖着翻记录。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "我查看智能门锁记录，发现腊月二十六晚上门锁被开启",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "腊月二十五下午三点，我出门，门锁关闭。腊月二十六晚上六点十八分，门锁开启。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "而当时声称在老家的女友柳芸正在家中",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "背景是她家那面贴瓷砖的墙。那是谁开的门？我立马给柳芸打视频，手心全是汗。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我立即给柳芸打视频电话求证，她解释说是闺蜜王依依带生病的男友来京看病无处可住，她心软答应借住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“怎么啦老公？想我啦？”她笑得特别灿烂，头发垂落耳边。我深吸一口气，尽量让声音听起来正常。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我立即给柳芸打视频电话求证，她解释说是闺蜜王依依带生病的男友来京看病无处可住，她心软答应借住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“嗯……就是有点想你。对了，咱家门锁，腊月二十六晚上有人开过，你知道吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我立即给柳芸打视频电话求证，她解释说是闺蜜王依依带生病的男友来京看病无处可住，她心软答应借住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“哎呀！都怪我，忘跟你说了！”她放下砂糖橘，凑近屏幕，脸上全是歉意。“我闺蜜依依，带着男朋友来北",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我立即给柳芸打视频电话求证，她解释说是闺蜜王依依带生病的男友来京看病无处可住，她心软答应借住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“我寻思都是好姐妹，就让她去咱家借住几天。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

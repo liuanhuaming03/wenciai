@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::9::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "法官查看证据后眉头紧皱，许安然脸色由白转红，指责苏念初偷看手机",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "法官看向许安然：“被告，你对原告出示的这些证据，有什么异议或解释吗？”许安然气得脸色发白",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::9::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "法官查看证据后眉头紧皱，许安然脸色由白转红，指责苏念初偷看手机",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“既然调解无效，且原告态度坚决，证据也充分，本案将进入诉讼程序。今日调解到此结束。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::9::10",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "法官查看证据后眉头紧皱，许安然脸色由白转红，指责苏念初偷看手机",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "许安然追了出来，一把拽住我的胳膊：“苏念初，你真要做得这么绝？一点情分都不讲？”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

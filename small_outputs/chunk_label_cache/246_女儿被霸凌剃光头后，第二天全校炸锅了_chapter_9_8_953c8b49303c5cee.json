@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::9::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "张律师第二次来访时，带来平板电脑，展示了一则头条新闻",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "张律师说，“他们没想到，一个简单的伤害案，会牵扯出这么多师德问题。王老师已经被停职调查了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::9::9",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "支持主角“解气”的声音明显压过反对“暴力”的声浪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "你做了一件很多人想做却不敢做的事。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::9::10",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "支持主角“解气”的声音明显压过反对“暴力”的声浪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "从法律上讲，你是错的。但从某种意义上讲，你可能……是对的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::9::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "支持主角“解气”的声音明显压过反对“暴力”的声浪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "那一刻，我心里无比平静。我做的，没错。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

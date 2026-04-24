@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::2::8",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "过年期间，林默没有回家，而是以公司值班为借口欺骗父母",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我白天跑市场，晚上睡在几十一晚的廉价旅馆里，翻来覆去地计算着资金缺口。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::2::9",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "过年期间，林默没有回家，而是以公司值班为借口欺骗父母",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "为了凑钱，我开始接私活。从晚上十点到凌晨四点，我在不同的仓库间穿梭。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::2::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "假期结束后，王浩颐指气使地来电催促开工，林默平静应对",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "王浩又打了两次电话，问我为什么白天找不到人。我用加班的借口搪塞过去。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::2::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "假期结束后，王浩颐指气使地来电催促开工，林默平静应对",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "正是他的这种忽视，给了我宝贵的时间和空间。我白天继续跑车，晚上继续打零工。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

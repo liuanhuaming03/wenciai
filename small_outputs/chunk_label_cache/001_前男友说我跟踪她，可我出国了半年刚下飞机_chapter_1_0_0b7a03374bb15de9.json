@@ -1,0 +1,158 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::0",
+      "scene_summary": "宋知予在机场收到陌生号码短信，被江小蔓指控发送恶心短信。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在机场行李转盘前，宋知予收到陌生号码发来的短信",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [],
+      "trigger": "手机收到陌生号码短信",
+      "outcome": "得知被江小蔓指控发送恶心短信",
+      "role_in_story": "抛出异常指控",
+      "confidence": 0.95,
+      "evidence": "“宋知予，你再不收手，我就把你发的那些恶心短信全部公开。——江小蔓”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::1",
+      "scene_summary": "宋知予确认发信人身份，并见到接机的闺蜜徐可。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "对方自称是前男友方逸铭的现女友江小蔓，威胁要将她发送的“恶心短信”公开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Transition"
+      ],
+      "trigger": "收到江小蔓的威胁短信",
+      "outcome": "确认指控者身份，与闺蜜会合",
+      "role_in_story": "确认指控者身份",
+      "confidence": 0.9,
+      "evidence": "江小蔓。方逸铭的现女友。我连她长什么样都不知道",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::2",
+      "scene_summary": "徐可察觉宋知予脸色不对，询问情况。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "闺蜜徐可接机，两人一同查看短信和江小蔓的微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Transition",
+      "secondary_narrative_tags": [],
+      "trigger": "徐可看到宋知予脸色变化",
+      "outcome": "徐可开始介入事件",
+      "role_in_story": "引入闺蜜视角",
+      "confidence": 0.85,
+      "evidence": "她看到我的脸色，牌子慢慢放下来。“怎么了？”我把手机递给她。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::3",
+      "scene_summary": "徐可对指控感到震惊，宋知予出示护照证明出国时间。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "宋知予对此毫不知情，因为她已删除方逸铭所有联系方式并出国半年",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "徐可询问指控含义",
+      "outcome": "用护照出入境章证明自己刚回国",
+      "role_in_story": "提供不在场证明",
+      "confidence": 0.95,
+      "evidence": "我从兜里翻出护照，翻到最后一页盖章的地方。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::4",
+      "scene_summary": "宋知予查看方逸铭朋友圈，发现他已换情侣头像。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "闺蜜徐可接机，两人一同查看短信和江小蔓的微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "徐可归还手机，宋知予打开微信",
+      "outcome": "看到方逸铭与江小蔓的情侣头像",
+      "role_in_story": "展现前男友现状",
+      "confidence": 0.9,
+      "evidence": "但他的头像换了，是两个人的合照。男的是他，女的扎着马尾，笑得很甜。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::5",
+      "scene_summary": "方逸铭发来短信，要求宋知予明天当面说清楚。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "对方自称是前男友方逸铭的现女友江小蔓，威胁要将她发送的“恶心短信”公开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "退出微信后收到新短信",
+      "outcome": "被方逸铭约谈并威胁报警",
+      "role_in_story": "前男友施压对峙",
+      "confidence": 0.95,
+      "evidence": "“明天上午十点，我家楼下星巴克。把你做过的事当面说清楚。不来的话，我妈已经准备好去派出所了。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::6",
+      "scene_summary": "宋知予决定赴约，要查明自己“被”做了什么。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "在机场行李转盘前，宋知予收到陌生号码发来的短信",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "徐可询问是否赴约",
+      "outcome": "宋知予决定正面应对",
+      "role_in_story": "主角决定行动",
+      "confidence": 0.9,
+      "evidence": "“去。”我拉上行李箱的拉杆。“我倒要看看，我出国这半年，’我’到底干了什么。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::7",
+      "scene_summary": "“你去不去",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "在机场行李转盘前，宋知予收到陌生号码发来的短信",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Transition",
+      "secondary_narrative_tags": [],
+      "trigger": "“你去不去",
+      "outcome": "”",
+      "role_in_story": "规则兜底",
+      "confidence": 0.85,
+      "evidence": "“你去不去？”徐可问我。“去。”我拉上行李箱的拉杆。“我倒要看看，我出国",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

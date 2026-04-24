@@ -1,0 +1,162 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::8",
+      "scene_summary": "主角点破方母明知汇款账户名是宋知予却选择不问的事实。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我点破方母明知账户名是我的名字却选择不问的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "方逸铭展示汇款账户名为宋知予的银行流水",
+      "outcome": "方逸铭脸色证实方母知情且默许",
+      "role_in_story": "揭露方母的默许与立场",
+      "confidence": 0.95,
+      "evidence": "“逸铭，”我终于开口，“你妈知道这笔钱的账户名是我的名字吗？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::9",
+      "scene_summary": "揭示方母为利益选择不问汇款来源，暴露其势利立场。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我点破方母明知账户名是我的名字却选择不问的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "主角点破方母知道汇款账户名异常",
+      "outcome": "明确方母为钱默许江小蔓的违法行为",
+      "role_in_story": "深化方母的势利形象",
+      "confidence": 0.9,
+      "evidence": "方母没问。因为她需要这笔钱，也需要一个“听话给钱”的儿媳。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::10",
+      "scene_summary": "主角内心揭示方母的冷漠立场，方逸铭起身质问江小蔓。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "方逸铭彻底摊牌，接连质问江小蔓用我身份证办卡，贷款",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "方母的立场被彻底揭露",
+      "outcome": "方逸铭起身，对峙升级",
+      "role_in_story": "对峙升级的转折点",
+      "confidence": 0.85,
+      "evidence": "方逸铭站了起来。“小蔓。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::11",
+      "scene_summary": "方逸铭冷声质问江小蔓是否用宋知予身份证办卡。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "方逸铭彻底摊牌，接连质问江小蔓用我身份证办卡，贷款",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "方逸铭起身后直接质问",
+      "outcome": "江小蔓开始否认",
+      "role_in_story": "正面质问罪行",
+      "confidence": 0.95,
+      "evidence": "“你用宋知予的身份证办了银行卡？”“不是……我没有…”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::12",
+      "scene_summary": "方逸铭连番质问贷款与栽赃行为，江小蔓停止嫁祸。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及一系列跟踪骚扰的栽赃行为，江小蔓在证据面前崩溃，跪地哭诉是因为方母的苛刻要求和自己太爱方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "方逸铭持续追问贷款与栽赃",
+      "outcome": "江小蔓哭声变抽泣，不再嫁祸主角",
+      "role_in_story": "罪行全面揭露",
+      "confidence": 0.95,
+      "evidence": "“你跟踪骚扰她、往她门上泼油漆、弄坏她的征信、在网上搞她社死——这些全是你自导自演的？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::13",
+      "scene_summary": "江小蔓在证据前崩溃，跪地打出“太爱你”的感情牌。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及一系列跟踪骚扰的栽赃行为，江小蔓在证据面前崩溃，跪地哭诉是因为方母的苛刻要求和自己太爱方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "谎话被证据彻底戳穿",
+      "outcome": "江小蔓跪地哭诉，试图用感情辩解",
+      "role_in_story": "反派情绪崩溃",
+      "confidence": 0.9,
+      "evidence": "“逸铭，我是因为太爱你了。”她跪在咖啡厅的地板上。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::14",
+      "scene_summary": "江小蔓哭诉因方母苛刻要求负债，才冒用身份贷款。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及一系列跟踪骚扰的栽赃行为，江小蔓在证据面前崩溃，跪地哭诉是因为方母的苛刻要求和自己太爱方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "为罪行寻找借口",
+      "outcome": "部分坦白动机，但推卸责任",
+      "role_in_story": "坦白部分动机",
+      "confidence": 0.85,
+      "evidence": "“我借了外面的钱来给你妈，还不上了才去贷款，我不知道用别人身份是犯法的”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::15",
+      "scene_summary": "方逸铭追问江小蔓伪装跟踪的动机，江小蔓语塞。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及一系列跟踪骚扰的栽赃行为，江小蔓在证据面前崩溃，跪地哭诉是因为方母的苛刻要求和自己太爱方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "江小蔓为贷款行为辩解",
+      "outcome": "方逸铭追问跟踪的真正动机",
+      "role_in_story": "追问核心罪行动机",
+      "confidence": 0.9,
+      "evidence": "“那跟踪骚扰呢？你为什么要伪装成宋知予去跟踪？”“我……”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

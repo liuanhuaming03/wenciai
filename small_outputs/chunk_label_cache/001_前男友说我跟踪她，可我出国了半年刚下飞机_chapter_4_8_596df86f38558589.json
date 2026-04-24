@@ -1,0 +1,56 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::8",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "role_in_story": "揭露骚扰模式与嫁祸动机",
+      "confidence": 0.95,
+      "evidence": "先用深夜来电骚扰方逸铭……一石二鸟。两个人的愤怒和恐惧都指向同一个人——我。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::9",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "揭露网贷新证据与主角反应",
+      "confidence": 0.95,
+      "evidence": "“三个月前，用你的身份信息在一个平台上借了十二万，一期都没还。”十二万。我攥紧了手机。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::10",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Setting"
+      ],
+      "role_in_story": "主角下达新指令并转场",
+      "confidence": 0.9,
+      "evidence": "“徐可，帮我查一下这个贷款的放款账户。钱打到哪张卡上了。”挂了电话，我站在派出所门口。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::11",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Paywall",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "章尾情绪高潮与身份控诉",
+      "confidence": 0.98,
+      "evidence": "有人偷了我的身份，偷了我的手机号，偷了我的钱，偷了我的名誉。而所有人都觉得是我活该。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

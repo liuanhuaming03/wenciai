@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::8::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "表达了对法律程序无法带来实质公平的质疑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“法律？”我輕笑一声，“法律能让我女儿的头发长回来吗？法律能抹掉她心里的阴影吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::8::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "抵达派出所后，主角配合完成了拍照，按指纹和笔录等程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "到了派出所，我被带进审讯室。流程一步步走。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::8::10",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "抵达派出所后，主角配合完成了拍照，按指纹和笔录等程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "拍照，按指纹，做笔录。我把事情的经过，原原本本地说了一遍。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::8::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并坦然承认自己的行为属于故意伤害且愿承担法律责任",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“你知不知道你的行为是故意伤害？”“知道。”“你知不知道这要负法律责任？”“知道。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::8::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并坦然承认自己的行为属于故意伤害且愿承担法律责任",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“我只后悔一件事。”我说，“我后悔我出差了二十天。如果我在家，我的女儿就不会受这种委屈。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::8::13",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "但表示只后悔未能保护女儿，随后，妻子聘请的张律师前来会见，告知情况严峻，学校方面要求从重处理",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我的妻子来了。她请了律师。律师是个四十多岁的男人，姓张，看起來很精干。他在单独的房间里见我。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::8::14",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "但表示只后悔未能保护女儿，随后，妻子聘请的张律师前来会见，告知情况严峻，学校方面要求从重处理",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“对方是教师，在校内，当着全校师生的面。社会影响很恶劣。学校和王老师本人都要求从重处理。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::8::15",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "但表示只后悔未能保护女儿，随后，妻子聘请的张律师前来会见，告知情况严峻，学校方面要求从重处理",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“不过，”张律师话锋一转，“事情可能还有转机。你夫人在外面，已经联系上了一些……其他的学生家长。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

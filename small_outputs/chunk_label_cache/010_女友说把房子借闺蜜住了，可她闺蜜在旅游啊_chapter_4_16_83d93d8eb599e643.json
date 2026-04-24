@@ -1,0 +1,28 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::16",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应章节拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "依依在镜头前笑得特别开心，还跟观众互动：“姐妹们，哈尔滨真冷啊，零下三十度！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::17",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应章节拍点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我看着张昊，声音沙哑。“她骗我……从头到尾都在骗我。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

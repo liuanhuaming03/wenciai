@@ -1,0 +1,28 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::4::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指出经验无法传授，建议公司评估李娜是否胜任",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我的话像一把锋利的刀，不仅割开了李娜的脸面，也顺带削掉了张伟的和稀泥。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::4::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "气氛僵持时，陈霖收到客户陈总发来的新公司“价值共创”的合伙人offer",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "点开，是一份制作精美的电子offer，来自一家我从未听说过的新公司，名字叫“价值共创”。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

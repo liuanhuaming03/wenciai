@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::9::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "敲门声响起，张昊开门后两名警察进入屋内",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "敲门声响起。张昊去开门，两个警察走进来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::9::1",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "我举手承认并出示房产证，指控姚琛和柳芸非法入侵及故意损坏财物",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我拿出房产证。“这是我的房子，他们非法入侵，还故意损坏财物。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::9::2",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并出示依依的直播截图揭露他们谎称朋友借住的诈骗行为",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我最后拿出依依的直播截图。“他们谎称是朋友借住，但所谓的朋友此刻在哈尔滨。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::9::3",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "警察查看后点头，要求两人跟随回去调查",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "警察看完，点点头。“跟我们回去调查。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::9::4",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "姚琛当场撒泼声称自己是受害者，被警察严正警告必须守法",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "姚琛还在撒泼。“我是受害者！你们不能抓我！”警察冷冷地说。“天王老子来了你也得守法。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::9::5",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "敲门声响起，张昊开门后两名警察进入屋内",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我一脚踢开她。“毁了你的不是我，是你自己。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::9::6",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "敲门声响起，张昊开门后两名警察进入屋内",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "柳芸瞪大眼睛。“什么二十六万？那是你给我的彩礼！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::9::7",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "敲门声响起，张昊开门后两名警察进入屋内",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我冷笑。“转账记录上写的是‘借款’。现在普法时代，我还没那么蠢。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::1::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "高速公路上，车突然歪向应急车道停下，丈夫许安然命令妻子“下车，滚”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "高速上，车猛地一歪，停在了应急车道上：“下车，滚。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::1::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "面对妻子的质问和提醒这是高速的危险，许安然冷漠坚持，双方爆发激烈争吵",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“许安然！”我拔高声音，“你疯了吗？这是高速！”他转过头，眼神冷漠，“我让你滚下去，现在，立刻。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::1::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "争吵根源是夫妻事前约定今年回妻子娘家过年",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我们吵架的原因是，去年在他家过年，今年该回我家。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::1::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "妻子已为父母备好礼物并确认导航，但许安然擅自将车开往自己老家的方向",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "窗外掠过的风景让我瞬间清醒，这个方向是朝北的。“许安然，你开错方向了？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::1::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "妻子已为父母备好礼物并确认导航，但许安然擅自将车开往自己老家的方向",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "许安然目视前方，声音冷淡：“没开错，今年回我家。”“我们说好，回我家的！我爸妈等了一年！你答应我",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::1::5",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "面对妻子的质问和提醒这是高速的危险，许安然冷漠坚持，双方爆发激烈争吵",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“那我爸妈呢？！”我气得声音发颤，“我们去年就没有团圆？许安然，我们之前吵过那么多次，最后不是说",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::1::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "他声称“嫁给我就是我家的人”，过年回婆家天经地义，并指责妻子无理取闹",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "他嗤笑一声，“你嫁给我，就是我家的人。过年回婆家，天经地义。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::1::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "最终，在丈夫的怒吼与驱赶下，妻子抱着狗下了车，许安然驾车扬长而去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "许安然不说话了，把车粗暴地甩进应急车道：“滚。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

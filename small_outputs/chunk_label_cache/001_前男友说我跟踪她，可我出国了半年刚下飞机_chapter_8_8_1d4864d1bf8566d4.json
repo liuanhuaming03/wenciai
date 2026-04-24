@@ -1,0 +1,106 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::8",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "关键人物到场，对峙前状态铺垫",
+      "confidence": 0.85,
+      "evidence": "两点五十分，方逸铭来了。他穿着深蓝色的大衣，瘦了，眼底有青黑色。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::9",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "简短对话，维持紧张等待氛围",
+      "confidence": 0.9,
+      "evidence": "“说吧，什么东西。”他坐下来，语气冷淡。“等一个人。”“谁？”我没回答，看了一眼手机。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::10",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "布局收网，关键人物江小蔓到场",
+      "confidence": 0.95,
+      "evidence": "两点五十八分，咖啡厅的门被推开了。江小蔓走进来的瞬间，看到了方逸铭。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::11",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "role_in_story": "展现江小蔓的伪装与变脸",
+      "confidence": 0.9,
+      "evidence": "她脸上的笑容僵了一秒。只有一秒。然后她迅速切换成了那个柔弱的、被欺负的、楚楚可怜的表情。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::12",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [],
+      "role_in_story": "三方对峙开始，主角掌握主动权",
+      "confidence": 0.95,
+      "evidence": "“他是我约来的。”我站起来，面对她。“江小蔓，坐。”她没坐，反而往方逸铭身边靠。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::13",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "role_in_story": "对峙升级，主角开始出示证据",
+      "confidence": 0.9,
+      "evidence": "“你先别说话。”方逸铭看着我，“你想说什么，说。”我从文件袋里抽出第一张纸。银行监控截图。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::14",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "role_in_story": "出示第一项关键证据，指向江小蔓",
+      "confidence": 0.95,
+      "evidence": "“这是三个月前，有人用我的身份在银行开卡时的监控截图。”我把照片推到方逸铭面前。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::15",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "role_in_story": "江小蔓反驳，主角准备继续揭露",
+      "confidence": 0.9,
+      "evidence": "江小蔓的笑容终于挂不住了。“这什么东西？模模糊糊的，谁都可以说像谁。你这是在诬陷我！”“别急，还",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

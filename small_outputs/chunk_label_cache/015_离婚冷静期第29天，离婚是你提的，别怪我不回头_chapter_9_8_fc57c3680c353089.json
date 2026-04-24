@@ -1,0 +1,28 @@
+{
+  "labels": [
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::9::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "揭示了“我”在婚姻中未被看见的支撑与价值",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "爸又发了一条：“闺女，你做得对。”那天晚上我哭了。整个离婚过程中我第一次哭。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::9::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "揭示了“我”在婚姻中未被看见的支撑与价值",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "是因为那句“你做得对”。三年婚姻里，没有人对我说过这四个字。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

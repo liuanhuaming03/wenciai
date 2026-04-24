@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我重新开机给母亲打电话，母亲声音温和如常，只问工作是否顺利",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我打开电脑，登录了我最擅长的领域。三个小时后，我查到了第一条关键信息。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我重新开机给母亲打电话，母亲声音温和如常，只问工作是否顺利",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "但她发的那些“被跟踪”照片，图片的EXIF信息没有删干净。其中一张拍摄于十月十四号，地点定位在某",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我重新开机给母亲打电话，母亲声音温和如常，只问工作是否顺利",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "拍摄设备都是同一台iPhone15ProMax。同一台手机。拍“跟踪者”照片的手机，和她日常自拍",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我重新开机给母亲打电话，母亲声音温和如常，只问工作是否顺利",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "但有一个问题：那些“跟踪者”的照片，拍摄角度太稳了。不像是惊慌失措中偷偷拍的，更像是——提前找好",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我重新开机给母亲打电话，母亲声音温和如常，只问工作是否顺利",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "北京的十月中旬，最高气温二十二度。谁会在二十二度的天气穿羽绒服？除非那个人需要把自己裹严实，让别",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

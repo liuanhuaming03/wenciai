@@ -1,0 +1,24 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::3::16",
+      "scene_summary": "男主决定不报警，选择自己收拾残局，将疑点小票塞进口袋。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "柳芸的激烈反应让“我”的火气无处可发",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "张昊提议报警，男主思考报警理由。",
+      "outcome": "男主放弃报警，决定自行收拾，但保留疑点证据。",
+      "role_in_story": "情绪压抑与行动暂缓",
+      "confidence": 0.9,
+      "evidence": "报警说什么？说我女朋友让闺蜜借住，然后闺蜜把家弄脏了？这算什么案子？",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

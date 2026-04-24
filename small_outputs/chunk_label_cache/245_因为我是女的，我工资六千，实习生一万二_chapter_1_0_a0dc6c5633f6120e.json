@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "主角小陈向人事李姐提出离职，直言这句话本该在六年前就说",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“我不冲动，”我说，“这句话，我六年前就该说了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::1",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "而刚转正三个月的男实习生工作懈怠、出错，底薪却高达一万二",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "而刚转正的男实习生，底薪一万二。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::2",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "面对李姐以项目多为由指责她不厚道，小陈细数自己的艰辛与不公",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“可是小陈，你手里现在光重点项目就有五个，现在说辞就辞，不厚道吧？”“厚道？”我笑了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她回顾自己从实习生成长为掌管五个重点项目核心员工的六年付出，每天加班",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "靠着刚出社会的一腔热血，硬生生跟着公司从快倒闭的小破厂干到如今能租下四层办公楼。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "全年无休，底薪却仅从6000涨到6615元",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“李姐，你知道我一个月工资多少吗？”“6615块。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "面对李姐以项目多为由指责她不厚道，小陈细数自己的艰辛与不公",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“可就算这样，他一个月，底薪一万二。”“李姐，你跟我谈厚道？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "李姐在沉默后说出“谁让你是女的呢”，并解释公司因女性未来婚育成本而压薪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "沉默半天，说出一句。“谁让你是女的呢？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::1::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "李姐在沉默后说出“谁让你是女的呢”，并解释公司因女性未来婚育成本而压薪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“你是个女的，今年都二十八了。马上就要结婚生孩子，婚假、孕假、哺乳假……加起来小一年。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

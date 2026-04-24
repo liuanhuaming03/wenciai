@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "本章以离婚谈判开场，张铭带着怀孕的王莉莉来到家中，我试图通过回忆过往温情来打动张铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "张铭来了，王莉莉如影随形。她亲昵地挽着张铭的胳膊，微微隆起的腹部成了她的勋章。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "本章以离婚谈判开场，张铭带着怀孕的王莉莉来到家中，我试图通过回忆过往温情来打动张铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我努力让自己的声音听起来平静，甚至带着一丝缅怀。“张铭，还记得吗？我们刚搬进来的时候……",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::2",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "本章以离婚谈判开场，张铭带着怀孕的王莉莉来到家中，我试图通过回忆过往温情来打动张铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "试图在那张脸上找到一丝动容。但凡他还有一点心，哪怕流露出一丝愧疚，我或许……",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "但只换来他的不耐烦和催促离婚，我心灰意冷，转而提出条件，以第二天就签字离婚为交换",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "他眼神里只有不耐烦，他打断我：“过去的事就不要再提了。我今天来，是谈离婚条件的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::4",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "但只换来他的不耐烦和催促离婚，我心灰意冷，转而提出条件，以第二天就签字离婚为交换",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我垂下头，肩膀微微颤抖，眼圈红了：“好，我明白了。是我强求了。但毕竟，是你对不起我，不是吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "要求张铭陪同出席下周的公司年会，以维护我在老板眼中的家庭和谐形象",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "下周公司年会，张铭，看在我们过去的情分上，你帮我最后一次，陪我去年会露个面。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "王莉莉立刻反对并提出更苛刻的要求",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "她眼珠一转，提出了更恶毒的要求：“想让他配合你也行。你把你以前从铭哥这里侵占的那些名牌包、首饰什",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我假装愤怒离场，在卫生间里通过手机向老板顾云深求助",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "场面一时僵持不下。我气得胸口起伏，站起来：“我去下洗手间冷静一下！”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "老公江裕年回神后扇了主角一巴掌，怒斥她为了昧下十万块婚宴筹备款而做出恶心事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“明明是你妈才给我一千筹备宴席，却对外说是给了我十万。”“我凭什么倒贴钱给你们家赚名声？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "婆婆顺势哭诉自家待儿媳不薄，给了高额彩礼和三金，指责主角贪钱让自家丢脸",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "婆婆见我这么直白的说出来，表情有些惊慌的朝着我吼道。“你这个小贱人胡说八道什么呢！我就是给了你十",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::10",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "婆婆顺势哭诉自家待儿媳不薄，给了高额彩礼和三金，指责主角贪钱让自家丢脸",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“这可是我的婚宴！我妈又不是我的仇人！她有什么必要只给你一千筹备宴席让我丢脸？”宾客们都觉得江裕",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宾客纷纷用厌恶目光看向主角",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "他们七嘴八舌的声讨我起来。他们看我眼神像一把把刀子，刺人的厉害。“这种蛇蝎心肠的女人，放在以前是",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

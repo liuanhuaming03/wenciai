@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "订婚宴在铂金酒店举行，我作为前妻江若持请帖入场，引发全场侧目",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "订婚宴设在城南的铂金酒店。大厅门口摆着柳曼和赵铭轩的合照。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "订婚宴在铂金酒店举行，我作为前妻江若持请帖入场，引发全场侧目",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“请问您是？”签到的小姑娘抬头问我。“江若。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::2",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "订婚宴在铂金酒店举行，我作为前妻江若持请帖入场，引发全场侧目",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我进来的时候，大厅里安静了两秒。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::3",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "订婚宴在铂金酒店举行，我作为前妻江若持请帖入场，引发全场侧目",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "有人认出了我。“那不是赵铭轩前妻吗？”“她来干什么？”我径直走向主桌。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::4",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "我径直走向主桌，在赵母的质问下出示柳曼寄来的请帖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "赵铭轩看到我，手里的酒杯顿了一下。“江若？你怎么——”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::5",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "我径直走向主桌，在赵母的质问下出示柳曼寄来的请帖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "赵母的脸拉下来了。“你来做什么？没人请你。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::6",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "我径直走向主桌，在赵母的质问下出示柳曼寄来的请帖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“请了。”我从包里拿出那张烫金的请帖。“柳曼亲自寄到我家的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::7",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "我径直走向主桌，在赵母的质问下出示柳曼寄来的请帖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“那我就不客气了。”我坐下来。我在等一个人。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::6::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "我以为事情到这儿就差不多了，三天后，苏薇却出现在我公司楼下要求谈谈",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我以为事情到这儿就差不多了。没想到三天后，苏薇出现在我公司楼下。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::6::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "我以为事情到这儿就差不多了，三天后，苏薇却出现在我公司楼下要求谈谈",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“你不想知道吗？”她歪着头，“我和周言这三年，到底是怎么回事？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::6::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她告诉我，她和周言大学时就在一起，因异地和我出现而被分手，周言承诺补偿",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“因为他愧疚。”她跟在我身后，“当年我们分手，是因为你。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::6::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她告诉我，她和周言大学时就在一起，因异地和我出现而被分手，周言承诺补偿",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“他是先认识我的，”苏薇说，“我们大学就在一起。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::6::4",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她告诉我，她和周言大学时就在一起，因异地和我出现而被分手，周言承诺补偿",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“他说他遇到了更合适的人。”“他说对不起。”“他说如果以后有机会，一定会补偿我。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::6::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "三年前她来北京，周言给她安排工作并开始做便当，称之为补偿",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“三年前我来北京，给他打了一个电话。他第二天就给我安排了工作。”“第三天，他开始给我做便当。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::6::6",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "三年前她来北京，周言给她安排工作并开始做便当，称之为补偿",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“对啊。”苏薇笑了，“他补偿我，用的是你的婚姻。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::6::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我停下听完，平静地告诉她，周言欠她的与我无关，补偿不能用属于我的东西",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“他欠你的，跟我没关系。”“他要补偿你，可以用他自己的东西。”“但他不能用我的。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

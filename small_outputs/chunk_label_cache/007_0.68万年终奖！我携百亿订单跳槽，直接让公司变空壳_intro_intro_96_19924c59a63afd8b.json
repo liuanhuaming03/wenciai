@@ -1,0 +1,154 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::96",
+      "scene_summary": "陈霖创立新公司，120家客户集体追随，业务无缝衔接。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "陈霖离职并带走全部客户资源。",
+      "outcome": "新公司“价值共创”成立，获得全部客户订单。",
+      "role_in_story": "复仇成功与事业新起点",
+      "confidence": 0.95,
+      "evidence": "一家名为“价值共创”的新公司...正式挂牌成立...第一批业务，就是那120家客户的全部订单",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::97",
+      "scene_summary": "陈霖在新公司开业典礼上阐述价值共创理念。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "新公司成立，陈霖作为合伙人发言。",
+      "outcome": "陈霖完成从员工到领导者的身份转变。",
+      "role_in_story": "主角蜕变与理念宣示",
+      "confidence": 0.9,
+      "evidence": "他不再是那个在饭局上需要靠着微笑来掩饰尴尬的业务骨干，而是一个运筹帷幄、掌控全局的领导者",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::98",
+      "scene_summary": "陈霖介绍新公司的透明制度，获得客户与员工认可。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "陈霖阐述新公司价值观。",
+      "outcome": "台下掌声雷动，获得广泛信任与憧憬。",
+      "role_in_story": "理念兑现与情绪回报",
+      "confidence": 0.9,
+      "evidence": "台下，掌声雷动...眼神里充满了赞许和信任...脸上则洋溢着激动和对未来的憧憬",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::99",
+      "scene_summary": "媒体将事件报道为商业模式重构，陈霖成为成功企业家。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "新公司模式引发业界关注。",
+      "outcome": "陈霖以企业家身份登上财经新闻，完成身份跃迁。",
+      "role_in_story": "社会认可与身份反转",
+      "confidence": 0.95,
+      "evidence": "陈霖的名字，第一次以一个成功企业家的身份，出现在了主流财经新闻的版面上",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::100",
+      "scene_summary": "陈霖反思过往，新公司首季度利润超预期。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "新公司成功运营，陈霖回顾过去。",
+      "outcome": "陈霖释怀并感谢过去的挫折，公司业绩优异。",
+      "role_in_story": "情绪释怀与成功确认",
+      "confidence": 0.9,
+      "evidence": "他有些感谢它。是那笔钱，像一盆冰水，将他彻底浇醒...新公司第一个季度的财报出来了，利润远超所有",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::101",
+      "scene_summary": "创科网络破产清算，张伟资产被冻结，一无所有。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "客户全部流失导致公司破产。",
+      "outcome": "张伟破产，背负债务，从成功人士跌落。",
+      "role_in_story": "反派结局与复仇完成",
+      "confidence": 0.95,
+      "evidence": "创科网络正式宣布破产清算...张伟名下所有资产都被冻结拍卖...一夜之间变得一无所有",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::102",
+      "scene_summary": "张伟在小餐馆当服务员，电视播放陈霖的访谈。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "张伟为生计在餐馆打工，看到电视节目。",
+      "outcome": "张伟目睹昔日下属的成功，自己却落魄潦倒。",
+      "role_in_story": "命运对比与情绪冲击",
+      "confidence": 0.95,
+      "evidence": "张伟端着一盘滚烫的酸菜鱼，愣在了原地...看着屏幕里那个昔日的下属，如今是万众瞩目的商界新星",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::103",
+      "scene_summary": "张伟目睹陈霖的成功访谈，内心受到巨大刺痛。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "电视中陈霖的访谈与自身处境形成对比。",
+      "outcome": "张伟被巨大的命运反差深深刺痛。",
+      "role_in_story": "最终情绪惩罚与对比",
+      "confidence": 0.95,
+      "evidence": "巨大的反差像一把锥子，狠狠刺痛了他的心",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

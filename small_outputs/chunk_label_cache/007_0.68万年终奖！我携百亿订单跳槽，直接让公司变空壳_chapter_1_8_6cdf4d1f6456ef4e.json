@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::1::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "消息传开，满桌客户瞬间沉默，气氛变得尴尬而微妙",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "喧闹的主桌，像是被按下了静音键。短短一秒内，所有人的声音都消失了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::1::9",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "陈霖强撑笑容敬酒，试图拉回话题，宴后陈总私下安慰陈霖，暗示他值得更好平台",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "气氛变得尴尬而微妙，我却像个没事人一样，端起酒杯，站起身，对着满桌的沉默，露出了一个得体的微笑。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::1::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "客户们眼神交流中流露出同情与决断",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "客户们开始频繁地用眼神交流，那里面有同情，有不忿，更有某种决断。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::1::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "陈霖强撑笑容敬酒，试图拉回话题，宴后陈总私下安慰陈霖，暗示他值得更好平台",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "他压低声音，用只有我们两人能听到的音量说：“小陈，委屈你了。这地方，不值得。有任何想法，随时联系",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::1::12",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "陈霖强撑笑容敬酒，试图拉回话题，宴后陈总私下安慰陈霖，暗示他值得更好平台",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "我打开电脑，没有看那些糟心的工作，而是新建了一个名为“交接清单”的文档。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::1::13",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "陈霖强撑笑容敬酒，试图拉回话题，宴后陈总私下安慰陈霖，暗示他值得更好平台",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.55,
+      "evidence": "我的思路清晰得可怕。然后，我看向墙上的日历。一个红圈醒目地圈着七天后的日期，旁边标注着两个字：合",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::1::14",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "陈霖强撑笑容敬酒，试图拉回话题，宴后陈总私下安慰陈霖，暗示他值得更好平台",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "现在，我删掉了那句话，重新输入了五个字。“可以聊聊了。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

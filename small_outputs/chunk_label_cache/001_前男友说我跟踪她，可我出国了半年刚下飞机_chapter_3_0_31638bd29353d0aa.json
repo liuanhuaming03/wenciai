@@ -1,0 +1,114 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::0",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "role_in_story": "对峙开场，出示指控证据",
+      "confidence": 0.95,
+      "evidence": "“证据都在这里。”他把手机推过来。屏幕上是一个文件夹，里面按月份分类：照片、短信截图、通话记录、",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::1",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "role_in_story": "揭露已报警，冲突升级",
+      "confidence": 0.95,
+      "evidence": "报警回执。我心里一沉。“你们已经报警了？”“上个月报的。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::2",
+      "primary_outline_tag": "characters",
+      "secondary_outline_tags": [
+        "chapter_outline"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "role_in_story": "反派表演，塑造虚伪人设",
+      "confidence": 0.9,
+      "evidence": "江小蔓抬起头，眼泪汪汪的。“知予姐，我知道你放不下逸铭，但我们在一起是认真的，你这样真的让我很害",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::3",
+      "primary_outline_tag": "characters",
+      "secondary_outline_tags": [
+        "chapter_outline"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "主角内心反应，强化冷静性格",
+      "confidence": 0.9,
+      "evidence": "如果我真是那个跟踪者，这一幕大概会让我羞愧难当。可我不是。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::4",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "role_in_story": "揭露嫌疑人信息准确，疑点浮现",
+      "confidence": 0.95,
+      "evidence": "嫌疑人一栏写着：宋知予，身份证号码3208……我的身份证号。一字不差。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::5",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "role_in_story": "主角反击，指出号码疑点",
+      "confidence": 0.95,
+      "evidence": "“骚扰电话的号码，尾号3307，对吧？”“是。”“那个号码是我出国前注销的旧卡。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::6",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "方母胡搅蛮缠，冲突持续",
+      "confidence": 0.9,
+      "evidence": "“注销了还能打电话？你当我们是傻子？”“钱阿姨，号码注销后可以被运营商重新投放，任何人都能去办。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::7",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "role_in_story": "揭露关键指控，为反击铺垫",
+      "confidence": 0.95,
+      "evidence": "“小蔓说她有一次看到那个人摘了口罩，是你。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

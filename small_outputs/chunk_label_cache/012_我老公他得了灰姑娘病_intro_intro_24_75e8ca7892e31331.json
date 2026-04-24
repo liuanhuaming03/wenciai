@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::24",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "岑暖暖的微信就一条接着一条发过来。十几张照片。高高在上的北城之王。此刻正为了真爱双手双脚趴在地上",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::25",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "就算岑暖暖说想要一整个礼品山。他也能在短短一个小时之内，搬空北城各大奢侈品店，只为博美人一笑。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::26",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.9,
+      "evidence": "——【妒忌吗？记恨吗？可是都没有！哈哈哈……】",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::27",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "看着那些充满鄙夷的字眼，我不屑呵呵，然后截图。同样上传云端。备注：【十五天后，送给前夫的礼物二号",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::28",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "身为苏绣传承人的外婆，过世前把代代相传的传家宝图样给了我。那图样经历了几代风风雨雨。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::29",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "拿回外婆的图样，断个干干净净！只是刚迈进玄关大门。就看到岑暖暖抱着一条脏兮兮，还在漏尿的流浪狗。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::30",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.9,
+      "evidence": "岑暖暖指的破抹布，就是被裱起来，挂在墙上的苏绣图样。我心口猛得一沉。刚想上前去阻拦。傅云舟动作更",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::31",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "他薄唇翕合，嘲讽。“陈文萱是脑子有病吗？一块破抹布也要裱起来，挂在这里丢人现眼？”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

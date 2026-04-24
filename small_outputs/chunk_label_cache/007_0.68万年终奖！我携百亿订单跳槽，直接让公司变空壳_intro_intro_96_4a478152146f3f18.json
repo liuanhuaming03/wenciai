@@ -1,0 +1,90 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::96",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.95,
+      "evidence": "一家名为“价值共创”的新公司，正式挂牌成立。公司的第一批业务，就是那120家客户的全部订单。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::97",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.95,
+      "evidence": "他站在发言台上，声音清晰地传到每个人耳中：“在‘价值共创’，我们只信奉一件事：那就是为客户创造真",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::98",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.95,
+      "evidence": "台下，掌声雷动。那些从各地赶来的客户代表们，眼神里充满了赞许和信任。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::99",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.95,
+      "evidence": "陈霖的名字，第一次以一个成功企业家的身份，出现在了主流财经新闻的版面上。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::100",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.95,
+      "evidence": "他偶尔会想起那笔6800元的年终奖。他有些感谢它。是那笔钱，像一盆冰水，将他彻底浇醒。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::101",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.95,
+      "evidence": "半年后，创科网络正式宣布破产清算。张伟名下所有资产都被冻结拍卖。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::102",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.95,
+      "evidence": "他在一家不起眼的小餐馆里找了份当服务员的工作，每天端盘子洗碗。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::103",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.35,
+      "evidence": "屏幕上，陈霖侃侃而谈，自信而儒雅。张伟端着一盘滚烫的酸菜鱼，愣在了原地。",
+      "label_source": "fallback_rule"
+    }
+  ]
+}

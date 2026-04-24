@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::10::8",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "而周言傻傻付出三年、毁掉婚姻却一无所获，纯属活该",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“他付出了三年，搭进去一段婚姻，最后什么都没得到。”“活该。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

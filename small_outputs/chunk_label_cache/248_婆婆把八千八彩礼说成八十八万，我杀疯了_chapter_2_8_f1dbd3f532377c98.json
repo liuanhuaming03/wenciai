@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "此言一出，婆婆脸色僵硬，而江裕年则更加愤怒，坚持要为母出气",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "果然，听到我这话，婆婆的脸都僵了。江裕年这个蠢货却还是不满意。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并勒令她道歉并支付宴席费用，甚至威胁要索回所谓的八十八万彩礼",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“那八十八万彩礼，也一分不少的给我退回来，你这种女人不配我们家的一分彩礼！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "此言一出，婆婆脸色僵硬，而江裕年则更加愤怒，坚持要为母出气",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "江裕年心疼的拍了拍婆婆的手背，斩钉截铁的道。“不行！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "此言一出，婆婆脸色僵硬，而江裕年则更加愤怒，坚持要为母出气",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“我今天必须为你出了这口气！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "此言一出，婆婆脸色僵硬，而江裕年则更加愤怒，坚持要为母出气",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "眼看着这事儿越闹越大，大家还揪着彩礼不放。婆婆慌的不知道该怎么办了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::8",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "且发帖时间始于她出国后约一个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予在出租车上思考被冒充的疑问，回到公寓却发现钥匙打不开门。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "setting_support"
+      ],
+      "confidence": 0.9,
+      "evidence": "我摸出钥匙，插进锁孔。打不开。我又试了两次。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::9",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "且发帖时间始于她出国后约一个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "便利店老板告知宋知予因被举报骚扰邻居，房东已换锁将她清退。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "identity_status"
+      ],
+      "confidence": 0.95,
+      "evidence": "“房东一个月前换了锁。”他挠挠头，“说是有人举报你骚扰邻居，物业让房东把你清退了。”",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

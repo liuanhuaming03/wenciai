@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::8::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "规划未来，张伟对员工歇斯底里咆哮时，接到陈总电话，被斥责其不懂尊重人才与价值",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "陈总顿了顿，一字一句地说道：“做生意，先要做人。做老板，要讲良心。陈霖为你们公司创造了多少价值，",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::8::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "规划未来，张伟对员工歇斯底里咆哮时，接到陈总电话，被斥责其不懂尊重人才与价值",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“张总，你好好记住。你失去的，从来都不是一个员工那么简单。你失去的，是我们这120家客户对你这个",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::8::10",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "失去的是客户的信任，张伟心理防线崩溃，摔碎手机，发出绝望哀嚎",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "他手中的手机滑落在地，屏幕摔得粉碎。他呆呆地站着，双腿一软，整个人瘫倒在地。下一秒，一声凄厉的、",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

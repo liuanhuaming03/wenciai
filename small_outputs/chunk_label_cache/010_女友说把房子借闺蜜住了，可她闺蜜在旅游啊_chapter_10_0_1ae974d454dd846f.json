@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "“我”在警察离开后独自梳理事件，通过仔细比对柳芸的聊天记录，照片和视频",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "警察走后，我坐在沙发上，脑子里一遍遍回放这几天的事。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "“我”在警察离开后独自梳理事件，通过仔细比对柳芸的聊天记录，照片和视频",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我打开柳芸的微信，翻出那些聊天记录。打开那张在家吃早餐的照片。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "发现她所谓回老家的证据全是伪造——早餐照片是去年旧照",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我突然想起来，柳芸去年回家过一次，发过很多照片。我翻出去年的聊天记录。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "发现她所谓回老家的证据全是伪造——早餐照片是去年旧照",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "去年三月，同样的角度，同样的背景。连桌上的那碗肠粉，摆盘都一模一样。她用的是旧照片。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "视频背景日历显示去年日期，转账截图也是P的",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "墙上贴着的日历，显示的是去年的日期。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "这证实她一直在本地与姚琛厮混，并精心编造了依依借住的谎言",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "她早就提前录了视频、还P好了转账截图、编造依依借住的故事…",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "这证实她一直在本地与姚琛厮混，并精心编造了依依借住的谎言",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我想起她跪在地上求我的样子。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::7",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "“我”在警察离开后独自梳理事件，通过仔细比对柳芸的聊天记录，照片和视频",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "两年感情。我为她辞掉了大厂的工作，支持她开店。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

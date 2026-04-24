@@ -1,0 +1,152 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::32",
+      "scene_summary": "陈霖平静地接手公司最后危机，在众人注视下开始远程操作。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "华盛集团系统出现重大故障，公司无法解决。",
+      "outcome": "陈霖开始处理危机，办公室气氛紧张。",
+      "role_in_story": "展现专业与冷静",
+      "confidence": 0.95,
+      "evidence": "我没有提任何条件，也没有拿捏姿态，只是平静地合上笔记本",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::33",
+      "scene_summary": "陈霖凭借深厚经验迅速定位并解决客户系统核心问题。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "需要远程解决华盛集团的系统故障。",
+      "outcome": "陈霖找到问题根源并开始修复。",
+      "role_in_story": "能力展示与问题解决",
+      "confidence": 0.95,
+      "evidence": "我凭借着对客户系统长达五年的维护经验…迅速定位到了问题的根源",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::34",
+      "scene_summary": "陈霖成功解决危机，并接到客户高层的感谢与暗示。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "陈霖完成系统修复操作。",
+      "outcome": "危机解除，客户高层表达感谢并暗示陈霖应离开。",
+      "role_in_story": "危机解决与价值确认",
+      "confidence": 0.95,
+      "evidence": "太感谢你了！你真是我们的救星！生产线已经恢复了！",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::35",
+      "scene_summary": "客户高层直言陈霖屈才，张伟的态度从感激转为恐惧。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "客户高层对陈霖表达赏识和同情。",
+      "outcome": "张伟对陈霖产生恐惧和不满，关系恶化。",
+      "role_in_story": "价值对比与老板心态转变",
+      "confidence": 0.95,
+      "evidence": "他意识到，这个他一直随意拿捏的员工，竟然掌握着他根本无法掌控的力量",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::36",
+      "scene_summary": "李娜向张伟进谗言，诬陷陈霖故意藏私以拿捏公司。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "李娜见张伟对陈霖产生忌惮。",
+      "outcome": "张伟更倾向于相信是员工搞鬼，对陈霖忌惮加深。",
+      "role_in_story": "挑拨离间与矛盾激化",
+      "confidence": 0.95,
+      "evidence": "李娜见状，立刻凑到张伟身边，小声地吹着耳边风",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::37",
+      "scene_summary": "张伟宁愿相信员工搞鬼，陈霖无视他们的内心戏。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "李娜的谗言正中张伟下怀。",
+      "outcome": "张伟对陈霖忌惮更深，陈霖不屑理会。",
+      "role_in_story": "展现老板狭隘与主角超然",
+      "confidence": 0.95,
+      "evidence": "他宁愿相信是员工在搞鬼，也不愿承认自己的管理和判断出了问题",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::38",
+      "scene_summary": "陈霖提交了一份程序完美但实际无用的工作交接清单。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "危机处理完毕，陈霖进行工作交接。",
+      "outcome": "陈霖提交了表面合规但缺失核心内容的交接清单。",
+      "role_in_story": "为后续离职复仇埋下伏笔",
+      "confidence": 0.95,
+      "evidence": "上面只列了120家客户的公司名称、标准合同、以及公开的联系方式",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::39",
+      "scene_summary": "交接清单缺失所有核心人脉与经验，对公司毫无价值。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "张伟查看陈霖提交的交接清单。",
+      "outcome": "清单暴露了陈霖带走了所有真正有价值的隐性知识。",
+      "role_in_story": "揭露主角的隐性反击",
+      "confidence": 0.95,
+      "evidence": "那是一份在程序上完美无缺，但在实际操作中毫无价值的交接清单",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

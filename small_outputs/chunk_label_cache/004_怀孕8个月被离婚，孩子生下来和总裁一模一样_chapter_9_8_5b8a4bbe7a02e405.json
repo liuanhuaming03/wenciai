@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并在思考一夜后决定正式报案，其次，主角补办并注销了旧医保卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "这些钱，离婚协议上一个字都没提。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并在思考一夜后决定正式报案，其次，主角补办并注销了旧医保卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我把所有的文件整理好，装进一个档案袋。和韩征给我的那些材料放在一起。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::10",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并在思考一夜后决定正式报案，其次，主角补办并注销了旧医保卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "订婚宴前一天。唐可来问我：“真要去？”“嗯。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::11",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并在思考一夜后决定正式报案，其次，主角补办并注销了旧医保卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“有些事得我自己去。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::12",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并在思考一夜后决定正式报案，其次，主角补办并注销了旧医保卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“别心软。”我笑了。不会的。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::13",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并在思考一夜后决定正式报案，其次，主角补办并注销了旧医保卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "心软的那个江若，在签下离婚协议那天就死了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::14",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并在思考一夜后决定正式报案，其次，主角补办并注销了旧医保卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "右耳戴着妈妈的珍珠耳环。左耳—— 也戴着那只珍珠耳环。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::15",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并在思考一夜后决定正式报案，其次，主角补办并注销了旧医保卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "该出发了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

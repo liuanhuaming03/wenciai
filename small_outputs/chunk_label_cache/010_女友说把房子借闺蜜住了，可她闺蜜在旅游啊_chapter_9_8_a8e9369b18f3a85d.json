@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::9::8",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "姚琛当场撒泼声称自己是受害者，被警察严正警告必须守法",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "柳芸走到门口，恶狠狠地回头。“你这么绝，以后没人敢嫁给你！”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

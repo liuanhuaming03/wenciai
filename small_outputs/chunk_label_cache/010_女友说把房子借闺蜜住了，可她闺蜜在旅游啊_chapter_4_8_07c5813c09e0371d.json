@@ -1,0 +1,148 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::8",
+      "scene_summary": "“那……依依男朋友什么时候走",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "trigger": "“那……依依男朋友什么时候走",
+      "outcome": "”柳芸咽下橘子，擦了擦嘴",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "“那……依依男朋友什么时候走？我想回家了。”柳芸咽下橘子，擦了擦嘴。",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::9",
+      "scene_summary": "“快了快了，他们说明天就走",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "trigger": "“快了快了，他们说明天就走",
+      "outcome": "也许真是我疑神疑鬼了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "“快了快了，他们说明天就走。”“老公你再忍一天，我保证让她把家收拾得干干",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::10",
+      "scene_summary": "可能依依真换了个南方男朋友",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "trigger": "可能依依真换了个南方男朋友",
+      "outcome": "”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "可能依依真换了个南方男朋友。一切都只是巧合罢了。我把手机扔在一边，闭上眼",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::11",
+      "scene_summary": "我吓了一跳",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "trigger": "我吓了一跳",
+      "outcome": "”屏幕上是个抖音直播",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "我吓了一跳。“怎么了？”张昊把手机怼到我脸上。“你看！”屏幕上是个抖音直",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::12",
+      "scene_summary": "画面里，一个穿着羽绒服的女人正在冰灯前自拍",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "trigger": "画面里，一个穿着羽绒服的女人正在冰灯前自拍",
+      "outcome": "真正的依依",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "画面里，一个穿着羽绒服的女人正在冰灯前自拍。ID是：王依依的日常。我脑子",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::13",
+      "scene_summary": "而那条抖音的背景是哈尔滨冰雪大世界的标志性建筑",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "trigger": "而那条抖音的背景是哈尔滨冰雪大世界的标志性建筑",
+      "outcome": "“如果在哈尔滨的是依依……那住你家的他妈是谁",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "而那条抖音的背景是哈尔滨冰雪大世界的标志性建筑。张昊声音发抖。“如果在哈",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::14",
+      "scene_summary": "”我浑身的血液都凝固了",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "trigger": "”我浑身的血液都凝固了",
+      "outcome": "如果依依在哈尔滨……那柳芸说的“依依借住”…",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "！”我浑身的血液都凝固了。如果依依在哈尔滨……那柳芸说的“依依借住”…",
+      "label_source": "fallback_rule"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::15",
+      "scene_summary": "…全是谎言",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "trigger": "…全是谎言",
+      "outcome": "还有那个男人",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [],
+      "role_in_story": "规则兜底",
+      "confidence": 0.35,
+      "evidence": "…全是谎言。住在我家的，根本不是依依。是柳芸自己。还有那个男人。",
+      "label_source": "fallback_rule"
+    }
+  ]
+}

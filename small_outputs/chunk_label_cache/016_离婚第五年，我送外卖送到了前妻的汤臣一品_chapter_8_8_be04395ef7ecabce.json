@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::8::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "叶意离开后，两人独处，沈静澜眼含泪水向许停云道歉，并询问他独自抚养患病孩子的五年是否难熬",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我顿了顿，目光重新落回病房内安睡的小小身影。又转回来，直直地看向沈静澜：“我会好好把安安养大。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::8::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "叶意离开后，两人独处，沈静澜眼含泪水向许停云道歉，并询问他独自抚养患病孩子的五年是否难熬",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "沈静澜像是被这句话狠狠刺中了。猛地抬头看向我，解释道：“不，停云！”“我不是想跟你抢安安，我只是",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::8::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "叶意离开后，两人独处，沈静澜眼含泪水向许停云道歉，并询问他独自抚养患病孩子的五年是否难熬",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“我们之间，在当年，你选择相信苏宴书，相信那些漏洞百出的‘证据’，和我离婚的时候，就已经彻底结束",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

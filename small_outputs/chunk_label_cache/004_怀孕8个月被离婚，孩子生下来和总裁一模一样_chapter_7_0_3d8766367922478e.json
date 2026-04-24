@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "上班第二周，柳曼亲自将她和赵铭轩的订婚请帖寄到了唐可家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "上班第二周，赵铭轩和柳曼订婚的消息传到了我耳朵里。是柳曼亲自发的请帖。快递寄到了唐可家。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "上班第二周，柳曼亲自将她和赵铭轩的订婚请帖寄到了唐可家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "她专门给我发了请帖。唐可气得把请帖撕了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "请帖上的日期十二月十八日，让江若想起一年零一个月前的年会",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我在想另一件事。十二月十八日。离那个年会的日子，整整一年零一个月。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "当晚，她犹豫再三后拨通了韩征的电话，对方约她次日面谈",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我拿出手机，打开韩征给我的那张名片。犹豫了很久，我拨了上面的号码。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "当晚，她犹豫再三后拨通了韩征的电话，对方约她次日面谈",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“江若，你有没有时间？我有些事想当面和你谈。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "当晚，她犹豫再三后拨通了韩征的电话，对方约她次日面谈",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“关于你的孩子。”“也关于去年十一月十五号那个晚上。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "第二天中午，江若在公司楼下咖啡厅见到了韩征",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "第二天中午，我请了半小时的假。在公司楼下的咖啡厅，韩征已经坐在里面了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "韩征推过来一个深蓝色绒布袋，里面装着一只左耳珍珠耳环",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "他把那个深蓝色的袋子推到我面前。“打开看看。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

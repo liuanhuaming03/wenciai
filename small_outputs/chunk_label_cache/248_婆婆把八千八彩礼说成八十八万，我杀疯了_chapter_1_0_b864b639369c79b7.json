@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "婚宴现场，服务员端上桶装泡面，宾客惊愕交头接耳，婆婆脸色大变",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "看到服务员端上来的桶装泡面时，所有宾客都懵了。他们表情怪异的开始交头接耳，眼里满是鄙夷。婆婆脸都",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "主角程之韵却若无其事地招呼大家用餐，并反问婆婆婚宴不吃泡面还想吃什么",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "婆婆脸上的表情精彩纷呈，她忍不住声音尖锐的质问我。“程之韵！你开玩笑的吧？婚宴你让大家吃泡面？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "引发宾客议论，婆婆指责主角丢老江家的脸，并声称婚宴本该大鱼大肉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“谁家婚宴不是大鱼大肉的招待宾客，你让大家吃这种东西，丢的我们老江家的脸啊！”宾客们的议论声也压",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "引发宾客议论，婆婆指责主角丢老江家的脸，并声称婚宴本该大鱼大肉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“不是，这再穷的人家办婚宴，也顶多就是少上几个荤菜，哪有直接让吃泡面的？”“更何况他们家又不穷，",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "老公江裕年回神后扇了主角一巴掌，怒斥她为了昧下十万块婚宴筹备款而做出恶心事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "老公江裕年终于从婚宴吃泡面的冲击里回过神来了，一巴掌扇在我脸上。“程之韵！你怎么这么恶毒？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "婆婆顺势哭诉自家待儿媳不薄，给了高额彩礼和三金，指责主角贪钱让自家丢脸",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“彩礼一给就是八十八万，就算金价贵，我们也咬牙掏出十多万给她买三金。”“可你为什么还要贪这宴席钱",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "宾客纷纷用厌恶目光看向主角",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "宾客们纷纷用厌恶鄙夷的目光看着我，对我指指点点。“这儿媳妇也太恶毒了，要是我们不知情，还真以为是",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::1::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "老公江裕年回神后扇了主角一巴掌，怒斥她为了昧下十万块婚宴筹备款而做出恶心事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "江裕年死死的掐着我的胳膊，满目怒容。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我没有回应，拿着塑料袋离开，下楼时收到赵铭轩发来的消息，指责我去“烦”他母亲，让我以后找律师",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角回顾三年付出却换来前夫一句“别去烦我妈”，心寒地关掉手机离开。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "relationship_tension"
+      ],
+      "confidence": 0.9,
+      "evidence": "结婚三年，我照顾赵母的一日三餐...现在，一句“别去烦我妈”。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我没有回应，拿着塑料袋离开，下楼时收到赵铭轩发来的消息，指责我去“烦”他母亲，让我以后找律师",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "柳曼乘坐黑色奔驰经过，摇下车窗对主角露出得意的笑容。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "trigger_abnormal",
+      "semantic_focus_tags": [
+        "relationship_tension",
+        "action_reaction"
+      ],
+      "confidence": 0.8,
+      "evidence": "车里坐着柳曼。她摇下车窗，看了我一眼。嘴角翘着。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我没有回应，拿着塑料袋离开，下楼时收到赵铭轩发来的消息，指责我去“烦”他母亲，让我以后找律师",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角认出柳曼穿着自己只穿过一次却被嫌弃的昂贵大衣，对比自己寒酸的羽绒服。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "identity_status",
+        "emotion_pressure"
+      ],
+      "confidence": 0.95,
+      "evidence": "现在它穿在柳曼身上。很合身。我摸了摸自己身上这件洗到起球的羽绒服。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我没有回应，拿着塑料袋离开，下楼时收到赵铭轩发来的消息，指责我去“烦”他母亲，让我以后找律师",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "闺蜜唐可来接主角，询问证件情况，主角平静表示没拿到。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "relationship_tension",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.85,
+      "evidence": "唐可来接我的时候，我坐在小区门口的石墩上。“卡拿到了吗？”“没有。”“那怎么办？”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我没有回应，拿着塑料袋离开，下楼时收到赵铭轩发来的消息，指责我去“烦”他母亲，让我以后找律师",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角决定去办新卡，并平静地招呼唐可一起回她家。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "decision_commit",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "relationship_tension"
+      ],
+      "confidence": 0.9,
+      "evidence": "“我去办新的。”“那得多久？”“无所谓。”我站起来...“走吧，回家。”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::13",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我没有回应，拿着塑料袋离开，下楼时收到赵铭轩发来的消息，指责我去“烦”他母亲，让我以后找律师",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "唐可理解主角说的“家”是指她家，两人回去时经过一家母婴店。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "relationship_shift",
+      "semantic_focus_tags": [
+        "relationship_tension",
+        "transition_bridge"
+      ],
+      "confidence": 0.85,
+      "evidence": "唐可愣了一下。然后她笑了。她知道我说的“家”，是她那个三室一厅。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::14",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我没有回应，拿着塑料袋离开，下楼时收到赵铭轩发来的消息，指责我去“烦”他母亲，让我以后找律师",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角隔着玻璃看到一件婴儿连体衣标价89元，而自己卡里只有87.63元。",
+      "story_phase_tag": "status_lock",
+      "scene_function_tag": "hook_suspend",
+      "semantic_focus_tags": [
+        "hook_signal",
+        "emotion_pressure"
+      ],
+      "confidence": 0.95,
+      "evidence": "一件最小号的连体衣，标价89元。我卡里有87块6毛3。差1块3毛7。",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

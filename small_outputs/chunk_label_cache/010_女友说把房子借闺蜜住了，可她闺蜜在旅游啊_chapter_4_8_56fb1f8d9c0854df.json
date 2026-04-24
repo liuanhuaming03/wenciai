@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "视频接通，柳芸穿着旧毛衣，背景是她老家贴瓷砖的墙面，她正吃着砂糖橘",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“那……依依男朋友什么时候走？我想回家了。”柳芸咽下橘子，擦了擦嘴。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "神情自然",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“老公你再忍一天，我保证让她把家收拾得干干净净。”我点点头，挂了视频。看着漆黑的屏幕，我整个人瘫",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "神情自然",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "也许真是我疑神疑鬼了。可能依依真换了个南方男朋友。一切都只是巧合罢了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::11",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "张昊把手机怼到我脸上。“你看！”屏幕上是个抖音直播。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::12",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "ID是：王依依的日常。我脑子轰的一声炸了。那是依依。真正的依依。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::13",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "而那条抖音的背景是哈尔滨冰雪大世界的标志性建筑。张昊声音发抖。“如果在哈尔滨的是依依……那住你家",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::14",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我浑身的血液都凝固了。如果依依在哈尔滨……那柳芸说的“依依借住”…",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::4::15",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到张昊家后，我反复琢磨不对劲，便致电供暖公司索要报修录音",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "…全是谎言。住在我家的，根本不是依依。是柳芸自己。还有那个男人。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

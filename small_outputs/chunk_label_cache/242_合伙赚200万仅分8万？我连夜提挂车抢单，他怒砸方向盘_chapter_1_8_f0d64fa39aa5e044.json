@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::1::8",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "其妻刘燕也以施舍姿态给予关怀，叙述者表面平静道谢，内心却翻涌起过往四年的艰辛回忆：酷暑寒冬中独自",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "屈辱和愤怒像烧红的铁水，在我胸膛里翻滚。这四年，我们合作了四年。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::1::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "处理各种突发状况，而王浩只需遥控指挥",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "这些，王浩都不知道。他只知道每个月看银行卡上跳动的数字。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::1::10",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "他意识到自己用血汗摸透的路线和客户资源，在对方眼中只值微薄的“情分”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "近八百万的总利润。我拿到的，加起来不到三十万。这不是合伙，这是单方面的吸食血肉。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::1::11",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "他意识到自己用血汗摸透的路线和客户资源，在对方眼中只值微薄的“情分”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我不是他的兄弟，我是他圈养的牲口。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::1::12",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "他意识到自己用血汗摸透的路线和客户资源，在对方眼中只值微薄的“情分”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "所有人的目光都聚焦在我身上。王浩脸上的笑容慢慢收敛。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::1::13",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "他意识到自己用血汗摸透的路线和客户资源，在对方眼中只值微薄的“情分”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“兄弟，做人要知足。你没出车，也没出本钱，说白了就是个跟车的”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::1::14",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "他意识到自己用血汗摸透的路线和客户资源，在对方眼中只值微薄的“情分”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“你这八万，是看在我们从小一起长大的情分上。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::1::15",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "他意识到自己用血汗摸透的路线和客户资源，在对方眼中只值微薄的“情分”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我不再争辩，也不再解释。我端起面前的酒杯，将满杯的苦涩一饮而尽。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::13::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "网络舆论风波平息后，美容院生意因祸得福",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "最后的结局是，我是被伤透了心后无奈怀二胎的可怜母亲，顺带着美容院的生意好了一大截。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::13::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "而林宇和李梦婷则淡出了“我”的生活",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "那之后，我没再见过林宇。倒是有次女儿生病，带她去医院看病的时候，偶尔看见了李梦婷。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::13::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "暗示他们求子不顺，女儿周岁宴办得隆重，生父以员工身份出席，短暂抱过女儿后便辞职回老家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "女儿的生父也来了，以公司员工的身份。他还找机会抱了一会，大概是父女天性，女儿在他怀里乖乖的，没哭",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::13::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "后来“我”在朋友圈看到他结婚，女儿的生父与“我”保持着仅通过秘密邮箱分享女儿成长的微弱联系",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "再后来，我在朋友圈看到了他的婚礼……那之后，我们再也没联系过，只是定期会往一个秘密邮箱里发女儿的",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::13::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "一次带女儿看病时，“我”偶然遇见李梦婷憔悴地走进生殖辅助科",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "哦，对了，李梦婷终于怀上了。她又开始给我发微信。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

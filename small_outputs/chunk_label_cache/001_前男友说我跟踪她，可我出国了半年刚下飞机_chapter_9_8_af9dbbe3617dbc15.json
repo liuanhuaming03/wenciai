@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我点破方母明知账户名是我的名字却选择不问的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“逸铭，”我终于开口，“你妈知道这笔钱的账户名是我的名字吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我点破方母明知账户名是我的名字却选择不问的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "方母知道。一个行政专员每月给婆婆四万“生活费”，汇款账户写着前女友的名字。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::10",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我点破方母明知账户名是我的名字却选择不问的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "至于钱是不是偷来的、骗来的、用别人身份贷来的——关她什么事呢？她早就选好了自己的立场。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::11",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "方逸铭彻底摊牌，接连质问江小蔓用我身份证办卡，贷款",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“你用宋知予的身份证办了银行卡？”“不是……我没有…”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::12",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "方逸铭彻底摊牌，接连质问江小蔓用我身份证办卡，贷款",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“你用她的名字贷了十二万？”“逸铭你听我解释——” “你跟踪骚扰她、往她门上泼油漆、弄坏她的征信",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::13",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及一系列跟踪骚扰的栽赃行为，江小蔓在证据面前崩溃，跪地哭诉是因为方母的苛刻要求和自己太爱方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“逸铭，我是因为太爱你了。”她跪在咖啡厅的地板上。“你妈说如果我没房没车没存款就别想进方家的门，",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::14",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及一系列跟踪骚扰的栽赃行为，江小蔓在证据面前崩溃，跪地哭诉是因为方母的苛刻要求和自己太爱方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我只是想留在你身边……”她哭得全身发抖。“我借了外面的钱来给你妈，还不上了才去贷款，我不知道用别",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::15",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及一系列跟踪骚扰的栽赃行为，江小蔓在证据面前崩溃，跪地哭诉是因为方母的苛刻要求和自己太爱方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“那跟踪骚扰呢？你为什么要伪装成宋知予去跟踪？”“我……",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

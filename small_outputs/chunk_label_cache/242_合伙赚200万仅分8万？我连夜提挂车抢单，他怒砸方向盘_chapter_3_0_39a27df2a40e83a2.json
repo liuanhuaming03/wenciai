@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::3::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "转机出现在一次与老司机的闲聊中，他透露了经销商提供的低首付金融方案",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "转机出现在一个老司机的闲聊中。他告诉我，有些经销商为了冲业绩，会推出一种低首付的金融方案。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::3::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "林默毫不犹豫地找到了那家经销商，看中了那辆解放J7",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我找到了他说的那家经销商，解放J7的展车就停在最显眼的位置，高大威猛，像一头蓄势待发的钢铁巨兽。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::3::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "对方立刻变得热情，手续办理得非常顺利，林默签下了购车合同，内心清楚这是一场关乎未来的豪赌",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我签下自己名字的那一刻，手有些抖。这不仅是一份购车合同，这是我后半辈子的赌注。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::3::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "三天后，他提到了新车，坐在驾驶室里抚摸着方向盘",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "当我坐进全新的驾驶室，手抚摸在冰冷而厚实的方向盘上时，一股前所未有的踏实感涌上心头。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::3::4",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "感到了前所未有的踏实与归属感，他发动引擎，听着有力的轰鸣，对未来充满希望",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我发动了车子，发动机发出低沉而有力的轰鸣。这声音，是世界上最动听的音乐。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::3::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "感到了前所未有的踏实与归属感，他发动引擎，听着有力的轰鸣，对未来充满希望",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "王浩变得有些烦躁，他并不知道，张总在等的，其实是我。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::3::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "感到了前所未有的踏实与归属感，他发动引擎，听着有力的轰鸣，对未来充满希望",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "当“默运物流”这四个字印在崭新的执照上时，我像个傻子一样，在工商局门口笑了很久。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

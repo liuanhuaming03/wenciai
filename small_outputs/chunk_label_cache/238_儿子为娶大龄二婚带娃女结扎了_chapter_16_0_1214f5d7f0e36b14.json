@@ -1,0 +1,28 @@
+{
+  "labels": [
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::16::0",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "“我”对此毫无兴趣，只看了两眼便拉着还想继续看热闹的女儿径直离开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我看了两眼就没了兴趣，拉着意犹未尽的女儿离开。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::16::1",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "这让“我”感到温暖和欣慰",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我笑意更深，这是我前几天随口提过的电影。暴雨不期而至，但暴雨过后，却也能收获更大的惊喜。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

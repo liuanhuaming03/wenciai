@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "江若满月后开始找工作，唐可反对但江若坚持",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "满月之后，我开始找工作。唐可不同意。“你月子都没坐好，急什么？”“不能一直花你的钱。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "她投递了大量简历，因哺乳期身份屡遭拒绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我在招聘网站上投了四十多份简历。大部分石沉大海。有三家回复了，一看到“哺乳期”三个字就没了下文。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "最终意外获得韩氏集团设计部的面试机会",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "第四十七份简历投给了韩氏集团。设计部，视觉设计师，月薪一万二。没想到两天后就接到了面试通知。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "面试时，她穿着不合身的西装，被设计总监方女士简单询问后直接录用",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我穿了唐可借我的一件黑色西装外套，大了一号。面试官是设计部的总监，姓方。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "面试时，她穿着不合身的西装，被设计总监方女士简单询问后直接录用",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“为什么离职？”“个人原因。”她又看了几眼作品集。“你的版式功底很扎实。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "面试时，她穿着不合身的西装，被设计总监方女士简单询问后直接录用",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“下周一来上班吧。”就这么简单？我愣了一下。“江若，欢迎加入韩氏集团。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "面试后经过总裁办公室，江若与韩征短暂对视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我从面试间出来的时候，经过了总裁办公室。里面坐着韩征。他正在看文件。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::6::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "上班第一天，她的工位上出现一束无人认领的小雏菊",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "上班第一天，我在工位上发现了一束小雏菊。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

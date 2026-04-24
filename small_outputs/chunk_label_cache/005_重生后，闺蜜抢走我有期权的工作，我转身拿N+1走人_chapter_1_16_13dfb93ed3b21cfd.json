@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::1::16",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/章节外内容",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "办完手续，顾宴州站在路边，手里捏着解约书，声音沙哑。“为什么？”“你图什么？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::1::17",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/章节外内容",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "楼上落地窗前，苏曼妮正拿着望远镜往下看。她拍了张照片发朋友圈，配文： “垃圾配狗，天长地久。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::1::18",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/章节外内容",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我收起手机，对顾宴州笑了笑。“走吧，去把天捅个窟窿。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

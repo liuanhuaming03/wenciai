@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "江停云在街头偶遇苏宴书，试图解释这次相遇只是偶然",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“苏先生，我们只是偶然遇见。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "江停云在街头偶遇苏宴书，试图解释这次相遇只是偶然",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我尝试着好言好语跟她说道： “宴书，当年的事，我真的很抱歉。但请你相信我，这次真的只是偶然遇见",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并保证不再打扰她和沈静澜的生活，苏宴书不仅不信，还以当年旧事羞辱江停云，认定他贪图钱财",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“说吧，你这次又要多少钱？”我用力摇头，声音发紧： “我不要钱，也不会再出现在你们面前。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并保证不再打扰她和沈静澜的生活，苏宴书不仅不信，还以当年旧事羞辱江停云，认定他贪图钱财",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "自顾自地从怀里掏出一张支票，塞到我怀里。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "并强行塞给他一张一百万的支票，当江停云下意识拒绝并想归还支票时，苏宴书突然惊恐尖叫",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“诺，这是一百万。”“以后，永远消失在静澜姐眼前。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "并强行塞给他一张一百万的支票，当江停云下意识拒绝并想归还支票时，苏宴书突然惊恐尖叫",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "见我迟迟没有反应，苏宴书直接强硬地将支票塞进我的怀里。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::6",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "并强行塞给他一张一百万的支票，当江停云下意识拒绝并想归还支票时，苏宴书突然惊恐尖叫",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我被他这突如其来的动作弄得一懵，下意识就想把怀里那张烫手山芋般的支票扯出来还给她。“你干什——”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指控他持刀抢劫勒索，保安和保镖迅速赶到，将江停云暴力制伏在地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“救命啊——” 苏宴书陡然惊恐起来，尖叫着： “抢劫勒索，救命！”“不要杀我！”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

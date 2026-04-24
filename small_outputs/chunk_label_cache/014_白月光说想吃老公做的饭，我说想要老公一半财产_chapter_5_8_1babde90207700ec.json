@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::5::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "林烟到场后发现周言也在，婆婆试图为儿子开脱",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "婆婆说：“他和小薇就是普通朋友，做顿饭而已，你别往心里去。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::5::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "称苏薇只是“普通朋友”和“红颜知己”，并轻描淡写地让林烟别小题大做",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "婆婆摆摆手，“你太小题大做了。男人嘛，有点红颜知己很正常。”“红颜知己。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::5::10",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "林烟到场后发现周言也在，婆婆试图为儿子开脱",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“小薇那姑娘我见过，人挺好的，斯斯文文的，身体又不好——” “等等。”我打断她，“您见过？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::5::11",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "林烟到场后发现周言也在，婆婆试图为儿子开脱",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "“您什么时候见的？”“就……就前段时间……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::5::12",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "林烟到场后发现周言也在，婆婆试图为儿子开脱",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“两年前。”婆婆说，“小言带她来家里吃过一次饭。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::5::13",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "林烟到场后发现周言也在，婆婆试图为儿子开脱",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“他带她来家里吃饭。”“您没告诉我？”“这有什么好告诉的，”婆婆不耐烦地说，“就是个朋友嘛。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::5::14",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "林烟到场后发现周言也在，婆婆试图为儿子开脱",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“周言，两年前，你妈过生日那天，你说你在加班。”他不说话。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::5::15",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "林烟到场后发现周言也在，婆婆试图为儿子开脱",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“是那天吗？”周言抬起头，眼神躲闪。“是。”我深吸一口气。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

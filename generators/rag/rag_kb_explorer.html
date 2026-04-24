@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG 知识库浏览器</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{--bg:#0a0d12;--bg2:#121722;--bg3:#1a2130;--bg4:#242d40;--panel:#0f131c;--text:#e7ebf5;--text2:#9ea7ba;--text3:#657089;--border:rgba(255,255,255,.08);--accent:#50a2ff;--accent2:#8a7dff;--green:#33d17a;--amber:#f6b73c;--coral:#ff7a66;--teal:#2dd4bf;--pink:#f472b6;--radius:14px;--font:'Noto Sans SC',sans-serif;--mono:'IBM Plex Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at top left,rgba(80,162,255,.08),transparent 28%),linear-gradient(180deg,#0a0d12 0%,#0f131a 100%);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.6}
+.wrap{max-width:1480px;margin:0 auto;padding:24px 20px 40px}
+h1{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--text2);font-size:13px;margin-bottom:20px}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tab{padding:9px 16px;border-radius:999px;background:var(--bg2);border:1px solid var(--border);cursor:pointer;color:var(--text2);transition:all .15s}
+.tab.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.panel{display:none}
+.panel.on{display:block}
+.upload-row{display:flex;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.upload-box{flex:1;min-width:280px;padding:18px;border:1.5px dashed rgba(255,255,255,.18);border-radius:var(--radius);text-align:center;cursor:pointer;position:relative;background:rgba(255,255,255,.02);transition:all .2s}
+.upload-box:hover{border-color:var(--accent);background:rgba(80,162,255,.06)}
+.upload-box input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-box .lbl{font-size:14px;font-weight:600;margin-bottom:6px}
+.upload-box .hint{font-size:12px;color:var(--text3)}
+.upload-box.loaded{border-style:solid;border-color:rgba(51,209,122,.4);background:rgba(51,209,122,.08)}
+.grid{display:grid;gap:14px}
+.grid.two{grid-template-columns:1.25fr .95fr}
+.grid.three{grid-template-columns:1.2fr .9fr .9fr}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card-title{font-size:13px;font-weight:600;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}
+.stat .k{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.stat .v{font-size:24px;font-weight:600;font-family:var(--mono)}
+.v.blue{color:var(--accent)}.v.green{color:var(--green)}.v.amber{color:var(--amber)}.v.coral{color:var(--coral)}.v.teal{color:var(--teal)}.v.pink{color:var(--pink)}
+.search-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.search-bar input,.search-bar select{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-size:13px;font-family:var(--font);outline:none}
+.search-bar input{flex:1;min-width:220px}
+.search-bar input:focus,.search-bar select:focus{border-color:var(--accent)}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:960px}
+th{background:rgba(255,255,255,.03);padding:10px 12px;text-align:left;color:var(--text2);font-weight:500;position:sticky;top:0}
+td{padding:8px 12px;border-top:1px solid var(--border);vertical-align:top}
+tr:hover td{background:rgba(80,162,255,.035)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--text3)}
+.preview{color:var(--text2);max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.preview:hover{white-space:normal}
+.bar-list{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;align-items:center;gap:10px}
+.bar-name{width:110px;font-size:12px;color:var(--text2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:22px;background:var(--bg4);border-radius:999px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:999px}
+.bar-val{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;font-family:var(--mono);color:rgba(255,255,255,.92)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--text2);font-size:11px;margin:0 6px 6px 0}
+.pill .dot{width:7px;height:7px;border-radius:50%}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-family:var(--mono);border:1px solid transparent}
+.bg-blue{background:rgba(80,162,255,.12);color:#8ec5ff;border-color:rgba(80,162,255,.24)}
+.bg-green{background:rgba(51,209,122,.12);color:#73ecab;border-color:rgba(51,209,122,.24)}
+.bg-amber{background:rgba(246,183,60,.12);color:#ffd37d;border-color:rgba(246,183,60,.24)}
+.bg-coral{background:rgba(255,122,102,.12);color:#ff9a89;border-color:rgba(255,122,102,.24)}
+.bg-teal{background:rgba(45,212,191,.12);color:#7bf3e4;border-color:rgba(45,212,191,.24)}
+.bg-pink{background:rgba(244,114,182,.12);color:#f9a9d2;border-color:rgba(244,114,182,.24)}
+.split-note{font-size:12px;color:var(--text3);margin-top:-4px;margin-bottom:10px}
+.empty{text-align:center;padding:72px 20px;color:var(--text3);background:var(--panel);border:1px dashed var(--border);border-radius:var(--radius)}
+@media(max-width:1120px){.grid.two,.grid.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>RAG 知识库浏览器</h1>
+  <p class="sub">适配当前精简版 MVP 结构：重点查看 L1 正文 chunk 及其 `chunk_summary / emotion_tag / reader_effect_tag / pacing_tag / character_tag / mapped_chapter_card_id` 分布。</p>
+
+  <div class="tabs">
+    <div class="tab on" onclick="switchTab(event,'outlines')">梗概库</div>
+    <div class="tab" onclick="switchTab(event,'chunks')">片段库</div>
+    <div class="tab" onclick="switchTab(event,'compare')">对比分析</div>
+  </div>
+
+  <div id="outlines" class="panel on">
+    <div class="upload-row">
+      <label class="upload-box" id="olBox">
+        <input type="file" accept=".json" onchange="loadOutlines(event)">
+        <div class="lbl">上传梗概库导出 JSON</div>
+        <div class="hint">使用 `export_rag_db.py --type outlines` 生成的 `outlines_export.json`</div>
+      </label>
+    </div>
+    <div id="olContent" class="empty">上传梗概库 JSON 后，这里会展示来源、段落类型、章节拆分和明细记录。</div>
+  </div>
+
+  <div id="chunks" class="panel">
+    <div class="upload-row">
+      <label class="upload-box" id="ckBox">
+        <input type="file" accept=".json" onchange="loadChunks(event)">
+        <div class="lbl">上传片段库导出 JSON</div>
+        <div class="hint">使用 `export_rag_db.py --type chunks` 生成的 `chunks_export.json`</div>
+      </label>
+    </div>
+    <div id="ckContent" class="empty">上传片段库 JSON 后，这里会展示 L1 chunk 的摘要、情绪、读者反馈、节奏、角色与章节卡映射分布。</div>
+  </div>
+
+  <div id="compare" class="panel">
+    <div id="cmpContent" class="empty">同时上传梗概库和片段库后，可查看标题覆盖、来源覆盖与每本书的结构对应关系。</div>
+  </div>
+</div>
+
+<script>
+let olData = null;
+let ckData = null;
+
+const SECTION_META = {
+  worldview: {label: "世界观", color: "#50a2ff"},
+  core_hook: {label: "核心梗", color: "#ff7a66"},
+  background: {label: "故事背景", color: "#2dd4bf"},
+  synopsis: {label: "故事梗概", color: "#f472b6"},
+  selling_point: {label: "一句话卖点", color: "#f6b73c"},
+  characters: {label: "人物小传", color: "#33d17a"},
+  outline: {label: "整篇大纲", color: "#8a7dff"},
+  chapter_outline: {label: "逐章大纲", color: "#7b8ba5"},
+};
+
+const NARRATIVE_META = {
+  Hook: {label: "Hook", color: "#f6b73c"},
+  Conflict: {label: "Conflict", color: "#ff7a66"},
+  Reveal: {label: "Reveal", color: "#50a2ff"},
+  Plot: {label: "Plot", color: "#6ea8ff"},
+  Emotion: {label: "Emotion", color: "#f472b6"},
+  Character: {label: "Character", color: "#33d17a"},
+  Setting: {label: "Setting", color: "#2dd4bf"},
+  Transition: {label: "Transition", color: "#7b8ba5"},
+  Payoff: {label: "Payoff", color: "#c084fc"},
+  Paywall: {label: "Paywall", color: "#ff8b3d"},
+};
+
+const SEMANTIC_META = {
+  Conflict: {label: "Conflict", color: "#ff7a66"},
+  Plot: {label: "Plot", color: "#50a2ff"},
+  Character: {label: "Character", color: "#33d17a"},
+  Emotion: {label: "Emotion", color: "#f472b6"},
+  Setting: {label: "Setting", color: "#2dd4bf"},
+};
+
+const STORY_PHASE_META = {
+  opening_hook: {label: "开局抓手", color: "#ff7a66"},
+  status_lock: {label: "困局坐实", color: "#50a2ff"},
+  pressure_build: {label: "压力抬高", color: "#f6b73c"},
+  truth_assembly: {label: "真相拼装", color: "#2dd4bf"},
+  first_counter: {label: "首次反击", color: "#8a7dff"},
+  paywall_turn: {label: "卡点转折", color: "#f472b6"},
+  public_reversal: {label: "公开翻盘", color: "#33d17a"},
+  harvest_payoff: {label: "爽点兑现", color: "#7cc6ff"},
+  ending_release: {label: "收尾释放", color: "#7b8ba5"},
+};
+
+const SCENE_FUNCTION_META = {
+  trigger_abnormal: {label: "异常触发", color: "#ff7a66"},
+  status_confirmation: {label: "处境确认", color: "#50a2ff"},
+  lie_coverup: {label: "谎言掩饰", color: "#f472b6"},
+  probe_questioning: {label: "试探追问", color: "#7cc6ff"},
+  evidence_drop: {label: "抛出证据", color: "#2dd4bf"},
+  truth_reveal: {label: "真相揭露", color: "#33d17a"},
+  pressure_escalation: {label: "冲突升级", color: "#f6b73c"},
+  decision_commit: {label: "决策落定", color: "#8a7dff"},
+  counterattack_execute: {label: "反击执行", color: "#ff9a89"},
+  public_face_slap: {label: "当众打脸", color: "#ff7a66"},
+  relationship_shift: {label: "关系转向", color: "#34d399"},
+  hook_suspend: {label: "章尾悬停", color: "#c084fc"},
+  payoff_settlement: {label: "清算兑现", color: "#2dd4bf"},
+  ending_release: {label: "尾声安置", color: "#7b8ba5"},
+};
+
+const FOCUS_META = {
+  dialogue_conflict: {label: "高压对话", color: "#4f8cf7"},
+  evidence_logic: {label: "证据推理", color: "#2dd4bf"},
+  emotion_pressure: {label: "情绪压迫", color: "#ec4899"},
+  identity_status: {label: "身份落差", color: "#f6b73c"},
+  action_reaction: {label: "动作反应", color: "#ff7a66"},
+  relationship_tension: {label: "关系拉扯", color: "#34d399"},
+  setting_support: {label: "场景承压", color: "#7cc6ff"},
+  hook_signal: {label: "钩子悬停", color: "#8a7dff"},
+  payoff_emotion: {label: "爽点释放", color: "#33d17a"},
+  transition_bridge: {label: "过桥推进", color: "#7b8ba5"},
+};
+
+const CHUNK_LEVEL_META = {
+  L1: {label: "L1 场景块", color: "#8a7dff"},
+};
+
+function splitTagText(raw){
+  return String(raw || "")
+    .split("|")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function switchTab(event, id){
+  document.querySelectorAll(".panel").forEach(node => node.classList.remove("on"));
+  document.querySelectorAll(".tab").forEach(node => node.classList.remove("on"));
+  document.getElementById(id).classList.add("on");
+  event.currentTarget.classList.add("on");
+}
+
+function normalizeData(raw){
+  if (Array.isArray(raw)) {
+    return raw.map((item, index) => normalizeRecord(item, index));
+  }
+  if (raw && Array.isArray(raw.records)) {
+    return raw.records.map((item, index) => normalizeRecord(item, index));
+  }
+  if (raw && Array.isArray(raw.documents)) {
+    return raw.documents.map((doc, index) => normalizeRecord({
+      id: (raw.ids || [])[index] || `doc_${index}`,
+      document: doc,
+      metadata: (raw.metadatas || [])[index] || {},
+    }, index));
+  }
+  return [];
+}
+
+function normalizeRecord(raw, index){
+  const metadata = raw.metadata || raw.metadatas || raw.meta || {};
+  const text = raw.document || raw.text || raw.preview || "";
+  return {
+    id: raw.id || `row_${index}`,
+    text,
+    preview: raw.preview || text.slice(0, 120),
+    metadata,
+  };
+}
+
+function loadJSON(file, boxId, onDone){
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (event) => {
+    try {
+      const data = JSON.parse(event.target.result);
+      document.getElementById(boxId).classList.add("loaded");
+      document.querySelector(`#${boxId} .lbl`).textContent = `✓ ${file.name}`;
+      onDone(data);
+      if (olData && ckData) renderCompare();
+    } catch (error) {
+      alert(`JSON 解析失败: ${error.message}`);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function loadOutlines(event){
+  loadJSON(event.target.files[0], "olBox", (data) => {
+    olData = data;
+    renderOutlines();
+  });
+}
+
+function loadChunks(event){
+  loadJSON(event.target.files[0], "ckBox", (data) => {
+    ckData = data;
+    renderChunks();
+  });
+}
+
+function esc(value){
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function normalizeTitle(title){
+  return String(title || "")
+    .trim()
+    .replace(/\s+/g, "")
+    .replace(/[，,]/g, ",")
+    .replace(/[。\.]/g, ".")
+    .replace(/[：:]/g, ":")
+    .replace(/[；;]/g, ";")
+    .replace(/[！!]/g, "!")
+    .replace(/[？?]/g, "?");
+}
+
+function normalizeSourceName(name){
+  return String(name || "").trim().replace(/^0*(\d+)_/, (_, n) => `${parseInt(n, 10)}_`);
+}
+
+function titleFromSource(source){
+  return String(source || "").replace(/^\d+_/, "").replace(/\.txt$/, "").replace(/_拆解结果$/, "");
+}
+
+function buildBarRows(entries, colorResolver){
+  if (!entries.length) return '<div class="muted">暂无可展示数据</div>';
+  const maxValue = Math.max(...entries.map((item) => item.value), 1);
+  return `<div class="bar-list">${entries.map((item) => {
+    const pct = Math.max(6, Math.round(item.value / maxValue * 100));
+    const color = colorResolver(item.key);
+    return `<div class="bar-row">
+      <div class="bar-name" title="${esc(item.label)}">${esc(item.label)}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%;background:${color}"></div>
+        <div class="bar-val">${item.value}</div>
+      </div>
+    </div>`;
+  }).join("")}</div>`;
+}
+
+function mapToSortedEntries(mapObj, labelMap){
+  return Object.entries(mapObj || {})
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN"))
+    .map(([key, value]) => ({
+      key,
+      value,
+      label: labelMap[key] || key,
+    }));
+}
+
+function renderOutlines(){
+  const raw = olData || {};
+  const items = normalizeData(raw);
+  if (!items.length) {
+    document.getElementById("olContent").innerHTML = '<div class="empty">数据为空或格式不支持</div>';
+    return;
+  }
+
+  const sectionSummary = {};
+  const sourceSummary = {};
+  let totalChars = 0;
+  let chapterOutlineCount = 0;
+
+  items.forEach((item) => {
+    const m = item.metadata || {};
+    const text = item.text || "";
+    const sectionKey = String(m.section_key || "");
+    const source = String(m.source || "unknown");
+    totalChars += text.length;
+    if (sectionKey) {
+      sectionSummary[sectionKey] = (sectionSummary[sectionKey] || 0) + 1;
+    }
+    if (sectionKey === "chapter_outline") {
+      chapterOutlineCount += 1;
+    }
+    if (!sourceSummary[source]) {
+      sourceSummary[source] = {
+        source,
+        title: String(m.title || titleFromSource(source)),
+        records: 0,
+        chars: 0,
+        sectionCounts: {},
+        chapterOutlineCount: 0,
+      };
+    }
+    sourceSummary[source].records += 1;
+    sourceSummary[source].chars += text.length;
+    if (sectionKey) {
+      sourceSummary[source].sectionCounts[sectionKey] = (sourceSummary[source].sectionCounts[sectionKey] || 0) + 1;
+    }
+    if (sectionKey === "chapter_outline") {
+      sourceSummary[source].chapterOutlineCount += 1;
+    }
+  });
+
+  const sectionEntries = mapToSortedEntries(sectionSummary, Object.fromEntries(Object.entries(SECTION_META).map(([key, value]) => [key, value.label])));
+  const sourceEntries = Object.values(sourceSummary)
+    .sort((a, b) => b.records - a.records || a.source.localeCompare(b.source, "zh-CN"));
+
+  let html = `<div class="stats">
+    <div class="stat"><div class="k">梗概记录数</div><div class="v blue">${items.length}</div></div>
+    <div class="stat"><div class="k">来源小说数</div><div class="v green">${sourceEntries.length}</div></div>
+    <div class="stat"><div class="k">段落类型数</div><div class="v amber">${sectionEntries.length}</div></div>
+    <div class="stat"><div class="k">逐章大纲条目</div><div class="v teal">${chapterOutlineCount}</div></div>
+    <div class="stat"><div class="k">平均每条字数</div><div class="v pink">${Math.round(totalChars / Math.max(items.length, 1))}</div></div>
+  </div>`;
+
+  html += `<div class="grid two">
+    <div class="card">
+      <div class="card-title">段落结构分布</div>
+      <div class="split-note">v19 梗概库是一篇小说拆成多个结构段，再把【七、小说大纲】额外拆成逐章记录。</div>
+      ${buildBarRows(sectionEntries, (key) => SECTION_META[key]?.color || "#7b8ba5")}
+    </div>
+    <div class="card">
+      <div class="card-title">来源小说记录量 Top 12</div>
+      ${buildBarRows(sourceEntries.slice(0, 12).map((item) => ({
+        key: item.source,
+        value: item.records,
+        label: item.title,
+      })), () => "linear-gradient(90deg,#50a2ff,#8a7dff)")}
+    </div>
+  </div>`;
+
+  html += `<div class="card" style="margin-top:18px">
+    <div class="card-title">来源汇总视图</div>
+    <div class="search-bar">
+      <input type="text" id="olSourceSearch" placeholder="搜索标题 / 来源文件..." oninput="applyOutlineSourceFilters()">
+    </div>
+    <div class="table-wrap">
+      <table id="olSourceTable">
+        <thead>
+          <tr>
+            <th style="width:48px">#</th>
+            <th style="width:220px">标题</th>
+            <th style="width:170px">来源文件</th>
+            <th style="width:80px">总记录</th>
+            <th style="width:90px">逐章大纲</th>
+            <th>结构覆盖</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${sourceEntries.map((item, index) => {
+            const coverage = Object.entries(item.sectionCounts)
+              .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN"))
+              .map(([key, count]) => {
+                const meta = SECTION_META[key] || {label: key, color: "#7b8ba5"};
+                return `<span class="pill"><span class="dot" style="background:${meta.color}"></span>${meta.label} ${count}</span>`;
+              }).join("");
+            return `<tr data-search="${esc((item.title + " " + item.source).toLowerCase())}">
+              <td class="mono muted">${index + 1}</td>
+              <td>${esc(item.title)}</td>
+              <td class="muted">${esc(item.source)}</td>
+              <td class="mono">${item.records}</td>
+              <td class="mono">${item.chapterOutlineCount}</td>
+              <td>${coverage || '<span class="muted">无</span>'}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+  html += `<div class="card" style="margin-top:18px">
+    <div class="card-title">梗概记录明细</div>
+    <div class="search-bar">
+      <input type="text" id="olDetailSearch" placeholder="搜索标题、内容、来源..." oninput="applyOutlineDetailFilters()">
+      <select id="olSectionFilter" onchange="applyOutlineDetailFilters()">
+        <option value="">全部段落类型</option>
+        ${sectionEntries.map((item) => `<option value="${item.key}">${item.label}</option>`).join("")}
+      </select>
+      <select id="olChapterFilter" onchange="applyOutlineDetailFilters()">
+        <option value="">全部章节号</option>
+        ${Array.from(new Set(items.map((item) => String(item.metadata.chapter_no || "")).filter(Boolean))).sort((a, b) => Number(a) - Number(b)).map((chapterNo) => `<option value="${chapterNo}">第${chapterNo}章</option>`).join("")}
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table id="olDetailTable">
+        <thead>
+          <tr>
+            <th style="width:48px">#</th>
+            <th style="width:180px">标题</th>
+            <th style="width:120px">段落类型</th>
+            <th style="width:72px">章节</th>
+            <th style="width:160px">来源</th>
+            <th style="width:70px">字数</th>
+            <th>内容预览</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${items.map((item, index) => {
+            const m = item.metadata || {};
+            const sectionKey = String(m.section_key || "");
+            const meta = SECTION_META[sectionKey] || {label: sectionKey || "未标注", color: "#7b8ba5"};
+            const chapterNo = String(m.chapter_no || "");
+            return `<tr data-search="${esc((String(m.title || "") + " " + String(m.source || "") + " " + item.text).toLowerCase())}" data-section="${sectionKey}" data-chapter="${chapterNo}">
+              <td class="mono muted">${index + 1}</td>
+              <td>${esc(m.title || titleFromSource(m.source || ""))}</td>
+              <td><span class="badge bg-blue" style="background:${meta.color}22;color:${meta.color};border-color:${meta.color}44">${esc(meta.label)}</span></td>
+              <td class="mono">${chapterNo ? `第${chapterNo}章` : "—"}</td>
+              <td class="muted">${esc(m.source || "—")}</td>
+              <td class="mono">${item.text.length}</td>
+              <td class="preview" onclick="togglePreview(this)">${esc(item.text.slice(0, 240))}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+  document.getElementById("olContent").innerHTML = html;
+}
+
+function renderChunks(){
+  const raw = ckData || {};
+  const items = normalizeData(raw);
+  if (!items.length) {
+    document.getElementById("ckContent").innerHTML = '<div class="empty">数据为空或格式不支持</div>';
+    return;
+  }
+  const chunkItems = items.filter((item) => {
+    const level = String((item.metadata || {}).chunk_level || "");
+    return level === "L1";
+  });
+  const l1Items = chunkItems.filter((item) => String((item.metadata || {}).chunk_level || "") === "L1");
+
+  const storyPhaseSummary = {};
+  const sceneFunctionSummary = {};
+  const focusSummary = {};
+  const emotionSummary = {};
+  const readerEffectSummary = {};
+  const pacingSummary = {};
+  const characterSummary = {};
+  const chapterCardSummary = {};
+  const roleSummary = {};
+  const levelSummary = {};
+  const labelSourceSummary = {};
+  const sourceSummary = {};
+  let totalChars = 0;
+  let confidenceSum = 0;
+  let confidenceCount = 0;
+
+  chunkItems.forEach((item) => {
+    const m = item.metadata || {};
+    const source = String(m.source || "unknown");
+    const storyPhase = String(m.story_phase_tag || "unknown");
+    const sceneFunction = String(m.scene_function_tag || "unknown");
+    const focusTags = splitTagText(m.semantic_focus_tags_text || "");
+    const emotionTags = splitTagText(m.emotion_tag_text || "");
+    const readerEffectTags = splitTagText(m.reader_effect_tag_text || "");
+    const characterTags = splitTagText(m.character_tag_text || "");
+    const pacing = String(m.pacing_tag || "unknown");
+    const mappedChapterCardId = String(m.mapped_chapter_card_id || m.chapter_card_id || "");
+    const role = String(m.content_role || "unknown");
+    const level = String(m.chunk_level || "unknown");
+    const labelSource = String(m.label_source || "unknown");
+    const confidence = Number(m.label_confidence);
+    totalChars += item.text.length;
+    storyPhaseSummary[storyPhase] = (storyPhaseSummary[storyPhase] || 0) + 1;
+    sceneFunctionSummary[sceneFunction] = (sceneFunctionSummary[sceneFunction] || 0) + 1;
+    focusTags.forEach((tag) => {
+      focusSummary[tag] = (focusSummary[tag] || 0) + 1;
+    });
+    emotionTags.forEach((tag) => {
+      emotionSummary[tag] = (emotionSummary[tag] || 0) + 1;
+    });
+    readerEffectTags.forEach((tag) => {
+      readerEffectSummary[tag] = (readerEffectSummary[tag] || 0) + 1;
+    });
+    characterTags.forEach((tag) => {
+      characterSummary[tag] = (characterSummary[tag] || 0) + 1;
+    });
+    pacingSummary[pacing] = (pacingSummary[pacing] || 0) + 1;
+    if (mappedChapterCardId) {
+      chapterCardSummary[mappedChapterCardId] = (chapterCardSummary[mappedChapterCardId] || 0) + 1;
+    }
+    roleSummary[role] = (roleSummary[role] || 0) + 1;
+    levelSummary[level] = (levelSummary[level] || 0) + 1;
+    labelSourceSummary[labelSource] = (labelSourceSummary[labelSource] || 0) + 1;
+    if (!Number.isNaN(confidence)) {
+      confidenceSum += confidence;
+      confidenceCount += 1;
+    }
+    if (!sourceSummary[source]) {
+      sourceSummary[source] = {
+        source,
+        title: String(m.title || titleFromSource(source)),
+        count: 0,
+      };
+    }
+    sourceSummary[source].count += 1;
+  });
+
+  const storyPhaseEntries = mapToSortedEntries(storyPhaseSummary, Object.fromEntries(Object.entries(STORY_PHASE_META).map(([key, value]) => [key, value.label])));
+  const sceneFunctionEntries = mapToSortedEntries(sceneFunctionSummary, Object.fromEntries(Object.entries(SCENE_FUNCTION_META).map(([key, value]) => [key, value.label])));
+  const focusEntries = mapToSortedEntries(focusSummary, Object.fromEntries(Object.entries(FOCUS_META).map(([key, value]) => [key, value.label])));
+  const emotionEntries = mapToSortedEntries(emotionSummary, {});
+  const readerEffectEntries = mapToSortedEntries(readerEffectSummary, {});
+  const pacingEntries = mapToSortedEntries(pacingSummary, {});
+  const characterEntries = mapToSortedEntries(characterSummary, {});
+  const roleEntries = mapToSortedEntries(roleSummary, {});
+  const levelEntries = mapToSortedEntries(levelSummary, {});
+  const labelSourceEntries = mapToSortedEntries(labelSourceSummary, {});
+  const sourceEntries = Object.values(sourceSummary).sort((a, b) => b.count - a.count || a.source.localeCompare(b.source, "zh-CN"));
+
+  let html = `<div class="stats">
+    <div class="stat"><div class="k">Chunk 记录数</div><div class="v blue">${chunkItems.length}</div></div>
+    <div class="stat"><div class="k">L1 记录数</div><div class="v green">${l1Items.length}</div></div>
+    <div class="stat"><div class="k">平均片段字数</div><div class="v amber">${Math.round(totalChars / Math.max(chunkItems.length, 1))}</div></div>
+    <div class="stat"><div class="k">情绪标签数</div><div class="v pink">${emotionEntries.length}</div></div>
+    <div class="stat"><div class="k">读者反馈标签数</div><div class="v teal">${readerEffectEntries.length}</div></div>
+    <div class="stat"><div class="k">章节卡映射数</div><div class="v teal">${Object.keys(chapterCardSummary).length}</div></div>
+    <div class="stat"><div class="k">平均置信度</div><div class="v coral">${confidenceCount ? confidenceSum / confidenceCount >= 0.995 ? "1.00" : (confidenceSum / confidenceCount).toFixed(2) : "—"}</div></div>
+  </div>`;
+
+  html += `<div class="grid three">
+    <div class="card">
+      <div class="card-title">Emotion Tag 分布</div>
+      ${buildBarRows(emotionEntries, () => "#ec4899")}
+    </div>
+    <div class="card">
+      <div class="card-title">Reader Effect Tag 分布</div>
+      ${buildBarRows(readerEffectEntries, () => "#4f8cf7")}
+    </div>
+    <div class="card">
+      <div class="card-title">Pacing Tag 分布</div>
+      ${buildBarRows(pacingEntries, (key) => key === "爆发" ? "#ff7a66" : key === "快" ? "#f6b73c" : key === "中快" ? "#2dd4bf" : key === "中速" ? "#50a2ff" : "#7b8ba5")}
+    </div>
+  </div>`;
+
+  html += `<div class="grid three" style="margin-top:14px">
+    <div class="card">
+      <div class="card-title">Character Tag Top 16</div>
+      ${buildBarRows(characterEntries.slice(0, 16), () => "#33d17a")}
+    </div>
+    <div class="card">
+      <div class="card-title">Chunk Level 分布</div>
+      ${buildBarRows(levelEntries, (key) => CHUNK_LEVEL_META[key]?.color || "#7b8ba5")}
+    </div>
+    <div class="card">
+      <div class="card-title">Mapped Chapter Card Top 16</div>
+      ${buildBarRows(Object.entries(chapterCardSummary).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN")).slice(0, 16).map(([key, value]) => ({key, value, label: key})), () => "#2dd4bf")}
+    </div>
+  </div>`;
+
+  html += `<div class="grid three" style="margin-top:14px">
+    <div class="card">
+      <div class="card-title">Story Phase Tag 分布</div>
+      ${buildBarRows(storyPhaseEntries, (key) => STORY_PHASE_META[key]?.color || "#7b8ba5")}
+    </div>
+    <div class="card">
+      <div class="card-title">Scene Function Tag 分布</div>
+      ${buildBarRows(sceneFunctionEntries, (key) => SCENE_FUNCTION_META[key]?.color || "#7b8ba5")}
+    </div>
+    <div class="card">
+      <div class="card-title">Semantic Focus Tag 分布</div>
+      ${buildBarRows(focusEntries, (key) => FOCUS_META[key]?.color || "#7b8ba5")}
+    </div>
+  </div>`;
+
+  html += `<div class="grid three" style="margin-top:14px">
+    <div class="card">
+      <div class="card-title">Content Role 分布</div>
+      ${buildBarRows(roleEntries, (key) => key === "paywall_candidate" ? "#ff7a66" : key === "intro" ? "#2dd4bf" : "#50a2ff")}
+    </div>
+    <div class="card">
+      <div class="card-title">Label Source 分布</div>
+      ${buildBarRows(labelSourceEntries, () => "linear-gradient(90deg,#8a7dff,#50a2ff)")}
+    </div>
+    <div class="card">
+      <div class="card-title">来源小说 Top 12</div>
+      ${buildBarRows(sourceEntries.slice(0, 12).map((item) => ({
+        key: item.source,
+        value: item.count,
+        label: item.title,
+      })), () => "linear-gradient(90deg,#50a2ff,#2dd4bf)")}
+    </div>
+  </div>`;
+
+  html += `<div class="card" style="margin-top:18px">
+    <div class="card-title">Chunk 记录明细</div>
+    <div class="search-bar">
+      <input type="text" id="ckSearch" placeholder="搜索标题、内容、来源..." oninput="applyChunkFilters()">
+      <select id="ckLevelFilter" onchange="applyChunkFilters()">
+        <option value="">全部 chunk_level</option>
+        ${levelEntries.map((item) => `<option value="${item.key}">${item.label}</option>`).join("")}
+      </select>
+      <select id="ckEmotionFilter" onchange="applyChunkFilters()">
+        <option value="">全部 emotion_tag</option>
+        ${emotionEntries.map((item) => `<option value="${item.key}">${item.label}</option>`).join("")}
+      </select>
+      <select id="ckReaderFilter" onchange="applyChunkFilters()">
+        <option value="">全部 reader_effect_tag</option>
+        ${readerEffectEntries.map((item) => `<option value="${item.key}">${item.label}</option>`).join("")}
+      </select>
+      <select id="ckPacingFilter" onchange="applyChunkFilters()">
+        <option value="">全部 pacing_tag</option>
+        ${pacingEntries.map((item) => `<option value="${item.key}">${item.label}</option>`).join("")}
+      </select>
+      <select id="ckRoleFilter" onchange="applyChunkFilters()">
+        <option value="">全部 content_role</option>
+        ${roleEntries.map((item) => `<option value="${item.key}">${item.label}</option>`).join("")}
+      </select>
+      <select id="ckSourceFilter" onchange="applyChunkFilters()">
+        <option value="">全部来源</option>
+        ${sourceEntries.slice(0, 40).map((item) => `<option value="${item.source}">${esc(item.title)}</option>`).join("")}
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table id="ckTable">
+        <thead>
+          <tr>
+            <th style="width:48px">#</th>
+            <th style="width:96px">标号</th>
+            <th style="width:180px">标题</th>
+            <th style="width:86px">层级</th>
+            <th style="width:120px">chapter_card</th>
+            <th style="width:140px">emotion_tag</th>
+            <th style="width:140px">reader_effect</th>
+            <th style="width:84px">pacing</th>
+            <th style="width:160px">character_tag</th>
+            <th style="width:110px">content_role</th>
+            <th style="width:88px">置信度</th>
+            <th style="width:220px">chunk_summary</th>
+            <th style="width:76px">章节</th>
+            <th style="width:70px">字数</th>
+            <th>内容预览</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${chunkItems.map((item, index) => {
+            const m = item.metadata || {};
+            const level = String(m.chunk_level || "unknown");
+            const levelColor = CHUNK_LEVEL_META[level]?.color || "#7b8ba5";
+            const emotionTags = splitTagText(m.emotion_tag_text || "");
+            const readerTags = splitTagText(m.reader_effect_tag_text || "");
+            const characterTags = splitTagText(m.character_tag_text || "");
+            const pacing = String(m.pacing_tag || "unknown");
+            const role = String(m.content_role || "unknown");
+            const chapterNo = String(m.chapter_no || "");
+            const confidence = m.label_confidence === undefined || m.label_confidence === null || m.label_confidence === "" ? "" : Number(m.label_confidence).toFixed(2);
+            const chunkSummary = String(m.chunk_summary || m.scene_summary || "");
+            const mappedChapterCardId = String(m.mapped_chapter_card_id || m.chapter_card_id || "");
+            return `<tr data-search="${esc((String(m.title || "") + " " + String(m.source || "") + " " + mappedChapterCardId + " " + chunkSummary + " " + item.text).toLowerCase())}" data-emotion="${emotionTags.join("|")}" data-reader="${readerTags.join("|")}" data-pacing="${pacing}" data-role="${role}" data-level="${level}" data-source="${esc(m.source || "")}">
+              <td class="mono muted">${index + 1}</td>
+              <td class="mono">${esc(m.chunk_id || "—")}</td>
+              <td>${esc(m.title || titleFromSource(m.source || ""))}</td>
+              <td><span class="badge" style="background:${levelColor}22;color:${levelColor};border-color:${levelColor}44">${esc(CHUNK_LEVEL_META[level]?.label || level)}</span></td>
+              <td class="mono">${esc(mappedChapterCardId || "—")}</td>
+              <td>${emotionTags.length ? emotionTags.map((tag) => `<span class="badge bg-pink">${esc(tag)}</span>`).join(" ") : '<span class="muted">—</span>'}</td>
+              <td>${readerTags.length ? readerTags.map((tag) => `<span class="badge bg-blue">${esc(tag)}</span>`).join(" ") : '<span class="muted">—</span>'}</td>
+              <td><span class="badge bg-amber">${esc(pacing || "—")}</span></td>
+              <td>${characterTags.length ? characterTags.map((tag) => `<span class="badge bg-green">${esc(tag)}</span>`).join(" ") : '<span class="muted">—</span>'}</td>
+              <td><span class="badge bg-teal">${esc(role)}</span></td>
+              <td class="mono">${confidence || "—"}</td>
+              <td class="preview" onclick="togglePreview(this)">${esc(chunkSummary || "—")}</td>
+              <td class="mono">${chapterNo ? `第${chapterNo}章` : "—"}</td>
+              <td class="mono">${item.text.length}</td>
+              <td class="preview" onclick="togglePreview(this)">${esc(item.text.slice(0, 220))}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+  document.getElementById("ckContent").innerHTML = html;
+}
+
+function renderCompare(){
+  if (!olData || !ckData) {
+    document.getElementById("cmpContent").innerHTML = '<div class="empty">需要同时上传梗概库和片段库</div>';
+    return;
+  }
+
+  const outlineItems = normalizeData(olData);
+  const chunkItems = normalizeData(ckData);
+  const outlineByTitle = {};
+  const chunkByTitle = {};
+  const outlineSources = new Set();
+  const chunkSources = new Set();
+
+  outlineItems.forEach((item) => {
+    const m = item.metadata || {};
+    const title = String(m.title || titleFromSource(m.source || ""));
+    const key = normalizeTitle(title);
+    const source = normalizeSourceName(m.source || "");
+    if (!key) return;
+    outlineSources.add(source);
+    if (!outlineByTitle[key]) {
+      outlineByTitle[key] = {
+        title,
+        source: String(m.source || ""),
+        records: 0,
+        sections: {},
+        chapterOutlineCount: 0,
+      };
+    }
+    const sectionKey = String(m.section_key || "");
+    outlineByTitle[key].records += 1;
+    if (sectionKey) {
+      outlineByTitle[key].sections[sectionKey] = (outlineByTitle[key].sections[sectionKey] || 0) + 1;
+    }
+    if (sectionKey === "chapter_outline") {
+      outlineByTitle[key].chapterOutlineCount += 1;
+    }
+  });
+
+  chunkItems.forEach((item) => {
+    const m = item.metadata || {};
+    const title = String(m.title || titleFromSource(m.source || ""));
+    const key = normalizeTitle(title);
+    const source = normalizeSourceName(m.source || "");
+    const level = String(m.chunk_level || "");
+    if (!key) return;
+    chunkSources.add(source);
+    if (!chunkByTitle[key]) {
+      chunkByTitle[key] = {
+        title,
+        sources: new Set(),
+        records: 0,
+        l1Records: 0,
+        emotion: {},
+        reader: {},
+        pacing: {},
+        roles: {},
+      };
+    }
+    const emotionTags = splitTagText(m.emotion_tag_text || "");
+    const readerTags = splitTagText(m.reader_effect_tag_text || "");
+    const pacing = String(m.pacing_tag || "unknown");
+    const role = String(m.content_role || "unknown");
+    chunkByTitle[key].records += 1;
+    chunkByTitle[key].sources.add(String(m.source || ""));
+    if (level === "L1") chunkByTitle[key].l1Records += 1;
+    emotionTags.forEach((tag) => { chunkByTitle[key].emotion[tag] = (chunkByTitle[key].emotion[tag] || 0) + 1; });
+    readerTags.forEach((tag) => { chunkByTitle[key].reader[tag] = (chunkByTitle[key].reader[tag] || 0) + 1; });
+    if (pacing) chunkByTitle[key].pacing[pacing] = (chunkByTitle[key].pacing[pacing] || 0) + 1;
+    chunkByTitle[key].roles[role] = (chunkByTitle[key].roles[role] || 0) + 1;
+  });
+
+  const outlineKeys = new Set(Object.keys(outlineByTitle));
+  const chunkKeys = new Set(Object.keys(chunkByTitle));
+  const bothKeys = [...outlineKeys].filter((key) => chunkKeys.has(key));
+  const outlineOnlyKeys = [...outlineKeys].filter((key) => !chunkKeys.has(key));
+  const chunkOnlyKeys = [...chunkKeys].filter((key) => !outlineKeys.has(key));
+  const overlapSources = [...outlineSources].filter((source) => chunkSources.has(source));
+
+  let html = `<div class="stats">
+    <div class="stat"><div class="k">梗概标题数</div><div class="v blue">${outlineKeys.size}</div></div>
+    <div class="stat"><div class="k">片段标题数</div><div class="v green">${chunkKeys.size}</div></div>
+    <div class="stat"><div class="k">标题已对应</div><div class="v amber">${bothKeys.length}</div></div>
+    <div class="stat"><div class="k">标题覆盖率</div><div class="v teal">${outlineKeys.size ? Math.round(bothKeys.length / outlineKeys.size * 100) : 0}%</div></div>
+    <div class="stat"><div class="k">来源文件重叠</div><div class="v pink">${overlapSources.length}</div></div>
+  </div>`;
+
+  const mergedRows = [...new Set([...outlineKeys, ...chunkKeys])]
+    .sort((left, right) => {
+      const leftTitle = outlineByTitle[left]?.title || chunkByTitle[left]?.title || left;
+      const rightTitle = outlineByTitle[right]?.title || chunkByTitle[right]?.title || right;
+      return leftTitle.localeCompare(rightTitle, "zh-CN");
+    })
+    .map((key) => {
+      const outline = outlineByTitle[key];
+      const chunk = chunkByTitle[key];
+      return {
+        title: outline?.title || chunk?.title || key,
+        outline,
+        chunk,
+      };
+    });
+
+  html += `<div class="card">
+    <div class="card-title">按标题对齐后的结构总览</div>
+    <div class="split-note">左侧是梗概库结构覆盖；右侧改为看精简版 chunk 的 L1、emotion、reader_effect、pacing 分布，这样更容易判断正文映射是否稳定。</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:220px">标题</th>
+            <th style="width:84px">状态</th>
+            <th style="width:90px">梗概记录</th>
+            <th style="width:90px">L1</th>
+            <th>梗概结构覆盖</th>
+            <th>Emotion 分布</th>
+            <th>Reader Effect 分布</th>
+            <th>Pacing 分布</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${mergedRows.map((row) => {
+            const state = row.outline && row.chunk ? ["已对应", "bg-green"] : row.outline ? ["仅梗概", "bg-coral"] : ["仅片段", "bg-amber"];
+            const outlineCoverage = row.outline ? Object.entries(row.outline.sections).sort((a, b) => b[1] - a[1]).map(([key, count]) => {
+              const meta = SECTION_META[key] || {label: key, color: "#7b8ba5"};
+              return `<span class="pill"><span class="dot" style="background:${meta.color}"></span>${meta.label} ${count}</span>`;
+            }).join("") : '<span class="muted">—</span>';
+            const emotionCoverage = row.chunk ? Object.entries(row.chunk.emotion).sort((a, b) => b[1] - a[1]).map(([key, count]) => {
+              return `<span class="pill"><span class="dot" style="background:#ec4899"></span>${esc(key)} ${count}</span>`;
+            }).join("") : '<span class="muted">—</span>';
+            const readerCoverage = row.chunk ? Object.entries(row.chunk.reader).sort((a, b) => b[1] - a[1]).map(([key, count]) => {
+              return `<span class="pill"><span class="dot" style="background:#4f8cf7"></span>${esc(key)} ${count}</span>`;
+            }).join("") : '<span class="muted">—</span>';
+            const pacingCoverage = row.chunk ? Object.entries(row.chunk.pacing).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([key, count]) => {
+              return `<span class="pill"><span class="dot" style="background:#f6b73c"></span>${esc(key)} ${count}</span>`;
+            }).join("") : '<span class="muted">—</span>';
+            return `<tr>
+              <td>${esc(row.title)}</td>
+              <td><span class="badge ${state[1]}">${state[0]}</span></td>
+              <td class="mono">${row.outline ? row.outline.records : 0}</td>
+              <td class="mono">${row.chunk ? row.chunk.l1Records : 0}</td>
+              <td>${outlineCoverage}</td>
+              <td>${emotionCoverage}</td>
+              <td>${readerCoverage}</td>
+              <td>${pacingCoverage}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+  document.getElementById("cmpContent").innerHTML = html;
+}
+
+function togglePreview(node){
+  node.style.whiteSpace = node.style.whiteSpace === "normal" ? "nowrap" : "normal";
+}
+
+function applyOutlineSourceFilters(){
+  const search = String(document.getElementById("olSourceSearch")?.value || "").toLowerCase();
+  document.querySelectorAll("#olSourceTable tbody tr").forEach((row) => {
+    row.style.display = row.dataset.search.includes(search) ? "" : "none";
+  });
+}
+
+function applyOutlineDetailFilters(){
+  const search = String(document.getElementById("olDetailSearch")?.value || "").toLowerCase();
+  const section = String(document.getElementById("olSectionFilter")?.value || "");
+  const chapter = String(document.getElementById("olChapterFilter")?.value || "");
+  document.querySelectorAll("#olDetailTable tbody tr").forEach((row) => {
+    const passSearch = row.dataset.search.includes(search);
+    const passSection = !section || row.dataset.section === section;
+    const passChapter = !chapter || row.dataset.chapter === chapter;
+    row.style.display = passSearch && passSection && passChapter ? "" : "none";
+  });
+}
+
+function applyChunkFilters(){
+  const search = String(document.getElementById("ckSearch")?.value || "").toLowerCase();
+  const level = String(document.getElementById("ckLevelFilter")?.value || "");
+  const emotion = String(document.getElementById("ckEmotionFilter")?.value || "");
+  const reader = String(document.getElementById("ckReaderFilter")?.value || "");
+  const pacing = String(document.getElementById("ckPacingFilter")?.value || "");
+  const role = String(document.getElementById("ckRoleFilter")?.value || "");
+  const source = String(document.getElementById("ckSourceFilter")?.value || "");
+  document.querySelectorAll("#ckTable tbody tr").forEach((row) => {
+    const passSearch = row.dataset.search.includes(search);
+    const passLevel = !level || row.dataset.level === level;
+    const passEmotion = !emotion || String(row.dataset.emotion || "").split("|").includes(emotion);
+    const passReader = !reader || String(row.dataset.reader || "").split("|").includes(reader);
+    const passPacing = !pacing || row.dataset.pacing === pacing;
+    const passRole = !role || row.dataset.role === role;
+    const passSource = !source || row.dataset.source === source;
+    row.style.display = passSearch && passLevel && passEmotion && passReader && passPacing && passRole && passSource ? "" : "none";
+  });
+}
+</script>
+</body>
+</html>

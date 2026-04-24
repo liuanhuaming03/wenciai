@@ -1,0 +1,150 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::40",
+      "scene_summary": "老板指定李娜接手工作交接，李娜趾高气扬地要求陈霖开始。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "老板张伟指定李娜负责交接工作。",
+      "outcome": "李娜以审问姿态开始交接，冲突即将爆发。",
+      "role_in_story": "冲突铺垫",
+      "confidence": 0.85,
+      "evidence": "李娜拿着那份干巴巴的清单，像拿着一道圣旨，趾高气扬地坐到我的对面。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::41",
+      "scene_summary": "陈霖仅提供标准客户信息，拒绝透露个人沟通经验。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "李娜要求陈霖讲客户特殊癖好和忌讳。",
+      "outcome": "陈霖只交接公开信息，拒绝提供个人经验。",
+      "role_in_story": "正面交锋",
+      "confidence": 0.9,
+      "evidence": "我打开清单，指着第一家客户说：“华盛集团，采购总监陈建华，联系电话139xxxxxxxx，这是公",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::42",
+      "scene_summary": "李娜打断陈霖，要求他讲文档上没有的“潜规则”。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [],
+      "trigger": "陈霖只提供标准化信息。",
+      "outcome": "李娜不满，要求知道客户喜好等私人信息。",
+      "role_in_story": "冲突升级",
+      "confidence": 0.85,
+      "evidence": "“等等！”李娜打断我，“就这？谁要听这些啊！我要听的是那些‘潜规则’，那些文档上没有的东西！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::43",
+      "scene_summary": "陈霖明确表示个人交情与经验不在交接义务内。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "李娜追问客户私下的喜好和禁忌。",
+      "outcome": "陈霖划清界限，李娜指责他不配合工作。",
+      "role_in_story": "划清界限",
+      "confidence": 0.9,
+      "evidence": "“至于我和陈总私人的交情，以及我个人积累的沟通经验，这属于我的个人范畴，不在交接义务之内。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::44",
+      "scene_summary": "陈霖当众质疑李娜的专业能力，引发同事窃窃私语。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "李娜指责陈霖故意刁难。",
+      "outcome": "陈霖反击，质疑李娜能力，场面失控。",
+      "role_in_story": "当众反击",
+      "confidence": 0.95,
+      "evidence": "“我写的交接文档，有哪一句话让你看不懂吗？还是说，以你的专业能力，无法理解这些基础的客户资料？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::45",
+      "scene_summary": "陈霖的话戳中李娜痛处，同事反应各异。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "陈霖当众质疑李娜能力。",
+      "outcome": "李娜无法反驳，同事议论纷纷。",
+      "role_in_story": "情绪释放与观察",
+      "confidence": 0.85,
+      "evidence": "她的脸色瞬间变得煞白，嘴唇哆嗦着，却一个字也反驳不出来。周围的同事们开始窃窃私语。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::46",
+      "scene_summary": "老板张伟出面和稀泥，要求陈霖“大度”传授经验。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "交接冲突场面失控。",
+      "outcome": "张伟以“为公司好”为由，要求陈霖分享个人经验。",
+      "role_in_story": "老板施压",
+      "confidence": 0.9,
+      "evidence": "“陈霖，你也大度一点嘛。李娜也是为了工作。你就把你的那些‘经验’，也传授一下。大家都是为了公司好",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::47",
+      "scene_summary": "陈霖拒绝开“私人培训班”，并建议公司评估李娜能力。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "张伟要求陈霖传授个人经验。",
+      "outcome": "陈霖明确拒绝，并将问题抛回给公司。",
+      "role_in_story": "据理力争",
+      "confidence": 0.9,
+      "evidence": "“如果李娜女士连最基本的客户关系破冰都需要我手把手教，我建议公司重新评估她是否能胜任这个岗位。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

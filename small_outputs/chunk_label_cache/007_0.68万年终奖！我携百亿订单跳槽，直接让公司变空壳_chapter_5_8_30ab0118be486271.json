@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::5::8",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "众人纷纷响应“明白”，“收到”，一场无声的联合行动就此启动",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我站在人来人往的街头，看着手机屏幕上不断跳动的消息，这场风波以来，第一次，露出了一个发自内心的、",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

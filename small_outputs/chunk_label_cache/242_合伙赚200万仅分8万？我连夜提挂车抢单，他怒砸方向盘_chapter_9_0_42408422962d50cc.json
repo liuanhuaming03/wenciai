@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::9::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "本章开场，林默事业蒸蒸日上，随着张总的稳定订单，现有运力已显不足",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "张总介绍的两个大客户非常稳定，加上他自己的订单，我的一辆车和两名司机开始连轴转，但依旧有些吃力。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::9::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "他果断用积累的利润全款购入第二辆重卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我用这几个月积累下的利润，加上银行里良好的流水信用做证明，全款购入了第二辆同型号的解放J7。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::9::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "精心制定了一套公平透明的薪酬奖励与安全制度，此举极大凝聚了人心",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我花了一周的时间，制定了一套详细、公平、透明的薪酬和奖励制度。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::9::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "提升了车队效率与声誉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我的车队效率极高，服务质量在整个区域内都出了名。业务量也随之水涨船高。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::9::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "提升了车队效率与声誉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "就在这时，我遇到了李梅。她注意我很久了。从我当初开着一辆破面包车来找她要夜班零活，到现在拥有自己",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::9::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "提升了车队效率与声誉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "她找到了我，开门见山。“林老板，现在做大了啊。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::9::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "提升了车队效率与声誉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "“我这里有批去南方的优质货源，常年的，运费不错，就是要求高，你有没有兴趣？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::9::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "提升了车队效率与声誉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“有兴趣。”我毫不犹豫地回答。“只要梅姐信得过我林默，什么要求我们都尽力满足。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

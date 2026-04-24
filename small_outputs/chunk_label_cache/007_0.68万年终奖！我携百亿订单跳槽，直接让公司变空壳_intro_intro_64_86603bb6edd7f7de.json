@@ -1,0 +1,151 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::64",
+      "scene_summary": "王总疏离地挂断电话，留下张伟错愕不解。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "trigger": "张伟试图联系客户王总询问情况。",
+      "outcome": "王总态度疏离并挂断电话，张伟感到错愕。",
+      "role_in_story": "客户流失的初步信号",
+      "confidence": 0.95,
+      "evidence": "王总的语气客气，但疏离得像隔着一堵墙。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::65",
+      "scene_summary": "张伟错愕后自我安慰，命令李娜去稳住客户。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "王总挂断电话，张伟感到错愕。",
+      "outcome": "张伟派李娜去跟进，试图稳住客户。",
+      "role_in_story": "危机初现与应对",
+      "confidence": 0.9,
+      "evidence": "他安抚自己，这只是个例……命令道：“你马上去跟进一下”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::66",
+      "scene_summary": "李娜联系王总被拒，张伟接到更多客户解约电话。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "trigger": "李娜奉命联系王总。",
+      "outcome": "李娜被拒接，张伟接到更多解约电话。",
+      "role_in_story": "危机升级与蔓延",
+      "confidence": 0.95,
+      "evidence": "电话只响了一声，就被对方的秘书直接挂断了……另一部电话又响了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::67",
+      "scene_summary": "宏达实业刘总来电，以“商业决定”为由通知解约。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "张伟接到刘总电话。",
+      "outcome": "刘总通知解约，理由为“商业决定”。",
+      "role_in_story": "客户流失的明确宣告",
+      "confidence": 0.9,
+      "evidence": "“张总，通知你一下，我们准备解约了。”“刘总？为什么啊？”“商业决定。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::68",
+      "scene_summary": "解约电话接连不断，像重锤砸向张伟。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "刘总解约电话后。",
+      "outcome": "多个核心客户接连来电要求终止合作。",
+      "role_in_story": "危机全面爆发",
+      "confidence": 0.95,
+      "evidence": "一个接一个的电话，像一记记重锤，砸在张伟的神经上。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::69",
+      "scene_summary": "张伟意识到这是有预谋的集体行动，绝非巧合。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "多个核心客户接连解约。",
+      "outcome": "张伟确认这是一场有预谋的集体行动。",
+      "role_in_story": "真相揭露与危机定性",
+      "confidence": 0.95,
+      "evidence": "这分明是一场有预谋的集体行动！",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::70",
+      "scene_summary": "张伟发现出事的全是陈霖负责的客户，认定是陈霖搞鬼。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "张伟核对客户名单，发现规律。",
+      "outcome": "张伟确认客户流失与陈霖有关，并极度愤怒。",
+      "role_in_story": "锁定“元凶”与情绪爆发",
+      "confidence": 0.95,
+      "evidence": "出事的，全都是陈霖之前负责的客户！“陈霖！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::71",
+      "scene_summary": "张伟欲打电话痛骂陈霖，公司内部电话全面响起，恐慌蔓延。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语起势",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Paywall",
+      "secondary_narrative_tags": [
+        "Plot",
+        "Emotion"
+      ],
+      "trigger": "张伟认定陈霖是“元凶”，准备打电话痛骂。",
+      "outcome": "公司各部门电话全面响起，恐慌开始蔓延。",
+      "role_in_story": "章尾高潮与悬念",
+      "confidence": 0.9,
+      "evidence": "公司的前台、业务部、法务部的电话就像被引爆了一样……恐慌，开始像瘟疫一样在公司蔓延。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

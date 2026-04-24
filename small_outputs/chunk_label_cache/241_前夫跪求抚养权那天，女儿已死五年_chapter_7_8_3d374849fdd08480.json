@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "随后，陆则衍打来电话，确认她状况后，告知陆戍北留了一个U盘给她",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“一个U盘。”我沉默了很久。然后说：“拿来吧。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "半小时后，陆则衍送来U盘，温南风独自查看，发现U盘内包含“爸爸的忏悔”视频",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "半小时后，陆则衍来了。他把一个很小的黑色U盘放在我桌上。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "“遗嘱”文档和“最后的电话”音频三个文件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "里面有三个文件： 1. 一段视频，命名：“爸爸的忏悔” 2. 一份PDF文档，命名：“遗嘱” 3",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "“遗嘱”文档和“最后的电话”音频三个文件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“另外……他在看守所提出，想亲口对你说声对不起。”我看着手里的U盘。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "“遗嘱”文档和“最后的电话”音频三个文件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我把U盘锁进抽屉最深处。像锁住一段过去。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::13",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "“遗嘱”文档和“最后的电话”音频三个文件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "“终于可以睡个好觉了。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

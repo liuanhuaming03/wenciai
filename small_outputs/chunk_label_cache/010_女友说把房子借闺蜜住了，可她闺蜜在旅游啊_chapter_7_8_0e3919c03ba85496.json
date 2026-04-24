@@ -1,0 +1,28 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::7::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "质问这是否也是他们的设计，随后主角指着满地的烟头，瓜子皮和用过的避孕套包装",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我一步步逼近。“非法侵入，破坏财物，诈骗……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::7::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "指责他们将房子糟蹋成垃圾堆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“张昊，警察到了吗？”张昊立刻举起手机。“110刚接通，正在录音呢。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

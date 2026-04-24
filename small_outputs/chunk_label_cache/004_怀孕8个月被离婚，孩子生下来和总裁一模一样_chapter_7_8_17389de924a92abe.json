@@ -1,0 +1,160 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::8",
+      "scene_summary": "江若打开袋子，发现一只与自己右耳珍珠耳环完全相同的左耳耳环。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "韩征推过来一个深蓝色绒布袋，里面装着一只左耳珍珠耳环",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "江若打开韩征推过来的深蓝色绒布袋。",
+      "outcome": "发现关键物证，与自己的耳环配对。",
+      "role_in_story": "关键物证揭露",
+      "confidence": 0.95,
+      "evidence": "我解开袋口的绳子，倒出来一个东西。珍珠耳环。左耳的。和我右耳上戴着的那只，一模一样。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::9",
+      "scene_summary": "韩征说明耳环来源，是在酒店房间发现并寻找主人九个月。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "与江若右耳上戴着的完全一样，韩征告诉她，这是去年十一月十五日晚上",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "江若看到耳环后询问。",
+      "outcome": "韩征确认耳环来自事发酒店房间。",
+      "role_in_story": "确认物证时空关联",
+      "confidence": 0.95,
+      "evidence": "“去年十一月十五号晚上，我在君悦酒店1206房间的床头柜上发现的。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::10",
+      "scene_summary": "江若对1206房间毫无记忆，韩征回忆当晚两人都断片。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "韩征提到1206房间和当晚。",
+      "outcome": "双方都确认当晚记忆缺失，情况异常。",
+      "role_in_story": "揭露双方记忆异常",
+      "confidence": 0.9,
+      "evidence": "“那天晚上，”韩征看着我的眼睛，“我也喝了酒，记忆是断片的。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::11",
+      "scene_summary": "江若紧握耳环，韩征表示他做了另一件事。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "韩征留下耳环作为唯一线索。",
+      "outcome": "江若情绪激动，韩征准备揭露下一步行动。",
+      "role_in_story": "情绪推进与悬念设置",
+      "confidence": 0.85,
+      "evidence": "我攥着那只珍珠耳环，手指发白。“你的意思是……”“我做了一件事。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::12",
+      "scene_summary": "韩征拿出亲子鉴定报告，结论显示他是孩子的生父。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "韩征从公文包拿出文件。",
+      "outcome": "亲子鉴定结果证实韩征是孩子生父。",
+      "role_in_story": "核心真相揭露",
+      "confidence": 0.99,
+      "evidence": "“支持韩征与被检测儿童之间存在亲生血缘关系，概率99.99%。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::13",
+      "scene_summary": "江若震惊失神，内心确认孩子是韩征的。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "听到99.99%的亲子鉴定结果。",
+      "outcome": "江若认知颠覆，确认孩子生父身份。",
+      "role_in_story": "主角情绪爆发与认知颠覆",
+      "confidence": 0.95,
+      "evidence": "我听不见了。耳朵里嗡嗡的。99.99%。我的孩子。是韩征的。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::14",
+      "scene_summary": "江若澄清自己未出轨，但承认那晚有事发生且无记忆。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "确认孩子生父后，江若急于辩解。",
+      "outcome": "江若强调记忆缺失，暗示被陷害。",
+      "role_in_story": "塑造主角清白与困惑",
+      "confidence": 0.9,
+      "evidence": "“我没有记忆。”我的声音在发抖。“那天晚上我完全没有记忆。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::7::15",
+      "scene_summary": "韩征认同情况异常，并出示监控照片作为新证据。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "在君悦酒店1206房间的床头柜上发现的，他寻找了耳环主人九个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "双方都确认记忆断片不正常。",
+      "outcome": "韩征拿出监控照片，指向柳曼。",
+      "role_in_story": "揭露下药者与推进调查",
+      "confidence": 0.95,
+      "evidence": "“我也是。这不正常。两个人同时断片，不是因为酒。”他从手机里调出一张照片给我看。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

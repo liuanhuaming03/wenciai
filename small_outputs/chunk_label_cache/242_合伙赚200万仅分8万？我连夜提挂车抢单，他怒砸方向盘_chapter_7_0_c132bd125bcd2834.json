@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::7::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "连锁反应迅速爆发，王浩因事故车救援不及时导致生鲜腐坏",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "王浩的那辆事故车，最终因为无法及时救援，导致车上的生鲜大面积腐坏变质。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::7::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "货主拒收货物并提出巨额索赔，他被迫贱卖车辆以支付赔款",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "为了赔钱，他不得不忍痛，以一个极低的价格，将那辆刚大修完的事故车贱卖了出去。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::7::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "失去车辆和信誉后，合作货主纷纷解约，王浩彻底出局",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "之前还和他有合作的几个小货主，纷纷与他解约……王浩，彻底出局了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::7::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "他没有效仿王浩压榨司机，而是开始物色可靠副驾驶组建团队",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我开始物色一个可靠的副驾驶，准备组建我的第一个团队。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::7::4",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "承诺公平酬劳和利润分成，吸引了众多经验丰富的老司机应聘",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "消息一出，来应聘的人络绎不绝……他们看中的，不是我能给多高的工资，而是我承诺的“公平”二字。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::7::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "承诺公平酬劳和利润分成，吸引了众多经验丰富的老司机应聘",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "老李拿到合同的时候，一个劲地感慨，说他跑了半辈子车，从没见过这么敞亮的老板。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

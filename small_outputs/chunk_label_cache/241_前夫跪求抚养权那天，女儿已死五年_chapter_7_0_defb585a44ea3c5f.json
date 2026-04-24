@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::0",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "既非纯粹的难过也非痛快，只觉得陆戍北的认罪来得太迟",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.3,
+      "evidence": "陆戍北跪在了地上。迟了五年。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::1",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "既非纯粹的难过也非痛快，只觉得陆戍北的认罪来得太迟",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.4,
+      "evidence": "“她疼不疼……”陆戍北抬起头，满脸是泪",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "既非纯粹的难过也非痛快，只觉得陆戍北的认罪来得太迟",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.5,
+      "evidence": "“医生说，感染性休克会引起全身剧痛。但她很乖，只喊了一次疼。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "既非纯粹的难过也非痛快，只觉得陆戍北的认罪来得太迟",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "“我真的不知道会这样。”“我告诉过你是感染性休克。”“我以为你在夸张……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "既非纯粹的难过也非痛快，只觉得陆戍北的认罪来得太迟",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.4,
+      "evidence": "“所以你选择相信温南风，不相信我。”就在这时，陆戍北的手机响了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "既非纯粹的难过也非痛快，只觉得陆戍北的认罪来得太迟",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.3,
+      "evidence": "第三次响起时，他终于接通。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::6",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "既非纯粹的难过也非痛快，只觉得陆戍北的认罪来得太迟",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.4,
+      "evidence": "“儿子发烧了！三十九度五！一直哭，怎么办啊！”陆戍北沉默。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::7",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "既非纯粹的难过也非痛快，只觉得陆戍北的认罪来得太迟",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.4,
+      "evidence": "“戍北哥？你在听吗？你快回来啊！我一个人好害怕……”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

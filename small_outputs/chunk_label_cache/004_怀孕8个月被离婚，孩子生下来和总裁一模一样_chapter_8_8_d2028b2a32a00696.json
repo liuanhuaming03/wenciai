@@ -1,0 +1,156 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::8",
+      "scene_summary": "主角确认柳曼同时给两人下药，内心受到巨大冲击。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "另一段宴会厅监控证实，柳曼曾同时端过两杯酒，一杯放在韩征位置附近",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "看到监控显示柳曼端了两杯酒分别走向韩征和自己。",
+      "outcome": "主角确认下药事实，内心受到巨大冲击。",
+      "role_in_story": "关键证据揭露",
+      "confidence": 0.95,
+      "evidence": "一杯给韩征。一杯给我。我的耳朵里像有一万只蜜蜂在叫。“她下了药。”我说。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::9",
+      "scene_summary": "韩征证实酒杯残液检测出迷药，完整逻辑链形成。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "一杯递给了“我”，韩征透露酒杯残液检测出迷药成分，完整揭示了柳曼下药，取得房卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "主角询问酒是否被下药。",
+      "outcome": "韩征证实迷药检测结果，下药事实被坐实。",
+      "role_in_story": "科学证据确证",
+      "confidence": 0.98,
+      "evidence": "检测出了微量的γ-丁内酯。”“迷药。”“是。”一切都说得通了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::10",
+      "scene_summary": "完整复盘柳曼下药、取房卡、送人入房的算计过程。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "将“我”送入韩征房间的算计",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "迷药检测结果证实了猜测。",
+      "outcome": "整个陷害过程的完整逻辑链被清晰复盘。",
+      "role_in_story": "完整阴谋揭露",
+      "confidence": 0.97,
+      "evidence": "柳曼在年会上给我和韩征的酒里下了药。药效发作后，她拿到1206的房卡。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::11",
+      "scene_summary": "主角意识到赵铭轩全程知情，并追问更多证据。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "在咖啡厅里，韩征向“我”展示了关键证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "复盘整个事件后，意识到赵铭轩第二天出现接人。",
+      "outcome": "确认赵铭轩是同谋，主角主动要求更多证据。",
+      "role_in_story": "确认同谋并推进调查",
+      "confidence": 0.96,
+      "evidence": "他知道。他一直都知道。“你查到的东西，还有吗？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::12",
+      "scene_summary": "韩征出示赵铭轩与柳曼两年前的开房记录。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "在咖啡厅里，韩征向“我”展示了关键证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "主角追问更多查到的信息。",
+      "outcome": "出轨时间线被提前到主角结婚第一年。",
+      "role_in_story": "揭露长期背叛",
+      "confidence": 0.99,
+      "evidence": "“这是他们两年前的开房记录。你结婚第一年，他们就在一起了。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::13",
+      "scene_summary": "主角看到最早的开房记录是蜜月后第三天，深受打击。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "在咖啡厅里，韩征向“我”展示了关键证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "看到开房记录的具体日期。",
+      "outcome": "主角情绪崩溃，视线模糊。",
+      "role_in_story": "情感重击时刻",
+      "confidence": 0.94,
+      "evidence": "最早的一条记录—— 是我和赵铭轩蜜月旅行回来后的第三天。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::14",
+      "scene_summary": "韩征揭示柳曼策划年会的第一个目的：让主角被赶出赵家。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "在咖啡厅里，韩征向“我”展示了关键证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "主角情绪波动后，韩征继续解释阴谋。",
+      "outcome": "明确了陷害的第一个动机（赶出家门）。",
+      "role_in_story": "揭露阴谋动机",
+      "confidence": 0.96,
+      "evidence": "“第一，让你怀上一个不是赵铭轩的孩子，这样就有借口让赵家把你赶出去。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::8::15",
+      "scene_summary": "主角自己说出陷害的第二个目的：让她无法争财产，净身出户。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "在咖啡厅里，韩征向“我”展示了关键证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "韩征停顿，未直接说出第二个目的。",
+      "outcome": "主角彻底看清对方让自己净身出户的算计。",
+      "role_in_story": "主角点破最终目的",
+      "confidence": 0.95,
+      "evidence": "“第二，如果有了我和别的男人的把柄，赵铭轩离婚的时候，我连争都没法争。”净身出户。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

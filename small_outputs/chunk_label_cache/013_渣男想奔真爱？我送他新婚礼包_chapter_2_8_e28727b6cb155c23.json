@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::2::8",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "要求“我”协助他得到张铭，在“我”震惊和怀疑自己幻听时，顾云深切换至冷静的商业谈判模式",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我打断他： “等等！尊严？老板，我就只能得到尊严？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::2::9",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "要求“我”协助他得到张铭，在“我”震惊和怀疑自己幻听时，顾云深切换至冷静的商业谈判模式",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "事成之后，我给你一百万奖励。”“一百万？！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::2::10",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "要求“我”协助他得到张铭，在“我”震惊和怀疑自己幻听时，顾云深切换至冷静的商业谈判模式",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "他继续加码：“除此之外，我可以安排公司最顶尖的项目总监带你，让你在最短时间内提升业务能力，掌握核",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::2::11",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "要求“我”协助他得到张铭，在“我”震惊和怀疑自己幻听时，顾云深切换至冷静的商业谈判模式",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "这哪里是落井下石？这简直是天上掉馅饼。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::2::12",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "要求“我”协助他得到张铭，在“我”震惊和怀疑自己幻听时，顾云深切换至冷静的商业谈判模式",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我心里的天平开始疯狂倾斜。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::2::13",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "要求“我”协助他得到张铭，在“我”震惊和怀疑自己幻听时，顾云深切换至冷静的商业谈判模式",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "与眼前这实实在在的金钱、技能和一条虽然诡异但前景光明的出路相比。啥都不是！",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::2::14",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "要求“我”协助他得到张铭，在“我”震惊和怀疑自己幻听时，顾云深切换至冷静的商业谈判模式",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“老板，从今天起，我就是您的专属军师，保证竭尽全力，为您…",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::2::15",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "要求“我”协助他得到张铭，在“我”震惊和怀疑自己幻听时，顾云深切换至冷静的商业谈判模式",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "老板看着我慷慨激昂的样子，微微颔首： “很好。那么，合作愉快。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

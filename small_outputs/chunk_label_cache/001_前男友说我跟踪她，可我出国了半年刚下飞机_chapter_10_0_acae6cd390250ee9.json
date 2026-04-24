@@ -1,0 +1,155 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::0",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "得知警方已对江小蔓冒用身份信息及诈骗立案，并获悉江小蔓自身早已负债累累",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "警方正式对江小蔓冒用身份和诈骗行为立案，并已发出传唤通知。",
+      "story_phase_tag": "harvest_payoff",
+      "scene_function_tag": "payoff_settlement",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "transition_bridge"
+      ],
+      "confidence": 0.9,
+      "evidence": "警方正式立案。罪名：冒用他人身份信息罪，诈骗罪。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "得知警方已对江小蔓冒用身份信息及诈骗立案，并获悉江小蔓自身早已负债累累",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "警方告知宋知予将协助修复征信，并揭露江小蔓早已负债累累、征信黑户的事实。",
+      "story_phase_tag": "harvest_payoff",
+      "scene_function_tag": "truth_reveal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "payoff_emotion"
+      ],
+      "confidence": 0.9,
+      "evidence": "江小蔓名下有三笔消费贷逾期，总额二十六万。她本人的征信半年前就已经成了黑户。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "得知警方已对江小蔓冒用身份信息及诈骗立案，并获悉江小蔓自身早已负债累累",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予确认了江小蔓因负债而盗用自己身份的动机，并走出派出所整理心情。",
+      "story_phase_tag": "harvest_payoff",
+      "scene_function_tag": "truth_reveal",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "transition_bridge"
+      ],
+      "confidence": 0.8,
+      "evidence": "我猜对了。她自己早就借了一屁股债，没法再用自己的身份贷款，才盯上了我的身份信息。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "从派出所出来后，宋知予决定着手挽回名誉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予决定着手挽回被网络谣言毁掉的名誉，开始撰写澄清长文。",
+      "story_phase_tag": "harvest_payoff",
+      "scene_function_tag": "counterattack_execute",
+      "semantic_focus_tags": [
+        "action_reaction"
+      ],
+      "confidence": 0.95,
+      "evidence": "还有最后一件事。名誉……我打开电脑，花了一个晚上写了一篇长文。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "她冷静地撰写并发布了一篇详述所有事实证据的长微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予在长文中罗列了包括出入境记录、银行监控在内的多项事实证据。",
+      "story_phase_tag": "harvest_payoff",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "action_reaction"
+      ],
+      "confidence": 0.95,
+      "evidence": "只有事实。出入境记录。手机号注销和重新办理的时间线。银行监控截图。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "她冷静地撰写并发布了一篇详述所有事实证据的长微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予继续补充证据并附注案件已侦办，最终发布了标题明确的长微博。",
+      "story_phase_tag": "harvest_payoff",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "action_reaction"
+      ],
+      "confidence": 0.95,
+      "evidence": "以及郑警官签章的立案告知书。每一段事实后面，我附了一行小字：以上材料已提交公安机关。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "迅速引发广泛传播与舆论反转，江小蔓的粉丝量暴跌",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予的澄清长文发布后迅速引发广泛传播，舆论开始反转，江小蔓粉丝暴跌。",
+      "story_phase_tag": "public_reversal",
+      "scene_function_tag": "public_face_slap",
+      "semantic_focus_tags": [
+        "payoff_emotion",
+        "action_reaction"
+      ],
+      "confidence": 0.95,
+      "evidence": "这篇文章的转发量突破了三万。江小蔓的粉丝从五万掉到了八千。之前骂我的人开始转向了。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "迅速引发广泛传播与舆论反转，江小蔓的粉丝量暴跌",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "评论区网友纷纷谴责江小蔓的犯罪行为，并进一步扒出其奢侈消费等更多信息。",
+      "story_phase_tag": "public_reversal",
+      "scene_function_tag": "public_face_slap",
+      "semantic_focus_tags": [
+        "payoff_emotion",
+        "relationship_tension"
+      ],
+      "confidence": 0.9,
+      "evidence": "“原来是自导自演？？？”“恶心，用别人的身份贷款这不是犯罪吗？”评论区有人扒出了更多信息。",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

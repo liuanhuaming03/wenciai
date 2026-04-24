@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::5::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "张铭随后从浴室走出，身着浴袍、姿态别扭、神情羞耻难堪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "张铭从里面走了出来。他穿着浴袍，头发湿漉漉地滴着水。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::5::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "张铭随后从浴室走出，身着浴袍、姿态别扭、神情羞耻难堪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "脸色苍白，眼神躲闪，根本不敢看我。而且，他走路的姿势……非常别扭。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::5::10",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "张铭随后从浴室走出，身着浴袍、姿态别扭、神情羞耻难堪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "看到我站在门口，他脸上瞬间爆红。尴尬、羞耻、难堪，种种情绪交织",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::5::11",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "老板命令张铭回电后让主角在门外等候，屋内传出争执与撞击声",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“你，给王莉莉回电话。”然后，他转向我：“你，在外面等。”说完，他“砰”地一声，关上了房门。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::5::12",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "老板命令张铭回电后让主角在门外等候，屋内传出争执与撞击声",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "里面隐约传来压低的争执声。接着是一阵叮叮咣咣的响动。像是有什么东西被撞倒了",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::5::13",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "房门再开时，张铭已衣衫褶皱、嘴角渗血、精神萎靡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "他换上了昨天的衣服，但褶皱不堪。最显眼的是，他嘴角破了，渗着血丝。整个人像霜打的茄子",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::5::14",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "他匆忙给王莉莉回电并催促主角签署离婚协议，随后仓皇逃离",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "挂了电话，催着我签离婚协议。签好后，一人一份。他把协议塞回我怀里，头也不回，几乎是落荒而逃般地跑",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::5::15",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "回到酒店房间后，主角接到王莉莉的查岗电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我看着那一串零，心脏再次砰砰直跳。我颤着手回复： 谢谢老板。那……以后是不是就没我啥事了？",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::0",
+      "scene_summary": "江若独自抱着孩子在医院走廊等候，环境安静，孩子乖巧。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "出院当天，唐可去办理手续，我独自抱着孩子在走廊长椅等候",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [],
+      "trigger": "唐可去办理出院手续，江若独自等待。",
+      "outcome": "江若抱着孩子静坐，走廊传来脚步声。",
+      "role_in_story": "交代场景与初始状态",
+      "confidence": 0.95,
+      "evidence": "我一个人抱着孩子坐在住院部走廊的长椅上。他很乖，吃了奶就睡，几乎不哭。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::1",
+      "scene_summary": "韩征出场，通过电话展现其身份与气场。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "孩子突然哭闹，惊动了路过的韩氏集团总裁韩征",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Setting"
+      ],
+      "trigger": "走廊传来脚步声，韩征从拐角走出。",
+      "outcome": "韩征以命令口吻打完电话，从江若面前走过。",
+      "role_in_story": "关键人物出场与身份塑造",
+      "confidence": 0.9,
+      "evidence": "黑色大衣，灰色围巾，身形很高。声音低沉，带着一种习惯了发号施令的语气。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::2",
+      "scene_summary": "孩子哭声引起韩征注意，他看到孩子后震惊愣住。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "孩子突然哭闹，惊动了路过的韩氏集团总裁韩征",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "孩子突然醒了，哭了一声。",
+      "outcome": "韩征停下脚步，看到孩子后整个人愣住。",
+      "role_in_story": "抛出异常与悬念",
+      "confidence": 0.98,
+      "evidence": "我的孩子这时候突然醒了，“哇”地哭了一声。男人停下脚步，侧头看了一眼。然后他愣住了。整个人像被定",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::3",
+      "scene_summary": "韩征盯着孩子，脸色剧变，并询问孩子归属。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "他看到孩子后表情骤变，震惊而复杂，反复打量孩子的五官",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "韩征看到江若怀里的孩子。",
+      "outcome": "韩征表情从淡漠变为震惊复杂，并询问“你的孩子？”。",
+      "role_in_story": "揭露异常反应，引发悬念",
+      "confidence": 0.97,
+      "evidence": "他盯着我怀里的孩子，脸色从淡漠变成震惊，再变成一种我看不懂的复杂。“这个孩子……”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::4",
+      "scene_summary": "江若确认孩子身份，韩征长久注视孩子面容。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "他看到孩子后表情骤变，震惊而复杂，反复打量孩子的五官",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "韩征询问孩子是否属于江若。",
+      "outcome": "江若搂紧孩子，韩征长时间凝视孩子五官细节。",
+      "role_in_story": "强化外貌关联暗示",
+      "confidence": 0.96,
+      "evidence": "他的目光在孩子脸上停留了很久。眉眼，轮廓，那双眼尾微微上挑的眼睛。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::5",
+      "scene_summary": "韩征得知孩子年龄后，递出名片表明身份。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并询问了孩子的年龄，随后，他递给我一张名片，表示可以提供帮助，然后匆匆离去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "韩征询问孩子年龄，江若回答“五天”。",
+      "outcome": "韩征沉默后递出名片，表明自己是韩氏集团总裁。",
+      "role_in_story": "关键身份揭露与联系建立",
+      "confidence": 0.98,
+      "evidence": "“五天。”他安静了几秒。然后从大衣口袋里取出一张名片递给我。“韩征，韩氏集团。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::6",
+      "scene_summary": "韩征表示可提供帮助后匆匆离开，留下疑惑的江若。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并询问了孩子的年龄，随后，他递给我一张名片，表示可以提供帮助，然后匆匆离去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Hook"
+      ],
+      "trigger": "韩征递出名片并表示可提供帮助。",
+      "outcome": "韩征快速离开，江若看着名片和背影陷入疑惑。",
+      "role_in_story": "建立联系并留下悬念",
+      "confidence": 0.95,
+      "evidence": "“如果你需要任何帮助，可以联系我。”说完他转身走了。脚步比来时快了很多。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::7",
+      "scene_summary": "江若意识到对方是总裁，并对其异常反应产生强烈疑问。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "我满心疑惑，唐可回来后，我们讨论了韩征的异常反应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Hook"
+      ],
+      "trigger": "江若认出名片上的身份是韩氏集团总裁。",
+      "outcome": "江若内心充满对总裁身份及其异常反应的疑惑。",
+      "role_in_story": "强化主角内心疑惑与悬念",
+      "confidence": 0.94,
+      "evidence": "我为什么会在医院走廊里遇到一个总裁？他为什么看到我的孩子会是那种表情？",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

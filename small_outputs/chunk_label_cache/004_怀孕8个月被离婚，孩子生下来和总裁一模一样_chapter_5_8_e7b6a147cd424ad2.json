@@ -1,0 +1,139 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::8",
+      "scene_summary": "江若将韩征的名片给唐可看，唐可认出韩氏集团并追问原因。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "我满心疑惑，唐可回来后，我们讨论了韩征的异常反应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "trigger": "江若将韩征的名片给唐可看。",
+      "outcome": "唐可确认了韩征的身份，并开始追问名片缘由。",
+      "role_in_story": "信息传递与讨论",
+      "confidence": 0.9,
+      "evidence": "唐可办完手续回来，我把名片给她看。她拿着名片翻来覆去看了三遍。“韩氏集团？就是盖了城南那个商业中",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::9",
+      "scene_summary": "唐可追问韩征给名片的原因，并再次提出孩子不像赵铭轩的问题。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "我满心疑惑，唐可回来后，我们讨论了韩征的异常反应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "唐可追问韩征给名片的原因。",
+      "outcome": "对话焦点转向孩子不像赵铭轩，引发新的疑问。",
+      "role_in_story": "推动疑问与线索关联",
+      "confidence": 0.95,
+      "evidence": "“他为什么给你名片？”“不知道。他看到孩子的时候，表情很奇怪。”唐可低头看了一眼睡着的宝宝。“若",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::10",
+      "scene_summary": "唐可问孩子像谁，江若内心被刺痛，开始回忆九个月前。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "她再次提出孩子不像丈夫赵铭轩的问题",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "唐可追问孩子像谁。",
+      "outcome": "江若内心被刺痛，思绪被引向九个月前。",
+      "role_in_story": "关键问题引出回忆",
+      "confidence": 0.95,
+      "evidence": "“那他像谁？”这个问题像一根针，扎在我心里。九个月前。我努力回忆。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::11",
+      "scene_summary": "江若回忆起九个月前公司年会的时间和地点，以及自己喝了酒。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "江若努力回忆九个月前。",
+      "outcome": "确定了关键时间点（公司年会）和地点（君悦酒店）。",
+      "role_in_story": "回忆关键事件背景",
+      "confidence": 0.9,
+      "evidence": "九个月前，发生了什么？公司年会。十一月的公司年会，在城东的君悦酒店。我记得我喝了酒。不多，两杯红",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::12",
+      "scene_summary": "江若回忆年会当晚记忆缺失，次日醒来赵铭轩在场并给出解释。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "回忆喝了两杯红酒之后。",
+      "outcome": "确认当晚记忆缺失，赵铭轩在场并提供了“喝多被接”的解释。",
+      "role_in_story": "揭露记忆疑点",
+      "confidence": 0.95,
+      "evidence": "然后……然后我就不记得了。第二天醒来的时候，我在酒店房间里，衣服整齐，赵铭轩在旁边。他说我喝多了",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::13",
+      "scene_summary": "江若想起母亲留下的珍珠耳环少了一只，并四处寻找未果。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "江若相信了赵铭轩的解释，但想起耳环丢失。",
+      "outcome": "发现母亲遗物珍珠耳环丢失一只，成为关键物证疑点。",
+      "role_in_story": "揭露关键物证丢失",
+      "confidence": 0.95,
+      "evidence": "我信了。但是—— 我的珍珠耳环少了一只。妈妈留给我的珍珠耳环。左耳那只。我找遍了酒店房间，找遍了",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::14",
+      "scene_summary": "耳环始终未找到，赵铭轩不以为意，江若触摸仅存的耳环，内心充满疑问",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Paywall",
+      "secondary_narrative_tags": [
+        "Emotion",
+        "Reveal"
+      ],
+      "trigger": "耳环丢失且赵铭轩态度轻蔑。",
+      "outcome": "江若意识到九个月前夜晚可能发生异常，以强烈疑问收尾。",
+      "role_in_story": "章尾悬念与情感冲击",
+      "confidence": 0.98,
+      "evidence": "我摸了摸右耳上那只孤零零的珍珠耳环。九个月前的那个夜晚。我到底发生了什么？",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

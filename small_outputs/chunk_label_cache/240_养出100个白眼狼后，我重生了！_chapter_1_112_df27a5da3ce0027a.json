@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::112",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我想起上辈子临死前说的那句话：老天爷，如果能重来一次，我一定先爱自己。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

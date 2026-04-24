@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::40",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "柳曼彻底崩了。她跪在地上，妆哭花了，白色的礼服裙上沾满了灰。“我不要坐牢，我不要坐牢——赵铭轩你",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::41",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "他被人带走的时候，从我面前经过。我看着他。他低着头。曾经我以为我会恨他一辈子。但此刻看着他的背影",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::42",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "庆幸那个签了字的夜晚。庆幸那87块6毛3。庆幸我没有死在那段婚姻里。大厅里的宾客陆续散去。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::43",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我走到她面前。“赵姨。”她抬头看我，眼眶通红。“我妈的玉镯我已经拿回来了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::44",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“三年的工资和月供，一共273600块，我会走法律程序。”她张了张嘴，什么都没说。我没有等她回答",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::45",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "外面在下雪。很小的雪，落在他深灰色的大衣上，一星一点的。“走吧。”他说。“去哪？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::46",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“去看看你儿子。”他顿了一下。“我们的儿子。”这是他第一次说“我们的”。我站在雪里，看着他。然后",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

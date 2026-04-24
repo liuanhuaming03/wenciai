@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::0",
+      "scene_summary": "主角咨询律师，得知下药行为可构成强奸共犯。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "首先，主角在韩征推荐下咨询了刑事律师宋远哲",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "韩征推荐律师，主角寻求法律意见。",
+      "outcome": "获得关键法律定性，明确下药行为的严重性。",
+      "role_in_story": "揭露罪行性质",
+      "confidence": 0.95,
+      "evidence": "“下药这件事，构成强奸的共犯。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::1",
+      "scene_summary": "主角经过一夜思考，最终决定正式报案。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并在思考一夜后决定正式报案，其次，主角补办并注销了旧医保卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "律师告知报案后果，需要慎重决定。",
+      "outcome": "主角下定决心，启动法律程序。",
+      "role_in_story": "做出关键决定",
+      "confidence": 0.9,
+      "evidence": "我想了一夜。第二天早上，我给宋律师打了电话。“告。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::2",
+      "scene_summary": "主角补办并注销旧医保卡，向柳曼发出警告。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并在思考一夜后决定正式报案，其次，主角补办并注销了旧医保卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "决定反击后，采取具体行动。",
+      "outcome": "完成医保卡注销，对柳曼形成心理威慑。",
+      "role_in_story": "实施微小反击",
+      "confidence": 0.85,
+      "evidence": "柳曼如果还在用那张旧卡，刷的时候会显示“卡已失效”。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::3",
+      "scene_summary": "主角决定回赵家取回母亲留下的玉镯。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章以第一人称视角，按时间顺序详细叙述了主角在十二月十八号之前所做的四件事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "需要取回具有情感价值的个人物品。",
+      "outcome": "明确目标，前往赵家。",
+      "role_in_story": "取回重要信物",
+      "confidence": 0.8,
+      "evidence": "是去拿我最后一件东西——我妈留给我的玉镯。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::4",
+      "scene_summary": "主角进入赵家，发现家中已完全被柳曼占据。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章以第一人称视角，按时间顺序详细叙述了主角在十二月十八号之前所做的四件事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "用备用钥匙进入赵家。",
+      "outcome": "亲眼目睹自己痕迹被彻底抹去，柳曼全面入驻。",
+      "role_in_story": "揭露物是人非",
+      "confidence": 0.9,
+      "evidence": "客厅已经彻底变了样。我的东西全部消失了。书架上是柳曼的化妆品和包包。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::5",
+      "scene_summary": "主角在杂物间找到母亲玉镯和照片，并带走。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章以第一人称视角，按时间顺序详细叙述了主角在十二月十八号之前所做的四件事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "在赵家寻找玉镯。",
+      "outcome": "成功找到玉镯和母亲照片，完成情感上的收回。",
+      "role_in_story": "完成情感割舍",
+      "confidence": 0.85,
+      "evidence": "我找了半个小时，在杂物间的纸箱最底层找到了那只玉镯。和我妈的照片放在一起。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::6",
+      "scene_summary": "主角留下钥匙决意不再回来，并开始整理经济证据。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章以第一人称视角，按时间顺序详细叙述了主角在十二月十八号之前所做的四件事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "取回物品后，彻底告别并准备下一阶段反击。",
+      "outcome": "与过去物理切割，着手收集财产证据。",
+      "role_in_story": "告别过去与准备证据",
+      "confidence": 0.9,
+      "evidence": "离开的时候，我把备用钥匙留在了鞋柜上。不会再来了。第四件事。我开始整理我自己的证据。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::9::7",
+      "scene_summary": "主角详细计算婚姻期间转入家庭账户的工资数额。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章以第一人称视角，按时间顺序详细叙述了主角在十二月十八号之前所做的四件事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "整理婚姻经济证据。",
+      "outcome": "量化个人经济付出，为财产分割诉讼做准备。",
+      "role_in_story": "量化经济付出",
+      "confidence": 0.95,
+      "evidence": "三年，我一共转入162000元。一分没留。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "labels": [
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::2::16",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "温南雁甩开他离开家前往酒店",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“想谈可以，地点我定。”“就选在——儿童医院，血液科住院部，三楼ICU门口。”“时间，五年前的那",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::2::17",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "温南雁甩开他离开家前往酒店",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "陆戍北，你想要抚养权？好。那我们就从那个夜晚，开始谈。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

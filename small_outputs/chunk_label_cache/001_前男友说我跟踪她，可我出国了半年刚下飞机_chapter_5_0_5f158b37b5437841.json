@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "第三天，宋知予接到公司HR的电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "第三天，事情变得更糟了。公司HR打来电话",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "被告知有人匿名举报她在海外出差期间涉嫌违法骚扰，并附上了报警回执",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "匿名邮件，但附了报警回执的照片",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "她立刻意识到是方母动用了法律手段，于是向HR解释并承诺提供证明材料",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“HR姐，我的出入境记录可以证明我一直在新加坡。这件事我已经报警了，有人冒用我的身份。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "挂断电话后，愤怒的宋知予前往方逸铭家小区调查",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "那天下午，我去了方逸铭家的小区。不是去找他。是去找物业。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "她没有直接找方逸铭，而是先试图向物业调取门禁记录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“你好，我想调取三月前到现在、B栋1402号业主的门禁出入记录。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "她没有直接找方逸铭，而是先试图向物业调取门禁记录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "前台犹豫了一下。“这个……我不能透露业主隐私。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "被拒后转向便利店老板打听，老板透露，一个年轻女孩最近已经搬进了方逸铭家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我去了东门快递柜旁边的便利店。买了一瓶水，跟老板聊天。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::5::7",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "每天上午九点多会下楼买早餐",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“上个月开始就没搬出来过，每天早上九点多下来买酸奶和面包。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

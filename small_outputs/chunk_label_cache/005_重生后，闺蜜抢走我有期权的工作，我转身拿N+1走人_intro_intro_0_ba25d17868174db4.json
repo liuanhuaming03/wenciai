@@ -1,0 +1,26 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::intro::intro::0",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "大厂裁员潮，公司给出了两个方案。一个是拿N+1赔偿走人，一个是降薪去那个鸟不拉屎的新部门“开荒”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::intro::intro::1",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.99,
+      "evidence": "重生一世，人事话音刚落，闺蜜就拍着桌子喊道： “我要去新部门！谁也别跟我抢！”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

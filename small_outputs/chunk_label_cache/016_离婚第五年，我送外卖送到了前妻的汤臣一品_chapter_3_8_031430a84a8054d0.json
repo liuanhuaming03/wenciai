@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指控他持刀抢劫勒索，保安和保镖迅速赶到，将江停云暴力制伏在地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "保安和苏宴书的保镖冲了出来。我被人从背后狠狠踹了一脚。紧接着，脸被人摁倒脸上摩擦着。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指控他持刀抢劫勒索，保安和保镖迅速赶到，将江停云暴力制伏在地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "身体被人用防爆叉死死叉住。我被死死地固定在地上，姿态扭曲，连呼吸都困难。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::10",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指控他持刀抢劫勒索，保安和保镖迅速赶到，将江停云暴力制伏在地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "压着我的保安厉声呵斥。还有苏宴书惊慌失措的声音“描述”着刚才发生的“抢劫勒索”和“持刀威胁”。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::11",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指控他持刀抢劫勒索，保安和保镖迅速赶到，将江停云暴力制伏在地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "保安收了钱。朝着赶来的警察，手舞足蹈地说着我如何凶神恶煞地持刀抢劫。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::12",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指控他持刀抢劫勒索，保安和保镖迅速赶到，将江停云暴力制伏在地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "沈静澜这才将视线转向我。像是看到了什么令人作呕的东西，眼神里满是恶心。“江停云，你要脸吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::13",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指控他持刀抢劫勒索，保安和保镖迅速赶到，将江停云暴力制伏在地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "当年那五百万卖得太便宜，现在看到宴书好欺负，就想再讹一笔？我孤立无援，委屈地哭出声解释道：“我没",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::14",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指控他持刀抢劫勒索，保安和保镖迅速赶到，将江停云暴力制伏在地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“没有拿刀？还是没有要钱？江停云，你当年为了钱能毫不犹豫地把自己卖了个好价钱，现在为了钱，做出更",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::3::15",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指控他持刀抢劫勒索，保安和保镖迅速赶到，将江停云暴力制伏在地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我还想再解释什么，但人已经被塞进了警车。持刀抢劫不是小事。当晚，我就被拘留了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

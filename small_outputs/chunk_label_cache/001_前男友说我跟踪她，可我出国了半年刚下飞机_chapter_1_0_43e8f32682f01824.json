@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在机场行李转盘前，宋知予收到陌生号码发来的短信",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "行李转盘前，我的手机又震了三次。是一个陌生号码，发来的短信。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "对方自称是前男友方逸铭的现女友江小蔓，威胁要将她发送的“恶心短信”公开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "江小蔓。方逸铭的现女友。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "闺蜜徐可接机，两人一同查看短信和江小蔓的微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "闺蜜徐可举着接机牌冲过来。我把手机递给她。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "闺蜜徐可接机，两人一同查看短信和江小蔓的微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "徐可看完，表情从疑惑变成震惊。“这什么意思？你人在新加坡，怎么跟踪她？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "宋知予对此毫不知情，因为她已删除方逸铭所有联系方式并出国半年",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "出境章：一百八十三天前。入境章：二十分钟前。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "闺蜜徐可接机，两人一同查看短信和江小蔓的微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我搜了一下他的手机号，点进朋友圈。但他的头像换了，是两个人的合照。应该就是江小蔓。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::6",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "对方自称是前男友方逸铭的现女友江小蔓，威胁要将她发送的“恶心短信”公开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "方逸铭发的。“明天上午十点，我家楼下星巴克。把你做过的事当面说清楚。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "闺蜜徐可接机，两人一同查看短信和江小蔓的微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“去。”“我倒要看看，我出国这半年，’我’到底干了什么。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

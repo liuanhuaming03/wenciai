@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::8",
+      "scene_summary": "韩征定期探望孩子并带来物品，与孩子关系逐渐亲近。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "韩征定期来看孩子，关系逐渐亲近，他曾提议让“我”和孩子搬去同住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "韩征作为孩子生父，希望履行责任。",
+      "outcome": "韩征与孩子建立了亲密关系，并展现出关心。",
+      "role_in_story": "展现韩征的父爱与责任",
+      "confidence": 0.95,
+      "evidence": "他来看孩子。一周三次，雷打不动。每次来都带东西，奶粉、尿不湿、玩具。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::9",
+      "scene_summary": "孩子亲近韩征，韩征与孩子对话时流露出对江若的关心。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "韩征定期来看孩子，关系逐渐亲近，他曾提议让“我”和孩子搬去同住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "韩征来探望孩子，江若在厨房热奶。",
+      "outcome": "江若听到韩征的关心，内心有所触动但未回应。",
+      "role_in_story": "展现韩征的细腻与江若的疏离",
+      "confidence": 0.9,
+      "evidence": "“爸爸今天开了一下午的会，好累。”“你妈妈呢？你妈妈有没有好好吃饭？”“她太瘦了，是不是？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::10",
+      "scene_summary": "韩征提议同居，江若以“太快”为由拒绝。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "韩征定期来看孩子，关系逐渐亲近，他曾提议让“我”和孩子搬去同住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "韩征提出让江若和孩子搬去同住。",
+      "outcome": "江若拒绝，韩征表示理解不勉强。",
+      "role_in_story": "关系推进与江若的谨慎",
+      "confidence": 0.95,
+      "evidence": "后来他提出过，让我和孩子搬到他那边住。“房子够大，独立的楼层，你想怎么住都行。不会打扰你。”我拒",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::11",
+      "scene_summary": "韩征尊重江若的拒绝，财产官司结束，江若获得赔偿。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "但被“我”以“太快”为由拒绝，财产官司结束，“我”拿回部分财产和精神赔偿",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "韩征的提议被拒后，财产官司有了结果。",
+      "outcome": "江若拿回部分财产和精神赔偿，赵家受到惩罚。",
+      "role_in_story": "交代官司结果与恶人下场",
+      "confidence": 0.98,
+      "evidence": "财产的案子也打完了。宋律师帮我拿回了273600元的共同财产份额，以及精神损害赔偿。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::12",
+      "scene_summary": "赵母搬回老家声名狼藉，江若认为关系已断无需再见。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "但被“我”以“太快”为由拒绝，财产官司结束，“我”拿回部分财产和精神赔偿",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "赵家败落，赵母搬回老家。",
+      "outcome": "江若彻底放下过去，不再与赵家有任何瓜葛。",
+      "role_in_story": "交代前夫家庭下场与主角释然",
+      "confidence": 0.9,
+      "evidence": "赵母搬回了老家。听说她在村里抬不起头。每个人都知道她儿子干了什么。我没有去看她。不是恨。是没必要",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::13",
+      "scene_summary": "江若决意斩断过去，春天为孩子取名江屿，随母姓。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "春天到来，孩子成长，江若开始新生活。",
+      "outcome": "孩子正式取名江屿，标志着江若独立自主的新开始。",
+      "role_in_story": "主角新生与独立宣言",
+      "confidence": 0.95,
+      "evidence": "春天的时候，孩子会翻身了。我给他取了名字，叫江屿。姓我的姓。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::14",
+      "scene_summary": "韩征得知孩子姓名后，解读其寓意并表达共同支持。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "江若告知韩征孩子取名江屿。",
+      "outcome": "韩征理解并支持江若的寓意，同时承诺自己也会在场。",
+      "role_in_story": "韩征的情感表达与承诺",
+      "confidence": 0.92,
+      "evidence": "“江屿，像一座岛。”“嗯。”“你希望他是一座岛？”“我希望他一个人也能站得住。”韩征看着我。“他",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::15",
+      "scene_summary": "韩征对“江屿”之名沉默后，表示好听并解读其岛的含义。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "春天，孩子取名江屿，随“我”姓，韩征表示孩子有“我”也有他，不必独自站立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "韩征得知孩子姓名后沉默思考。",
+      "outcome": "韩征理解了江若的期望，并开始表达自己的看法。",
+      "role_in_story": "展现韩征的敏感与思考",
+      "confidence": 0.88,
+      "evidence": "韩征知道之后，沉默了几秒。然后他说：“挺好听的。”又过了一会儿。“江屿，像一座岛。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

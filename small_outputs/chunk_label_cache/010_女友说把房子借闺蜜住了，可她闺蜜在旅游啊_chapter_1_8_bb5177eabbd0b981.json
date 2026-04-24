@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我立即给柳芸打视频电话求证，她解释说是闺蜜王依依带生病的男友来京看病无处可住，她心软答应借住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "柳芸赶紧赔笑解释说是闺蜜王依依带生病的男友来京看病无处可住，她心软答应借住",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我立即给柳芸打视频电话求证，她解释说是闺蜜王依依带生病的男友来京看病无处可住，她心软答应借住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“那暖气报修也是他们打的？”“对啊，肯定是依依男朋友嫌冷，今年冷冬，北京的确冻人。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::10",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我立即给柳芸打视频电话求证，她解释说是闺蜜王依依带生病的男友来京看病无处可住，她心软答应借住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "柳芸开始撒娇，还做了个双手合十的动作。我深吸一口气。一切好像都解释得通。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::11",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并为此道歉，她承诺对方会尽快离开，最晚除夕前走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“行吧……那他们什么时候走？我想早点回去收拾收拾，过完年还得上班呢。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::12",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并为此道歉，她承诺对方会尽快离开，最晚除夕前走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“依依说看完病就走，最晚腊月三十之前肯定走。”“老公你就当做好事了，过年嘛，帮帮朋友。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::13",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "虽然她的解释看似合理，但我心中仍感不安",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我觉得自己可能真是太敏感了。柳芸说得对，房子空着也是空着，帮帮朋友怎么了？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::14",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "我尝试查看家中监控，却发现设备被柳芸应对方要求关闭了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我打开监控app，想看看家里什么情况，至少确认一下是不是真的有人在。点进去，屏幕显示：设备已离线",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::15",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "我尝试查看家中监控，却发现设备被柳芸应对方要求关闭了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "她秒回：哦，依依说不方便，让我给关了。人家小两口在咱家，盯着也不好吧，怪尴尬的。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

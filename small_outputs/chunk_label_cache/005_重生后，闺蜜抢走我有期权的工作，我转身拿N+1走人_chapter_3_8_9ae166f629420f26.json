@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "苏曼妮恼羞成怒，威胁林浅后离开，回程中，顾宴州珍视地抱着显卡，林浅道谢却被他否认",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "她拉着地中海灰溜溜地走了。回去的路上，顾宴州抱着那块显卡，像抱着个宝贝。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "回到工作室，两人因苏曼妮的威胁而感紧迫",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "回到工作室，气氛变得紧迫起来。苏曼妮提到的“产品发布会”，就是新部门的首次亮相。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::10",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "果然，当晚凌晨三点。我们的防火墙红灯狂闪。有人在攻击我们的内网。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::11",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“是前公司的IP，他们在扫我们的端口。”顾宴州冷笑，“想偷代码？门都没有。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::12",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我盯着屏幕上那个不断试探的红色光点，眼里闪过一丝寒光。“让他们偷。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::3::13",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“把这个放进蜜罐里，把防火墙撤开一道口子。”顾宴州愣了一下，随即反应过来。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

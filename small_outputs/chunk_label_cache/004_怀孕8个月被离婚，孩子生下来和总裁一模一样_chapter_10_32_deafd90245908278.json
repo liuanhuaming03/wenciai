@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::32",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "柳曼冲向赵铭轩，指甲划过他的脸：“你说她不会追究的！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::33",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "柳曼对赵铭轩喊：“你说她胆小怕事！你说她签了字就会认命！你骗我！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::34",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "柳曼喊：“药是你让我下的！方案是你想的！你说把她弄怀孕，将来离婚她一分钱都别想拿——”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::35",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "赵铭轩吼了出来。整个大厅都听见了。所有人都听见了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::36",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "赵母站起来，嘴唇哆嗦着问：“赵铭轩……你说……药是你让她下的？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::37",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "赵铭轩没有回答。他不敢看赵母。赵母走到他面前。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::38",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "赵母质问赵铭轩：“你给人下迷药？你逼人家姑娘怀孕？你让人家净身出户？”“你还是人吗？！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::39",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及酒中检出迷药的化验报告，我揭露了赵铭轩与柳曼合谋下药、致使我怀孕并以此逼我净身出户的真相",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "这一巴掌，赵母打的。打在赵铭轩脸上。跟着执法证的人走上前。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

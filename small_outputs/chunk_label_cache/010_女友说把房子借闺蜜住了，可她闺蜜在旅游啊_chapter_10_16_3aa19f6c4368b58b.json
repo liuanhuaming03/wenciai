@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::16",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "同时“我”通过诉讼成功追回二十六万借款，柳芸被迫卖房还债后黯然离开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "配图是干净整洁的客厅。阳光透过落地窗洒进来，一切都是新的。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::17",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "同时“我”通过诉讼成功追回二十六万借款，柳芸被迫卖房还债后黯然离开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我一个人，但很自由。我端起酒杯，敬了敬窗外的烟花。“新年快乐。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::10::18",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "同时“我”通过诉讼成功追回二十六万借款，柳芸被迫卖房还债后黯然离开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "那些垃圾，终于被扔掉了。而我。终于可以轻装上阵了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

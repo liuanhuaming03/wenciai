@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "机会终于来临，张总发布了一批价值高昂，要求苛刻的精密仪器运输订单",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "有一批出口欧洲的精密仪器，需要从我们这里运到沿海港口。这批货价值极高，对运输的平稳性和时效性要求",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并附带长期合作前景，整个物流圈为之震动",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "这是一个长期订单，每个月都有两到三批，谁能拿下第一单，就等于拿下了未来一整年的稳定饭碗。整个物流",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "就在王浩以为胜券在握时，主角林默直接驾驶新车前往张总工厂",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "就在王浩以为胜券在握的时候，我出动了。我直接开着我那辆崭新的解放J7，停在了张总工厂的停车场里。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "就在王浩以为胜券在握时，主角林默直接驾驶新车前往张总工厂",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "张总看到我，又看了看窗外那辆威武的新车，眼神里闪过了然的笑意。“小林，你这……是单干了？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "递上了一份详尽专业的运输方案，方案涵盖了双司机轮换，GPS实时监控，定制减震加固以及全额保险",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我的方案里，不仅包括了双司机轮换、保证人歇车不歇。还包括了全程GPS实时监控，客户可以在手机上随",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "递上了一份详尽专业的运输方案，方案涵盖了双司机轮换，GPS实时监控，定制减震加固以及全额保险",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "针对这批精密仪器，我设计了一套定制化的车辆减震加固方案，并且为这批货购买了全额的商业保险。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "服务标准远超王浩，总报价却低了百分之五",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "在提供了远超王浩的服务标准之上，我的总报价，比他低了整整百分之五。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "服务标准远超王浩，总报价却低了百分之五",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“好！”“这个单子，我给你！”那一刻，我感觉全身的血液都沸腾了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

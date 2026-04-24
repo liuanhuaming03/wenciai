@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::4::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "而苏薇却能得到周言无条件的满足，面对林烟的质问，周言辩解称因为林烟独立坚强，而苏薇更需要他",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我问他：“凭什么她就值得，我就不值得？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::4::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "而苏薇却能得到周言无条件的满足，面对林烟的质问，周言辩解称因为林烟独立坚强，而苏薇更需要他",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“因为……因为她需要我。”“我不需要？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::4::10",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "而苏薇却能得到周言无条件的满足，面对林烟的质问，周言辩解称因为林烟独立坚强，而苏薇更需要他",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“你很独立，你什么都能自己解决，你不需要——” “我不需要？”我笑出声来。“周言，我是不需要，还",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::4::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "林烟对此彻底失望，不再争吵，直接向周言提出离婚，要求平分财产",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“我只想要你一半财产。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::4::12",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "否则将诉诸法庭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“不愿意的话，”我笑了笑，“我们法庭见。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

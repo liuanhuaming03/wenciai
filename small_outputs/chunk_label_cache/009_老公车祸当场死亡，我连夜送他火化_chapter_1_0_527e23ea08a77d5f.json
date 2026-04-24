@@ -1,0 +1,122 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::1::0",
+      "scene_summary": "女主接到丈夫死讯，立刻放弃整理出轨证据，联系家政打扫住所。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "接到丈夫意外身亡的医院电话时，女主角正在家中整理其婚内出轨的证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "接到丈夫车祸死亡的医院电话。",
+      "outcome": "决定放弃出轨证据，转而清理家中痕迹。",
+      "role_in_story": "开场异常与行动开端",
+      "confidence": 0.95,
+      "evidence": "接到医院电话的时候，我在整理贺峰婚内出轨的证据。挂了电话，我看着一桌照片和资料，啧了一声。看来是",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::1::1",
+      "scene_summary": "女主加急处理丈夫遗体，目睹火化过程时内心产生快感。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "支付加急费用将丈夫连夜火化，目睹其骨灰被处理时内心感到一阵隐秘的快意",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "丈夫死亡，需要处理遗体。",
+      "outcome": "丈夫遗体被火化，女主获得复仇的初步快感。",
+      "role_in_story": "展现复仇情绪与推进后事",
+      "confidence": 0.9,
+      "evidence": "看着员工将那些密度高、烧不化的骨头一块块敲碎，压碎装进骨灰盒，心里生出一股隐秘的快感。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::1::2",
+      "scene_summary": "女主驱车前往旧居，揭示其被丈夫买下用作仓库的真相。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "凌晨时分，她驱车前往夫妻早年购置的旧居",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "处理完火化后，前往旧居。",
+      "outcome": "抵达旧居，揭示其被买下的真实用途。",
+      "role_in_story": "转场与揭示隐藏地点",
+      "confidence": 0.85,
+      "evidence": "没想到，他是想要有个可以藏东西的仓库。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::1::3",
+      "scene_summary": "女主进入旧居，找到卫生间内用于藏匿黄金的隐形壁龛。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "在卫生间的隐秘壁龛中取出了丈夫多年来囤积，价值不菲的黄金",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "进入旧居寻找藏匿物。",
+      "outcome": "发现并确认藏匿黄金的隐形壁龛位置。",
+      "role_in_story": "发现关键资产",
+      "confidence": 0.9,
+      "evidence": "马桶后面那块瓷砖墙，干净得格格不入。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::1::4",
+      "scene_summary": "女主取出全部黄金，将其装入车后备箱，并对比其重量。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "她将沉重的黄金装入自己汽车后备箱的储物格内，盘算着这属于她的婚前财产",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "找到藏匿的黄金。",
+      "outcome": "黄金被取出并转移到车上。",
+      "role_in_story": "转移关键资产",
+      "confidence": 0.95,
+      "evidence": "我将里面的金子全部取出来，装到帆布包里。接着把门关好，抱着帆布包下楼。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::1::5",
+      "scene_summary": "女主解释藏金地点与车辆归属，决定在遗产争夺结束前不动此车。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "并决定在一切尘埃落定前不再动用这辆车",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "trigger": "黄金已放入车中，需确保安全。",
+      "outcome": "制定计划，将黄金与遗产争夺隔离。",
+      "role_in_story": "完成资产隐匿计划",
+      "confidence": 0.9,
+      "evidence": "车子是我婚前财产，不会被列在遗产里面。并且今天回去后，尘埃落定之前，我是不会再开它的。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

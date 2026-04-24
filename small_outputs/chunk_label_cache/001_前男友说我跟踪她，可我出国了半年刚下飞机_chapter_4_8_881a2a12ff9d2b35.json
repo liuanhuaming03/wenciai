@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "次日联系江小蔓的固定模式，旨在同时激怒两人并嫁祸于她",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "先用深夜来电骚扰方逸铭...第二天再打给江小蔓，让她有“被骚扰”的证据。一石二鸟。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::9",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "徐可还查出有人冒用宋清身份办理了十二万网贷且已逾期",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "“三个月前，用你的身份信息在一个平台上借了十二万，一期都没还。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::10",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "徐可还查出有人冒用宋清身份办理了十二万网贷且已逾期",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“徐可，帮我查一下这个贷款的放款账户。钱打到哪张卡上了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::11",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "下午两点，宋清前往派出所报案身份被冒用",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "有人偷了我的身份，偷了我的手机号，偷了我的钱，偷了我的名誉。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

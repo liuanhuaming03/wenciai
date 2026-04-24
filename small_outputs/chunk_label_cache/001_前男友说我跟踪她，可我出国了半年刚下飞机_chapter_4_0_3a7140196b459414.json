@@ -1,0 +1,156 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::0",
+      "scene_summary": "宋知予前往派出所报案身份被冒用，郑警官开始核实信息。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "下午两点，宋清前往派出所报案身份被冒用",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "trigger": "宋知予决定主动报案身份被冒用。",
+      "outcome": "报案被受理，郑警官开始核实。",
+      "role_in_story": "报案启动调查",
+      "confidence": 0.95,
+      "evidence": "下午两点，我去了派出所。报的是身份被冒用。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::1",
+      "scene_summary": "郑警官核实手机号信息，宋知予确认已注销。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "郑警官核实信息后，告知有人用她的身份证信息重新办理了其旧手机号",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "郑警官询问手机号归属。",
+      "outcome": "确认旧号被他人重新办理。",
+      "role_in_story": "揭露手机号异常",
+      "confidence": 0.9,
+      "evidence": "“那个尾号3307的手机号，确实是你之前使用过的？”“是，出国前在营业厅注销的”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::2",
+      "scene_summary": "郑警官揭露办卡人使用的身份信息也是宋知予的。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "郑警官核实信息后，告知有人用她的身份证信息重新办理了其旧手机号",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "郑警官查询系统信息。",
+      "outcome": "确认冒名者使用了宋知予的身份办卡。",
+      "role_in_story": "关键信息揭露",
+      "confidence": 0.95,
+      "evidence": "“宋女士，我这边查到，用你的旧号码重新办卡的人，使用的身份信息……也是你的。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::3",
+      "scene_summary": "郑警官解释冒名者可能使用了身份证或照片，宋知予感到震惊。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "郑警官核实信息后，告知有人用她的身份证信息重新办理了其旧手机号",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "郑警官解释办卡方式。",
+      "outcome": "宋知予意识到身份信息泄露，感到背脊发凉。",
+      "role_in_story": "信息揭露与情绪冲击",
+      "confidence": 0.9,
+      "evidence": "“也就是说，有人拿着你的身份证，或者你身份证的照片，去营业厅办了这张卡。”我坐在塑料椅子上，背脊",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::4",
+      "scene_summary": "宋知予想起留在前男友家的身份证复印件，并推测谁能拿到。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "宋清立刻联想到分手时留在方逸铭家的一份身份证复印件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "意识到身份信息泄露。",
+      "outcome": "锁定关键物证（复印件）位置和可能的嫌疑人。",
+      "role_in_story": "锁定关键线索",
+      "confidence": 0.95,
+      "evidence": "分手的时候，方逸铭家的抽屉里有一份我的身份证复印件…谁能拿到那份复印件？方逸铭，方母，或者——",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::5",
+      "scene_summary": "宋知予怀疑现女友，并请求调取监控，随后接到闺蜜电话。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "她请求调取办卡监控后，接到徐可电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "trigger": "怀疑现女友并请求调监控。",
+      "outcome": "申请调监控，并接到徐可关于通话记录的电话。",
+      "role_in_story": "推进调查与转场",
+      "confidence": 0.9,
+      "evidence": "“郑警官，我想调取那张卡的办理监控。”…从派出所出来，徐可打来电话。“通话记录拿到了。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::6",
+      "scene_summary": "徐可告知冒名号码只打给江小蔓和方逸铭两人。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "得知该号码过去五个月只拨打给方逸铭和江小蔓，且呈现深夜骚扰方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "徐可拿到通话记录。",
+      "outcome": "揭露冒名号码的异常呼叫模式。",
+      "role_in_story": "揭露通话模式",
+      "confidence": 0.95,
+      "evidence": "“那个3307的号码，过去五个月打出去的电话只有两类。一类是打给江小蔓的，另一类——”“是打给方",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::4::7",
+      "scene_summary": "徐可揭示深夜骚扰方逸铭、次日联系江小蔓的固定模式。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "次日联系江小蔓的固定模式，旨在同时激怒两人并嫁祸于她",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "徐可继续说明通话细节。",
+      "outcome": "揭露了嫁祸于宋知予的固定操作模式。",
+      "role_in_story": "揭露嫁祸模式",
+      "confidence": 0.95,
+      "evidence": "“打给方逸铭的电话全在深夜…每次深夜打完方逸铭的电话，第二天白天就会打一个给江小蔓。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

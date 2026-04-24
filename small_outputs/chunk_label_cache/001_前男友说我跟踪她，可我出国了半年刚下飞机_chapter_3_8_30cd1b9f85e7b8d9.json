@@ -1,0 +1,42 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "方母坚称证据可伪造，但方逸铭陷入沉默",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予拒绝继续自证清白，指出对方应调查冒名者，方母却拍桌指责并称江小蔓为儿媳。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "pressure_escalation",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "emotion_pressure"
+      ],
+      "confidence": 0.85,
+      "evidence": "“站住！”方母拍了一下桌子，“你别以为出国一趟就能把自己摘干净！花钱找人骚扰我儿媳也是犯罪！”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "方母坚称证据可伪造，但方逸铭陷入沉默",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予揭穿方母的势利与虚伪后，冷静离开并发现了江小蔓假哭的破绽。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "relationship_shift",
+      "semantic_focus_tags": [
+        "relationship_tension",
+        "hook_signal"
+      ],
+      "confidence": 0.8,
+      "evidence": "“现在看来，更好的，也不过如此。”我推开门走了出去。……江小蔓哭了整整二十分钟，用纸巾擦了无数次",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

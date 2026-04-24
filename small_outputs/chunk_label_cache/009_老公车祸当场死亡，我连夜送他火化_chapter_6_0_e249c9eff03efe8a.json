@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::6::0",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "发现李倩与公公之间从站姿到肢体接触都存在超越寻常社交边界的破绽",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "李倩便自动站到公公身边，半点没有男女避险的意思。还有今天上午在鉴定中心。李倩从头到尾都站在公公那",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::6::1",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "印证了她心中的怀疑，她主动出击，通过微信向李倩发难，以嫉妒和不甘的口吻质疑鉴定结果",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我点开李倩的微信，给她发了一条信息。【那份亲缘鉴定我不认可，除非你们当着我的面再去做一次，我不相",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::6::2",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并确信能说服公公一同前往，本章以林悦成功设下圈套，引诱对方明日前往鉴定中心作结",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我回她：【明天就去鉴定中心！】【好啊】 李倩一定会说服公公的，面对我不愿相信的自欺欺人，她现在肯",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

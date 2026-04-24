@@ -1,0 +1,24 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::5::8",
+      "scene_summary": "主角确认乱伦真相后，极度兴奋地期待婆婆得知真相的反应。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "一个可怕的联想让她立刻摇头否定，认为自己过于捕风捉影",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "推理出李倩孩子的父亲是公公，真相大白。",
+      "outcome": "主角从恶心转为极度兴奋，期待看婆婆崩溃的好戏。",
+      "role_in_story": "情绪爆发与复仇期待",
+      "confidence": 0.95,
+      "evidence": "我真是迫不及待想要看到尖酸刻薄的婆婆得知真相的那一刻。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

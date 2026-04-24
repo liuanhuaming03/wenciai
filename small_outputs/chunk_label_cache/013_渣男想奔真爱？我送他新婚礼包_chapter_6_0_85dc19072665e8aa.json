@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::6::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "张铭借口取限量版袖扣回到曾经的家中，在我吃外卖时坐下询问我升职情况",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "张铭借口要拿什么限量版袖扣。堂而皇之地回到了曾经属于我们的家。我正慢条斯理地吃着外卖。他倒也不客",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::6::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "张铭借口取限量版袖扣回到曾经的家中，在我吃外卖时坐下询问我升职情况",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“那个…年会也开完了，你升职的事情，有眉目了吗？”“嗯！多亏你上次帮忙，老板很满意，晋升通知已经",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::6::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "他看似关心地打听老板顾总为人，我故意用崇拜语气描述顾总年轻有为",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“那…你们老板，顾总，人怎么样？我看他上次在年会上，气场挺强的。”我立刻开启“夸夸模式”，语气带",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::6::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "洁身自好，张铭则试探性暗示顾总可能喜欢男性",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "张铭随即扯出一个玩笑般的表情： “哦？那么多美女都不看？他该不会是……喜欢男的吧？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::6::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我立刻反驳“喜欢男的有什么用”，并强调“男的不会生孩子”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "“怎么可能！这种级别的大老板，家里都是有皇位要继承的，喜欢男的有什么用？男的又不会生孩子传宗接代",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::6::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "观察到张铭闻言后表情明显放松，他随即假意表示上次年会是为我前途才迎合顾总，让我以后少提他",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“也是。其实……上次年会跟他聊天，我是为了你的前途，使劲迎合他呢。以后你还是少在他面前提起我吧，",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::6::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我表面顺从答应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我满口答应： “知道啦，你放心，我这种级别也够不到和顾总说什么话。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::6::7",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "张铭借口取限量版袖扣回到曾经的家中，在我吃外卖时坐下询问我升职情况",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "记得上一次老板生气，是因为竞争对手耍阴招挖我们客户。后来，他用了点“商业手段”。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::9::8",
+      "scene_summary": "柳芸被带走前诅咒男主，男主平静关门并嘲讽其如垃圾发臭。",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "姚琛当场撒泼声称自己是受害者，被警察严正警告必须守法",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "柳芸被警察带走，心有不甘。",
+      "outcome": "男主以垃圾论回应，彻底终结关系，内心平静。",
+      "role_in_story": "渣女终局诅咒与男主最终回应",
+      "confidence": 0.95,
+      "evidence": "柳芸走到门口，恶狠狠地回头。“你这么绝，以后没人敢嫁给你！”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

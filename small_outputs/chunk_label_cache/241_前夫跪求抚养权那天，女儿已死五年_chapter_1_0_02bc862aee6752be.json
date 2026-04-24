@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::1::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "温南雁来到云隐寺的长明殿，跪在蒲团前轻声对着女儿雁书说话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“雁书，妈妈来看你了。”我的声音轻轻的。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::1::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "温南雁来到云隐寺的长明殿，跪在蒲团前轻声对着女儿雁书说话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我跪在蒲团上，闭上眼睛。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::1::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "殿内只有烛火的噼啪声，无人回应，小沙弥进来添灯油，温南雁按老规矩续了一年的长明灯费用",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "进来的是个小沙弥，端着添灯油的小壶。见到我，他合十行礼：“温施主，您来了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::1::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "向他道谢后准备离开，在殿门口，她接到一个陌生号码的来电，对方自称是正诚律师事务所的律师",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "走到殿门口时，手机在口袋里震动。是个陌生号码。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::1::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "受陆戍北先生委托正式通知她，陆先生已向法院提起抚养权诉讼",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“这里是正诚律师事务所。受陆戍北先生委托，正式通知您。”“温先生已向法院提起抚养权诉讼，要求拿回",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::1::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "要求拿回女儿陆雁书的抚养权，传票将在三日内寄达",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“传票将于三日内寄达，请注意查收。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::1::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "受陆戍北先生委托正式通知她，陆先生已向法院提起抚养权诉讼",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“温女士？您在听吗？”“在。”我开口，声音平稳得自己都惊讶，“麻烦转告陆戍北先生。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::1::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "要求拿回女儿陆雁书的抚养权，传票将在三日内寄达",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“想要抚养权，想抢我的孩子，这辈子都不可能！”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

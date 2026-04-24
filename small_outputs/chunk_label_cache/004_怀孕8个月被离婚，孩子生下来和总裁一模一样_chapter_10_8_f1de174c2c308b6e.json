@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::8",
+      "scene_summary": "订婚仪式开始，赵铭轩发言时，韩征带人推门而入。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "七点仪式开始，赵铭轩发言时，韩征带着宋律师和执法人员推门而入",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Hook"
+      ],
+      "trigger": "订婚仪式进行到赵铭轩发言环节。",
+      "outcome": "韩征带人闯入订婚宴，打断仪式。",
+      "role_in_story": "关键人物入场，打断仪式",
+      "confidence": 0.95,
+      "evidence": "这时候大厅的门被推开了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::9",
+      "scene_summary": "韩征带着律师和执法人员进入订婚宴现场。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "七点仪式开始，赵铭轩发言时，韩征带着宋律师和执法人员推门而入",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "韩征为揭露真相而来。",
+      "outcome": "关键人物与执法力量到场，局势升级。",
+      "role_in_story": "援军与执法力量到场",
+      "confidence": 0.98,
+      "evidence": "韩征走进来。他身后跟着两个人。一个是宋远哲律师。一个拿着公文包，制服上别着执法证。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::10",
+      "scene_summary": "韩征的出现引发全场关注，赵铭轩在台上愣住。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "七点仪式开始，赵铭轩发言时，韩征带着宋律师和执法人员推门而入",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "韩征作为关键人物突然出现。",
+      "outcome": "现场气氛骤变，赵铭轩陷入慌乱。",
+      "role_in_story": "关键人物身份曝光引发震惊",
+      "confidence": 0.96,
+      "evidence": "有人认出了韩征。“韩氏集团的韩总？”“他来做什么？”赵铭轩在台上愣住了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::11",
+      "scene_summary": "柳曼笑容消失并紧张，韩征走到江若身边。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "七点仪式开始，赵铭轩发言时，韩征带着宋律师和执法人员推门而入",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "韩征的到场与站队。",
+      "outcome": "反派方紧张，主角方力量集结完毕。",
+      "role_in_story": "反派慌乱与主角方集结",
+      "confidence": 0.94,
+      "evidence": "柳曼的笑容消失了。她的手指攥紧了裙摆。韩征走到大厅中央，站在我旁边。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::12",
+      "scene_summary": "江若当众叫住赵铭轩和柳曼，宣布要送礼物。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我当众宣布要送上一份礼物，并将存有证据的U盘交给韩征",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "江若在韩征支持下开始反击。",
+      "outcome": "江若公开向赵铭轩和柳曼宣战。",
+      "role_in_story": "公开宣战，引出证据",
+      "confidence": 0.97,
+      "evidence": "“赵铭轩。”我的声音在安静的大厅里很清晰。“还有柳曼。”“我有一份礼物要送给你们。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::13",
+      "scene_summary": "江若将证据U盘交给韩征，柳曼试图阻拦。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我当众宣布要送上一份礼物，并将存有证据的U盘交给韩征",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "江若拿出关键证据U盘。",
+      "outcome": "证据移交，柳曼惊慌失措试图阻止。",
+      "role_in_story": "关键证据移交引发冲突",
+      "confidence": 0.98,
+      "evidence": "我从包里取出那个U盘，递给韩征。柳曼突然动了。“你干什么？！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::14",
+      "scene_summary": "柳曼冲下台想阻拦，赵铭轩试图让她冷静并警告江若。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我当众宣布要送上一份礼物，并将存有证据的U盘交给韩征",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "柳曼看到U盘后试图抢夺。",
+      "outcome": "赵铭轩拉住柳曼，并低声警告江若。",
+      "role_in_story": "反派阻拦失败与警告",
+      "confidence": 0.95,
+      "evidence": "她从台上冲下来，想去拦韩征。赵铭轩一把拉住她：“曼曼，冷静。”“江若，你别闹了，咱们已经离婚了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::10::15",
+      "scene_summary": "江若坚持揭露真相，投影亮起显示酒店监控画面。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "投影播放出柳曼在年会下药，扶我进电梯的监控画面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "江若坚持要让在场者知道真相。",
+      "outcome": "证据开始播放，显示柳曼下药的监控画面。",
+      "role_in_story": "关键证据（监控）开始揭露",
+      "confidence": 0.99,
+      "evidence": "投影幕布亮了。第一张画面—— 酒店监控录像。画面里，柳曼端着两杯红酒，走向吧台。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

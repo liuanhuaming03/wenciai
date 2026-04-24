@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::24",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我微笑着扫视着这些看似善良又正义的人们。见我把话题扯到这里，记者们立刻噤了声，不敢再缠着我追问。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::25",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "一辆车停在路边。车窗摇下来，是老张。他看着我，眼眶通红。“媳妇儿，我都看见了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::26",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "他声音发哽，“那些孩子……太可怜了。咱们不是一直资助他们吗？怎么突然就……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::27",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“存折密码我改了。”我说。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::28",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“老张，我做了一个很真实的梦，真实到我相信它一定会发生。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::29",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“在梦里，你死了，我得了癌症，我躺在医院一年多，这101个孩子，没有一个来看过我。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::30",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“老张，”我疲惫地说，“这辈子，我们先爱自己吧。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::31",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我冷笑一声，一升米养恩人，一石米养仇人。古人诚不我欺。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

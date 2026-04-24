@@ -1,0 +1,44 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::6::8",
+      "scene_summary": "顾宴州承诺守护，暧昧升温时被监狱来电打断。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "就在气氛升温，即将接吻的暧昧时刻，林浅接到监狱来电，被告知苏曼妮想见她",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Paywall",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "顾宴州承诺守护，两人即将接吻。",
+      "outcome": "暧昧气氛被监狱来电突然打断。",
+      "role_in_story": "章尾钩子",
+      "confidence": 0.95,
+      "evidence": "就在气氛暧昧到极点，顾宴州的嘴唇即将贴上我的时候。我的手机响了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::6::9",
+      "scene_summary": "林浅决定去见苏曼妮，以实现彻底的“杀人诛心”。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "顾宴州表示反对，但林浅决心前往，认为这是对敌人彻底的打击",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "监狱来电告知苏曼妮想见面。",
+      "outcome": "林浅决定前往，意图对敌人进行终极打击。",
+      "role_in_story": "复仇决心与剧情推进",
+      "confidence": 0.9,
+      "evidence": "“去，为什么不去？”“这就是所谓的——杀人诛心。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::2::8",
+      "scene_summary": "通过闺蜜的醉话引出江若对婚前优秀自我的回忆。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/回忆插叙",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "闺蜜唐可喝醉后说“你以前不是这样的”。",
+      "outcome": "江若回忆起自己婚前独立、优秀的模样。",
+      "role_in_story": "塑造主角过往形象",
+      "confidence": 0.95,
+      "evidence": "我以前大学毕业作品拿过全省金奖。我以前能一个人背包走完川藏线。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::2::9",
+      "scene_summary": "江若回忆婚后如何一步步失去自我和空间。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/回忆插叙",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "回忆“后来我结了婚”。",
+      "outcome": "揭示了江若在婚姻中被剥夺事业、经济、家庭空间的全过程。",
+      "role_in_story": "揭示婚姻压抑过程",
+      "confidence": 0.95,
+      "evidence": "辞了设计院的工作...去了小公司做行政，月薪4500，全额上交。厨房是赵母的...",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::2::10",
+      "scene_summary": "江若在唐可家感受到胎动，坚定了生下孩子的决心。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/章节结尾情绪收束",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "晚上躺在床上感受到孩子胎动。",
+      "outcome": "江若从孩子身上获得力量，决心生下他。",
+      "role_in_story": "情绪转折与决心",
+      "confidence": 0.9,
+      "evidence": "每次踢的时候，我就觉得这个世界上还有一个人需要我。我也要把他生下来。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::5::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "情况已控制的好消息，“我”悬着的心终于落地，在叶意的安抚和劝说下重新躺回病床输液休息",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "叶意重新带着我回了病床……你现在最重要的任务，就是躺在这里，把这一瓶营养液输完，好好睡一觉。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::5::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "情况已控制的好消息，“我”悬着的心终于落地，在叶意的安抚和劝说下重新躺回病床输液休息",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "紧绷的神经一旦松懈，排山倒海的疲惫和虚弱便扑面而来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::5::10",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "情况已控制的好消息，“我”悬着的心终于落地，在叶意的安抚和劝说下重新躺回病床输液休息",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我闭上眼，再次陷入沉睡。叶意在床边静静坐了片刻。确认我呼吸逐渐平稳，才轻手轻脚地起身。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

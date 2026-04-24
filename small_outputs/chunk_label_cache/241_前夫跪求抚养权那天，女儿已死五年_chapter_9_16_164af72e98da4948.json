@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::16",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我们入住海景酒店，我在阳台上看着充满希望的新风景",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "房间在十二楼，阳台正对着大海。我放下行李，走到阳台。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::17",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我们入住海景酒店，我在阳台上看着充满希望的新风景",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "陆则衍走过来，站在我旁边。“喜欢吗？”他问。“喜欢。”我说，“很喜欢。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::18",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "转身向陆则衍道谢并主动提出尝试以恋人的关系慢慢相处",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“那……接下来，有什么计划？”我转身，看着他。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::19",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "转身向陆则衍道谢并主动提出尝试以恋人的关系慢慢相处",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“陆则衍，”我说，“谢谢你。”“谢什么？”“谢谢你这半年的陪伴。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::20",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "转身向陆则衍道谢并主动提出尝试以恋人的关系慢慢相处",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我看着他，看了很久。然后，做了一个决定。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::21",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "转身向陆则衍道谢并主动提出尝试以恋人的关系慢慢相处",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“陆则衍，我们试试吧。”“试什么？”“试试在一起。不是合作伙伴，不是朋友，是恋人。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::22",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "转身向陆则衍道谢并主动提出尝试以恋人的关系慢慢相处",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“你确定？”他声音有点抖。“确定。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::23",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "转身向陆则衍道谢并主动提出尝试以恋人的关系慢慢相处",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“好。”他握住我的手，“多慢都行。一辈子都行。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

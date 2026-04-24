@@ -1,0 +1,156 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "徐可接主角回家后，主角彻夜未眠，在客厅沙发上翻查江小蔓微博上指控“自己”过去五个月骚扰她的全部记",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角彻夜未眠，翻查江小蔓微博上指控“自己”过去五个月进行跟踪骚扰的详细记录。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "trigger_abnormal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "emotion_pressure"
+      ],
+      "confidence": 0.9,
+      "evidence": "把过去五个月里和“我”有关的所有信息一条一条翻出来。江小蔓的微博记录得很详细。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "当看到骚扰电话截图里显示的竟是主角自己出国前已注销的旧手机号时",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角发现骚扰电话截图中的号码，竟是自己出国前已注销的旧手机号。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "hook_signal"
+      ],
+      "confidence": 0.95,
+      "evidence": "我翻到骚扰电话的截图，放大看号码。手指一僵。那个号码，是我出国前注销的那张旧手机卡。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "她震惊了，凌晨三点，她致电运营商客服，得知该号码在她注销后仅十一天就被重新办理",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角凌晨致电运营商客服，确认该号码在她注销后仅十一天就被重新办理。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "action_reaction"
+      ],
+      "confidence": 0.9,
+      "evidence": "凌晨三点，我给运营商客服打了电话。“女士，这个号码在您注销后的第十一天被重新办理了。”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "这个异常短的回收周期让她确信有人刻意盯上了她的号码",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角意识到号码回收周期异常短，推断有人刻意盯上并抢注了她的旧号。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "truth_reveal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "hook_signal"
+      ],
+      "confidence": 0.85,
+      "evidence": "运营商的号码回收周期至少九十天，十一天就能办走，只有一种可能——提前盯着这个号码，等我一注销就去",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "次日上午九点五十，主角独自前往方逸铭家楼下的星巴克见面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角预感事件比想象中恶毒，次日独自前往对峙地点，并安排闺蜜去查通话记录。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "decision_commit",
+      "semantic_focus_tags": [
+        "action_reaction",
+        "relationship_tension"
+      ],
+      "confidence": 0.8,
+      "evidence": "第二天上午九点五十，我站在方逸铭家楼下的星巴克门口。“去运营商线下营业厅，帮我打这个号码的通话记",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "次日上午九点五十，主角独自前往方逸铭家楼下的星巴克见面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角为求真相进入星巴克，发现前男友、其现女友及母亲三人已在等候。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "setting_support",
+        "relationship_tension"
+      ],
+      "confidence": 0.75,
+      "evidence": "推开星巴克的门，方逸铭坐在靠窗的位置。他对面坐着一个女人，马尾，鹅黄色毛衣，眼圈红红的，手里攥着",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "次日上午九点五十，主角独自前往方逸铭家楼下的星巴克见面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角面对前男友母亲的厌恶目光，并出示自己出国半年的航班与护照证据。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "probe_questioning",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "identity_status"
+      ],
+      "confidence": 0.8,
+      "evidence": "“我昨晚落地的航班，一百八十三天前出境，护照上有章，你们要看吗？”江小蔓的眼泪掉得更凶了，她靠在",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "次日上午九点五十，主角独自前往方逸铭家楼下的星巴克见面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江小蔓与方母无视主角的不在场证明，继续指控她雇人骚扰，令主角感到荒谬。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "pressure_escalation",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "emotion_pressure"
+      ],
+      "confidence": 0.85,
+      "evidence": "“你不要再狡辩了，你找人来跟踪我也是一样的。”方母冷笑。“出国就清白了？花钱找人骚扰也不是头一回",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::3::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "年龄增长导致价值下降等荒谬理由，并对我过往的业绩和能力进行贬低和污名化",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“而且网上都说了，女性结婚后，智商会下降。你都28了，马上就三十，在过几年又要更年期。市面上大把",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::3::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "年龄增长导致价值下降等荒谬理由，并对我过往的业绩和能力进行贬低和污名化",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“你一个女的，业绩那么好，谁知道是不是睡出来的。”“再强能强到哪去？当经理的还不是你男朋友陆沉。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::3::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "年龄增长导致价值下降等荒谬理由，并对我过往的业绩和能力进行贬低和污名化",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“我加入公司六年，陪公司从一无所有到现在，资历最深。”“所以我才没辞退你，而是给你加了工资啊。5",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::3::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "年龄增长导致价值下降等荒谬理由，并对我过往的业绩和能力进行贬低和污名化",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“对了，和盛世的签约仪式是订在明天吧？你好好准备，这可是我们公司今年最大的项目。别让我失望。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::3::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "年龄增长导致价值下降等荒谬理由，并对我过往的业绩和能力进行贬低和污名化",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我抬眸，看着满脸笑意的王总，起身。“王总放心，我不会让你失望的。”说完，我转身离开。上衣口袋里，",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

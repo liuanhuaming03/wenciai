@@ -1,0 +1,41 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::intro::intro::0",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [],
+      "role_in_story": "抛出异常指控，制造悬念",
+      "confidence": 0.95,
+      "evidence": "十七条未接来电，全是方逸铭。“宋知予，我最后警告你一次。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::intro::intro::1",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [
+        "Hook"
+      ],
+      "role_in_story": "交代时空背景，强化冲突",
+      "confidence": 0.9,
+      "evidence": "航站楼的指示牌写着：欢迎抵达北京首都国际机场。我在新加坡待了整整一百八十三天。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::intro::intro::2",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Paywall",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "role_in_story": "章尾揭示更大阴谋",
+      "confidence": 0.98,
+      "evidence": "可我不知道的是，这一百八十三天里，“我”在北京做了太多事。而其中每一件，都在把我推向深渊。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

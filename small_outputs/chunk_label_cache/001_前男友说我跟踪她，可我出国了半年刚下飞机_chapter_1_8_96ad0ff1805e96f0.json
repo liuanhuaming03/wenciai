@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::8",
+      "scene_summary": "徐可向宋知予展示江小蔓指控被前任跟踪骚扰的微博证据。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "闺蜜徐可接机，两人一同查看短信和江小蔓的微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "徐可在车上搜索江小蔓的微博",
+      "outcome": "发现江小蔓在网上公开指控被“前任”跟踪骚扰",
+      "role_in_story": "关键证据揭露",
+      "confidence": 0.95,
+      "evidence": "一个叫“蔓蔓今天也要开心”的账号，置顶微博写着：“被前任跟踪骚扰第152天”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::9",
+      "scene_summary": "宋知予和徐可发现微博照片中人身形与自己相似。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "发现一个名为“蔓蔓今天也要开心”的账号指控被“前任”跟踪骚扰长达五个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "看到江小蔓微博的模糊照片",
+      "outcome": "确认照片中人身形与宋知予相似，加深疑点",
+      "role_in_story": "证据细节分析",
+      "confidence": 0.9,
+      "evidence": "“这人……身高体型倒是和你差不多。”徐可犹豫着说。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::10",
+      "scene_summary": "宋知予确认照片中人并非自己，并指出衣着差异。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并附有模糊照片，宋知予确认照片中人虽与自己体型相似，但并非本人",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "仔细查看微博配图",
+      "outcome": "确认有人冒充自己，提供了关键反驳证据",
+      "role_in_story": "关键证伪",
+      "confidence": 0.98,
+      "evidence": "但那不是我。一百八十三天前我离开北京的时候，穿的是那件米色风衣。黑色羽绒服我根本没有。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::11",
+      "scene_summary": "宋知予询问指控开始时间，徐可翻查微博时间线。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "且发帖时间始于她出国后约一个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "宋知予询问指控起始时间",
+      "outcome": "徐可开始查找最早的指控微博",
+      "role_in_story": "时间线调查",
+      "confidence": 0.85,
+      "evidence": "“你什么时候开始被指控的？”我问。徐可往前翻了翻微博时间线。“最早一条是……”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::12",
+      "scene_summary": "确认指控始于宋知予出国后一个月，持续五个月。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "且发帖时间始于她出国后约一个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "徐可查到最早微博时间",
+      "outcome": "确认有人冒充宋知予跟踪骚扰江小蔓长达五个月",
+      "role_in_story": "时间线确认",
+      "confidence": 0.95,
+      "evidence": "五个月。有人冒充我，跟踪骚扰了江小蔓五个月。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::13",
+      "scene_summary": "宋知予思考事件动机，抵达公寓发现门锁打不开。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "在机场行李转盘前，宋知予收到陌生号码发来的短信",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "抵达租住的公寓楼下",
+      "outcome": "发现钥匙无法打开门锁，遭遇新问题",
+      "role_in_story": "新障碍出现",
+      "confidence": 0.9,
+      "evidence": "我摸出钥匙，插进锁孔。打不开。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::14",
+      "scene_summary": "便利店老板告知房东因举报骚扰已换锁清退宋知予。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "在机场行李转盘前，宋知予收到陌生号码发来的短信",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "便利店老板看到宋知予开锁失败",
+      "outcome": "得知自己被房东以骚扰邻居为由清退",
+      "role_in_story": "诬陷后果显现",
+      "confidence": 0.95,
+      "evidence": "“房东一个月前换了锁。”他挠挠头，“说是有人举报你骚扰邻居，物业让房东把你清退了。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::15",
+      "scene_summary": "宋知予面对被清退的现实，感到无家可归的孤立。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "在机场行李转盘前，宋知予收到陌生号码发来的短信",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Paywall"
+      ],
+      "trigger": "得知被房东清退",
+      "outcome": "宋知予陷入孤立无援的境地，强化困境",
+      "role_in_story": "情绪低谷与章尾卡点",
+      "confidence": 0.92,
+      "evidence": "行李箱孤零零地立在我脚边，倒影映在玻璃门上。像个无家可归的人。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

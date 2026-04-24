@@ -1,0 +1,85 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::4::8",
+      "scene_summary": "林浅安抚顾宴州，苏曼妮按下演示按钮，发布会进入关键时刻。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "林浅不为所动，表示站着看戏就好，发布会开始，苏曼妮在台上意气风发地吹嘘盗取的技术，按下演示按钮",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "苏曼妮吹嘘完毕，准备演示盗取的技术",
+      "outcome": "演示启动，全场进入紧张等待状态",
+      "role_in_story": "高潮前奏与铺垫",
+      "confidence": 0.95,
+      "evidence": "苏曼妮按下了演示按钮。“下面，请大家见证奇迹的时刻！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::4::9",
+      "scene_summary": "演示在关键时刻卡住黑屏，全场哗然，苏曼妮惊慌失措。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "林浅不为所动，表示站着看戏就好，发布会开始，苏曼妮在台上意气风发地吹嘘盗取的技术，按下演示按钮",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "进度条走到99%，演示即将成功",
+      "outcome": "界面卡住黑屏，苏曼妮当众出丑",
+      "role_in_story": "揭露失败与反转开端",
+      "confidence": 0.98,
+      "evidence": "就在进度条走到99%的那一刻，原本应该出现的高科技界面突然卡住了。紧接着，屏幕猛地一黑。全场哗然",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::4::10",
+      "scene_summary": "黑屏亮起，出现跳舞佩奇猪并播放苏曼妮辱骂高层的录音。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "林浅不为所动，表示站着看戏就好，发布会开始，苏曼妮在台上意气风发地吹嘘盗取的技术，按下演示按钮",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "苏曼妮试图切换备用线路挽救失败",
+      "outcome": "屏幕播放羞辱性动画和录音，真相初步揭露",
+      "role_in_story": "核心证据揭露",
+      "confidence": 0.99,
+      "evidence": "一只粉红色的佩奇猪出现在屏幕中央，开始扭着屁股跳舞。伴随着那魔性的舞步，音响里传出了苏曼妮那尖锐",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::4::11",
+      "scene_summary": "录音继续揭露苏曼妮窃取代码，全场寂静，聚焦于她惨白的脸。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "林浅不为所动，表示站着看戏就好，发布会开始，苏曼妮在台上意气风发地吹嘘盗取的技术，按下演示按钮",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Paywall",
+      "secondary_narrative_tags": [
+        "Reveal",
+        "Emotion"
+      ],
+      "trigger": "录音播放出苏曼妮承认窃取代码",
+      "outcome": "真相彻底公开，苏曼妮当众社死，章节结束",
+      "role_in_story": "真相揭露与章尾高潮",
+      "confidence": 0.99,
+      "evidence": "“林浅那个蠢货的代码真好用，拿过来改个名字就是我的了，哈哈哈哈！”声音巨大，环绕立体声，响彻整个",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

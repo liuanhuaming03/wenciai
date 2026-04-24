@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::88",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无（导语）",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "“张总，你好好记住。你失去的，从来都不是一个员工那么简单。你失去的，是我们这120家客户对你这个",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::89",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无（导语）",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "他呆呆地站着，双腿一软，整个人瘫倒在地。下一秒，一声凄厉的、夹杂着无尽悔恨与绝望的哀嚎，从他喉咙",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::90",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无（导语）",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "“为什么！为什么他们全都撤资了！”** 9. 公司的资金链，在一周之内应声断裂。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::91",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无（导语）",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "公司账户已经空了，下个月的工资，发不出来了。一时间，办公室里鸡飞狗跳。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::92",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无（导语）",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "李娜去面试了好几家公司，每一次，面试官都会用一种玩味的眼神看着她，问同一个问题",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::93",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无（导语）",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.9,
+      "evidence": "张伟焦头烂额，不得不开始变卖公司的办公设备、软件版权，是他自己的房产和汽车，来填补这个巨大的窟窿",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::94",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无（导语）",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.9,
+      "evidence": "车窗降下，露出了陈霖那张平静而专注的脸。他似乎瘦了些，但眼神里却充满了过去从未有过的光彩和锐气",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::95",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无（导语）",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.9,
+      "evidence": "他的目光在她身上停留了一秒，那眼神里没有嘲笑，没有怜悯，没有恨意，只是一种纯粹的、看待一个无关紧",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

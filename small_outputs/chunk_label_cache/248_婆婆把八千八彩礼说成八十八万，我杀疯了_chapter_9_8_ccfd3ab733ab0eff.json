@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::9::8",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "身败名裂等所有不幸归咎于母亲，对病床上的母亲怒吼指责",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“都是你！都是你害了我！” “我这辈子都被你毁了！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::9::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "面对母亲含糊的辩解和绝望的眼泪，他变本加厉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "母亲被他凶狠的眼神吓得浑身发抖……江裕年猛地伸出手，死死地捂住了母亲的口鼻。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::9::10",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "判决击碎了江裕年最后的幻想，陷入彻底绝望",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "他喃喃自语。“妈，别怪我，是你害了我一辈子，现在，你解脱了，我也解脱了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::9::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "判决击碎了江裕年最后的幻想，陷入彻底绝望",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "可他从来没有反思过自己的问题，只会把所有的过错都推到别人身上。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

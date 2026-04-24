@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "赵铭轩看到我签完离婚协议后松了口气，赵母催促我今天搬走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "赵铭轩看到我签完字，明显松了口气。赵母站起来...“东西今天就搬走，房子下周要重新装修。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并提及新女友柳曼要重新装修房子，我沉默地走进卧室收拾行李，在衣柜里发现柳曼的红裙子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我听到“柳曼”两个字的时候...进卧室拖行李箱。打开衣柜...中间隔着一件大红色连衣裙。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并提及新女友柳曼要重新装修房子，我沉默地走进卧室收拾行李，在衣柜里发现柳曼的红裙子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "中间隔着一件大红色连衣裙。柳曼的。它挂在我的衣柜里至少两个月了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "想起过去发现时的隐忍，我艰难地将几件旧衣服塞进行行李箱，挺着八个月的肚子费力拉上拉链",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我把几件衣服塞进行李箱，拉链差点拉不上。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "赵铭轩冷漠地问是否需要搬家公司，我拒绝后拖着箱子经过客厅",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "赵铭轩靠在门框上看着我。“要不要叫个搬家公司？”...“不用。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "听见赵母正与柳曼语音通话，柳曼亲昵地称呼她“妈”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "我听见柳曼的声音从手机里飘出来。“妈，沙发我看好了，三万二的那款。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "听见赵母正与柳曼语音通话，柳曼亲昵地称呼她“妈”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "妈。她叫她妈。我停了一秒。只一秒。然后拖着箱子出了门。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我独自离开，在电梯里查看银行卡余额仅剩87.63元",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "电梯里，我掏出手机看了一眼银行卡余额。87.63元。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

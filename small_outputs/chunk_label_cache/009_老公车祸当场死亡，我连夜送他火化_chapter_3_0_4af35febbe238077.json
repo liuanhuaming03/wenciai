@@ -1,0 +1,106 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::3::0",
+      "scene_summary": "主角回忆与丈夫从校园到创业的十年，并目睹其出轨现场。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "然而，她在去医院取体检报告当天，亲眼目睹贺峰与自己的好友李倩在车内拥吻",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion",
+        "Plot"
+      ],
+      "trigger": "去医院拿体检报告",
+      "outcome": "发现丈夫与闺蜜出轨，情感与信任崩塌。",
+      "role_in_story": "揭露背叛与关系转折",
+      "confidence": 0.95,
+      "evidence": "我亲眼目睹贺峰拥着李倩一脸灿笑从车上下来拥吻。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::3::1",
+      "scene_summary": "主角揭露婆婆指责她不孕，以及闺蜜与丈夫利用职务出轨。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "主角揭露了自己因未孕被婆婆指责，而贺峰却与李倩出轨的双重背叛",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict",
+        "Emotion"
+      ],
+      "trigger": "婆婆指责不孕，闺蜜进入公司",
+      "outcome": "主角被双重背叛，并被丈夫以备孕为由排挤出公司。",
+      "role_in_story": "揭示双重背叛与排挤",
+      "confidence": 0.9,
+      "evidence": "我因多年未孕被他妈指桑骂槐，他却和我的好朋友同时背叛我，出轨了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::3::2",
+      "scene_summary": "主角发现丈夫患有无精症，开始跟踪并发现其组建秘密家庭。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章以第一人称视角回顾了主角与丈夫贺峰从大学相恋",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "看到丈夫“无精症”的体检报告",
+      "outcome": "主角开始跟踪，发现丈夫为情妇买房并与其父母秘密团聚。",
+      "role_in_story": "关键证据揭露与行动开始",
+      "confidence": 0.92,
+      "evidence": "看着贺峰体检报告上面“无精症”三个字，我讽刺地笑了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::3::3",
+      "scene_summary": "李倩怀孕，公婆搬去照顾，主角被逐步排挤出公司。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "却反被两人利用职务之便发展关系，贺峰更以“备孕”为由迫使主角退出公司",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "李倩怀孕，公婆搬去照顾",
+      "outcome": "主角在公司痕迹被抹除，李倩以未婚主义为借口隐瞒。",
+      "role_in_story": "排挤深化与谎言开始",
+      "confidence": 0.85,
+      "evidence": "后来，李倩怀孕，公婆直接搬了过来照顾她。我有时也会去公司露个面。看着公司",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::3::4",
+      "scene_summary": "主角冷眼看李倩表演，并接到公婆通知去看亲子鉴定报告。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "本章以第一人称视角回顾了主角与丈夫贺峰从大学相恋",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "李倩信誓旦旦孩子是贺峰的",
+      "outcome": "主角答应去看鉴定报告，准备揭穿真相。",
+      "role_in_story": "为真相揭露做铺垫",
+      "confidence": 0.88,
+      "evidence": "七天后，公婆联系我，鉴定报告出来了，让我明天过去一起看。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

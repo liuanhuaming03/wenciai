@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "她以咖啡品质差为由反复刁难，让江停云冒雨往返六次重买咖啡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "但送到的时候，沈静澜又突然变了卦。“我突然不想喝冰美式，要热的。重买！”“太淡了，要双倍浓缩。重",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "她以咖啡品质差为由反复刁难，让江停云冒雨往返六次重买咖啡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "“送太慢了，冰块化了，咖啡味道都淡了。重买！”……一次又一次。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::10",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "她以咖啡品质差为由反复刁难，让江停云冒雨往返六次重买咖啡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "就算是反应再迟钝，我也看得出来沈静澜这是在故意为难我了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::11",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "累计花费九百元，江停云最终放弃打赏只求报销咖啡钱，沈静澜却用“出来卖”等言语羞辱他",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "这五百块钱的打赏，我不要了，就当是我欠你的。”“六杯咖啡一共九百块钱，您能把这个钱给我结了一下吗",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::12",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "累计花费九百元，江停云最终放弃打赏只求报销咖啡钱，沈静澜却用“出来卖”等言语羞辱他",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“我明白了，像你这种人出来卖，也是要看价格的。”“五百不够了。那五千够不够？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::13",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并将一叠钞票砸向他脸颊，锋利边角划出血痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "从里面掏出厚厚一叠，扬手就朝我的脸上砸去。“捡吧。”“就当是我赏你的，你不是最喜欢钱吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::14",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并将一叠钞票砸向他脸颊，锋利边角划出血痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "边角很锋利，有些钱币砸过来的时候，划伤了脸颊。带出脸上一道长长的血痕。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::1::15",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并将一叠钞票砸向他脸颊，锋利边角划出血痕",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "利落地弯下身，捡着地上的钱。有一张是故意被黑色皮鞋踩住的。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::8",
+      "scene_summary": "江若在绝境中向闺蜜唐可求助，却因哽咽说不出话。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "身无分文、无处可去",
+      "outcome": "发出求助信息，得到闺蜜回应",
+      "role_in_story": "展现绝望与求助",
+      "confidence": 0.85,
+      "evidence": "我张了张嘴，说不出话。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::9",
+      "scene_summary": "唐可迅速赶到，看到江若的落魄模样心疼不已。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "江若的求助信息",
+      "outcome": "唐可赶到并表达对赵铭轩的愤怒",
+      "role_in_story": "展现友谊温暖与支持",
+      "confidence": 0.9,
+      "evidence": "看到我拖着行李箱、挺着八个月的肚子站在路灯下面，眼眶一下就红了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::10",
+      "scene_summary": "江若上车后，唐可询问离婚和孩子的情况。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "离开赵家，与闺蜜独处",
+      "outcome": "确认离婚事实，引出孩子归属问题",
+      "role_in_story": "推进情节，交代离婚结果",
+      "confidence": 0.8,
+      "evidence": "车开出去两条街，她才开口。“离了？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::11",
+      "scene_summary": "江若告知孩子被赵铭轩否认，唐可愤怒。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "唐可询问孩子归属",
+      "outcome": "揭露赵铭轩以血型为由否认孩子",
+      "role_in_story": "揭露关键冲突点",
+      "confidence": 0.9,
+      "evidence": "“孩子呢？”“他不要。”唐可方向盘拍了一下。“他说孩子不是他的。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::12",
+      "scene_summary": "唐可激烈反驳赵铭轩的指控，江若沉默。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "得知赵铭轩否认孩子",
+      "outcome": "唐可表达对江若的绝对信任",
+      "role_in_story": "强化友谊支持与女主委屈",
+      "confidence": 0.85,
+      "evidence": "“放屁！你什么样的人我不知道？”我没说话。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::13",
+      "scene_summary": "江若内心困惑于无法解释的B型血检测结果。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "被指控出轨，孩子血型不符",
+      "outcome": "内心确认自己清白但无法解释科学事实",
+      "role_in_story": "揭露核心谜团",
+      "confidence": 0.95,
+      "evidence": "血型的事，我自己也想不通。赵铭轩O型，我A型，孩子产检查出来是B型。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::14",
+      "scene_summary": "唐可将江若接回家，并已提前为她准备好房间。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "江若无处可去",
+      "outcome": "江若获得暂时的安身之所",
+      "role_in_story": "提供温暖转折与希望",
+      "confidence": 0.9,
+      "evidence": "唐可把我带回她家，空出来的次卧已经铺好了被子。床头柜上放着一杯热牛奶和一瓶叶酸。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::1::15",
+      "scene_summary": "唐可的贴心照顾让江若压抑三年的情绪终于崩溃。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "感受到久违的关怀与支持",
+      "outcome": "江若情绪决堤，释放长期压抑的委屈",
+      "role_in_story": "情绪爆发与对比强化",
+      "confidence": 0.95,
+      "evidence": "我盯着那杯牛奶看了很久。然后眼泪终于掉下来了。整整三年里，没有一个人帮我铺过床。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

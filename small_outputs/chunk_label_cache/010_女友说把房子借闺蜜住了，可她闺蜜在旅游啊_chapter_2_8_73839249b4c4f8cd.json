@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::2::8",
+      "scene_summary": "张昊发现照片中男士手表昂贵且高调，暗示情夫身份不一般。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "空酒瓶和高脚杯，一只戴着昂贵男士手表的大手尤为刺眼",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "张昊仔细查看照片中的细节。",
+      "outcome": "发现手表昂贵，暗示情夫可能不是普通人。",
+      "role_in_story": "关键证据揭露",
+      "confidence": 0.9,
+      "evidence": "“这款式我好像在哪儿见过，是个限量的定制表带，挺贵的，得三千多一条。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::2::9",
+      "scene_summary": "主角心烦意乱，只想让“借住者”离开，张昊欲言又止。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "空酒瓶和高脚杯，一只戴着昂贵男士手表的大手尤为刺眼",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "张昊指出手表高调，主角内心烦躁。",
+      "outcome": "主角压抑怒火，张昊察觉异常但未明说。",
+      "role_in_story": "憋闷情绪与人物状态",
+      "confidence": 0.85,
+      "evidence": "我没在意，只觉得心里堵得慌。“管他戴什么呢，反正赶紧让他们滚蛋。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::2::10",
+      "scene_summary": "张昊提议陪主角回家查看，主角拒绝。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "张昊担心，提议陪同。",
+      "outcome": "主角因恐惧而选择逃避，推迟行动。",
+      "role_in_story": "推进与逃避",
+      "confidence": 0.8,
+      "evidence": "“要不……你回去看看？我陪你。”我摇摇头。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::2::11",
+      "scene_summary": "主角承认不敢回家，怕看到更糟情况，彻夜难眠。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "拒绝回家后，内心恐惧与怀疑加剧。",
+      "outcome": "陷入失眠，被女友的表演和自我怀疑折磨。",
+      "role_in_story": "内心煎熬与自我怀疑",
+      "confidence": 0.9,
+      "evidence": "其实我是不敢回去。我怕回去看到更恶心的东西。那天晚上，我在张昊家的沙发上翻来覆去睡不着。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::2::12",
+      "scene_summary": "主角陷入自我怀疑，但憋屈感无法消散。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [],
+      "trigger": "失眠中反复回想女友的话和照片。",
+      "outcome": "产生自我怀疑，但内心深处的憋屈感持续。",
+      "role_in_story": "情绪收束与铺垫",
+      "confidence": 0.85,
+      "evidence": "我觉得自己像个斤斤计较的神经质。而柳芸是个讲义气被朋友坑了的好人。可那股憋屈感，怎么都散不掉。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "labels": [
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::17::0",
+      "scene_summary": "安宁回归傅氏后工作学习忙碌，母亲当甩手掌柜去谈新男友。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "回到傅氏后，安宁的日子变得异常忙碌，除了跑项目还要学习新知识",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "安宁回到傅氏工作",
+      "outcome": "安宁忙碌于工作学习，母亲开始新恋情",
+      "role_in_story": "工作状态与家庭关系交代",
+      "confidence": 0.85,
+      "evidence": "回到傅氏之后，日子忙碌起来。每天除了在项目上跑，还要学习各种新知识。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::17::1",
+      "scene_summary": "母亲与新男友互动甜蜜，并透露男友带来巨额投资。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "母亲私下透露这位男友为她拉来了巨额投资",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "母亲与金融大亨男友相处",
+      "outcome": "母亲透露男友带来几亿投资，并准备买地",
+      "role_in_story": "揭露母亲恋情收益与价值观",
+      "confidence": 0.9,
+      "evidence": "“还是你李叔叔适合当对象，这才处多久啊，就给我拉了几亿的投资”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::17::2",
+      "scene_summary": "安宁工作能力提升使公司利润翻倍，并迎来与顾氏的合作洽谈。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "在她的努力下，公司利润翻倍，并因此意外收到了顾氏的合作邀请",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "安宁工作能力成长，公司利润翻倍",
+      "outcome": "收到顾氏合作邀请，洽谈时顾承安发现对接人是安宁",
+      "role_in_story": "事业成果与冲突铺垫",
+      "confidence": 0.88,
+      "evidence": "在把公司利润做的翻了一倍之后，居然收到了顾氏的合作。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::17::3",
+      "scene_summary": "洽谈后顾承安拦住安宁表达惊艳，安宁冷淡回应并揭露其窘境。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "洽谈会上，顾承安亲自到场，发现对接人竟是安宁时脸色微变",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal",
+        "Emotion"
+      ],
+      "trigger": "商务洽谈结束",
+      "outcome": "顾承安惊艳于安宁变化，安宁冷淡回应并揭露其事业受挫",
+      "role_in_story": "前夫对峙与揭露窘境",
+      "confidence": 0.92,
+      "evidence": "“安宁，你现在还挺厉害，让我刮目相看。”“嗯，可惜你们公司不怎么样。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

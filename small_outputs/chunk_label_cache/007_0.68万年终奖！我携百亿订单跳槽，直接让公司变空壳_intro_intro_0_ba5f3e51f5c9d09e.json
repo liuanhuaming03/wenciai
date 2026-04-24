@@ -1,0 +1,14 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::0",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "拿到6800元年终奖的时候，我正在跟公司最重要的120家合作方负责人吃饭。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

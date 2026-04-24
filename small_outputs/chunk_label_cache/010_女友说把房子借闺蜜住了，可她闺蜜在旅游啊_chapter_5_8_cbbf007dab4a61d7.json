@@ -1,0 +1,104 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::5::8",
+      "scene_summary": "男主压抑愤怒，开启录像，从藏身处走出并开口对峙。",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "两人走到我家门口，柳芸掏出钥匙",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "柳芸掏出钥匙准备开门，并嘲笑男主愚蠢。",
+      "outcome": "男主现身，对峙开始。",
+      "role_in_story": "对峙开场",
+      "confidence": 0.95,
+      "evidence": "我点点头，从阴影里走出来。柳芸正要把钥匙插进锁孔，我冷冷开口。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::5::9",
+      "scene_summary": "男主出言讽刺，柳芸惊慌失措，钥匙落地，脸色煞白。",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "两人走到我家门口，柳芸掏出钥匙",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "男主突然开口讽刺。",
+      "outcome": "柳芸极度震惊，动作僵住，钥匙掉落。",
+      "role_in_story": "惊吓与对峙升级",
+      "confidence": 0.98,
+      "evidence": "柳芸的手僵在半空。钥匙掉在地上，发出清脆的声响。她慢慢转过头。看到我和张昊，脸色瞬间煞白。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::5::10",
+      "scene_summary": "男主举手机录像，以平静语气要求他们继续表演。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "柳芸娇嗔地锤打男人，并得意地嘲笑我愚蠢",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "柳芸和情夫被抓现行，惊慌失措。",
+      "outcome": "男主掌握证据（录像），并以其人之道还治其人之身。",
+      "role_in_story": "证据掌控与心理施压",
+      "confidence": 0.96,
+      "evidence": "我举着手机，镜头对准他们。“别紧张，继续啊，刚才不是聊得挺开心吗？”我声音平静得可怕。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::5::11",
+      "scene_summary": "男主逼问谎言细节，柳芸失语，情夫躲藏。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "提到用“依依借住”的谎言就能继续蒙骗我",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "男主直接引用并质问他们的谎言。",
+      "outcome": "谎言被当面揭穿，两人丑态百出，无法辩驳。",
+      "role_in_story": "当面揭穿谎言",
+      "confidence": 0.97,
+      "evidence": "“蠢？依依这招好使？来，再说一遍，我录着呢。”柳芸嘴唇哆嗦，一个字都说不出来。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::5::12",
+      "scene_summary": "男主彻底心冷，给出进屋或楼道公开对峙的选择。",
+      "matched_chapter_beat_index": 8,
+      "matched_chapter_beat": "两人走到我家门口，柳芸掏出钥匙",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "目睹两人丑态，男主最后犹豫消失。",
+      "outcome": "男主掌握主动权，逼迫对方做出选择。",
+      "role_in_story": "掌握主动权，逼迫选择",
+      "confidence": 0.94,
+      "evidence": "“柳芸，咱们进去聊聊？”我指了指家门。“还是说，你想在楼道里让邻居看热闹？”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

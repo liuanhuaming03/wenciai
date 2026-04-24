@@ -1,0 +1,144 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::16",
+      "scene_summary": "男主对女友关闭监控的理由感到愤怒与憋屈，但选择隐忍。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "我尝试查看家中监控，却发现设备被柳芸应对方要求关闭了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "女友解释监控因借住者不方便而被关闭。",
+      "outcome": "男主内心愤怒但选择隐忍，未当场发作。",
+      "role_in_story": "情绪压抑与内心冲突",
+      "confidence": 0.95,
+      "evidence": "我看着那行字，手指捏紧了手机。不方便？那是我家！",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::17",
+      "scene_summary": "男主用社会评价说服自己接受监控被关的事实，但内心烦躁。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "我尝试查看家中监控，却发现设备被柳芸应对方要求关闭了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "担心被说成小气刻薄，顾忌社会评价。",
+      "outcome": "男主放弃追究监控问题，但情绪更加烦躁。",
+      "role_in_story": "自我说服与内心挣扎",
+      "confidence": 0.92,
+      "evidence": "传出去不得说我小气刻薄？大过年的，借个房子还被监控盯着？",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::18",
+      "scene_summary": "环境喜庆与男主内心沉重形成对比，不安感加剧。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "虽然她的解释看似合理，但我心中仍感不安",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Setting"
+      ],
+      "trigger": "周围喜庆氛围与内心疑虑形成反差。",
+      "outcome": "男主的不安感被环境衬托得愈发强烈。",
+      "role_in_story": "氛围渲染与情绪强化",
+      "confidence": 0.9,
+      "evidence": "到处都是欢声笑语，热热闹闹。只有我，心里像压了块石头。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::19",
+      "scene_summary": "男主回忆房子是自己全款购买，对女友擅作主张产生根本性怀疑。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "虽然她的解释看似合理，但我心中仍感不安",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "想起房子是自己全款购买的事实。",
+      "outcome": "男主对女友行为的正当性产生根本性质疑。",
+      "role_in_story": "关键事实揭露与认知转折",
+      "confidence": 0.98,
+      "evidence": "现在想想，那个房子是我全款买的。一百多万，我自己攒了五年。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::20",
+      "scene_summary": "男主在财产主权与情感关系之间矛盾纠结，自我批判。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "虽然她的解释看似合理，但我心中仍感不安",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "意识到女友在未出资的房产上替自己做主。",
+      "outcome": "陷入自我怀疑，认为自己过于计较。",
+      "role_in_story": "内心矛盾与自我斗争",
+      "confidence": 0.93,
+      "evidence": "可我又觉得自己太计较了。都是一家人了，还分那么清楚干什么。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::21",
+      "scene_summary": "男主决定采取行动设定底线，但试图自我安慰。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并为此道歉，她承诺对方会尽快离开，最晚除夕前走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "内心不安促使他需要明确解决方案。",
+      "outcome": "设定“最晚除夕前必须走”的底线，并试图自我说服。",
+      "role_in_story": "设定底线与推进决策",
+      "confidence": 0.94,
+      "evidence": "回北京第一件事，让柳芸问清楚依依什么时候走。最晚除夕前必须走。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::22",
+      "scene_summary": "男主无法彻底说服自己，强烈的不安感预示后续冲突。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "虽然她的解释看似合理，但我心中仍感不安",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Hook"
+      ],
+      "trigger": "自我安慰失败，生理反应（眼皮跳）加剧不安。",
+      "outcome": "不安感无法压制，为后续调查与冲突埋下伏笔。",
+      "role_in_story": "悬念维持与情绪收尾",
+      "confidence": 0.96,
+      "evidence": "可眼皮跳得厉害。心里那股不安，怎么都压不下去。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

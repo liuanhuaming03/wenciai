@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::8::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "最后5家客户解约函送达，120家核心客户全部流失，公司营收命脉断绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "早上九点，最后的审判降临了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::8::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "最后5家客户解约函送达，120家核心客户全部流失，公司营收命脉断绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "最后剩下的5家大客户的解约函，由快递员准时送到了公司前台。至此，由陈霖负责维护的120家核心客户",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::8::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "张伟疯狂拨打陈霖电话求他回来，但被拉黑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "用自己颤抖的手，一遍又一遍地拨打陈霖的私人号码。电话通了，但无人接听。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::8::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "张伟疯狂拨打陈霖电话求他回来，但被拉黑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "听筒里传来了冰冷的系统提示音：“您拨打的用户正在通话中……”他被拉黑了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::8::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "此时陈霖正在“价值共创”办公室，与陈总及客户代表们召开线上股东预备会",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "他们正在召开第一次线上股东预备会，规划着新公司的未来蓝图。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::8::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "规划未来，张伟对员工歇斯底里咆哮时，接到陈总电话，被斥责其不懂尊重人才与价值",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "他冲出办公室，指着瑟瑟发抖的李娜和其他员工，歇斯底里地咆哮",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::8::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "规划未来，张伟对员工歇斯底里咆哮时，接到陈总电话，被斥责其不懂尊重人才与价值",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "就在这片混乱之中，张伟的手机响了。他看到来电显示的名字，像一个溺水的人抓住了最后一根救命稻草",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::8::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "规划未来，张伟对员工歇斯底里咆哮时，接到陈总电话，被斥责其不懂尊重人才与价值",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "电话那头，是华盛集团的陈建华。他的声音不再有往日的温和，而是像西伯利亚的寒流一样冰冷刺骨。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

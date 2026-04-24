@@ -1,0 +1,23 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::16",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "方母坚称证据可伪造，但方逸铭陷入沉默",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予在离开后冷静地回忆起江小蔓哭泣时纸巾未湿的细节，发现了对方表演的破绽。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "truth_reveal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "emotion_pressure"
+      ],
+      "confidence": 0.9,
+      "evidence": "江小蔓哭了整整二十分钟，用纸巾擦了无数次眼泪。从头到尾，那张纸巾上没有一点湿的痕迹。",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

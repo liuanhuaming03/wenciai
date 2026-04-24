@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::16",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及一系列跟踪骚扰的栽赃行为，江小蔓在证据面前崩溃，跪地哭诉是因为方母的苛刻要求和自己太爱方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“我怕你还想着她。只要你恨她，你就不会回头找她了。”她终于说了实话。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::17",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及一系列跟踪骚扰的栽赃行为，江小蔓在证据面前崩溃，跪地哭诉是因为方母的苛刻要求和自己太爱方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "他大概这辈子没这么丢过人。“你知道这半年我怎么过的吗？”他的声音忽然低了下去。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::18",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及一系列跟踪骚扰的栽赃行为，江小蔓在证据面前崩溃，跪地哭诉是因为方母的苛刻要求和自己太爱方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“每天半夜接到骚扰电话，我以为是宋知予。我甚至想过是不是要去给她道歉。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::19",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "以及一系列跟踪骚扰的栽赃行为，江小蔓在证据面前崩溃，跪地哭诉是因为方母的苛刻要求和自己太爱方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“结果呢，从头到尾都是一场戏。”他从口袋里掏出一把钥匙，扔在江小蔓面前。“明天之前搬走。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::20",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "才出此下策",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "整个过程中她一直在哭，在求，在解释。方逸铭一句话都没回。咖啡厅恢复了安静。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::21",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "才出此下策",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "手机震了一下，是徐可发来的消息。“全程录像搞定，需要的时候发给郑警官。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::22",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "才出此下策",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我截了张图，关掉了屏幕。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

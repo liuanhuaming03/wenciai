@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::2::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "我下午一点半拎着饭赶到医院，发现女儿安安已经吃过午睡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我拎着饭赶到医院的时候，已经是一点半了。安安已经吃过了，在午睡。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::2::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "我下午一点半拎着饭赶到医院，发现女儿安安已经吃过午睡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "今天上午有点事耽误了，辛苦你替我照顾安安了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::2::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "主治医生叶意替她准备了午饭，叶意注意到我左颊的伤口，主动提出带我去办公室消毒处理",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "她走近一步，视线停在我左颊： “你脸怎么了？”“又是着急送外卖划的？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::2::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "主治医生叶意替她准备了午饭，叶意注意到我左颊的伤口，主动提出带我去办公室消毒处理",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "叶意已经善解人意地主动开口道： “不及时处理容易感染。伤口看着不深，但沾了雨水和灰尘，还是注意点",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::2::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "我正要跟她走时，肩膀被人狠狠撞在墙上，整条胳膊发麻",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "肩膀猛然被人狠狠地撞了一下。我毫无防备，手肘“砰”一声磕在冰冷的墙壁上，瞬间麻了半条胳膊。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::2::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "撞我的人是沈静澜，她挽着苏宴书匆匆走过，只敷衍地道了歉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我捂着发麻的肩膀抬起头。是沈静澜。身旁还挽着苏宴书。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::2::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "撞我的人是沈静澜，她挽着苏宴书匆匆走过，只敷衍地道了歉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "似乎是嫌我挡了路，看都没看我一眼，随口敷衍了一句： “对不起。”就带着苏宴书走远。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::2::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "苏宴书打量了我狼狈的外卖服和样子，嘲弄地轻哼一声跟了上去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "目光先是落在，我满是褶皱污渍的外卖服上，又扫过我捂着肩膀狼狈的样子。得意嘲弄地轻哼了一声",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

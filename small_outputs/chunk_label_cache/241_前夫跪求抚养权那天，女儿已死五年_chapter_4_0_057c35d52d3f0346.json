@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::4::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "那天晚上，雁书突发高烧至四十度二，陷入昏迷并不断呼唤父亲",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "那天晚上，雁书突然发高烧。四十度二。她烧得迷迷糊糊，一直喊“爸爸”。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::4::1",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "温南雁隔着玻璃看到女儿浑身插满管子的脆弱模样",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我站在ICU门外，隔着玻璃看着里面。雁书小小的身子插满了管子。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::4::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "随后收到一张十五万的缴费单，她银行卡余额仅剩三千，在楼梯间拨通了丈夫陆戍北的电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "银行卡里，只剩三千块。我走到楼梯间，拨通了陆戍北的电话。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::4::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "电话接通后背景传来海浪声和温南风的笑声，陆戍北谎称在外谈事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "电话那头，我听见了海浪声。还有温南风的笑声，远远的，很清晰。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::4::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "电话接通后背景传来海浪声和温南风的笑声，陆戍北谎称在外谈事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "陆戍北顿了顿：“……在外面谈事情。”“马尔代夫的海浪声，挺好听的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::4::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "温南雁揭穿他在马尔代夫，并给出半小时期限要求转账十五万",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“陆戍北，我给你半个小时。” “如果钱不到账，我就把你和温南风的事，全都抖出去。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::4::6",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "否则将公开他与温南风的婚外情",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“反正雁书要是死了，我也没有什么好怕的了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::4::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "温南雁揭穿他在马尔代夫，并给出半小时期限要求转账十五万",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "手机震动，银行短信来了： 您尾号26的账户收到转账50000.00元。五万。不是十五万。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

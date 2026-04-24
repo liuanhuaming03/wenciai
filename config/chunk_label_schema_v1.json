@@ -1,0 +1,53 @@
+{
+  "version": "chunk_label_v4",
+  "task": "根据原文章节切片和对应梗概，对每个 scene chunk 进行章节拍点对齐标注。outline_tag 由系统规则生成，叙事功能不再由模型标注。",
+  "primary_outline_tag_enum": {
+    "worldview": "该 chunk 主要承担世界观/时代/规则信息",
+    "background": "该 chunk 主要交代时空、场景、关系背景或导语环境",
+    "characters": "该 chunk 主要塑造人物性格、人物关系或立人设",
+    "core_hook": "该 chunk 主要承担强吸引点、异常、抓手或核心钩子",
+    "synopsis": "该 chunk 更像全局故事梗概中的核心推进片段",
+    "selling_point": "该 chunk 直接承载爽点、卖点、强记忆点",
+    "chapter_outline": "该 chunk 主要对应章节大纲的具体推进"
+  },
+  "secondary_tag_rules": {
+    "secondary_outline_tags_max": 2,
+    "rule": "outline 辅助标签由系统规则生成，不需要模型填写"
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["labels"],
+    "properties": {
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "chunk_id",
+            "matched_chapter_beat_index",
+            "confidence",
+            "evidence"
+          ],
+          "properties": {
+            "chunk_id": {
+              "type": "string",
+              "description": "必须与输入 chunk_id 完全一致"
+            },
+            "matched_chapter_beat_index": {
+              "type": "integer",
+              "description": "必须从候选拍点列表中选择序号；只有导语才能填 0，正文 scene 必须填写 1..N 中最接近的一项"
+            },
+            "confidence": {
+              "type": "number",
+              "description": "0 到 1 的小数，建议保留两位"
+            },
+            "evidence": {
+              "type": "string",
+              "description": "从 chunk 中摘一小段最能支撑判断的证据，不超过 40 字"
+            }
+          }
+        }
+      }
+    }
+  }
+}

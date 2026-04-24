@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::6::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在法庭上，法官首先宣读了准予离婚",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "开庭的日子很快就到了。我坐在原告席，听着法官肃穆的宣读判决书。“准予原告苏晚晴与被告宋明书离婚；",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::6::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "平分财产并判决宋明书支付五万元精神损害赔偿的判决",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "夫妻共同财产平分，另，被告需向原告支付精神损害赔偿金五万元。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::6::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "苏晚晴在宋明书律师准备发言时，突然举手提交了新的关键证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我从文件袋中取出另一份文件。“这是过去八年，被告向我隐瞒真实财务状况，并长期伪装贫穷的证据。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::6::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "揭露了宋明书在过去八年里隐瞒真实财务状况",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我将证据递交给书记员：“这些消费发生在我们的婚姻存续期间，属于擅自处分夫妻共同财产。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::6::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并持续为林薇薇消费超过三千万元的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "宋明书为林薇薇买下的公寓，为她拍下的珠宝，为她定制的礼服。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::6::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并持续为林薇薇消费超过三千万元的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "而你，在未经我同意的情况下，用我们的钱，养了另一个人八年。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::6::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "法庭因此一片哗然，林薇薇失控尖叫被法警带离",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "林薇薇彻底失控了。她冲到栏杆前，尖声叫道：“苏晚晴！你不要太过分！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::6::7",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "面对铁证，宋明书在律师试图争取时间时，疲惫地表示同意赔偿",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "律师擦了擦额头的汗，低声道：“我们需要时间核实…”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

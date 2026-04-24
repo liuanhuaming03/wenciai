@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "周一早上，温南风刚到公司，秘书就冲进来报告陆戍北因遗弃致死罪去公安局自首的爆炸性新闻",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "周一早上，我刚到公司，秘书就急匆匆跑进来：“温总，出事了！”“陆先生……陆戍北先生，去公安局自首",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "周一早上，温南风刚到公司，秘书就冲进来报告陆戍北因遗弃致死罪去公安局自首的爆炸性新闻",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“遗弃致死。”秘书把手机递给我，“新闻刚出来，已经上热搜了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "相关消息已登上热搜，温南风翻看新闻和充满谴责的评论区，内心涌起复杂的情绪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "本地新闻头条：《父亲自首涉嫌遗弃病女致其死亡》 下面配着一张照片：陆戍北戴着手铐，被两名警察押着",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "相关消息已登上热搜，温南风翻看新闻和充满谴责的评论区，内心涌起复杂的情绪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“这还是人吗？女儿病危去度假？”“关机？？？他怎么下得去手！”“那个温南风也不是好东西，明知孩子",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::4",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "相关消息已登上热搜，温南风翻看新闻和充满谴责的评论区，内心涌起复杂的情绪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我一条条翻下去，手指在发抖。不是难过，不是痛快。是一种……很复杂的情绪。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "既非纯粹的难过也非痛快，只觉得陆戍北的认罪来得太迟",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "陆戍北终于，用这种方式，承认了他的罪。但太晚了。太晚了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "随后，陆则衍打来电话，确认她状况后，告知陆戍北留了一个U盘给她",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "手机响了。是陆则衍。我接起来，他第一句话就是：“你还好吗？”“……还好。”“新闻我看到了。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::7::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "随后，陆则衍打来电话，确认她状况后，告知陆戍北留了一个U盘给她",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“他留了一样东西给你。”“什么东西？”“一个U盘。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

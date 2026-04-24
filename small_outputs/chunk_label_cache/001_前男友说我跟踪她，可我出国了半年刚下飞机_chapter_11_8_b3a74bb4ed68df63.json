@@ -1,0 +1,144 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::8",
+      "scene_summary": "宋知予指出方逸铭问题的根源在于缺乏独立思考能力。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "问题的根源在于他一年前的选择以及始终缺乏独立思考的能力",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "方逸铭为江小蔓的行为道歉",
+      "outcome": "宋知予揭示方逸铭问题的本质",
+      "role_in_story": "揭示真相与人物批判",
+      "confidence": 0.95,
+      "evidence": "你的问题是你从来没有替任何人想过——包括你自己。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::9",
+      "scene_summary": "宋知予预判并直接拒绝方逸铭的邀约请求。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "明确拒绝了他任何形式的邀约与复合可能，并挂断了这最后一通电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "方逸铭试图提出请求",
+      "outcome": "宋知予提前拒绝，切断对方希望",
+      "role_in_story": "拒绝与关系终结",
+      "confidence": 0.9,
+      "evidence": "“不能。”我没等他说完。“别约我吃饭，别约我见面。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::10",
+      "scene_summary": "宋知予明确宣告关系终结，并挂断电话。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "明确拒绝了他任何形式的邀约与复合可能，并挂断了这最后一通电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "需要彻底断绝与前男友的联系",
+      "outcome": "关系被正式、彻底地终结",
+      "role_in_story": "关系彻底终结",
+      "confidence": 0.95,
+      "evidence": "“再见，方逸铭。”我挂了电话。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::11",
+      "scene_summary": "宋知予升职，事业获得成功，内心平静。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "四月底，“我”的征信恢复，生活回归正轨，搬进了朝阳区的新家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "新加坡项目成功上线",
+      "outcome": "获得升职与认可，生活步入新阶段",
+      "role_in_story": "事业成功与生活回归",
+      "confidence": 0.9,
+      "evidence": "五月的第一天，公司通知我升职了。新加坡项目因为我的主导而提前两个月上线",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::12",
+      "scene_summary": "宋知予在面馆吃饭，思绪回到半年前离开时。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "四月底，“我”的征信恢复，生活回归正轨，搬进了朝阳区的新家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Transition",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "下班后思考晚餐",
+      "outcome": "进入面馆，触发对过去的回忆",
+      "role_in_story": "日常转场与回忆触发",
+      "confidence": 0.85,
+      "evidence": "我吃了半碗后筷子停了一下。一百八十三天前坐在飞往新加坡的航班上",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::13",
+      "scene_summary": "宋知予回顾被诬陷的经历，并总结是靠自己的努力站起来的。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "四月底，“我”的征信恢复，生活回归正轨，搬进了朝阳区的新家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "回忆半年前的困境",
+      "outcome": "明确自我力量的胜利，完成内心总结",
+      "role_in_story": "自我胜利与成长总结",
+      "confidence": 0.95,
+      "evidence": "但我站起来了。是靠自己。不是靠谁替我出头，不是靠贵人从天而降",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::14",
+      "scene_summary": "宋知予吃完面，感受暖风，北京入夏，故事结束。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "四月底，“我”的征信恢复，生活回归正轨，搬进了朝阳区的新家",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "吃完面，准备离开",
+      "outcome": "生活平静继续，象征新的开始",
+      "role_in_story": "故事收尾与象征新生",
+      "confidence": 0.9,
+      "evidence": "出门的时候风很暖。北京终于入夏了。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

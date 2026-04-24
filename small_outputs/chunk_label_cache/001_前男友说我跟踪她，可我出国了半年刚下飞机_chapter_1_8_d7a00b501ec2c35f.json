@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "闺蜜徐可接机，两人一同查看短信和江小蔓的微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "徐可一边翻手机一边给我看。“我刚搜了一下江小蔓的微博。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "发现一个名为“蔓蔓今天也要开心”的账号指控被“前任”跟踪骚扰长达五个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "一个叫“蔓蔓今天也要开心”的账号，置顶微博写着：“被前任跟踪骚扰第152天”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并附有模糊照片，宋知予确认照片中人虽与自己体型相似，但并非本人",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我放大照片看了看。确实差不多。但那不是我。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "且发帖时间始于她出国后约一个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“你什么时候开始被指控的？”我问。徐可往前翻了翻微博时间线。“最早一条是……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::12",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "且发帖时间始于她出国后约一个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "五个月前。也就是你走了不到一个月。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::13",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "且发帖时间始于她出国后约一个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "谁在做这件事？为什么是我的身份？这些问题在我脑子里转了一路",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::14",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "且发帖时间始于她出国后约一个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我摸出钥匙，插进锁孔。打不开。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::1::15",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "且发帖时间始于她出国后约一个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我的手垂下来。行李箱孤零零地立在我脚边，倒影映在玻璃门上。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

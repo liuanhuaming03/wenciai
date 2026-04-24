@@ -1,0 +1,60 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::intro::intro::0",
+      "scene_summary": "飞机刚落地，宋知予就接到前男友方逸铭的警告电话。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无（导语）",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [],
+      "trigger": "飞机落地开机，接到未接来电。",
+      "outcome": "宋知予被前男友方逸铭电话警告。",
+      "role_in_story": "开篇抛出异常冲突",
+      "confidence": 0.95,
+      "evidence": "“宋知予，我最后警告你一次。”他的声音冷得像刀片。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::intro::intro::1",
+      "scene_summary": "方逸铭指控宋知予跟踪现女友，宋知予震惊并反驳。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无（导语）",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "方逸铭在电话中发出指控和威胁。",
+      "outcome": "宋知予意识到被诬陷，并愤怒反驳。",
+      "role_in_story": "对峙升级与情绪冲击",
+      "confidence": 0.92,
+      "evidence": "“再跟踪小蔓，我就报警。”我愣在座位上...“方逸铭，你脑子有病吧？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::intro::intro::2",
+      "scene_summary": "宋知予挂断电话，但未知的危机已在她离开时埋下。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "无（导语）",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "宋知予挂断前男友的指控电话。",
+      "outcome": "揭示主角在不知情时已被卷入阴谋。",
+      "role_in_story": "悬念设置与危机揭示",
+      "confidence": 0.9,
+      "evidence": "可我不知道的是，这一百八十三天里，“我”在北京做了太多事。而其中每一件，都在把我推向深渊。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

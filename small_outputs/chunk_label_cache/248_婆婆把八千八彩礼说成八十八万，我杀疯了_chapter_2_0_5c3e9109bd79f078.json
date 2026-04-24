@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "婚宴现场，程之韵当众揭露婆婆仅转账一千元谎称十万作为婚宴筹备金的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "她确确实实，只给了我一千，说这是筹备婚宴的钱。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "婚宴现场，程之韵当众揭露婆婆仅转账一千元谎称十万作为婚宴筹备金的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "只要是需要花钱的地方，她就抢先给我转账。买婚纱的时候给我转了一百块，转头就说她花了一万多给我买的",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::2",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "婚宴现场，程之韵当众揭露婆婆仅转账一千元谎称十万作为婚宴筹备金的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "要是有人知道我们家彩礼给了你八十八万，肯定羡慕死。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "宾客哗然，婆婆先是谎称转错账，继而指责程之韵故意让她难堪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "宾客们面面相觑。“这……确确实实，是一千，江婶子，你不厚道啊。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::4",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "宾客哗然，婆婆先是谎称转错账，继而指责程之韵故意让她难堪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "婆婆慌了神。“我这是……这是……",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::5",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "宾客哗然，婆婆先是谎称转错账，继而指责程之韵故意让她难堪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "转错了钱！对！就是转错了！”接着她指责起我来。“我当时就是转的十万啊！",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::6",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "江裕年不仅未主持公道，反而指责程之韵破坏婚礼，让他母亲丢脸",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "江裕年就厌恶的看着我。“程之韵，你是故意想让我们家丢脸的吧？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "248_婆婆把八千八彩礼说成八十八万，我杀疯了.txt::chapter::2::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "程之韵冷静应对，提议只要婆婆支付酒店已备好的十万菜单费用，宴席仍可继续",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我讥讽的看着两人开口。“哦，转错了啊，其实酒店已经按照之前十万席面的菜单做好了。”“婆婆现在去把",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

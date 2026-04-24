@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::2::0",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "我开门后，李倩立刻表明孩子是贺峰的，有继承权，公婆也随声附和",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "闺蜜第一句话就是：“孩子是贺峰的，他有继承权。”公公婆婆一起表示，孩子就是贺峰的，他们可以证明。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::2::1",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并怪我擅自火化贺峰，我平静地回应了火化的必要性",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "婆婆听到这话，开始跳脚：“……现在你还不打招呼就把我儿子火化，真是丧良心的贱蹄子！”我无辜摊手：",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::2::2",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "我让他们进了门，公公进屋后果然四处转悠，试图寻找贺峰的遗物，但一无所获",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我侧身，做了个请进的手势。老东西果然不怀好意，进来后借故想要留个念想，来来回回在各个房间转悠。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::2::3",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "公公制止了婆婆，借口他们年迈体弱、远道而来，提出要进屋坐坐",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "这个时候，面色阴沉无功而返的公公坐下来，说道：“小宝确实是贺峰的孩子，这点我跟你妈能作证，如果你",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::2::4",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "公公制止了婆婆，借口他们年迈体弱、远道而来，提出要进屋坐坐",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "婆婆眼睛一亮，“对！小宝可以跟他爷爷做亲子鉴定，这样一来，你就不得不承认！”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

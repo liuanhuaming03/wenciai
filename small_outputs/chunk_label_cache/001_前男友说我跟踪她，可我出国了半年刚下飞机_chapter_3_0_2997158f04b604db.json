@@ -1,0 +1,162 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::0",
+      "scene_summary": "方逸铭出示指控宋知予跟踪骚扰江小蔓五个月的证据文件夹。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "宋知予没有坐下，方逸铭将手机推过来，指控她跟踪骚扰江小蔓五个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "宋知予拒绝坐下并要求方逸铭说明指控。",
+      "outcome": "方逸铭出示包含多种证据的文件夹，对峙升级。",
+      "role_in_story": "对峙开场与证据出示",
+      "confidence": 0.95,
+      "evidence": "“证据都在这里。”他把手机推过来。屏幕上是一个文件夹，里面按月份分类：照片、短信截图、通话记录、",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::1",
+      "scene_summary": "宋知予得知对方已报警，并了解警方建议。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并出示了包含报警回执在内的证据，宋知予得知他们已报警，且嫌疑人信息准确无误",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "宋知予看到报警回执并询问。",
+      "outcome": "确认对方已报警，且警方建议继续收集证据。",
+      "role_in_story": "揭露报警事实与法律威胁",
+      "confidence": 0.9,
+      "evidence": "“你们已经报警了？”“上个月报的。”方逸铭抬头看我，“警察说这种跟踪骚扰取证困难，让我们继续收集",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::2",
+      "scene_summary": "江小蔓以受害者姿态哭诉，试图用情感施压。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "宋知予没有坐下，方逸铭将手机推过来，指控她跟踪骚扰江小蔓五个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "方逸铭提及法律程序后。",
+      "outcome": "江小蔓表演委屈与恐惧，强化受害者形象。",
+      "role_in_story": "反派表演与情感施压",
+      "confidence": 0.92,
+      "evidence": "江小蔓抬起头，眼泪汪汪的。“知予姐，我知道你放不下逸铭，但我们在一起是认真的，你这样真的让我很害",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::3",
+      "scene_summary": "宋知予内心否认指控，并开始询问关键证据细节。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并出示了包含报警回执在内的证据，宋知予得知他们已报警，且嫌疑人信息准确无误",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "江小蔓的哭诉表演。",
+      "outcome": "宋知予冷静应对，转向核实报警回执的具体信息。",
+      "role_in_story": "主角冷静反击的开端",
+      "confidence": 0.88,
+      "evidence": "可我不是。“报警回执上写的嫌疑人信息是什么？”我问。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::4",
+      "scene_summary": "方逸铭出示报警回执，显示嫌疑人信息与宋知予完全一致。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并出示了包含报警回执在内的证据，宋知予得知他们已报警，且嫌疑人信息准确无误",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "宋知予询问报警回执嫌疑人信息。",
+      "outcome": "确认报警回执上嫌疑人信息（姓名、身份证号）准确无误。",
+      "role_in_story": "关键证据揭露与危机确认",
+      "confidence": 0.96,
+      "evidence": "嫌疑人一栏写着：宋知予，身份证号码3208……我的身份证号。一字不差。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::5",
+      "scene_summary": "宋知予指出骚扰电话来自她已注销的旧号码。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "她冷静反驳，指出骚扰电话来自她已注销的旧号码",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "确认报警信息后，宋知予主动提及骚扰号码。",
+      "outcome": "宋知予指出关键漏洞：骚扰号码是她已注销的旧卡。",
+      "role_in_story": "揭露证据漏洞一",
+      "confidence": 0.94,
+      "evidence": "“骚扰电话的号码，尾号3307，对吧？”我说。“是。”“那个号码是我出国前注销的旧卡。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::6",
+      "scene_summary": "方母质疑号码注销后仍能使用，宋知予解释但沟通无效。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "她冷静反驳，指出骚扰电话来自她已注销的旧号码",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [],
+      "trigger": "宋知予指出号码已注销。",
+      "outcome": "方母无理质疑，宋知予解释但对方拒绝接受。",
+      "role_in_story": "与方母的无效争辩",
+      "confidence": 0.85,
+      "evidence": "“注销了还能打电话？你当我们是傻子？”“钱阿姨，号码注销后可以被运营商重新投放，任何人都能去办。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::7",
+      "scene_summary": "宋知予质疑照片中人是否真是自己，方逸铭转述江小蔓的指认。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并质疑照片中的人是否真的是她，江小蔓声称在停车场见过宋知予",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "与方母沟通无效后，宋知予转向方逸铭核实照片。",
+      "outcome": "方逸铭承认照片中人像宋知予，并转述江小蔓的“亲眼”指认。",
+      "role_in_story": "质疑照片证据与反派指认",
+      "confidence": 0.93,
+      "evidence": "“方逸铭，那些照片里的人，你确定是我？”他犹豫了一下。“身高体型都像，而且——”“小蔓说她有一次",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::7::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "大年三十，许安然在家人面前笃定苏念初会主动联系求饶时，却接到律师电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "大年三十，许安然一直心不在焉，频繁看手机都没有苏念初的消息。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::7::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "大年三十，许安然在家人面前笃定苏念初会主动联系求饶时，却接到律师电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "等着吧，最晚今晚，肯定得哭着给我打电话求我原谅了。”话音刚落，手机真的响了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::7::2",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "大年三十，许安然在家人面前笃定苏念初会主动联系求饶时，却接到律师电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "电话那头传来一个冷静的男声：“您好，请问是许安然先生吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::7::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "被告知苏念初已委托其办理离婚，许安然震惊暴怒，试图联系苏念初及其父母，却发现自己已被全面拉黑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“什么？！”许安然猛地从炕上站起来，碰倒了手边的酒杯，“离婚？你胡说八道什么？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::7::4",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "被告知苏念初已委托其办理离婚，许安然震惊暴怒，试图联系苏念初及其父母，却发现自己已被全面拉黑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "苏念初呢？让她自己跟我说话！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::7::5",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "被告知苏念初已委托其办理离婚，许安然震惊暴怒，试图联系苏念初及其父母，却发现自己已被全面拉黑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“谈个屁！”许安然对着手机吼，“你让她接电话！苏念初！你TM给我出来说清楚！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::7::6",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "被告知苏念初已委托其办理离婚，许安然震惊暴怒，试图联系苏念初及其父母，却发现自己已被全面拉黑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "电话被挂断了。屋里一片安静，只剩下电视里小品演员的笑声，格外刺耳。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::7::7",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "被告知苏念初已委托其办理离婚，许安然震惊暴怒，试图联系苏念初及其父母，却发现自己已被全面拉黑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "母亲也慌了，瓜子都不嗑了：“离婚？这怎么行！多丢人啊！安然，你快，快去找她！好好说说！”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

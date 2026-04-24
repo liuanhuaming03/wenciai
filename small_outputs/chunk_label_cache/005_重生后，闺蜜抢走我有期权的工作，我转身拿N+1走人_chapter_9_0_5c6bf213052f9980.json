@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "故事在苏曼妮破旧的出租屋直播间展开，面对镜头前十万观众",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "苏曼妮的直播间就在她那个破旧的出租屋里。当我们推门进去的时候，直播间的人数已经飙升到了十万加。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "故事在苏曼妮破旧的出租屋直播间展开，面对镜头前十万观众",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "看！这对狗男女来堵我的嘴了！他们心虚了！”我直接拉过一把椅子坐下，对着镜头挥了挥手。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "林浅当场挑战苏曼妮现场编写热门修图APP的核心算法以证清白",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“行，当着全网十万人的面，我们现场写。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "林浅当场挑战苏曼妮现场编写热门修图APP的核心算法以证清白",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“就写当下最火的那个修图APP的核心算法，限时十分钟。谁写不出来，谁就是骗子。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "苏曼妮惊慌失措地找借口推脱，林浅则用五分钟独立完成程序并成功运行",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“我……我身体不好！我现在脑子不清醒！”她开始找借口。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "苏曼妮惊慌失措地找借口推脱，林浅则用五分钟独立完成程序并成功运行",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我不理她，手指开始在键盘上飞舞。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::6",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "苏曼妮惊慌失措地找借口推脱，林浅则用五分钟独立完成程序并成功运行",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "五分钟。仅仅五分钟。我敲下回车。“搞定。”我把屏幕转向镜头，运行程序。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::7",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "苏曼妮惊慌失措地找借口推脱，林浅则用五分钟独立完成程序并成功运行",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "一个简易版的修图软件瞬间生成，功能丝滑流畅。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

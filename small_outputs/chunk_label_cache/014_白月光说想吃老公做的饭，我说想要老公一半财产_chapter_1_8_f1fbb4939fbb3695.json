@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::1::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "随后她在厨房发现烹饪痕迹，并确认那个从不使用的备用便当盒少了一个",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我打开他的备用便当盒柜……空了一个。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::1::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "随后她在厨房发现烹饪痕迹，并确认那个从不使用的备用便当盒少了一个",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "空了一个。我知道了。那个便当盒，每天早上六点一刻出门，晚上八点以前回来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::1::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "她请闺蜜调查，当晚收到资料：那位女同事是周言的大学前女友苏薇",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我给闺蜜苏晴打了个电话。“查一个人，”我说，“周言公司的，女的，身体不好。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::1::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "她请闺蜜调查，当晚收到资料：那位女同事是周言的大学前女友苏薇",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“你发现了？” “……没什么。”她说，“我帮你查。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::1::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "她请闺蜜调查，当晚收到资料：那位女同事是周言的大学前女友苏薇",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "晚上，她把资料发了过来。苏薇，28岁，周言的大学同学。大学时他们谈过恋爱，后来分手了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::1::13",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "她请闺蜜调查，当晚收到资料：那位女同事是周言的大学前女友苏薇",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我把照片放大，看到她的微信签名： “有人做饭给我吃，真幸福。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::1::14",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "已同部门工作三年",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我又往前翻。一年前、两年前、三年前。三年。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::1::15",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "已同部门工作三年",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "整整三年。我老公给她做了三年饭。而我，吃了三年外卖。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

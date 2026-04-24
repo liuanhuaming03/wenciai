@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::10::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "妻子和朵朵道歉，声音沙哑带着哭腔",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "她说着，眼泪就流了下来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::10::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "妻子和朵朵道歉，声音沙哑带着哭腔",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "重要的是，朵朵看到了这个曾经让她恐惧到极点的权威形象，此刻正卑微地、狼狈地向她道歉。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::10::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "妻子和朵朵道歉，声音沙哑带着哭腔",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "朵朵从妈妈身后探出头……轻轻地点了点头。王老师如蒙大赦，几乎要瘫倒在地。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::10::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "妻子和朵朵道歉，声音沙哑带着哭腔",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "让她签谅解书吧。我不需要原谅她。我只需要我女儿心里的那个疙瘩，从今天起，解开。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

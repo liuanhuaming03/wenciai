@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::12::0",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "先是拿出贺峰患有无精症的体检报告，揭露他无法生育的事实，令众人脸色大变",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我将贺峰的体检报告放在茶几上。“...贺峰是无精症。”我满意地看着三人变了脸色",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::12::1",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "彻底粉碎了他们的算计，李倩愤怒起身却莫名跌坐，此时婆婆突然暴起，用水果刀捅向李倩",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "“城南那套老破小里面藏得东西，我早就取走了”...对面的婆婆突然暴起，拿着茶几上的水果刀捅向李倩",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::12::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "彻底粉碎了他们的算计，李倩愤怒起身却莫名跌坐，此时婆婆突然暴起，用水果刀捅向李倩",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "O！M！G！杀人啦！！！",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::12::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "现场瞬间陷入血腥与混乱，“我”惊恐尖叫，夺门而出并引来邻居",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我一边尖叫，一边疯狂逃窜出门。周围邻居被我尖叫声吸引出来",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::12::4",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "众人合力堵住大门防止婆婆冲出，直到警察赶到",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "众人七手八脚关上门，怕杀红眼的婆婆冲出来...好不容易等警察到来解救我们",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::12::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "众人合力堵住大门防止婆婆冲出，直到警察赶到",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "而房间里，婆婆浑身鲜血坐在地上...我告诉警察，屋里还有个不到一岁的小孩子",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "labels": [
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::1::0",
+      "scene_summary": "女主开车送孩子时，得知丈夫出轨，强压内心震惊与慌乱。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在送两个孩子上学的路上，女主角通过手机得知丈夫顾承安出轨的消息",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Hook",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "手机收到丈夫出轨照片。",
+      "outcome": "女主压下震惊，继续开车。",
+      "role_in_story": "开篇抛出核心冲突",
+      "confidence": 0.95,
+      "evidence": "知道顾承安出轨时，我在送两个小孩上学的路上。烦躁喧闹的声音里，混着自己的心跳。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::1::1",
+      "scene_summary": "女主询问大儿子若父母分开会选谁，儿子冷漠催促，让她感到害怕。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "照片显示他与一名年轻女子接吻，她强压震惊继续开车，途中询问大儿子顾釉之如果父母分开会选谁",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "儿子催促她开快点，像极了丈夫。",
+      "outcome": "女主对儿子的冷漠感到害怕，并抛出关键问题。",
+      "role_in_story": "揭示母子关系与儿子性格",
+      "confidence": 0.9,
+      "evidence": "他像极了顾承安，礼貌、克制，对我也不甚依赖。可现在，看着那双褐色淡漠的眼睛，莫名有些害怕。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::1::2",
+      "scene_summary": "大儿子冷静分析后选择父亲，小儿子也随即附和，女主如坠冰窖。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "儿子冷静分析后表示会选父亲，小儿子顾丛之也随即附和",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "女主询问儿子选择。",
+      "outcome": "两个儿子都选择父亲，女主感到孤立无援。",
+      "role_in_story": "揭露家庭地位与孤立处境",
+      "confidence": 0.95,
+      "evidence": "妈，你没有工作，跟外婆也闹翻了。所以如果你们分开，我会选爸爸。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::1::3",
+      "scene_summary": "女主独自在公园查看出轨详情，得知是匿名女生发来的消息。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "送完孩子后，她独自在公园查看详细信息，得知丈夫不仅提拔了实习生为秘书",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "送完孩子后，独自在公园查看信息。",
+      "outcome": "得知是匿名女生发来的出轨详情。",
+      "role_in_story": "进一步揭露出轨细节",
+      "confidence": 0.9,
+      "evidence": "发消息的是个女生，卡通头像，我看不到她朋友圈。她说：“顾太太，你那么贤惠，我不想你一直被蒙在鼓里",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::1::4",
+      "scene_summary": "匿名消息揭露丈夫提拔实习生为秘书，并计划出差时与其入住情侣房。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "还计划出差时与她入住情侣大床房，面对冰冷的现实和自身作为家庭主妇的无力处境",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "匿名女生继续爆料。",
+      "outcome": "女主得知丈夫出轨的完整计划和细节。",
+      "role_in_story": "揭露出轨具体计划与羞辱",
+      "confidence": 0.95,
+      "evidence": "过两天顾总要出差，点名要带她，还特意找人定了情侣大床房和鲜花。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::1::5",
+      "scene_summary": "女主意识到丈夫将热恋时的浪漫给了别人，在无助中决定向母亲求助。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "她最终拨通了母亲秘书的电话寻求帮助",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "意识到丈夫的背叛和自身无力。",
+      "outcome": "决定拨通母亲秘书电话，寻求帮助。",
+      "role_in_story": "主角做出关键行动",
+      "confidence": 0.9,
+      "evidence": "我知道自己脑子不好使。也没什么算计人的本事。想了又想，还是拨通了我妈秘书的电话。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

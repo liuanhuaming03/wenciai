@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::0",
+      "scene_summary": "江若回到赵家，发现家中陈设已被柳曼风格完全取代。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "第三天，我去赵家拿证件，赵母开门后，我看到客厅的陈设已完全改变",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "江若第三天去赵家拿自己的证件。",
+      "outcome": "江若发现客厅陈设已完全变成柳曼的风格。",
+      "role_in_story": "场景变化与人物疏离",
+      "confidence": 0.95,
+      "evidence": "她身后，客厅已经变了样。我买的米灰色窗帘换成了粉色碎花的。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::1",
+      "scene_summary": "赵母不让江若进门，让她在鞋柜拿证件，江若发现袋子很轻。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "赵母将装有证件的塑料袋放在鞋柜上，不让我进门",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "江若来到赵家门口。",
+      "outcome": "江若被拒之门外，拿到一个很轻的塑料袋。",
+      "role_in_story": "对峙与拒绝",
+      "confidence": 0.9,
+      "evidence": "“东西在鞋柜上，拿完就走。”赵母连客厅都没让我进。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::2",
+      "scene_summary": "江若检查证件，发现医保卡不在，质问赵母。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我检查发现医保卡不在里面，赵母承认被柳曼拿去挂感冒号用了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "江若打开塑料袋检查证件。",
+      "outcome": "发现医保卡缺失，赵母翻白眼回应。",
+      "role_in_story": "揭露证件缺失",
+      "confidence": 0.95,
+      "evidence": "打开看了一眼。户口本在。医保卡不在。“医保卡呢？”赵母翻了个白眼。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::3",
+      "scene_summary": "赵母承认柳曼擅自用江若的医保卡挂号，且不打算立即归还。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我检查发现医保卡不在里面，赵母承认被柳曼拿去挂感冒号用了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "江若质问医保卡去向。",
+      "outcome": "得知医保卡被柳曼擅自使用，且归还无期。",
+      "role_in_story": "冲突升级与侵占行为",
+      "confidence": 0.9,
+      "evidence": "“柳曼这两天感冒，用了你的卡挂了个号。”我的医保卡。被柳曼拿去看感冒了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::4",
+      "scene_summary": "江若强调医保卡是她的，赵母却以她不上班为由拒绝归还。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并理所当然地拒绝立即归还，我平静地说明下周产检需要用卡，赵母却以恶毒言语质疑孩子的来历",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "赵母拒绝归还医保卡。",
+      "outcome": "赵母以江若不上班为由，理所当然地拒绝归还。",
+      "role_in_story": "对峙与价值观冲突",
+      "confidence": 0.85,
+      "evidence": "“赵姨，那是我的医保卡。”“你现在又不上班，要卡干什么？”她的语气理所当然。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::5",
+      "scene_summary": "江若内心回忆过去三年被不断索取和剥夺的相似场景。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "赵母理所当然的语气。",
+      "outcome": "江若内心涌起对过去三年被剥夺一切的回忆。",
+      "role_in_story": "情绪渲染与人物背景",
+      "confidence": 0.9,
+      "evidence": "就像过去三年里的每一次。你的工资卡交出来，反正都是家里花。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::6",
+      "scene_summary": "江若平静说明产检需用卡，赵母恶毒质疑孩子来历。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并理所当然地拒绝立即归还，我平静地说明下周产检需要用卡，赵母却以恶毒言语质疑孩子的来历",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "江若说明需要医保卡用于产检。",
+      "outcome": "赵母用恶毒言语质疑江若孩子的来历。",
+      "role_in_story": "言语攻击与冲突高潮",
+      "confidence": 0.95,
+      "evidence": "“我下周要产检，需要用卡。”...“生孩子花多少钱？那孩子还不知道是谁的呢。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::3::7",
+      "scene_summary": "江若沉默离开，下楼收到赵铭轩指责她烦扰其母的消息。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我没有回应，拿着塑料袋离开，下楼时收到赵铭轩发来的消息，指责我去“烦”他母亲，让我以后找律师",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "赵母恶毒质疑后，江若选择离开。",
+      "outcome": "江若收到前夫冷漠指责的消息，心寒加剧。",
+      "role_in_story": "情绪爆发点与关系断绝",
+      "confidence": 0.9,
+      "evidence": "我没有回答。我拿着那个轻飘飘的塑料袋转身走了。...赵铭轩：“别去烦我妈了，以后有事找律师。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

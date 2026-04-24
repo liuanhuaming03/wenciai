@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::8::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "年初三，许安然捧着一大束红玫瑰来到苏念初家门口，装出憔悴悔过的样子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "年初三，许安然来我家里，手里捧着一大束俗艳的红玫瑰。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::8::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "高声敲门求她开门回家，言语间将矛盾轻描淡写为“夫妻吵架”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "他站在我家门口，不断敲门：“老婆，我知道错了，我是混蛋。我们就是吵架而已，你怎么就任性跑回娘家了",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::8::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "邻居们被惊动，起初还同情许安然，劝和几句",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "邻居们被惊动了，纷纷探头出来看热闹。“夫妻吵架床头吵床尾和嘛，小伙子挺真诚的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::8::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "苏念初牵着大黄站在门内，冷眼旁观",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我牵着大黄站在门口，脸上没什么表情，像在看一场蹩脚表演。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::8::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "许安然见她出现，试图上前，却被护主的大黄低吼警告",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "许安然眼睛一亮，捧着花就要上前：“老婆……我来接你回家了。”“汪！”大黄往前一步，挡在我身前，喉",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::8::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "许安然见她出现，试图上前，却被护主的大黄低吼警告",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "许安然吓得脚步一顿：“大黄，你看清楚，是我，是爸爸啊！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::8::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "许安然见她出现，试图上前，却被护主的大黄低吼警告",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "我看着他，声音平静：“第一，你在高速上把我赶下车的时候，你想过我的安全吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::8::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "许安然见她出现，试图上前，却被护主的大黄低吼警告",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "许安然脸色一变：“我那是气话，我后来不是回去找你了吗？”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

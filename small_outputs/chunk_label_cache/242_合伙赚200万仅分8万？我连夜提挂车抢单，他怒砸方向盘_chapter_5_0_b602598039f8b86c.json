@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "王浩砸车的消息迅速在物流园传开，他对外散布林默忘恩负义",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "王浩砸车的消息，像长了翅膀一样，一夜之间传遍了整个物流园的司机圈。王浩开始疯狂地对外散布谣言，说",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "偷学技术和人脉的谣言，引得一些人指指点点",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "一些不明就里的人，开始对我指指点点。但更多了解内情的老师傅，只是笑笑，不说话。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "几天后，林默在张总工厂装第一车货时，王浩带人冲来当众辱骂",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "王浩不知道从哪里得到了消息，带着两个人，气势汹汹地冲了过来。“林默！你给我下来！”他指着驾驶室里",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指责林默是叛徒，试图煽动围观人群",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“你这个叛徒！今天我就要当着大家的面，揭穿你虚伪的面具！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "指责林默是叛徒，试图煽动围观人群",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "他试图煽动周围看热闹的司机和装卸工。“大伙都来看看啊！这就是我王浩当亲兄弟待了四年的人，转头就抢",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "林默平静下车，首次公开反击，清晰说出四年合作车队总利润近八百万",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“这四年，我们车队的总利润，不多不少，将近八百万。”“而我，从你手里拿到的所有钱，加起来，不到三",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "自己仅得三十万的事实，并列举具体运单的利润与分成细节，揭露王浩的剥削",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“你管这个，叫兄弟？”八百万对三十万。这个悬殊的数字，比任何辱骂都更有力量。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::5::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "自己仅得三十万的事实，并列举具体运单的利润与分成细节，揭露王浩的剥削",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "他没想到我竟然会把账本直接掀开。“你……你胡说！那是毛利！",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

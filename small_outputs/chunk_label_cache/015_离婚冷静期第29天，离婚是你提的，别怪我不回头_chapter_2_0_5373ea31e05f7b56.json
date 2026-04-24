@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::2::0",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "两人各自填写表格，江屿用的是叶青去年情人节排队三小时买给他的限量款万宝龙签字笔",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "他用的是那支万宝龙签字笔。去年情人节，我排了三个小时的队买到的限量款。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::2::1",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "叶青则使用了柜台上的普通圆珠笔，工作人员收走表格后告知三十天冷静期",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我用民政局柜台上那支圆珠笔签完字。工作人员收走表格，面无表情地说：“冷静期三十天，期满后双方到场",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::2::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "走出民政局，十一月的寒风中，叶青裹紧了苏漫两个月前为她挑选的",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "出了民政局，十一月的风灌进领口。我裹紧了大衣。这件大衣买大了两个号，黑色宽松款，像披了一面旗。是",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::2::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "买大了两个号的黑色宽松大衣，停车场里，江屿提出送她，被叶青拒绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "江屿站在停车场，手插在口袋里看着我。“我送你？”“不用。”我打开手机叫了辆车。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::2::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "买大了两个号的黑色宽松大衣，停车场里，江屿提出送她，被叶青拒绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "他往前走了一步。“叶青，你最近……是不是胖了？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::2::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "买大了两个号的黑色宽松大衣，停车场里，江屿提出送她，被叶青拒绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“火锅吃多了。”网约车来了，我拉开后座车门。上车前我回了一次头。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::2::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "买大了两个号的黑色宽松大衣，停车场里，江屿提出送她，被叶青拒绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "是想记住这个画面——他站在“婚姻登记处”五个大字下面，秋风吹乱了他的头发，脸上是我从未见过的茫然",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

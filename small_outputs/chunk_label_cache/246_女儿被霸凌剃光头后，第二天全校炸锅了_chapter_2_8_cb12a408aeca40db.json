@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::2::8",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "一下下地磨砺着刀片",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我磨得很慢，很有耐心。就像一个准备进行一场神圣仪式的工匠。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::2::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "于是，“我”从工具箱找出剃刀和磨刀石，在凌晨寂静的客厅里，耐心地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "天快亮的时候，我把电动剃刀和手动剃刀都充好电，用布包好，放進我的公文包。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::2::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "于是，“我”从工具箱找出剃刀和磨刀石，在凌晨寂静的客厅里，耐心地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "公文包里还有我這次出差給朵朵买的礼物，一个漂亮的音乐盒，我還沒來得及給她。现在，它和冰冷的剃刀躺",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::2::11",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "“我”回到黑暗的客厅，压抑的愤怒逐渐冷却",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "妻子打來電話，問我到家沒。我說：“到了。”她聽出了我聲音裡的異常。“怎么了？你声音不对。朵朵呢？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::2::12",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "“我”回到黑暗的客厅，压抑的愤怒逐渐冷却",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我沒有告訴她。我怕她阻止我。这件事，必须由我来做。挂了电话，我走进厨房，给自己煮了碗面。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

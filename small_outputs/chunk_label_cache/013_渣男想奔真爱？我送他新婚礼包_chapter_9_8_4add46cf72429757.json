@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "此时王莉莉手机收到顾云深发来的张铭与其他男性的亲密视频，真相大白",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "他竟然……直接给莉莉发来了几段 “运动”视频。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "王莉莉崩溃干呕并质问陈悦是否早知实情",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "王莉莉瘫软在地，她眼神空洞地问我：",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "王莉莉崩溃干呕并质问陈悦是否早知实情",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "你是不是早就知道……他喜欢男的？所以你才那么痛快离婚？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "陈悦沉默以对",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我没有说话，只是轻轻地、意味深长地叹了口气。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::12",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "陈悦沉默以对",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "她眼中的最后一点光，熄灭了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::13",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "陈悦沉默以对",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "一年后，我在新公司组织的海外游艇派对上，意外遇见了张铭。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::14",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "陈悦沉默以对",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "命运的齿轮继续转动。失去了所有价值的张铭，不知怎么又和王莉莉狭路相逢。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::9::15",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "陈悦沉默以对",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "但至少对我来说，所有的孽缘，画上了圆满的句号。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

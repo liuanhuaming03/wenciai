@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::3::16",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "柳芸的激烈反应让“我”的火气无处可发",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我深吸一口气，站起来。“算了，收拾收拾吧。”那张小票被我顺手塞进了口袋。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

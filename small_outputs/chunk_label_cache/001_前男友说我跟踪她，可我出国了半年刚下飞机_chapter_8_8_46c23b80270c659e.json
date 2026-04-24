@@ -1,0 +1,156 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::8",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "周六下午三点，望京SOHO咖啡厅内，我提前布局，约来了方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "方逸铭准时赴约，带着被骚扰五个月的疲惫与冷淡，等待主角说明意图。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "relationship_tension",
+        "setting_support"
+      ],
+      "confidence": 0.9,
+      "evidence": "两点五十分，方逸铭来了。他穿着深蓝色的大衣，瘦了，眼底有青黑色。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::9",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "周六下午三点，望京SOHO咖啡厅内，我提前布局，约来了方逸铭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "方逸铭冷淡追问目的，主角不予回答，只等待关键人物到场。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "probe_questioning",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "relationship_tension"
+      ],
+      "confidence": 0.85,
+      "evidence": "“说吧，什么东西。”他坐下来，语气冷淡。“等一个人。”“谁？”我没回答，看了一眼手机。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::10",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "随后，江小蔓也被徐可以“自媒体博主更换地点”为由引至此地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角通过徐可将江小蔓引至同一咖啡厅，江小蔓推门而入，看到了方逸铭。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "trigger_abnormal",
+      "semantic_focus_tags": [
+        "action_reaction",
+        "setting_support"
+      ],
+      "confidence": 0.95,
+      "evidence": "两点五十八分，咖啡厅的门被推开了。江小蔓走进来的瞬间，看到了方逸铭。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::11",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "随后，江小蔓也被徐可以“自媒体博主更换地点”为由引至此地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江小蔓看到主角后笑容僵住，随即迅速切换回楚楚可怜的受害者表情。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "lie_coverup",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "action_reaction"
+      ],
+      "confidence": 0.9,
+      "evidence": "她脸上的笑容僵了一秒。只有一秒。然后她迅速切换成了那个柔弱的、被欺负的、楚楚可怜的表情。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::12",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "三方对峙，我向方逸铭出示了准备好的证据：银行监控截图中取款人的下半张脸酷似江小蔓",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角宣告方逸铭是自己约来的，并请江小蔓坐下，江小蔓却躲向方逸铭身边。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "pressure_escalation",
+      "semantic_focus_tags": [
+        "relationship_tension",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.85,
+      "evidence": "“他是我约来的。”我站起来，面对她。“江小蔓，坐。”她没坐，反而往方逸铭身边靠。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::13",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "三方对峙，我向方逸铭出示了准备好的证据：银行监控截图中取款人的下半张脸酷似江小蔓",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江小蔓试图干扰，方逸铭制止她并让主角说话，主角随即抽出第一份证据。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "evidence_logic"
+      ],
+      "confidence": 0.95,
+      "evidence": "“你先别说话。”方逸铭看着我，“你想说什么，说。”我从文件袋里抽出第一张纸。银行监控截图。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::14",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "三方对峙，我向方逸铭出示了准备好的证据：银行监控截图中取款人的下半张脸酷似江小蔓",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角出示银行监控截图，指出取款人下半张脸酷似江小蔓，方逸铭皱眉查看。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "relationship_tension"
+      ],
+      "confidence": 0.95,
+      "evidence": "“你看看这个人的下半张脸，像不像你旁边这位？”方逸铭低头看了一眼，皱了皱眉。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::15",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "江小蔓从最初的惊慌转为委屈哭诉，指责我伪造证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江小蔓笑容消失，指责证据模糊是诬陷，主角表示还有更多证据。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "lie_coverup",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "emotion_pressure"
+      ],
+      "confidence": 0.9,
+      "evidence": "江小蔓的笑容终于挂不住了。“这什么东西？模模糊糊的，谁都可以说像谁。你这是在诬陷我！”“别急，还",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "直播间舆论瞬间反转，顾宴州随即出示所有专利注册证书及股份转让文件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "顾宴州从怀里掏出一叠文件，展示在镜头前。“这是所有专利的注册证书。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "证实林浅才是真正的发明人和所有者",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“每一项专利的发明人，写的都是林浅的名字。”“包括我名下的顾氏集团股份，我也已经全部转让给了林浅",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "苏曼妮彻底崩溃并试图抢夺电脑，被顾宴州制止后",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "苏曼妮看着那些文件，彻底崩溃了。她尖叫着扑上来想抢电脑，被顾宴州一脚踹开。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::11",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "因在保外就医期间造谣诽谤被警察带走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "警察再次上门。这一次，是因为她在保外就医期间造谣诽谤，情节严重。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::12",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "顾宴州突然停下脚步，捂着胸口，脸色苍白。“怎么了？”我吓了一跳。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::13",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "他倒在了我怀里。送到医院，医生说是过度劳累引起的高烧。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::14",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "眼神有些迷茫，看到我时，却突然红了眼眶。“浅浅……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::9::15",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "记忆融合了。前世那个为了我疯狂、最后殉情的顾宴州，彻底回来了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

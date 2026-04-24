@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::7::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "沈静澜径直回到沈家老宅，沈母见她狼狈模样上前关切，却被沈静澜挡开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "沈静澜径直回到了沈家老宅。沈母看到女儿这副狼狈不堪的模样，狠狠吃了一惊",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::7::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "沈静澜径直回到沈家老宅，沈母见她狼狈模样上前关切，却被沈静澜挡开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "却被沈静澜抬头挡开了。“妈。关于五年前，停云离开那件事。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::7::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "沈静澜提起五年前“我”离开之事，沈母立刻流露出厌恶",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "一提到我。沈母脸上的关切迅速褪去，语气厌恶",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::7::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "称“我”为贪慕虚荣之人，并劝沈静澜珍惜苏宴书",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "你现在有宴书，苏家的真少爷，样样都好，这才是你的良配。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::7::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "沈静澜泪流满面，向母亲揭露了她有一个四岁儿子安安的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "“我其实有个儿子，您有个外孙的。”“他叫安安，没死。”“今年四岁。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::7::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并痛陈安安身患白血病，曾在十八小时前经历生死抢救",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“十八个小时之前，他躺在医院的急救室里，抢救了六个小时。因为大出血，因为感染。他从两岁那年，就被",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::7::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "沈静澜泪流满面，向母亲揭露了她有一个四岁儿子安安的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "喃喃道：“不、不是的。我真的不知道那孩子居然还活着”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::7::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "沈静澜泪流满面，向母亲揭露了她有一个四岁儿子安安的事实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "她猛地抬起头，看向沈静澜，惊慌道：“我只是想着，他是假少爷，身份尴尬。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

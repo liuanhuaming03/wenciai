@@ -1,0 +1,165 @@
+{
+  "labels": [
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::3::0",
+      "scene_summary": "主角对母亲提出的离经叛道建议感到震惊和茫然。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "傅安宁在母亲办公室被给予一次重新选择人生的机会",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Hook"
+      ],
+      "trigger": "母亲提出“养男孩”和改变人生的选择。",
+      "outcome": "主角陷入震惊和懵懂状态。",
+      "role_in_story": "展现主角震惊与茫然",
+      "confidence": 0.95,
+      "evidence": "从没干过这么离经叛道的事情。一时间，还有些发懵。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::3::1",
+      "scene_summary": "母亲提出重塑自我的具体方案，并设定最后期限。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "傅安宁在母亲办公室被给予一次重新选择人生的机会",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "母亲要主角在公主和老妈子之间做选择。",
+      "outcome": "主角获得改变人生的具体路径和24小时期限。",
+      "role_in_story": "揭示改造方案与期限",
+      "confidence": 0.98,
+      "evidence": "“傅安宁，当公主还是当老妈子，你自己选一个。”“记住，你只有这一次机会”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::3::2",
+      "scene_summary": "主角回忆母亲过去的决绝，并因畏惧而心虚请求考虑。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "母亲尖锐地指出她婚姻的失败根源，并给了她24小时考虑期限",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "母亲强势且说得出做得到，主角一直很怵她。",
+      "outcome": "主角心虚，请求给予考虑时间。",
+      "role_in_story": "塑造母女关系与主角怯懦",
+      "confidence": 0.96,
+      "evidence": "她身上气势很强，我一直很怵她。我有些心虚：“妈，我能不能想想？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::3::3",
+      "scene_summary": "母亲给出24小时期限，主角在回家路上反思母亲的话。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "母亲尖锐地指出她婚姻的失败根源，并给了她24小时考虑期限",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Transition"
+      ],
+      "trigger": "母亲下达最后通牒并赶主角离开。",
+      "outcome": "主角带着问题离开，在路上开始反思。",
+      "role_in_story": "推进期限与开启反思",
+      "confidence": 0.97,
+      "evidence": "“给你24小时，过期不候。出去吧，我要开会。”回去的路上，我脑子里一直在想我妈说的话。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::3::4",
+      "scene_summary": "主角认同母亲对丈夫“不懂珍惜”的判断，并发现家中异常。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "傅安宁在回家的路上反思母亲的话，认可了母亲对丈夫顾承安“不懂珍惜”的判断",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "反思母亲对丈夫性格的分析和过往调查。",
+      "outcome": "主角认可母亲的先见之明，并发现家中热闹异常。",
+      "role_in_story": "认知转变与发现异常",
+      "confidence": 0.98,
+      "evidence": "不得不感慨，我妈真有先见。一进门，发现屋里有些热闹。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::3::5",
+      "scene_summary": "主角发现丈夫带陌生女孩回家，并与儿子们亲密互动。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "当她回到家时，发现丈夫顾承安已经归来，并带回一位名叫苏婉的美丽女孩",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "主角回家，目睹丈夫带陌生女孩在自家客厅。",
+      "outcome": "主角发现丈夫、儿子与陌生女孩形成“一家人”的和谐画面。",
+      "role_in_story": "揭露小三登堂入室",
+      "confidence": 0.99,
+      "evidence": "顾承安已经回来了，还带回来个人。她正窝在我精挑细选的沙发上，我两个儿子一左一右挨着。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::3::6",
+      "scene_summary": "儿子们与陌生女孩苏婉亲密互动，反衬出主角的疏离。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "苏婉正与傅安宁的两个儿子亲密互动，顾承安也对她关怀备至",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "儿子主动与苏婉亲近并夸奖她。",
+      "outcome": "苏婉与孩子们关系融洽，进一步刺激主角。",
+      "role_in_story": "家庭关系被外人取代",
+      "confidence": 0.99,
+      "evidence": "“苏阿姨你好厉害，居然能打败大魔王，我妈妈都办不到。”叫苏婉的女生眯着眼笑。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::3::7",
+      "scene_summary": "丈夫安排主角做饭，主角意识到自己被当作保姆，受刺激逃跑。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "顾承安甚至理所当然地安排傅安宁回来为客人做饭",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Paywall",
+      "secondary_narrative_tags": [
+        "Conflict",
+        "Emotion"
+      ],
+      "trigger": "丈夫理所当然地安排主角为“客人”苏婉做饭。",
+      "outcome": "主角感到巨大屈辱，扔下东西逃跑。",
+      "role_in_story": "屈辱爆发与章尾卡点",
+      "confidence": 0.99,
+      "evidence": "“安宁马上就要回来了，等她回来做饭吃。”我看着玄关镜子里反射出的那张枯黄的脸。几乎是下意识把手里",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

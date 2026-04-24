@@ -1,0 +1,148 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::48",
+      "scene_summary": "陈霖反击李娜和张伟后，收到陈总发来的关键信息。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "陈霖当众反击李娜，张伟脸色阴沉。",
+      "outcome": "陈总发来微信，带来关键转机。",
+      "role_in_story": "冲突后关键信息揭露",
+      "confidence": 0.85,
+      "evidence": "就在这凝固的气氛中，我的手机轻轻震动了一下。是陈总发来的一条微信。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::49",
+      "scene_summary": "陈霖收到“价值共创”公司高级合伙人offer，内心释然。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "陈总发来微信。",
+      "outcome": "陈霖获得新公司合伙人offer，决定离开。",
+      "role_in_story": "新机会揭露与情绪转折",
+      "confidence": 0.9,
+      "evidence": "点开，是一份制作精美的电子offer，来自一家我从未听说过的新公司，名字叫“价值共创”。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::50",
+      "scene_summary": "陈霖在最后一天清理工位，同事假意客套。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "合同到期最后一天。",
+      "outcome": "陈霖完成离职准备，面对同事虚伪态度。",
+      "role_in_story": "离职前准备与人物关系展示",
+      "confidence": 0.8,
+      "evidence": "我花了一上午的时间，将我的工位收拾得干干净净。同事们三三两两地走过来，说着些假惺惺的客套话。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::51",
+      "scene_summary": "李娜等人对陈霖离职幸灾乐祸并出言嘲讽。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "陈霖收拾东西准备离开。",
+      "outcome": "李娜等人暴露势利嘴脸，陈霖不予理会。",
+      "role_in_story": "离职前冲突与人物刻画",
+      "confidence": 0.85,
+      "evidence": "李娜更是毫不掩饰她的鄙夷，她抱着手臂，在我身边阴阳怪气地说：“哎哟，有些人真是翅膀硬了。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::52",
+      "scene_summary": "张伟以施舍姿态挽留陈霖，暗示可随时回来但待遇重谈。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "张伟在陈霖最后一天找他谈话。",
+      "outcome": "张伟暴露傲慢与短视，陈霖沉默以对。",
+      "role_in_story": "老板最后挽留与对峙",
+      "confidence": 0.9,
+      "evidence": "他坐在他那张宽大的老板椅里，用一种施舍的口吻对我说：“公司的大门永远为你敞开，出去混得不好，随时",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::53",
+      "scene_summary": "陈霖对张伟的“恩赐”报以沉默微笑，随后下班。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "张伟提出“恩赐”条件。",
+      "outcome": "陈霖用沉默回应，张伟误以为其默认，陈霖按时下班。",
+      "role_in_story": "主角隐忍与最终离开",
+      "confidence": 0.85,
+      "evidence": "我看着他，只是礼貌地笑了笑，一个字都没说。我的沉默，在他的眼里，成了默认和悔过的表现。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::54",
+      "scene_summary": "陈霖平静离开公司，感受到前所未有的自由。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "陈霖完成最后打卡，走出公司。",
+      "outcome": "陈霖卸下心理负担，获得解脱与自由的感受。",
+      "role_in_story": "情绪释放与状态转变",
+      "confidence": 0.9,
+      "evidence": "推开公司大门的那一刻，外面冬日的冷风吹在脸上，我却感到了一股前所未有的自由。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::intro::intro::55",
+      "scene_summary": "陈总在120人客户群中发出“时机到了”的行动信号。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Hook"
+      ],
+      "trigger": "陈霖离开公司，获得自由。",
+      "outcome": "客户联盟启动，复仇计划进入执行阶段。",
+      "role_in_story": "复仇行动启动信号",
+      "confidence": 0.95,
+      "evidence": "群里，一条新消息刚刚弹出。发信人是陈总。他只发了短短一句话：“各位，时机到了。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

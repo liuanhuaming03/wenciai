@@ -1,0 +1,104 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::5::8",
+      "scene_summary": "林浅揭露程序内置报警模块，警方当场下令抓捕苏曼妮。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "同时揭露粉红猪程序内置了自动报警模块",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "林浅当众揭露程序真相和报警机制",
+      "outcome": "警方下令逮捕苏曼妮和王强",
+      "role_in_story": "关键证据揭露与抓捕启动",
+      "confidence": 0.95,
+      "evidence": "我指了指大屏幕，“只要运行那个偷来的代码，它就会自动向网警中心发送定位和证据包。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::5::9",
+      "scene_summary": "苏曼妮被铐上手铐，崩溃大喊自己是重生主角。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "警方核实后，当场将涉嫌商业诈骗与窃取机密的苏曼妮及其同伙王强铐走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "警方执行逮捕命令",
+      "outcome": "苏曼妮被正式逮捕并情绪崩溃",
+      "role_in_story": "反派伏法，情绪释放",
+      "confidence": 0.95,
+      "evidence": "冰冷的手铐拷在苏曼妮手腕上时，她彻底崩溃了。“我是重生的！我是主角！凭什么！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::5::10",
+      "scene_summary": "林浅对被捕的苏曼妮进行最后的嘲讽与诛心。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "警方核实后，当场将涉嫌商业诈骗与窃取机密的苏曼妮及其同伙王强铐走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "苏曼妮被警察押送路过身边",
+      "outcome": "林浅完成复仇嘲讽，苏曼妮被拖走",
+      "role_in_story": "复仇完成，诛心一击",
+      "confidence": 0.9,
+      "evidence": "“你也知道你是重生的？可惜，脑子没重生。”“N+1你不拿，非要拿手铐。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::5::11",
+      "scene_summary": "苏曼妮被带走，前司老板崩溃，发布会彻底失败。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "警方核实后，当场将涉嫌商业诈骗与窃取机密的苏曼妮及其同伙王强铐走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "苏曼妮被捕事件发酵",
+      "outcome": "前司股价跌停，发布会成闹剧",
+      "role_in_story": "事件收尾与影响展现",
+      "confidence": 0.9,
+      "evidence": "发布会变成了笑话，公司股价在那一瞬间，直接跌停。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::5::12",
+      "scene_summary": "林浅与顾宴州在事件平息后轻松对话，暗示后续。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "发布会现场，苏曼妮演示的“创新程序”突然变成跳动的粉红猪并循环播放指认她抄袭的录音",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "事件解决，两人对视",
+      "outcome": "两人分享胜利的轻松感，并展望未来",
+      "role_in_story": "情绪余韵与关系互动",
+      "confidence": 0.85,
+      "evidence": "“爽吗？”他问。“还行。”我耸耸肩，“也就是个开胃菜。”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

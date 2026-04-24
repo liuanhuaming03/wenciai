@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "三天后，宋知予与郑警官进行第二次正式笔录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "三天后，我和郑警官做了第二次笔录。这次不是我报案，是警方正式立案。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "得知警方已对江小蔓冒用身份信息及诈骗立案，并获悉江小蔓自身早已负债累累",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "“我们在调查中发现，江小蔓名下有三笔消费贷逾期，总额二十六万。她本人的征信半年前就已经成了黑户。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "从派出所出来后，宋知予决定着手挽回名誉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "从派出所出来，阳光很好。我站在路边，深吸了一口气。还有最后一件事。名誉。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "她冷静地撰写并发布了一篇详述所有事实证据的长微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我打开电脑，花了一个晚上写了一篇长文。没有情绪宣泄，没有控诉哭诉。只有事实。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "她冷静地撰写并发布了一篇详述所有事实证据的长微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "出入境记录。手机号注销和重新办理的时间线。银行监控截图（马赛克了无关人员）。网贷申请记录。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "她冷静地撰写并发布了一篇详述所有事实证据的长微博",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "标题很简单：《我出国半年，“我”在国内做了什么》。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "迅速引发广泛传播与舆论反转，江小蔓的粉丝量暴跌",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "第二天早上，这篇文章的转发量突破了三万。江小蔓的粉丝从五万掉到了八千。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::10::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "迅速引发广泛传播与舆论反转，江小蔓的粉丝量暴跌",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "评论区有人扒出了更多信息——江小蔓的消费习惯、朋友圈炫耀的名牌包、和方母吃饭的照片。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

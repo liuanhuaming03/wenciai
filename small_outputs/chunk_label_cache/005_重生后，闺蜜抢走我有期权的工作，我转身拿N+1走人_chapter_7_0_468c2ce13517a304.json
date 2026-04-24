@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "林浅前往监狱探视苏曼妮，隔着防爆玻璃看到昔日对手已经剃光头发，形销骨立",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "隔着厚厚的防爆玻璃，我差点没认出苏曼妮。她剃了个光头，穿着灰色的囚服，瘦得皮包骨头。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "苏曼妮情绪激动地指控林浅故意陷害",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“林浅！你早就知道那是坑对不对！你故意害我！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "林浅平静地指出一切都是苏曼妮自身贪婪所致",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.96,
+      "evidence": "“苏曼妮，你贪婪，所以你活该。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "苏曼妮不甘心地提到顾宴州，认为林浅只是运气好",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.97,
+      "evidence": "“我不服！凭什么你运气那么好！凭什么你能捡到顾宴州那个宝！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "林浅则点破苏曼妮失败的根本原因在于认知和选择",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“因为你看不起他。在你眼里，他是垃圾，是废柴。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "苏曼妮最终崩溃痛哭，探监结束后，林浅与等候的顾宴州会合，两人短暂享受了平静时光",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "苏曼妮愣住了。随后，她像是被抽干了力气，顺着墙壁滑坐在地上，捂着脸痛哭失声。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "苏曼妮最终崩溃痛哭，探监结束后，林浅与等候的顾宴州会合，两人短暂享受了平静时光",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.98,
+      "evidence": "走出监狱，阳光正好。顾宴州靠在车边等我，手里拿着两杯奶茶。“解决了？”“嗯。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::7::7",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "然而，平静的日子并没有持续太久。我们的产品“浅州AI”上线后，日活爆炸式增长，直接动了行业巨头的",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

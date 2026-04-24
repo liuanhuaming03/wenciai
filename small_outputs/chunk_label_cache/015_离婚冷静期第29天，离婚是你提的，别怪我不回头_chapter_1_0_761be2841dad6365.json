@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::1::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "水龙头关闭后，厨房归于寂静，我擦干手，从围裙口袋中查看手机，回复了合伙人苏漫关于营业执照获批的消",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "水龙头关了，厨房安静下来。我擦干手，从围裙口袋里摸出手机。苏漫的消息还亮着，三分钟前发的： “营",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::1::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "丈夫江屿靠在餐厅门框上，双臂抱胸，质问我为何不追问原因",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“就这样？你不问问为什么？”我把围裙解下来，叠好，放在灶台旁边。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::1::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并回答“不问”，江屿的下巴绷紧，他显然在期待我像过去三年一样哭闹质问",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“不问。”我说。他的下巴绷了一下。我认识江屿六年，太了解这个表情。他在等我哭，等我闹。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::1::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "以便他按熟悉的剧本摔门而去并指责我无理取闹，但今天我决定不再配合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "然后他就可以摔门出去，留下一句“你总是这样无理取闹”。这个剧本我演了三年，台词烂熟于心。但今天不",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::1::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "以便他按熟悉的剧本摔门而去并指责我无理取闹，但今天我决定不再配合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“那就…周一去民政局？”他试探着。“行。上午还是下午？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::1::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "以便他按熟悉的剧本摔门而去并指责我无理取闹，但今天我决定不再配合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "“好。我调个闹钟。”我从他身边走过，去了卧室。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::1::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "以便他按熟悉的剧本摔门而去并指责我无理取闹，但今天我决定不再配合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我锁上门，拉开衣柜最里面的抽屉。抽屉底下压着一个档案袋。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::1::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "以便他按熟悉的剧本摔门而去并指责我无理取闹，但今天我决定不再配合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "B超单上，那个小小的人蜷成一团，四肢分明。三十二周。八个月。但江屿不会发现。他三个月没正眼看过我",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

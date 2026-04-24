@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::2::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "第二天，女主角请假前往丈夫周言的公司，她直接找到人事部",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "第二天，我请了半天假。我去了周言的公司。没有找他，直接去了人事部。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::2::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "人事部的女孩认识她，在女主角要求下，先是调出了苏薇的入职信息",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“帮我查个人。”我说，“苏薇，你们公司的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::2::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "人事部的女孩认识她，在女主角要求下，先是调出了苏薇的入职信息",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "她看了看四周，压低声音说：“嫂子，我不太方便说，您自己看吧。”她把电脑屏幕转向我。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::2::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "显示苏薇是三年前入职的，推荐人正是周言",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "苏薇的入职信息。入职时间：三年零四个月前。推荐人：周言。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::2::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "随后，女孩又展示了苏薇的考勤记录，显示她每周一三五午餐外出",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "她咬了咬嘴唇，又打开一个文件夹。“这是她的考勤记录。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::2::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "随后，女孩又展示了苏薇的考勤记录，显示她每周一三五午餐外出",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“每周一三五，她的午餐记录是外出。”“什么意思？”“我们公司有食堂，”她说，“中午在食堂吃饭会有",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::2::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "随后，女孩又展示了苏薇的考勤记录，显示她每周一三五午餐外出",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "她每周一三五不在食堂吃。”“去哪儿吃？”“不知道。但是……”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::2::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并出示了一份一年半前的公司群聊天截图",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "她又翻出一张截图。是公司内部聊天群的记录。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

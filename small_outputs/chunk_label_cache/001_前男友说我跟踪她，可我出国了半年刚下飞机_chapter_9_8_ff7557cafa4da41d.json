@@ -1,0 +1,116 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::8",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "揭露方母知情并点破其立场",
+      "confidence": 0.95,
+      "evidence": "方逸铭没回答。但他的脸色说明了一切。知道。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::9",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "role_in_story": "剖析方母自私动机",
+      "confidence": 0.95,
+      "evidence": "方母没问。因为她需要这笔钱，也需要一个“听话给钱”的儿媳。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::10",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "揭示方母立场并开启对峙",
+      "confidence": 0.9,
+      "evidence": "她早就选好了自己的立场。从一年前赶走我的那天就选好了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::11",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [],
+      "role_in_story": "方逸铭开始质问江小蔓",
+      "confidence": 0.9,
+      "evidence": "他的声音比三月的风还冷。“你用宋知予的身份证办了银行卡？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::12",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "role_in_story": "连串质问揭露全部罪行",
+      "confidence": 0.95,
+      "evidence": "“你跟踪骚扰她、往她门上泼油漆、弄坏她的征信、在网上搞她社死——这些全是你自导自演的？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::13",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "江小蔓崩溃并打出感情牌",
+      "confidence": 0.9,
+      "evidence": "“逸铭，我是因为太爱你了。”她跪在咖啡厅的地板上。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::14",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "characters"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "江小蔓哭诉动机与辩解",
+      "confidence": 0.9,
+      "evidence": "“我只是想留在你身边……”她哭得全身发抖。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::9::15",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "role_in_story": "追问跟踪骚扰的真实动机",
+      "confidence": 0.85,
+      "evidence": "“那跟踪骚扰呢？你为什么要伪装成宋知予去跟踪？”“我……”",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

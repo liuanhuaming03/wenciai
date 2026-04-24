@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::2::0",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "我以贺峰已火化、无法证明为由反驳",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我脸上还带着困倦，懒洋洋说道：“可是贺峰已经火化了，没法证明孩子是他的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::2::1",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并怪我擅自火化贺峰，我平静地回应了火化的必要性",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我无辜摊手：“人已经死了，总不能留着发臭吧，天儿多热呐。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::2::2",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "我让他们进了门，公公进屋后果然四处转悠，试图寻找贺峰的遗物，但一无所获",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "老东西果然不怀好意，进来后借故想要留个念想，来来回回在各个房间转悠。他能找出半点贺峰遗留的痕迹才",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::2::3",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "公公制止了婆婆，借口他们年迈体弱、远道而来，提出要进屋坐坐",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "这个时候，面色阴沉无功而返的公公坐下来，说道：“小宝确实是贺峰的孩子，这点我跟你妈能作证”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::2::4",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "第二天一早，公婆和闺蜜李倩便来敲门",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "三人风风火火地来，又匆匆忙忙地走。他们急着回去抱孩子去鉴定中心做鉴定。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

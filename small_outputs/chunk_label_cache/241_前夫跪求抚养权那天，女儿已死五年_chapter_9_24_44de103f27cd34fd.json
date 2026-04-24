@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::24",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "转身向陆则衍道谢并主动提出尝试以恋人的关系慢慢相处",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "然后，他轻轻把我拉进怀里。很轻的拥抱，像怕碰碎什么。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::25",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我们入住海景酒店，我在阳台上看着充满希望的新风景",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我靠在他肩上，看着远处的大海。海水很蓝，蓝得像雁书最喜欢的蜡笔颜色。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::26",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "转身向陆则衍道谢并主动提出尝试以恋人的关系慢慢相处",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "像在说： “妈妈，你要幸福哦。”我闭上眼睛。眼泪滑下来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::27",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "转身向陆则衍道谢并主动提出尝试以恋人的关系慢慢相处",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "但这一次，不是痛的。是释然的。是新生的。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::28",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "转身向陆则衍道谢并主动提出尝试以恋人的关系慢慢相处",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "他笑了，没拆穿。只是牵起我的手：“走，带你去吃海鲜。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "241_前夫跪求抚养权那天，女儿已死五年.txt::chapter::9::29",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "转身向陆则衍道谢并主动提出尝试以恋人的关系慢慢相处",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我们下楼，走出酒店。“走吧。”陆则衍轻声说。“嗯。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

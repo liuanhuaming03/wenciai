@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::4::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "新公司名为“锦时文化传媒有限公司”，法定代表人是叶青，注册资本五十万",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我想，这可能是我近三年来，第一个不用假装开心的夜晚。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "出院当天，唐可去办理手续，我独自抱着孩子在走廊长椅等候",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "出院那天，唐可去办手续。我一个人抱着孩子坐在住院部走廊的长椅上。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "孩子突然哭闹，惊动了路过的韩氏集团总裁韩征",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "一个男人从拐角走出来。黑色大衣，灰色围巾，身形很高。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "孩子突然哭闹，惊动了路过的韩氏集团总裁韩征",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我的孩子这时候突然醒了，“哇”地哭了一声。男人停下脚步，侧头看了一眼。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "他看到孩子后表情骤变，震惊而复杂，反复打量孩子的五官",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "他盯着我怀里的孩子，脸色从淡漠变成震惊，再变成一种我看不懂的复杂。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并询问了孩子的年龄，随后，他递给我一张名片，表示可以提供帮助，然后匆匆离去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "他的目光在孩子脸上停留了很久。眉眼，轮廓，那双眼尾微微上挑的眼睛。“多大了？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并询问了孩子的年龄，随后，他递给我一张名片，表示可以提供帮助，然后匆匆离去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "然后从大衣口袋里取出一张名片递给我。“韩征，韩氏集团。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并询问了孩子的年龄，随后，他递给我一张名片，表示可以提供帮助，然后匆匆离去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“如果你需要任何帮助，可以联系我。”说完他转身走了。脚步比来时快了很多。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::5::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "我满心疑惑，唐可回来后，我们讨论了韩征的异常反应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我为什么会在医院走廊里遇到一个总裁？他为什么看到我的孩子会是那种表情？",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

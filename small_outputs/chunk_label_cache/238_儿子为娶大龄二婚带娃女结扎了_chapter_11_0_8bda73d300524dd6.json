@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::11::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "我推门进入病房，撞见林宇正慌乱地挂断电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我推门进去的时候，林宇手里的电话还没挂断。见我进来，他神情无比的慌乱",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::11::1",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "他转而威胁我，要求将大平层和公司股份过户给他，否则就要跳楼",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“你把那套大平层过户给我，还有公司的股份，不然我现在就从楼上跳下去！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::11::2",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "我冷静地坐下，指出医院窗户封死无法跳楼",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“哦，医院的窗户都是封死的，你跳不了，不如换个方式去死？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::11::3",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "只要划一刀就能得到一切",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“只要划一刀，你想要的就都能有了！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::11::4",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "我推门进入病房，撞见林宇正慌乱地挂断电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.35,
+      "evidence": "“你会后悔的，你一定会后悔的！”“我现在就死给你看！”他表情狰狞的威胁着",
+      "label_source": "fallback_rule"
+    }
+  ]
+}

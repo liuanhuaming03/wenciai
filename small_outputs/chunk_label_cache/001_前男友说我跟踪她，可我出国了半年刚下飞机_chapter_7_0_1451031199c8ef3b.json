@@ -1,0 +1,155 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "郑警官看完宋女士提交的材料后，虽然指出疑点尚不构成直接证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "郑警官审阅材料后，指出疑点尚不构成直接证据，但同意继续调查。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "probe_questioning",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "evidence_logic"
+      ],
+      "confidence": 0.9,
+      "evidence": "郑警官看完我的材料，沉默了很久。“宋女士，你说的这些确实有疑点，但还不构成直接证据。”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "郑警官看完宋女士提交的材料后，虽然指出疑点尚不构成直接证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予向郑警官申请调取手机卡和银行卡办理时的监控录像。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.8,
+      "evidence": "“第一，那张以我名义办理的手机卡，营业厅办卡时的监控录像。”“第二，那张以我名义开的银行卡，开户",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "一个戴口罩和鸭舌帽的女人用伪造的宋女士身份证复印件办理了银行卡",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "银行监控显示一个女人用伪造的宋知予身份证复印件办理了银行卡。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "setting_support"
+      ],
+      "confidence": 0.95,
+      "evidence": "画面里，一个戴着鸭舌帽和口罩的女人坐在柜台前，递出一张身份证。我的身份证。不，是我的身份证复印件",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "监控捕捉到女人口罩滑落的瞬间，其面部特征与江小蔓高度吻合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "监控捕捉到女人口罩滑落的瞬间，为身份识别提供了关键细节。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "setting_support"
+      ],
+      "confidence": 0.95,
+      "evidence": "但监控拍到了一个细节。那个女人填写申请表的时候，口罩滑了一下。只有一秒。她迅速把口罩拉上去了。但",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "监控捕捉到女人口罩滑落的瞬间，其面部特征与江小蔓高度吻合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予放大截图，发现监控中女人的面部特征与江小蔓高度吻合。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "truth_reveal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "relationship_tension"
+      ],
+      "confidence": 0.9,
+      "evidence": "我截了图，放大。鼻梁、嘴唇轮廓、下巴的弧度。不是百分之百确定，但和我在星巴克见过的那张脸高度吻合",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "监控捕捉到女人口罩滑落的瞬间，其面部特征与江小蔓高度吻合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予拿出江小蔓的微博照片，请求郑警官进行人脸比对。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "action_reaction"
+      ],
+      "confidence": 0.85,
+      "evidence": "我打开江小蔓的微博，找到一张她没戴口罩的正面照。“用这个。”郑警官看了看截图，又看了看微博照片。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "人脸比对结果吻合度达87%，郑警官据此决定后续传唤江小蔓",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "人脸比对结果吻合度87%，郑警官决定传唤江小蔓并叮嘱宋知予不要打草惊蛇。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "decision_commit",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.95,
+      "evidence": "人脸比对的结果三天后出来，吻合度87%。不算铁证，但结合其他证据链，方向已经很清楚了。“宋女士，",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予不满足于法律传唤，决心要让江小蔓在方逸铭和方母面前亲口承认一切。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "decision_commit",
+      "semantic_focus_tags": [
+        "emotion_pressure"
+      ],
+      "confidence": 0.9,
+      "evidence": "但我想做的不只是让警察传唤她。传唤能查清楚冒用身份的事，但她对我造成的名誉损失、征信污染、微博上",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

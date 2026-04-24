@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::8",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "就在王浩以为胜券在握时，主角林默直接驾驶新车前往张总工厂",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "就在我拉开车门准备上车时，一辆宝马X5疯狂地冲过来，一个急刹停在我面前。王浩从车上跳下来，双眼通",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::9",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "就在王浩以为胜券在握时，主角林默直接驾驶新车前往张总工厂",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“张总的单子，是不是被你抢了？”我平静地看着他，没有回答。我的沉默彻底激怒了他。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::10",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "就在王浩以为胜券在握时，主角林默直接驾驶新车前往张总工厂",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“你个白眼狼！我他妈拿你当兄弟，你背后捅我刀子？”他咆哮着，声音在空旷的停车场里显得格外刺耳。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::11",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "就在王浩以为胜券在握时，主角林默直接驾驶新车前往张总工厂",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我笑了。我终于可以不用再伪装那副憨厚老实的样子。“王浩，你摸着良心问问，那叫养吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::12",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "就在王浩以为胜券在握时，主角林默直接驾驶新车前往张总工厂",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“那叫榨干，叫吸血。”“我没告诉过你吗？我父母要看病，我要攒钱成家。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::13",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "就在王浩以为胜券在握时，主角林默直接驾驶新车前往张总工厂",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "王浩愣住了，他似乎没想到我敢这么跟他说话。他的脸涨成了猪肝色，指着我，手指都在发抖。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::14",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "就在王浩以为胜券在握时，主角林默直接驾驶新车前往张总工厂",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "他知道自己理亏，但他无法接受这个结果。无法接受被他一直踩在脚下的“工具”，居然有一天能反过来夺走",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "242_合伙赚200万仅分8万？我连夜提挂车抢单，他怒砸方向盘.txt::chapter::4::15",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "就在王浩以为胜券在握时，主角林默直接驾驶新车前往张总工厂",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "最终，所有的愤怒和不甘，都化作了一声歇斯底里的怒吼。他猛地转身，冲回自己的宝马车里。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::8",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "role_in_story": "剖析前男友性格缺陷",
+      "confidence": 0.9,
+      "evidence": "你的问题是你从来没有替任何人想过——包括你自己。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::9",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [],
+      "role_in_story": "拒绝前男友邀约",
+      "confidence": 0.95,
+      "evidence": "“不能。”我没等他说完。“别约我吃饭，别约我见面。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::10",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "彻底斩断过往关系",
+      "confidence": 0.9,
+      "evidence": "“再见，方逸铭。”我挂了电话。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::11",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [],
+      "role_in_story": "事业成功与生活回归",
+      "confidence": 0.85,
+      "evidence": "五月的第一天，公司通知我升职了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::12",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Transition",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "日常过渡与回忆对比",
+      "confidence": 0.8,
+      "evidence": "一百八十三天前坐在飞往新加坡的航班上，我心里想的是干干净净地离开、重新开始。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::13",
+      "primary_outline_tag": "selling_point",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Payoff",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "总结复仇核心爽点",
+      "confidence": 0.95,
+      "evidence": "但我站起来了。是靠自己。是靠一份通话记录、一张银行监控截图、一个照片元数据里的温度BUG、和一颗",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::11::14",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Setting",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "象征性结尾与新开始",
+      "confidence": 0.9,
+      "evidence": "出门的时候风很暖。北京终于入夏了。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

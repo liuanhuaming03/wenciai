@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::4::8",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "公正”理念，沈女士接过话筒，特别提及关注员工性别平等",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "沈总接过话筒，特别提及关注员工性别平等。王总脸色一僵，讪讪开口：“当然，当然。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

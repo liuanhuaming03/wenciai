@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::3::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "婚后丈夫以专心备孕为由劝说妻子辞职，妻子逐渐发现家庭财务被控制",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "婚后他以专心备孕为由，劝我辞了工作。我的存款，在婚后一点点被掏空。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::3::1",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "却暗中每月给自己父母转账并资助弟弟",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我在他手机里，却看到每月固定给他爸妈转三千，甚至给他弟付了好几万首付。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::3::2",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "一次偶然听到丈夫与朋友喝酒时吐露真言，声称要通过婚姻孤立妻子",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“她远嫁过来，人生地不熟，跑不了。就得让她早点习惯我们家的规矩。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::3::3",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "用孩子进一步控制她，妻子起初为丈夫找借口，但在寒风中彻底清醒，意识到这是蓄谋已久的操控",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "现在想来，哪是什么大话？那是他早就计划好了，一步步剪断我的翅膀，控制我。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

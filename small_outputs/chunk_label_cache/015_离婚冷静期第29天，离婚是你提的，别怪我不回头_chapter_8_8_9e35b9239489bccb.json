@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::8::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "不在乎“他”是否看到，当晚十一点四十七分，前夫江屿用“我”熟记的旧号码连续拨打七通电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "孩子是不是我的？你为什么不告诉我？你在哪个医院？你现在在哪？”一连串问号。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::8::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "不在乎“他”是否看到，当晚十一点四十七分，前夫江屿用“我”熟记的旧号码连续拨打七通电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我从来没见过江屿这样失态。哪怕是在提离婚的时候，他的语气都像在汇报工作总结。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::8::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "“我”均未接听",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我轻声说了句：“没事，睡吧。”是对宝宝说的。也是对自己说的。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "labels": [
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::0",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.99,
+      "evidence": "我老公有病。几乎北城的上流圈子都知道。傅家的男人结婚后，每隔六个月，就要失去记忆十五天。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::1",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "他爱上我在电视台的死对头。为了真爱，他在我最重要的新闻直播的当天将我绑架，打断了我两条腿。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::2",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "恢复记忆的傅云舟直接哭晕在我的面前。然后派人将死对头大卸八块，到目前仍旧处于失踪状态，生死不明。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::3",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "我不同意，傅云舟就将我扔去红灯区被羞辱，拍视频全网宣传。第十五天。他在民政局恢复记忆。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::4",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "最狠的一次。他为了我的养妹，亲手剖出我六个月大的孩子，差一点一尸两命。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::5",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "而这一次，是第十二次失忆。看着成功上位的闺蜜，我疲惫的叹了口气。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::6",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.99,
+      "evidence": "柔柔弱弱的闺蜜，像蒲柳一般缠绕在半身赤裸的男人身上。她穿的那条真丝睡裙，还是我准备当垃圾扔掉的旧",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "012_我老公他得了灰姑娘病.txt::intro::intro::7",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "core_hook",
+      "secondary_outline_tags": [
+        "selling_point"
+      ],
+      "confidence": 0.99,
+      "evidence": "清清冷冷，几乎不会再为傅云舟掀起一丝一毫情绪的双眸，淡淡瞥一眼挂在墙上的日历。今天是失忆的第一天",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

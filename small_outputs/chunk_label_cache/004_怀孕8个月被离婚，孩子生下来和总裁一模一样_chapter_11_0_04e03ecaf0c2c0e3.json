@@ -1,0 +1,160 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::0",
+      "scene_summary": "交代柳曼和赵铭轩被起诉的罪名及审讯结果。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "柳曼和赵铭轩因投放危险物质罪和强奸共犯被分别判处四年六个月和五年有期徒刑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "司法程序进行",
+      "outcome": "明确下药主谋是赵铭轩",
+      "role_in_story": "揭露罪行细节",
+      "confidence": 0.95,
+      "evidence": "柳曼在审讯的时候把什么都交代了。下药的主意是赵铭轩出的。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::1",
+      "scene_summary": "揭露赵铭轩和柳曼的完整下药及离婚计划。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "柳曼和赵铭轩因投放危险物质罪和强奸共犯被分别判处四年六个月和五年有期徒刑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "trigger": "柳曼交代罪行",
+      "outcome": "完整阴谋被揭露",
+      "role_in_story": "阴谋全貌揭露",
+      "confidence": 0.95,
+      "evidence": "赵铭轩的计划很简单：让我怀上别人的孩子，然后用血型问题逼我离婚。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::2",
+      "scene_summary": "揭示计划关键意外（韩征身份）并给出最终判决结果。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "柳曼和赵铭轩因投放危险物质罪和强奸共犯被分别判处四年六个月和五年有期徒刑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "阴谋执行出现意外",
+      "outcome": "法院作出判决",
+      "role_in_story": "意外揭示与判决",
+      "confidence": 0.9,
+      "evidence": "只是他没想到—— 那个别人，是韩征。韩氏集团的韩征。法院判了。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::3",
+      "scene_summary": "判决后唐可请吃火锅，并询问江若对赵铭轩的恨意。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "赵铭轩是主谋，判决后，唐可请“我”吃火锅，询问“我”是否恨赵铭轩，“我”表示恨太累",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "判决下来",
+      "outcome": "引出江若对恨意的思考",
+      "role_in_story": "主角心态展现",
+      "confidence": 0.9,
+      "evidence": "判决下来的那天，唐可请我吃了一顿火锅。她涮着毛肚，忽然问我：“你恨赵铭轩吗？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::4",
+      "scene_summary": "江若回答不恨赵铭轩，因为恨太累。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "赵铭轩是主谋，判决后，唐可请“我”吃火锅，询问“我”是否恨赵铭轩，“我”表示恨太累",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "唐可询问是否恨赵铭轩",
+      "outcome": "江若表达不恨，因恨累",
+      "role_in_story": "表达释然与疲惫",
+      "confidence": 0.95,
+      "evidence": "“不恨了。”“不恨？”“恨太累了。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::5",
+      "scene_summary": "江若只恨自己瞎了三年，唐可安慰她只是太善良。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "赵铭轩是主谋，判决后，唐可请“我”吃火锅，询问“我”是否恨赵铭轩，“我”表示恨太累",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "江若表达恨自己",
+      "outcome": "唐可指出是善良所致",
+      "role_in_story": "反思过去与友情安慰",
+      "confidence": 0.9,
+      "evidence": "“我只恨自己瞎了三年。”唐可看着我。“你没有瞎。你只是太善良了。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::6",
+      "scene_summary": "江若反思善良的危害，并转向思考与韩征的关系。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "只恨自己瞎了三年，韩征定期来看孩子，关系逐渐亲近，他曾提议让“我”和孩子搬去同住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Transition"
+      ],
+      "trigger": "唐可评价其善良",
+      "outcome": "决心改变，并引出韩征话题",
+      "role_in_story": "心态转变与话题过渡",
+      "confidence": 0.85,
+      "evidence": "善良。善良差点害死我和我的孩子。以后不会了。关于韩征。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::11::7",
+      "scene_summary": "江若剖析与韩征关系的非正常起源。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "只恨自己瞎了三年，韩征定期来看孩子，关系逐渐亲近，他曾提议让“我”和孩子搬去同住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "思考与韩征的关系",
+      "outcome": "定义关系为“受害者同盟”",
+      "role_in_story": "关系定位剖析",
+      "confidence": 0.9,
+      "evidence": "我们的孩子是一场算计的产物。第一次“亲密接触”，两个人都是被下了药的。这算什么？受害者同盟？",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

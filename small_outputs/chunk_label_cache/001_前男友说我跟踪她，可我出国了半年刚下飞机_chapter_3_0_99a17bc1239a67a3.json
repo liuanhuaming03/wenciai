@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "宋知予没有坐下，方逸铭将手机推过来，指控她跟踪骚扰江小蔓五个月",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我没有坐下。“方逸铭，你说我跟踪骚扰了江小蔓五个月。”“证据都在这里。”他把手机推过来。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并出示了包含报警回执在内的证据，宋知予得知他们已报警，且嫌疑人信息准确无误",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "报警回执。我心里一沉。“你们已经报警了？”“上个月报的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::2",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "江小蔓抬起头，眼泪汪汪的。“知予姐，我知道你放不下逸铭，但我们在一起是认真的，你这样真的让我很害",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::3",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语或无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "声音柔柔的，带着一点委屈和恳求。如果我真是那个跟踪者，这一幕大概会让我羞愧难当。可我不是。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::4",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并出示了包含报警回执在内的证据，宋知予得知他们已报警，且嫌疑人信息准确无误",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "嫌疑人一栏写着：宋知予，身份证号码3208……我的身份证号。一字不差。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "她冷静反驳，指出骚扰电话来自她已注销的旧号码",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“骚扰电话的号码，尾号3307，对吧？”“是。”“那个号码是我出国前注销的旧卡。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::6",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "她冷静反驳，指出骚扰电话来自她已注销的旧号码",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“钱阿姨，号码注销后可以被运营商重新投放，任何人都能去办。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::3::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并质疑照片中的人是否真的是她，江小蔓声称在停车场见过宋知予",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“方逸铭，那些照片里的人，你确定是我？”“小蔓说她有一次看到那个人摘了口罩，是你。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

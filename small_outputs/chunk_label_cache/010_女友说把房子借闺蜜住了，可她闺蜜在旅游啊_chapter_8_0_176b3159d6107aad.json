@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::8::0",
+      "scene_summary": "柳芸因男主报警威胁而惊恐跪地求饶。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "柳芸一听“我”要报警，立刻跪地求饶，抱住“我”的腿认错",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "男主声称要报警。",
+      "outcome": "柳芸崩溃跪地求饶。",
+      "role_in_story": "对峙后反派崩溃",
+      "confidence": 0.95,
+      "evidence": "一听报警，柳芸怂了。她扑通一声跪下。“老公别！别报警！",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::8::1",
+      "scene_summary": "柳芸认错后立刻将责任推给姚琛，指控其勾引。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并转而指控姚琛勾引和逼迫她编造谎言",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "柳芸为求自保。",
+      "outcome": "柳芸将过错全部推给姚琛。",
+      "role_in_story": "反派反咬同伙",
+      "confidence": 0.95,
+      "evidence": "说完，她立刻转头指着姚琛。“都是他！是他勾引我！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::8::2",
+      "scene_summary": "柳芸进一步编造被姚琛逼迫的谎言，激怒姚琛。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "并转而指控姚琛勾引和逼迫她编造谎言",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "柳芸为脱罪编造谎言。",
+      "outcome": "姚琛被彻底激怒。",
+      "role_in_story": "谎言激化矛盾",
+      "confidence": 0.9,
+      "evidence": "“他说他被前女友骗光了钱了，非要住进来，还让我编依依的谎……我是被逼的！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::8::3",
+      "scene_summary": "姚琛暴怒扇柳芸耳光，揭露柳芸关于房子和男主身份的谎言。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "姚琛闻言暴怒，冲上去扇了柳芸一巴掌，两人当场互相指责揭短",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "柳芸将责任全推给姚琛。",
+      "outcome": "姚琛动手并揭露柳芸的谎言。",
+      "role_in_story": "狗咬狗冲突爆发",
+      "confidence": 0.95,
+      "evidence": "他冲上去，一巴掌扇在柳芸脸上。“放你妈的屁！”“明明是你这贱货说房子是你买的！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::8::4",
+      "scene_summary": "两人开始互相指责，柳芸改口狡辩称是合租。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "姚琛闻言暴怒，冲上去扇了柳芸一巴掌，两人当场互相指责揭短",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "trigger": "姚琛揭露柳芸谎言。",
+      "outcome": "柳芸改口狡辩，冲突持续。",
+      "role_in_story": "反派互相揭短",
+      "confidence": 0.9,
+      "evidence": "柳芸捂着脸，还在狡辩。“我什么时候说是保洁？我说的是……",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::8::5",
+      "scene_summary": "姚琛继续揭露柳芸曾许诺嫁给他并过户房产。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "柳芸声称房子是合租，姚琛则揭露柳芸曾许诺嫁给他并过户房产",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "柳芸的“合租”狡辩。",
+      "outcome": "姚琛揭露柳芸更深的欺骗（许诺过户房产）。",
+      "role_in_story": "揭露更深欺骗",
+      "confidence": 0.95,
+      "evidence": "姚琛抓着她的衣领。“你还说要嫁给我！说要把房子过户给我！”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::8::6",
+      "scene_summary": "男主冷眼旁观后打断争吵，质问姚琛说辞矛盾。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "“我”冷眼旁观后打断争吵，先质问姚琛关于“被骗钱”与之前“打扫卫生”说辞的矛盾",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "姚琛揭露柳芸的许诺。",
+      "outcome": "男主介入，直接质问姚琛的逻辑漏洞。",
+      "role_in_story": "主角反击质问",
+      "confidence": 0.95,
+      "evidence": "我冷眼看着这俩人撕逼。“行了。”我打断他们。“骗钱？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::8::7",
+      "scene_summary": "男主质问姚琛前后说辞矛盾，姚琛开始哭诉撒泼。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "“我”冷眼旁观后打断争吵，先质问姚琛关于“被骗钱”与之前“打扫卫生”说辞的矛盾",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "男主质问其说辞矛盾。",
+      "outcome": "姚琛无法回答，转而哭诉撒泼威胁。",
+      "role_in_story": "反派无赖化",
+      "confidence": 0.9,
+      "evidence": "“刚才谁说来打扫卫生的？现在又被骗钱了？嘴里有一句实话吗？”姚琛抱着脑袋，眼泪唰地下来了。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

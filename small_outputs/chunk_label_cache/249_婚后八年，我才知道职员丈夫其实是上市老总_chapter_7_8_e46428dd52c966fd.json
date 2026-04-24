@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::7::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "拒绝了他的和解请求，并让他离开，宋明书将花留下后离去，沈晚晴随即将花扔进垃圾桶",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "他看着我，最后点点头，转身离开。白玫瑰还留在桌上",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::7::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "拒绝了他的和解请求，并让他离开，宋明书将花留下后离去，沈晚晴随即将花扔进垃圾桶",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我拿起花，扔进垃圾桶。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "249_婚后八年，我才知道职员丈夫其实是上市老总.txt::chapter::7::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "拒绝了他的和解请求，并让他离开，宋明书将花留下后离去，沈晚晴随即将花扔进垃圾桶",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我是真的不在意了。甚至觉得厌烦。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

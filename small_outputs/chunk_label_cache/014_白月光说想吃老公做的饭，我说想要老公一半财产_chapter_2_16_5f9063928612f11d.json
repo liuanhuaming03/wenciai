@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "chunk_id": "014_白月光说想吃老公做的饭，我说想要老公一半财产.txt::chapter::2::16",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "女主角看完后道谢离开，在公司门口，她理清了时间线，意识到苏薇入职时他们结婚还不到两年",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "那天晚上十一点，他给苏薇打过一个电话。通话时长：27分钟。而他给我说的那句“吃点药睡一觉就好了”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

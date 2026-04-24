@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::8::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "本章以公公的来电开场，他假意和谈，提出将遗产对半分的方案",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "比鉴定结果先来的，是公公的电话。他语气温和，一副想握手言和的姿态。“遗产咱们对半分，你自己一半，",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::8::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "实则试图侵占属于女主的合法财产，女主冷静识破对方的算计，坚持依法分割",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "开玩笑，我跟贺峰的婚内财产本身就有一半是我的。贺峰那一半才是他的遗产，我也要占三分之一的好嘛！看",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::8::2",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "电话那头传来婆婆的辱骂，女主果断挂断并拉黑",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我还是那句话：“法律怎么分，就怎么分。”话一出，对面传来婆婆尖锐刺耳的声音……我放下手机直接点了",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::8::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "随后，她联系了之前的离婚律师，并转介了一位专精婚姻财产纠纷的张律师",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "再打过来，我直接拉黑。我点开微信，找到之前一直联系的离婚律师……加上了这位张律的微信。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::8::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "通过咨询，女主确认了自己对公司40%股份的婚前财产属性",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "对方听完我的情况，询问道：“你老公的公司你有股份吗？”“有的，我个人占股40%。”“是婚后共同出",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "009_老公车祸当场死亡，我连夜送他火化.txt::chapter::8::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "根据“先析产后继承”原则，她将能获得公司80%的股份",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "对方声音带着轻快：“那这40%属于你婚前财产，根据先析产再继承原则，你能拿到80%的股份，恭喜你",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

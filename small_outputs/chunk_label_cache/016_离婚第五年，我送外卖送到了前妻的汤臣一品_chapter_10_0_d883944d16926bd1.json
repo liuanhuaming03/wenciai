@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::10::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "又过了三个月，在一个普通的下午，我带着康复良好的安安在小区儿童乐园玩耍",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "又过了三个月。某个普通的下午，我带着安安在小区儿童乐园玩耍。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::10::1",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "点开后得知苏氏集团因财务造假，欺诈等罪行导致资金链断裂，最终破产清算",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "苏氏集团因多年财务造假、违规担保...资金链彻底断裂，主要资产被冻结，宣告破产清算。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::10::2",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "看着新闻配图中苏家大楼被封的萧条景象，我内心平静",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "心里依旧没什么波澜。苏家的兴衰，于我而言，早已是另一个世界的故事。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::10::3",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "感到那已是另一个世界的故事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "苏家的兴衰，于我而言，早已是另一个世界的故事。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::10::4",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "感到那已是另一个世界的故事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "眼下的我，有更需要关注、也更值得珍惜的一切。这就够了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::10::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "感到那已是另一个世界的故事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "没有告诉安安礼物的来源，只说是“一位远方阿姨的心意”。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::10::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "感到那已是另一个世界的故事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "时间会让一切痕迹褪色的。苏家大少爷和沈氏大小姐天作之合的爱情故事。早就在五年前结束了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "016_离婚第五年，我送外卖送到了前妻的汤臣一品.txt::chapter::10::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "感到那已是另一个世界的故事",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我弯下腰，就着安安的小手，轻轻咬下那颗裹着糖壳的山楂。“嗯，好甜。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

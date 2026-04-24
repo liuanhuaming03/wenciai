@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我假装愤怒离场，在卫生间里通过手机向老板顾云深求助",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "一进卫生间，锁上门，我迅速掏出手机： “老板，小三逼我交出以前张铭给我买的包和首饰才肯让他去年会",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "我假装愤怒离场，在卫生间里通过手机向老板顾云深求助",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我对着镜子揉了揉眼睛，让眼圈看起来更红。然后换上一副忍痛割爱的表情走了出去。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::10",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "逼迫我交出张铭过去赠送的所有名牌包和首饰作为“人品保证金”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我要当独立女性的心是真的。这些身外之物……我不要了！”在王莉莉怀疑和张铭惊讶的目光中，我打开我的",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::11",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "逼迫我交出张铭过去赠送的所有名牌包和首饰作为“人品保证金”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "将里面奢侈品包包、首饰一一拿出来，放在床上。“都在这里了。”王莉莉像验货一样，上前翻看。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::3::12",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "王莉莉立刻反对并提出更苛刻的要求",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "但她随即又转向张铭，语气带着十足的掌控欲： “不过，年会那天，你必须随时回复我的消息！要跟我视频",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

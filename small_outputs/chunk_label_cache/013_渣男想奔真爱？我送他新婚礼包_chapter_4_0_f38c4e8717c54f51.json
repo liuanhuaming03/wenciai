@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::4::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "年会前夕，老板将“我”召入办公室，详细询问了关于丈夫张铭的各类偏好",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "年会前夕，老板一个电话把我召进了他办公室。他问我：“张铭平时喜欢用什么牌子的香水？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::4::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "年会前夕，老板将“我”召入办公室，详细询问了关于丈夫张铭的各类偏好",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“酒呢？偏好什么？”“单一麦芽威士忌，他觉得有男人味。”我一边回答，一边心里嘀咕，这调查也太细致",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::4::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "从香水，酒品到极其私密的夫妻生活细节",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "从张铭偏好的穿衣风格、业余爱好。一路深入到了极其私密的夫妻生活的细节偏好。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::4::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "老板的解释是“感觉对了就行”，“我”虽感屈辱，但为了前途选择配合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "您看上他什么了？”老板慢条斯理地点燃了一支烟，神在在地吐出一句：“前面虽然是旧的，但后面，都是崭",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::4::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "老板的解释是“感觉对了就行”，“我”虽感屈辱，但为了前途选择配合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "接着，他掸了掸烟灰：“喜欢就是个Feel，感觉对了就行。你，不会懂的。”我的确不懂。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::4::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "老板的解释是“感觉对了就行”，“我”虽感屈辱，但为了前途选择配合",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "但看在钱和前途的份上。我选择尊重老板的Feel。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::4::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "年会当天，老板刻意坐在“我们”旁边，与张铭相谈甚欢",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "年会当天，果然如老板安排。他打着与民同乐、体察下情的旗号。坐在我和张铭旁边。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "013_渣男想奔真爱？我送他新婚礼包.txt::chapter::4::7",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "年会当天，老板刻意坐在“我们”旁边，与张铭相谈甚欢",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "从宏观经济到足球电竞，都能跟张铭聊上几句。张铭一开始还有些拘谨。但在他有意无意的捧场下，很快就放",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

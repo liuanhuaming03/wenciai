@@ -1,0 +1,64 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::8",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.0,
+      "evidence": "我打开电脑，登录了我最擅长的领域。三个小时后，我查到了第一条关键信息。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::9",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.0,
+      "evidence": "其中一张拍摄于十月十四号，地点定位在某商场地下停车场。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::10",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.0,
+      "evidence": "拍“跟踪者”照片的手机，和她日常自拍的手机是同一台。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::11",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.0,
+      "evidence": "那些“跟踪者”的照片，拍摄角度太稳了。更像是——提前找好角度，让“跟踪者”站到位后按下的快门。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::6::12",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/无法对应",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.0,
+      "evidence": "谁会在二十二度的天气穿羽绒服？像是在演戏。我把这些发现整理成文档，发给了徐可。“明天，帮我约郑警",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

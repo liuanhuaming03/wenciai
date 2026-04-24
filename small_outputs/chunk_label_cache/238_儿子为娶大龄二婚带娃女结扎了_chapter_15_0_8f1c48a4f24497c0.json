@@ -1,0 +1,52 @@
+{
+  "labels": [
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::15::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "我与林宇在咖啡店见面，他变得阴沉颓丧",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我们约在外面的咖啡店见面。林宇变了很多，现在浑身都阴沉沉的。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::15::1",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "也揭露李梦婷曾想利用孩子索要钱财，最后愤然感叹“女人真狠”",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“妈，你们女人真狠啊！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::15::2",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "林宇凝视我片刻后冷哼表示不知为何而来，随即摔门离去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "说完起身就走，走的时候把包厢的门甩的震天响。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "238_儿子为娶大龄二婚带娃女结扎了.txt::chapter::15::3",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "林宇凝视我片刻后冷哼表示不知为何而来，随即摔门离去",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "后来，我才知道他是来和我告别的。他和李梦婷离婚了，带着孩子去了外地，再也没回来过。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

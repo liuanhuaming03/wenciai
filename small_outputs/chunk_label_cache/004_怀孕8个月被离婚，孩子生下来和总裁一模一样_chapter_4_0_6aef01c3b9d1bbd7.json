@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::4::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "凌晨三点失眠时，江若发现了唐可偷偷买来放在枕边的浅蓝色小鲸鱼连体衣",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我发现的时候，是凌晨三点。失眠。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::4::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "凌晨三点失眠时，江若发现了唐可偷偷买来放在枕边的浅蓝色小鲸鱼连体衣",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "手摸到一个柔软的东西，打开床头灯，看见了那只小鲸鱼。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::4::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "这是她孕期收到的唯一婴儿用品，在唐可的悉心照料下，她度过了孕晚期",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "那是整个孕期里，我收到的唯一一件婴儿用品。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::4::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "这是她孕期收到的唯一婴儿用品，在唐可的悉心照料下，她度过了孕晚期",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "唐可每天早上六点起来给我煮粥，晚上陪我在小区里散步。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::4::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "预产期前一周，柳曼突然登门，穿着精致",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我开门，看见柳曼站在走廊里。穿着一条白色羊绒裙。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::4::5",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "预产期前一周，柳曼突然登门，穿着精致",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "她手里捏着一份文件。“嫂子。”她还叫我嫂子。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::4::6",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "递来了赵铭轩要求签署的放弃抚养权协议，并以不出月子钱相威胁",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“铭轩让我带给你的，放弃孩子抚养权的协议。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "004_怀孕8个月被离婚，孩子生下来和总裁一模一样.txt::chapter::4::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "被江若坚决拒绝并关门送客，当晚，江若腹痛发作，被唐可紧急送往医院",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我把文件合上，还给她。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

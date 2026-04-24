@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::7::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "解约风暴持续，公司陷入炼狱，六小时内，终止合作的电话和邮件蜂拥而至，客户名单上的名字飞速消失",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "从上午十点到下午四点，这六个小时...终止合作的通知像雪片一样，从四面八方飞来。解约的邮件塞爆了",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::7::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "解约风暴持续，公司陷入炼狱，六小时内，终止合作的电话和邮件蜂拥而至，客户名单上的名字飞速消失",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "墙上代表客户数量的电子板，数字开始疯狂地往下掉。从10家，到30家，再到80家……",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::7::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "张伟试图联系熟识的客户代表均告失败，被彻底隔绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "他试图联系那些平时和他称兄道弟...但无一例外，他的电话要么被直接挂断，要么就是永恒的无人接听。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::7::3",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "解约风暴持续，公司陷入炼狱，六小时内，终止合作的电话和邮件蜂拥而至，客户名单上的名字飞速消失",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "公司内部早已人心惶惶。员工们看着不断减少的客户数字...李娜是除了张伟之外最慌乱的人。这些解约的",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::7::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "李娜在交接中因对业务一无所知反而加速客户解约",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "好不容易打通一个相熟的采购经理的电话...就因为对业务细节一无所知而漏洞百出，反而更加坚定了对方",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::7::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "张伟瘫倒在椅，终于恐惧地认识到客户是自愿跟随陈霖走的",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "他终于，终于迟钝地意识到，这些客户根本不是冲着创科这个平台来的。也不是陈霖主动去撬的。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "007_0.68万年终奖！我携百亿订单跳槽，直接让公司变空壳.txt::chapter::7::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "他赶走的不是螺丝钉而是承重柱",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "原来，他亲手赶走的，不是一个可以随时替换的螺丝钉，而是支撑整座大厦的唯一那根承重柱。截止下午五点",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::13::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "本章开场于顾家客厅的紧张对峙中，我拿出手机播放了顾承安与苏婉在书房亲密的录像作为反击",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "忍不住掏出手机，把之前录的，顾承安跟苏婉在书房亲热的视频递过去。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::13::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "婆婆和顾承安顿时哑口无言，冲突在顾釉之请求我煮粥时进一步升级，我冷淡拒绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "顾釉之走上前……“能不能给我煮点胡萝卜排骨粥？”我：“我没空，让阿姨给你做。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::13::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "婆婆和顾承安顿时哑口无言，冲突在顾釉之请求我煮粥时进一步升级，我冷淡拒绝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "他眼神暗了暗，神色有些难过。“妈妈，你是不是……生我气了？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::13::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "并直接质问顾承安是否离婚，顾承安试图回避，被我强硬逼问，我明确提出要么他断掉外遇",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我认认真真看着他：“顾承安，你现在明白告诉我，要不要离婚。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::13::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "并直接质问顾承安是否离婚，顾承安试图回避，被我强硬逼问，我明确提出要么他断掉外遇",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "被我骂回去：“你少特么给我打太极，你知道我什么意思。”……“要么跟外面女人断了，咱们认认真真过日",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::13::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "要么双方各玩各的，婆婆闻言大怒，辱骂我“不要脸”，指责我靠顾承安的钱生活",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "要么你养小白花我就养小白脸，咱俩互不干涉。”婆婆不敢置信。“你还敢给我儿子戴绿帽？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::13::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "就在婆婆的辱骂达到高潮时，我的母亲突然走进来",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "话音未落，我妈走了进来。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::4::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "傅安宁冲回傅家大宅，跪地恳求母亲帮助自己摆脱现状",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我冲进门，扑通一声跪在地上。声音老大：“妈，帮我，我不想再当黄脸婆”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::4::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "母亲狠狠打了她一耳光，斥责她浪费了五年光阴，并告知她明天去找陈秘书",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我妈声音冰冷：“疼吗？傅安宁。”...“好，你记住了，刚打你一巴掌，是因为你浪费了五年。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::4::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "母亲狠狠打了她一耳光，斥责她浪费了五年光阴，并告知她明天去找陈秘书",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“从明天开始，去找陈秘书，她会帮你。”说完转身去抱我妹。我抹了把泪，扭头就走。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::4::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "傅安宁抹泪回到顾家，面对丈夫顾承安、两个儿子以及丈夫的女秘书苏婉",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "回到顾家后，父子几人还不知道我去而复返，看着我手里的袋子，顾丛之喊肚子饿了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::4::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "儿子们点菜，傅安宁却一反常态，以累了为由拒绝做饭，让他们点外卖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "从前家里有专门的大厨...我成了一个能标准伺候好顾家人的媳妇，但也沦为了彻彻底底的老妈子。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::4::5",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "儿子们点菜，傅安宁却一反常态，以累了为由拒绝做饭，让他们点外卖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“今天有点累，就不做饭了，你们点外卖吧。”“明天我会找一个厨子回家”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::4::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并宣布明天会请厨师，顾承安指责她怠慢“客人”苏婉，儿子们也出言指责母亲",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“安宁，你什么意思？今天家里来客人，你怎么可以让人家吃外卖？”“客人？”我缓缓扭头，看着苏婉",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "006_霸总老妈改造怂包女.txt::chapter::4::7",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并宣布明天会请厨师，顾承安指责她怠慢“客人”苏婉，儿子们也出言指责母亲",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "顾釉之先冲了出来：“妈妈，你怎么可以这么没礼貌”...小儿子也跟着闹：“是啊妈妈，你反正天天都要",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

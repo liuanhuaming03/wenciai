@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::7::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "姚琛和柳芸被质问购买窗帘地毯等费用来源时，立即反咬一口",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "姚琛一愣，看向柳芸。柳芸立刻跳出来。“什么拿什么买！你什么意思？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::7::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "声称装修和软装花费数万元，要求结清费用才能离开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“这房子装修我也出了钱！还有，这几天姚琛帮忙换窗帘、买地毯，设计软装，花了好几万！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::7::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "声称装修和软装花费数万元，要求结清费用才能离开",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“对，我这几天又是买这买那，光窗帘就一万多。不给钱，别想让我走。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::7::3",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "主角走进卧室，指出镜子上的口红印和地上被剪烂的昂贵连衣裙",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我走进卧室，指着镜子上的口红印。“这就是你们的设计？”我又弯腰，捡起地上那件被剪烂的连衣裙。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::7::4",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "质问这是否也是他们的设计，随后主角指着满地的烟头，瓜子皮和用过的避孕套包装",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“还有这些。”我指着满地的烟头、瓜子皮、用过的避孕套包装。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::7::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "指责他们将房子糟蹋成垃圾堆",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“那……那是我们不小心弄的！”“不小心？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::7::6",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "姚琛和柳芸被质问购买窗帘地毯等费用来源时，立即反咬一口",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "“喂，师胡，我家暖气不热，我老婆怕冷……”我看着姚琛。“你老婆？在我家，睡我床，你老婆？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::7::7",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "姚琛和柳芸被质问购买窗帘地毯等费用来源时，立即反咬一口",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我又调出那张外卖小票的照片。我看向柳芸。“你不是在南方老家吗？怎么在我家点外卖？”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

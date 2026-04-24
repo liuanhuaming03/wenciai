@@ -1,0 +1,88 @@
+{
+  "labels": [
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::8::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "陈梦接到盛世集团沈总意料之外的来电，对方不仅没有因舆论取消她的入职邀请",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "来电是沈总，盛世集团的老板。我本以为她是打电话来通知我不用去面试的。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::8::1",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "陈梦接到盛世集团沈总意料之外的来电，对方不仅没有因舆论取消她的入职邀请",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“我看到网上的东西了。”她开门见山。我握紧手机，等着那句“很遗憾”。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::8::2",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "反而以亲身经历鼓励她，并承诺公开支持",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“我打这个电话，就是想告诉你，我信你，入职邀请不会过期，你大可放心。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::8::3",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "反而以亲身经历鼓励她，并承诺公开支持",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“我知道你想问什么。”她轻声打断我：“因为我也是女人。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::8::4",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "挂断电话后，陈梦在门口收到匿名支持者送来的花束和一个内含关键视频证据的U盘",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我感谢完沈总和她挂了电话，门铃突然响了……门外没有人，地上放着一束花……花束旁边还有个小小的快递",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::8::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "以及陆沉提议用直播彻底毁掉陈梦的对话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "王总因为录音的事勃然大怒，而陆沉提议用直播的方式彻底毁了我。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::8::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "陈梦冷静地保存好证据，随即联系律师提交新证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "然后我拿起手机，拨通了律师的电话。“李律师，我有新证据了。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "labels": [
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::intro::intro::0",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语",
+      "primary_outline_tag": "background",
+      "secondary_outline_tags": [],
+      "confidence": 0.99,
+      "evidence": "我远嫁三年，每年都跟老公因为回谁家过年，吵翻天。今年他答应回我家，却直接开往婆家。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

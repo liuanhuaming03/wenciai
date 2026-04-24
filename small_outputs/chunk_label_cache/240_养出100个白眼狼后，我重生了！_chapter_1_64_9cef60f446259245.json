@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::64",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "哭诉“丛妈妈”消失后他们只能辍学，质问她为何如此狠心",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我躺在病床上，看到这一段时，心里酸了一下。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::65",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "重来一次，这条短信忽然闯进来，像一颗小石子投进死水。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::66",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "哭诉“丛妈妈”消失后他们只能辍学，质问她为何如此狠心",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "小玉的那番话像一滴油倒进火里，刚熄灭的舆论又烧了起来，比之前更猛。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::67",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "并做出一个颠覆性的决定：将原本准备捐出的积蓄，全部用于购买十套房产",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我的房子被一栋一栋挖了出来。第一套，城东新区，120平，市值160万。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::68",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "并做出一个颠覆性的决定：将原本准备捐出的积蓄，全部用于购买十套房产",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "第二套，城南学区房，80平，市值100万。第三套，城西地铁口，100平，市值140万。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::69",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "并做出一个颠覆性的决定：将原本准备捐出的积蓄，全部用于购买十套房产",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“十套房，就算按最便宜的算，也得上千万了吧？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::70",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "哭诉“丛妈妈”消失后他们只能辍学，质问她为何如此狠心",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“就是！那么多孩子等着她养，她倒好，自己买十套房享受！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::71",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "哭诉“丛妈妈”消失后他们只能辍学，质问她为何如此狠心",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "有人发起了网络联名请愿，标题赫然写着： “关于将丛玉名下房产查封拍卖，用作101名贫困儿童教育基",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

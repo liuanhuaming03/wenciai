@@ -1,0 +1,28 @@
+{
+  "labels": [
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::9::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "打开直播前，“我”的手心全是汗，镜头亮起后，“我”深吸一口气，面对瞬间涌入的几万观众，开始平静地",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "打开直播前，我的手心全是汗。镜头亮起来的时候，我深吸了一口气。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "245_因为我是女的，我工资六千，实习生一万二.txt::chapter::9::1",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "说完后心里感到踏实",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "说完了，心里就踏实了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

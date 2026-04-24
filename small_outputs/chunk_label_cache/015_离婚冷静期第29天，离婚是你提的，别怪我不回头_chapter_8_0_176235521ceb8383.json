@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::8::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "冷静期第二十二天下午三点，“我”在医院产科做三十五周加三天的胎心监护",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "冷静期第二十二天。下午三点，我坐在产科候诊区等做胎心监护。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::8::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "宝宝一切正常，听着有力的胎心，“我”在朋友圈发布了带有清晰孕周信息的B超照片和“宝宝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我拿出手机，打开朋友圈。对着今天的B超照片想了一分钟，打了八个字：“宝宝，妈妈等你来。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::8::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "好友苏漫很快来电确认意图，“我”表示这只是记录生活",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "苏漫五分钟后就打来了电话。“你确定？他能看到。”“我知道。”“你故意的。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::8::3",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "好友苏漫很快来电确认意图，“我”表示这只是记录生活",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我没故意。也没不故意。三十五周，我该去的产检去了、该做的准备做了、该签的合同签了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::8::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "不在乎“他”是否看到，当晚十一点四十七分，前夫江屿用“我”熟记的旧号码连续拨打七通电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "我现在的朋友圈只记录我的生活。他看不看，跟我无关。但他看到了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::8::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "不在乎“他”是否看到，当晚十一点四十七分，前夫江屿用“我”熟记的旧号码连续拨打七通电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "当天晚上十一点四十七分，我的新号码接到了一个陌生来电。我没存他的号，但那串数字我闭着眼都能背出来",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::8::6",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "不在乎“他”是否看到，当晚十一点四十七分，前夫江屿用“我”熟记的旧号码连续拨打七通电话",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "他打了七遍。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::8::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "“我”均未接听",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "我一个都没接。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

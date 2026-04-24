@@ -1,0 +1,40 @@
+{
+  "labels": [
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::6::8",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "叶青从母亲处得知此事，叮嘱父母不要透露自己的行踪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "挂了电话，我在阳台上站了会儿。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::6::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "叶青从母亲处得知此事，叮嘱父母不要透露自己的行踪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "肚子又沉了一些。三十四周了。再过六周就到预产期。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "015_离婚冷静期第29天，离婚是你提的，别怪我不回头.txt::chapter::6::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "叶青从母亲处得知此事，叮嘱父母不要透露自己的行踪",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "我摸了摸肚子，里面那个小东西在打嗝。全世界最安心的声音。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

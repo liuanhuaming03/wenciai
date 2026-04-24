@@ -1,0 +1,99 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::8",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "次日上午九点五十，主角独自前往方逸铭家楼下的星巴克见面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角推开星巴克的门，发现前男友、其现女友和方母三人已等候在此。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "trigger_abnormal",
+      "semantic_focus_tags": [
+        "setting_support",
+        "relationship_tension"
+      ],
+      "confidence": 0.9,
+      "evidence": "推开星巴克的门，方逸铭坐在靠窗的位置。他对面坐着一个女人，马尾，鹅黄色毛衣，眼圈红红的，手里攥着",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::9",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "次日上午九点五十，主角独自前往方逸铭家楼下的星巴克见面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角认出方母，并回忆起一年前对方以家境为由拆散他们的场景。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "identity_status",
+        "relationship_tension"
+      ],
+      "confidence": 0.85,
+      "evidence": "一年前，她坐在我对面，用几乎同样的位置、同样居高临下的表情对我说：“小宋，你家条件你自己清楚，铭",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::10",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "次日上午九点五十，主角独自前往方逸铭家楼下的星巴克见面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角拒绝落座，并直接抛出自己出国半年的不在场证明。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "probe_questioning",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "action_reaction"
+      ],
+      "confidence": 0.9,
+      "evidence": "我没坐，站在桌边。“我昨晚落地的航班，一百八十三天前出境，护照上有章，你们要看吗？”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::11",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "次日上午九点五十，主角独自前往方逸铭家楼下的星巴克见面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "江小蔓和方母拒绝接受主角的不在场证明，并进一步指控其雇人骚扰。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "lie_coverup",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "emotion_pressure"
+      ],
+      "confidence": 0.95,
+      "evidence": "“你不要再狡辩了，你找人来跟踪我也是一样的。”方母冷笑。“出国就清白了？花钱找人骚扰也不是头一回",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::2::12",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "次日上午九点五十，主角独自前往方逸铭家楼下的星巴克见面",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "主角站在对峙现场，感到整个事件荒谬绝伦，意识到有人蓄意不肯放过她。",
+      "story_phase_tag": "pressure_build",
+      "scene_function_tag": "status_confirmation",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "relationship_tension"
+      ],
+      "confidence": 0.8,
+      "evidence": "我站在那里，忽然觉得荒谬。一百八十三天前我离开这座城市的时候，以为这段关系就此结束了。",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

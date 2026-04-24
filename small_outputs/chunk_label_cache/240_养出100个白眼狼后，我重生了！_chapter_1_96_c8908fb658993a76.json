@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::96",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "哭诉“丛妈妈”消失后他们只能辍学，质问她为何如此狠心",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "成绩出来后，她想复读。她爸一巴掌扇过去： “复读不要钱啊？丛玉不给了，谁给你出？",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::97",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "哭诉“丛妈妈”消失后他们只能辍学，质问她为何如此狠心",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "其他的孩子，也好不到哪儿去。小芳家被人肉出来后，家门口被人泼了大粪。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::98",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "哭诉“丛妈妈”消失后他们只能辍学，质问她为何如此狠心",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "还有那几个在演播室里点头附和的孩子，全被扒了出来。他们收到多少资助，家里什么情况，父母做什么的，",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::99",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "哭诉“丛妈妈”消失后他们只能辍学，质问她为何如此狠心",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "他们的父母出门被人戳脊梁骨，上班的被辞退，做生意的没人光顾。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::100",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "哭诉“丛妈妈”消失后他们只能辍学，质问她为何如此狠心",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "底下跟帖三千多条。第一条高赞回复是：“道歉有用吗？人家丛玉被骂的时候，你们孩子帮着说一句话了没有",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::101",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.6,
+      "evidence": "再后来，我出院了，在家休养。医生说发现得早，手术很成功，后续化疗效果也好。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::102",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "回家后，我见到了小军。他是来上门告别的。“丛妈妈……”他开口，声音闷闷的，眼眶已经红了。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "240_养出100个白眼狼后，我重生了！.txt::chapter::1::103",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "丛玉面无表情地关掉电视",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.65,
+      "evidence": "上一世，也是差不多这个时候，他因父母的病辍学了。“你爸妈什么病？”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::6::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "本章开篇，女主角在家中打开许久未用的工作通讯软件",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "我打开之前的工作通讯软件里，积攒了不少未读消息",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::6::1",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "发现积压了许多未读消息，其中一位合作过的王总发来新项目邀约",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "消息几乎秒回：“太好了！这不快过年了，我这边项目赶进度……我这边有个精品民宿项目”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::6::2",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "女主角稍作停顿后，果断回复接下项目，并承诺三天内交付初稿",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "打字：“接。资料发我邮箱，初稿三天内给您。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::6::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "王总欣喜地表示会立即支付定金，这一系列工作上的积极回应，让女主角内心重新找回了久违的踏实感",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "我看着屏幕上的邮件，被一种久违的踏实感取代。还是得靠自己才有踏实！",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::6::4",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "王总欣喜地表示会立即支付定金，这一系列工作上的积极回应，让女主角内心重新找回了久违的踏实感",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.7,
+      "evidence": "我爸推门进来，把一张银行卡放在我电脑旁边。“囡囡，这卡里有十万。你拿去用”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "244_回家过年，远嫁女在高速被老公赶下车.txt::chapter::6::5",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "王总欣喜地表示会立即支付定金，这一系列工作上的积极回应，让女主角内心重新找回了久违的踏实感",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.75,
+      "evidence": "我喉咙猛地一哽，起身紧紧抱住了他们：“爸，妈……谢谢你们。”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

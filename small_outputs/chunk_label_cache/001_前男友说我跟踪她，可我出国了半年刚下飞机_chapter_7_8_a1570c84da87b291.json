@@ -1,0 +1,156 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::8",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "她决心要让江小蔓在方逸铭和方母等人面前亲口承认一切",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予决定要让江小蔓在方逸铭和方母等人面前亲口承认罪行。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "decision_commit",
+      "semantic_focus_tags": [
+        "emotion_pressure",
+        "relationship_tension"
+      ],
+      "confidence": 0.9,
+      "evidence": "而且我想让她自己亲口承认。不是在审讯室里。是在方逸铭面前。在方母面前。在所有骂过我的人面前。",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::9",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予在徐可家客厅整理所有证据资料，像拼图一样分析到深夜。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "action_reaction"
+      ],
+      "confidence": 0.85,
+      "evidence": "我需要一个局。那天晚上，我坐在徐可家客厅的地板上，面前铺满了打印出来的资料。通话记录、银行监控截",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::10",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予向徐可提出了关于江小蔓动机的疑问。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "probe_questioning",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "relationship_tension"
+      ],
+      "confidence": 0.8,
+      "evidence": "“你到底在干嘛？”徐可端着两杯咖啡过来。“在想一个问题。”“什么问题？”“江小蔓为什么这么恨我？",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::11",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予否定了徐可的嫉妒论，指出江小蔓的行为已构成犯罪。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "probe_questioning",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "evidence_logic"
+      ],
+      "confidence": 0.8,
+      "evidence": "“不对。”我摇头，“普通的嫉妒不会做到这种程度。冒用身份、网贷诈骗，这是犯罪。”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::12",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予追问江小蔓冒用身份贷款十二万的真实目的。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "probe_questioning",
+      "semantic_focus_tags": [
+        "dialogue_conflict",
+        "evidence_logic"
+      ],
+      "confidence": 0.8,
+      "evidence": "“十二万网贷取出来了，钱去了哪里？她有工作有收入，为什么要贷这十二万？”",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::13",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予翻出取款记录，发现十二万是分三次、每月四万取出的。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "evidence_drop",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "action_reaction"
+      ],
+      "confidence": 0.85,
+      "evidence": "我翻出取款记录。三次取款，总共十二万。第一次四万，十二月初。第二次四万，一月初。第三次四万，二月",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::14",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予根据每月四万的规律，推测江小蔓在还另一笔债。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "truth_reveal",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "dialogue_conflict"
+      ],
+      "confidence": 0.85,
+      "evidence": "“每月四万。”我说，“像在还什么东西。”“还贷款？”“对。但不是我名下的那笔网贷——她用我的名字",
+      "label_source": "llm_scene_label_v2"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::7::15",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并叮嘱宋女士不要打草惊蛇，然而，宋女士并不满足于仅走法律程序",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "scene_summary": "宋知予闭眼整合信息，一个关于江小蔓动机的念头浮现，并开始搜索房价。",
+      "story_phase_tag": "truth_assembly",
+      "scene_function_tag": "probe_questioning",
+      "semantic_focus_tags": [
+        "evidence_logic",
+        "action_reaction"
+      ],
+      "confidence": 0.85,
+      "evidence": "我闭上眼睛，把所有信息在脑子里过了一遍。一个念头浮上来。我打开电脑，搜索了方逸铭小区的房价信息。",
+      "label_source": "llm_scene_label_v2"
+    }
+  ]
+}

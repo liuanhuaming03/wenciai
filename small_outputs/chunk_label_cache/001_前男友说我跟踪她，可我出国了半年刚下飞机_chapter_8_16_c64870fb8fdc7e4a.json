@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::16",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "显示骚扰电话与短信模式不一致的通话记录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“尾号3307，这个号码过去五个月的通话记录。每次先在深夜打给方逸铭，第二天再打给你。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::17",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "显示骚扰电话与短信模式不一致的通话记录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“这个号码唯一发过的短信，收件人只有你。而江小蔓从来没收到过短信。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::18",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "以及用我身份申请、最终流向方母账户的网贷记录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "“那这个也是巧合？”我抽出第三张纸。网贷申请记录。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::19",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "以及用我身份申请、最终流向方母账户的网贷记录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“有人用我的身份信息申请了十二万网贷，分三次从ATM取出。三次取款的ATM都在你家楼下，方逸铭。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::20",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "以及用我身份申请、最终流向方母账户的网贷记录",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“取完之后，当月就有一笔等额的转账进入了方母的账户。”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::21",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "江小蔓从最初的惊慌转为委屈哭诉，指责我伪造证据",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“她伪造证据陷害我！”江小蔓的声音尖了起来，眼泪涌出来了。",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

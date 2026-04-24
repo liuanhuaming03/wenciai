@@ -1,0 +1,100 @@
+{
+  "labels": [
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::12::0",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "一年后的夏天，“我”的五金店生意稳定",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "一年后的夏天。我的五金店生意不错",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::12::1",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "一个下午，店里不忙，“我”坐在门口躺椅上，看见女儿朵朵放学",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "朵朵放学了。我坐在门口的躺椅上，看着马路对面。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::12::2",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "朵朵看到“我”后飞奔过来，兴奋地分享今天美术课被老师表扬",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.8,
+      "evidence": "“爸爸！”她朝我飞奔过来。“今天在学校开心吗？”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::12::3",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "朵朵看到“我”后飞奔过来，兴奋地分享今天美术课被老师表扬",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.95,
+      "evidence": "“今天美术课，老师夸我画的画是全班最好的！”“画的什么呀？”“画的我们一家人！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::12::4",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并展示了她画的“一家人”的画作，画中的“我”手里拿的不是工具，而是一把闪着金光的剃刀",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "她献宝似的从书包里掏出一张画纸。画上，有三个人。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::12::5",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并展示了她画的“一家人”的画作，画中的“我”手里拿的不是工具，而是一把闪着金光的剃刀",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.99,
+      "evidence": "画上的我，手里没有拿着扳手和螺丝刀，而是拿着一把……剃刀。剃刀上还闪着金光，像一把宝剑。",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::12::6",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并展示了她画的“一家人”的画作，画中的“我”手里拿的不是工具，而是一把闪着金光的剃刀",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.9,
+      "evidence": "“爸爸是保护我的大英雄！”",
+      "label_source": "llm_beat_align_v1"
+    },
+    {
+      "chunk_id": "246_女儿被霸凌剃光头后，第二天全校炸锅了.txt::chapter::12::7",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "并展示了她画的“一家人”的画作，画中的“我”手里拿的不是工具，而是一把闪着金光的剃刀",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "confidence": 0.85,
+      "evidence": "朵朵指着画上的剃刀，一脸骄傲地说，“就像奥特曼的激光剑一样！”",
+      "label_source": "llm_beat_align_v1"
+    }
+  ]
+}

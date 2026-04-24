@@ -1,0 +1,78 @@
+{
+  "labels": [
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::16",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "role_in_story": "揭露通话记录证据",
+      "confidence": 0.95,
+      "evidence": "“尾号3307，这个号码过去五个月的通话记录。每次先在深夜打给方逸铭，第二天再打给你。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::17",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "role_in_story": "揭露短信模式矛盾",
+      "confidence": 0.9,
+      "evidence": "“这个号码唯一发过的短信，收件人只有你。而江小蔓从来没收到过短信。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::18",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Reveal"
+      ],
+      "role_in_story": "对峙升级，引出关键证据",
+      "confidence": 0.85,
+      "evidence": "江小蔓的手指开始发抖。“这都是巧合！你在胡说八道！”“那这个也是巧合？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::19",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [],
+      "role_in_story": "揭露网贷取款地点",
+      "confidence": 0.95,
+      "evidence": "“三个月前，有人用我的身份信息申请了十二万网贷，分三次从ATM取出。三次取款的ATM都在你家楼下",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::20",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "role_in_story": "揭露资金流向，质问开始",
+      "confidence": 0.9,
+      "evidence": "“取完之后，当月就有一笔等额的转账进入了方母的账户。”方逸铭慢慢转过头。“小蔓，这是怎么回事？”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "001_前男友说我跟踪她，可我出国了半年刚下飞机.txt::chapter::8::21",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "role_in_story": "江小蔓崩溃反击",
+      "confidence": 0.85,
+      "evidence": "“她伪造证据陷害我！”江小蔓的声音尖了起来，眼泪涌出来了。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

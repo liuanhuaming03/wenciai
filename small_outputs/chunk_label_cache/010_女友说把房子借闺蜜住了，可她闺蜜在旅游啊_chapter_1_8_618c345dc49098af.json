@@ -1,0 +1,158 @@
+{
+  "labels": [
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::8",
+      "scene_summary": "男主质问女友为何不提前告知，女友以闺蜜男友急病为由道歉。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我立即给柳芸打视频电话求证，她解释说是闺蜜王依依带生病的男友来京看病无处可住，她心软答应借住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Conflict",
+      "secondary_narrative_tags": [],
+      "trigger": "男主质问女友为何不提前告知借住之事。",
+      "outcome": "女友道歉并解释是出于心软和紧急情况。",
+      "role_in_story": "对峙与解释",
+      "confidence": 0.9,
+      "evidence": "“你怎么不提前跟我说？那是我的房子！”柳芸赶紧赔笑。“我错了我错了，当时太急了”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::9",
+      "scene_summary": "女友用愧疚表情和天气原因解释暖气报修，男主心软。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我立即给柳芸打视频电话求证，她解释说是闺蜜王依依带生病的男友来京看病无处可住，她心软答应借住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "男主追问暖气报修电话是谁打的。",
+      "outcome": "女友给出合理解释，男主内心动摇。",
+      "role_in_story": "塑造女友演技与男主心软",
+      "confidence": 0.85,
+      "evidence": "她那副可怜巴巴的样子，眼神都是愧疚。我想起之前王依依确实提过她男朋友身体不好，心软了一点。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::10",
+      "scene_summary": "女友撒娇讨好，试图用请客和友情牌让事情翻篇。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "我立即给柳芸打视频电话求证，她解释说是闺蜜王依依带生病的男友来京看病无处可住，她心软答应借住",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [],
+      "trigger": "女友试图安抚男主情绪。",
+      "outcome": "男主觉得解释似乎合理，但内心仍有不安。",
+      "role_in_story": "展现女友操控手段",
+      "confidence": 0.8,
+      "evidence": "“老公你别生气，等他们走了我请你吃海底捞，要最贵的那种，行不？”柳芸开始撒娇",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::11",
+      "scene_summary": "男主内心矛盾，勉强接受但追问借住者离开时间。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并为此道歉，她承诺对方会尽快离开，最晚除夕前走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "男主试图说服自己接受解释。",
+      "outcome": "男主提出关键问题：借住者何时离开。",
+      "role_in_story": "展现内心不安与推进",
+      "confidence": 0.9,
+      "evidence": "可我心里就是堵得慌。“行吧……那他们什么时候走？",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::12",
+      "scene_summary": "女友承诺借住者最晚除夕前离开，并继续打感情牌。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "并为此道歉，她承诺对方会尽快离开，最晚除夕前走",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "男主追问离开时间。",
+      "outcome": "女友给出具体期限（腊月三十前），并试图合理化借住行为。",
+      "role_in_story": "承诺期限与情感操控",
+      "confidence": 0.95,
+      "evidence": "“依依说看完病就走，最晚腊月三十之前肯定走。”“老公你就当做好事了，过年嘛，帮帮朋友。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::13",
+      "scene_summary": "男主挂断视频，试图说服自己接受，但疑心未消。",
+      "matched_chapter_beat_index": 6,
+      "matched_chapter_beat": "虽然她的解释看似合理，但我心中仍感不安",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [],
+      "trigger": "女友用“看家”理由结束通话。",
+      "outcome": "男主表面被说服，但内心疑窦更深。",
+      "role_in_story": "强化不安情绪",
+      "confidence": 0.9,
+      "evidence": "我觉得自己可能真是太敏感了。柳芸说得对，房子空着也是空着，帮帮朋友怎么了？",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::14",
+      "scene_summary": "男主疑心未消，试图查看家中监控，却发现设备离线。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "我尝试查看家中监控，却发现设备被柳芸应对方要求关闭了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Plot"
+      ],
+      "trigger": "门锁记录像刺扎心，男主想通过监控确认。",
+      "outcome": "发现监控设备离线，产生新的疑点。",
+      "role_in_story": "揭露关键异常",
+      "confidence": 0.95,
+      "evidence": "我打开监控app，想看看家里什么情况……点进去，屏幕显示：设备已离线。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "010_女友说把房子借闺蜜住了，可她闺蜜在旅游啊.txt::chapter::1::15",
+      "scene_summary": "男主质问女友监控离线原因，女友回复是应借住者要求关闭。",
+      "matched_chapter_beat_index": 7,
+      "matched_chapter_beat": "我尝试查看家中监控，却发现设备被柳芸应对方要求关闭了",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Conflict"
+      ],
+      "trigger": "男主发现监控离线后立刻发消息质问。",
+      "outcome": "女友承认是她应“闺蜜”要求关闭了监控。",
+      "role_in_story": "确认监控被关，矛盾升级",
+      "confidence": 0.95,
+      "evidence": "她秒回： 哦，依依说不方便，让我给关了。人家小两口在咱家，盯着也不好吧，怪尴尬的。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}

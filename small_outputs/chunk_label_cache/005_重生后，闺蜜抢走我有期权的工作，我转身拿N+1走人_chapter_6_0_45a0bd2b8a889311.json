@@ -1,0 +1,164 @@
+{
+  "labels": [
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::6::0",
+      "scene_summary": "苏曼妮入狱，前司切割，主角团队因发布会成功而名声大噪。",
+      "matched_chapter_beat_index": 0,
+      "matched_chapter_beat": "导语/背景",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "发布会成功揭露苏曼妮窃取代码",
+      "outcome": "反派入狱，主角团队获得名声与关注",
+      "role_in_story": "交代前情与胜利成果",
+      "confidence": 0.9,
+      "evidence": "苏曼妮进去了，连带着那个舔狗王强。而我和顾宴州，一战成名。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::6::1",
+      "scene_summary": "主角团队获得天使轮融资，搬入新办公室，举办庆功宴。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在庆功宴上，公司团队因融资成功而庆祝",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Plot",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "技术实力获得资本认可",
+      "outcome": "获得三千万融资，团队庆祝成功",
+      "role_in_story": "展示事业成功与庆祝氛围",
+      "confidence": 0.95,
+      "evidence": "天使轮融资很快到位。三千万。庆功宴上，大家都很嗨。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::6::2",
+      "scene_summary": "顾宴州醉酒，众人离去，包厢内只剩他与林浅。",
+      "matched_chapter_beat_index": 1,
+      "matched_chapter_beat": "在庆功宴上，公司团队因融资成功而庆祝，顾宴州醉酒后显露出不同寻常的依赖",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Character",
+      "secondary_narrative_tags": [
+        "Transition"
+      ],
+      "trigger": "庆功宴醉酒",
+      "outcome": "两人独处，顾宴州显露依赖状态",
+      "role_in_story": "营造独处氛围，展现人物另一面",
+      "confidence": 0.85,
+      "evidence": "顾宴州喝多了。他平时话不多，喝醉了却像个粘人的大狗。包厢里只剩下我们两个。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::6::3",
+      "scene_summary": "顾宴州从背后抱住林浅，表达害怕被丢下的脆弱。",
+      "matched_chapter_beat_index": 2,
+      "matched_chapter_beat": "当众人散去，他在包厢里从背后抱住林浅",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Character"
+      ],
+      "trigger": "醉酒与独处",
+      "outcome": "顾宴州主动拥抱并表达依赖",
+      "role_in_story": "情感升温，展现人物脆弱面",
+      "confidence": 0.9,
+      "evidence": "顾宴州从背后抱住了我，滚烫的脸颊贴在我的颈窝里。“别丢下我。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::6::4",
+      "scene_summary": "顾宴州吐露前世目睹林浅死亡却无能为力的痛苦。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "吐露了令人震惊的真相：他也是重生者",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "醉酒后情感失控",
+      "outcome": "林浅得知顾宴州也是重生者",
+      "role_in_story": "揭露核心真相",
+      "confidence": 0.95,
+      "evidence": "“上一世……我看着你死，却什么都做不了……”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::6::5",
+      "scene_summary": "林浅震惊于顾宴州也是重生者，并捧起他的脸确认。",
+      "matched_chapter_beat_index": 3,
+      "matched_chapter_beat": "吐露了令人震惊的真相：他也是重生者",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "顾宴州提到“上一世”",
+      "outcome": "林浅确认顾宴州是重生者",
+      "role_in_story": "确认重生真相，情感冲击",
+      "confidence": 0.9,
+      "evidence": "我浑身一僵。上一世？他也是重生的？！我猛地转过身，捧起他的脸。",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::6::6",
+      "scene_summary": "顾宴州讲述前世为林浅复仇并最终自杀的过往。",
+      "matched_chapter_beat_index": 4,
+      "matched_chapter_beat": "并讲述了自己在前世目睹林浅死亡后的崩溃与复仇，最终在林浅墓前自杀",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Reveal",
+      "secondary_narrative_tags": [
+        "Emotion"
+      ],
+      "trigger": "林浅的震惊与追问",
+      "outcome": "林浅得知顾宴州前世的深情与牺牲",
+      "role_in_story": "揭露前世悲剧与深情",
+      "confidence": 0.95,
+      "evidence": "“我把公司搞垮了，把苏曼妮送进了地狱，然后我就来找你了。”",
+      "label_source": "llm_chunk_label_v1"
+    },
+    {
+      "chunk_id": "005_重生后，闺蜜抢走我有期权的工作，我转身拿N+1走人.txt::chapter::6::7",
+      "scene_summary": "两人相认，在悲伤与庆幸中紧紧相拥，承诺彼此守护。",
+      "matched_chapter_beat_index": 5,
+      "matched_chapter_beat": "两人相认，情感在悲伤与庆幸中爆发，紧紧相拥",
+      "primary_outline_tag": "chapter_outline",
+      "secondary_outline_tags": [
+        "synopsis"
+      ],
+      "primary_narrative_tag": "Emotion",
+      "secondary_narrative_tags": [
+        "Payoff"
+      ],
+      "trigger": "得知彼此都是重生者及前世真相",
+      "outcome": "情感爆发，关系确认，承诺守护",
+      "role_in_story": "情感高潮与关系升华",
+      "confidence": 0.9,
+      "evidence": "“这一世，我们都好好的。”顾宴州收紧了手臂，恨不得把我揉进骨血里。",
+      "label_source": "llm_chunk_label_v1"
+    }
+  ]
+}
