@@ -15,11 +15,11 @@ import re
 import sys
 from pathlib import Path
 
-import chromadb
-from chromadb.utils import embedding_functions
 from tqdm import tqdm
 
 from chunk_labeler_v1 import label_scene_chunks
+from semantic_chunker_v1 import build_semantic_scene_entries
+from vector_store_adapter import create_vector_store
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(_PROJECT_ROOT) not in sys.path:
@@ -41,7 +41,7 @@ from generators.outline_schema_v1 import (
 DB_DIR = Path(
     os.getenv(
         "CHUNK_DB_DIR",
-        str(_PROJECT_ROOT / "data" / "rag_db" / "chunk_db"),
+        str(_PROJECT_ROOT / "data" / "rag_db" / "qdrant_db"),
     )
 ).expanduser()
 COLLECTION_NAME = "tomato_novels"
@@ -61,6 +61,8 @@ CHUNK_MIN = L1_CHUNK_MIN
 CHUNK_MAX = L1_CHUNK_MAX
 CHUNK_MIN_SENTENCES = L1_CHUNK_MIN_SENTENCES
 CHUNK_MAX_SENTENCES = L1_CHUNK_MAX_SENTENCES
+CHUNK_SPLIT_MODE = os.getenv("CHUNK_SPLIT_MODE", "semantic").strip().lower() or "semantic"
+SEMANTIC_BREAK_PERCENTILE = float(os.getenv("SEMANTIC_BREAK_PERCENTILE", "0.78") or 0.78)
 
 # 付费卡点参数（可按需调整）
 PAYWALL_CHAPTER = "4"       # 哪一章视为付费卡点章节
@@ -758,31 +760,26 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
         print(f"未找到小说原文目录，请检查：{INPUT_DIR}")
         return
 
-    DB_DIR.mkdir(parents=True, exist_ok=True)
-    client = chromadb.PersistentClient(path=str(DB_DIR))
-
     try:
+        DB_DIR.mkdir(parents=True, exist_ok=True)
         print(f"嵌入模型：{EMBED_MODEL}")
+        print("向量后端：qdrant")
         print(f"标签模型：{model_name}")
+        print(f"切块模式：{CHUNK_SPLIT_MODE}")
         print("首次运行可能需要下载模型，请耐心等待…")
-        embed_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
+        collection = create_vector_store(
+            db_dir=DB_DIR,
+            collection_name=COLLECTION_NAME,
             model_name=EMBED_MODEL,
+            local_files_only=True,
+            reset=RESET_COLLECTION,
         )
+        embed_fn = collection.embedder
         _ = embed_fn(["warmup"])
     except Exception as e:
         print(f"【错误】嵌入模型加载失败：{e}")
         print("提示：请确认网络可用，或先手动下载模型，再设置 RAG_EMBED_MODEL 指向本地路径。")
         sys.exit(1)
-
-    if RESET_COLLECTION:
-        try:
-            client.delete_collection(name=COLLECTION_NAME)
-        except Exception:
-            pass
-    collection = client.get_or_create_collection(
-        name=COLLECTION_NAME,
-        embedding_function=embed_fn,
-    )
 
     documents: list[str] = []
     metadatas: list[dict] = []
@@ -845,6 +842,7 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
             chapter_no = _normalize_chapter_no(sec["chapter_no"])
             chapter_no_int = _chapter_no_int(chapter_no)
             is_intro = sec["section_type"] == "intro"
+            chapter_card = chapter_cards.get(chapter_no_int, {}) if chapter_no_int > 0 else {}
             if not is_intro and chapter_no:
                 chapter_occurrence_counts[chapter_no] = chapter_occurrence_counts.get(chapter_no, 0) + 1
             chapter_occurrence = chapter_occurrence_counts.get(chapter_no, 1) if chapter_no else 1
@@ -861,13 +859,42 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
                     "sentence_count": len(sentences),
                 }] if intro_text else []
             else:
-                chunk_entries = _build_chunk_entries(
-                    sentences,
-                    min_len=L1_CHUNK_MIN,
-                    max_len=L1_CHUNK_MAX,
-                    min_sentences=L1_CHUNK_MIN_SENTENCES,
-                    max_sentences=L1_CHUNK_MAX_SENTENCES,
-                )
+                if CHUNK_SPLIT_MODE == "semantic":
+                    try:
+                        anchor_texts = []
+                        if chapter_card:
+                            anchor_texts.extend([
+                                str(chapter_card.get("plot_summary", "") or ""),
+                                str(chapter_card.get("chapter_function", "") or ""),
+                                str(chapter_card.get("hook_type", "") or ""),
+                            ])
+                            anchor_texts.extend(list(chapter_card.get("key_events", []) or []))
+                            anchor_texts.extend(list(chapter_card.get("scene_list", []) or []))
+                            anchor_texts.extend(list(chapter_card.get("evidence_list", []) or []))
+                            anchor_texts.extend(list(chapter_card.get("conflict_type", []) or []))
+                        chunk_entries = build_semantic_scene_entries(
+                            sentences,
+                            embedder=embed_fn,
+                            min_len=L1_CHUNK_MIN,
+                            max_len=L1_CHUNK_MAX,
+                            min_sentences=L1_CHUNK_MIN_SENTENCES,
+                            max_sentences=L1_CHUNK_MAX_SENTENCES,
+                            break_percentile=SEMANTIC_BREAK_PERCENTILE,
+                            anchor_texts=anchor_texts,
+                        )
+                    except Exception as exc:
+                        tqdm.write(f"  【语义切块回退】{filename} 第{chapter_no or '?'}章: {exc}")
+                        chunk_entries = []
+                else:
+                    chunk_entries = []
+                if not chunk_entries:
+                    chunk_entries = _build_chunk_entries(
+                        sentences,
+                        min_len=L1_CHUNK_MIN,
+                        max_len=L1_CHUNK_MAX,
+                        min_sentences=L1_CHUNK_MIN_SENTENCES,
+                        max_sentences=L1_CHUNK_MAX_SENTENCES,
+                    )
 
             scene_entries: list[dict] = []
             total_chunks = len(chunk_entries)
@@ -912,7 +939,6 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
                 model_name=model_name,
             ) if scene_entries else {}
 
-            chapter_card = chapter_cards.get(chapter_no_int, {}) if chapter_no_int > 0 else {}
             chapter_card_id = str(chapter_card.get("chapter_card_id", "")) if chapter_no_int > 0 else ""
             chapter_prefix = (
                 f"ch{chapter_no_int:02d}"
@@ -1131,5 +1157,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="片段库构建脚本 v25（L1 scene + retrieval labels + beat align）")
     parser.add_argument("--model", default=DEFAULT_LABEL_MODEL, help="用于 chunk 标注的模型名，如 fallback/volc")
     parser.add_argument("--limit", type=int, default=0, help="仅处理前 N 篇小说，0 为全部")
+    parser.add_argument("--split-mode", default=CHUNK_SPLIT_MODE, choices=["semantic", "rule"], help="章节内切块模式")
     args = parser.parse_args()
+    CHUNK_SPLIT_MODE = str(args.split_mode or CHUNK_SPLIT_MODE).strip().lower() or CHUNK_SPLIT_MODE
     build_vector_db(model_name=args.model, limit=args.limit)

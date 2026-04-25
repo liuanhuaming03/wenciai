@@ -28,6 +28,9 @@ import requests
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.append(str(PROJECT_ROOT))
+RAG_DIR = PROJECT_ROOT / "generators" / "rag"
+if str(RAG_DIR) not in sys.path:
+    sys.path.append(str(RAG_DIR))
 
 from generators.outline_schema_v1 import (
     build_outline_book_retrieval_text,
@@ -35,6 +38,7 @@ from generators.outline_schema_v1 import (
     parse_outline_book,
     split_outline_sections,
 )
+from vector_store_adapter import create_vector_store
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
@@ -257,24 +261,18 @@ def _get_rag_collection():
         print(f"【RAG】数据库路径不存在：{db_dir}")
         return None
     try:
-        import chromadb
-        from chromadb.utils import embedding_functions
-    except Exception as e:
-        print(f"【RAG】chromadb 不可用，已跳过：{e}")
-        return None
-    try:
-        client = chromadb.PersistentClient(path=str(db_dir))
-        # 与建库脚本保持一致，使用多语言句向量模型
         _embed_model = os.getenv(
             "RAG_EMBED_MODEL",
             str(RAG_CFG.get("embed_model", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"))
         )
-        ef = embedding_functions.SentenceTransformerEmbeddingFunction(
+        name = RAG_CFG.get("collection_name", "tomato_novels")
+        return create_vector_store(
+            db_dir=db_dir,
+            collection_name=name,
             model_name=_embed_model,
             local_files_only=True,
+            reset=False,
         )
-        name = RAG_CFG.get("collection_name", "tomato_novels")
-        return client.get_or_create_collection(name=name, embedding_function=ef)
     except Exception as e:
         print(f"【RAG】向量库初始化失败：{e}")
         return None
@@ -291,23 +289,18 @@ def _get_outline_collection():
         print(f"【梗概RAG】数据库路径不存在：{db_dir}")
         return None
     try:
-        import chromadb
-        from chromadb.utils import embedding_functions
-    except Exception as e:
-        print(f"【梗概RAG】chromadb 不可用，已跳过：{e}")
-        return None
-    try:
-        client = chromadb.PersistentClient(path=str(db_dir))
         _embed_model = os.getenv(
             "RAG_EMBED_MODEL",
             str(OUTLINE_RAG.get("embed_model", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"))
         )
-        ef = embedding_functions.SentenceTransformerEmbeddingFunction(
+        name = OUTLINE_RAG.get("collection_name", "splitter_outlines")
+        return create_vector_store(
+            db_dir=db_dir,
+            collection_name=name,
             model_name=_embed_model,
             local_files_only=True,
+            reset=False,
         )
-        name = OUTLINE_RAG.get("collection_name", "splitter_outlines")
-        return client.get_or_create_collection(name=name, embedding_function=ef)
     except Exception as e:
         print(f"【梗概RAG】向量库初始化失败：{e}")
         return None

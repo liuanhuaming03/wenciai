@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ChromaDB 向量库导出工具
+向量库导出工具
 将梗概库和片段库的内容导出为 JSON，供 rag_kb_explorer.html 可视化。
 
 用法：
@@ -15,22 +15,18 @@ import os
 import sys
 from pathlib import Path
 
-try:
-    import chromadb
-except ImportError:
-    print("需要安装 chromadb: pip install chromadb")
-    sys.exit(1)
-
 _ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.append(str(_ROOT / "generators" / "rag"))
+from vector_store_adapter import create_vector_store
 
 CONFIGS = {
     "outlines": {
-        "db_dir": _ROOT / "data" / "rag_db" / "outline_db",
+        "db_dir": _ROOT / "data" / "rag_db" / "qdrant_db",
         "collection": "splitter_outlines",
         "label": "梗概库",
     },
     "chunks": {
-        "db_dir": _ROOT / "data" / "rag_db" / "chunk_db",
+        "db_dir": _ROOT / "data" / "rag_db" / "qdrant_db",
         "collection": "tomato_novels",
         "label": "片段库",
     },
@@ -42,9 +38,14 @@ def export_collection(db_dir: Path, collection_name: str, output_path: Path):
         print(f"  ⚠ 数据库目录不存在: {db_dir}")
         return False
 
-    client = chromadb.PersistentClient(path=str(db_dir))
     try:
-        col = client.get_collection(name=collection_name)
+        col = create_vector_store(
+            db_dir=db_dir,
+            collection_name=collection_name,
+            model_name=os.getenv("RAG_EMBED_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"),
+            local_files_only=True,
+            reset=False,
+        )
     except Exception as e:
         print(f"  ⚠ 无法打开集合 {collection_name}: {e}")
         return False
@@ -54,7 +55,7 @@ def export_collection(db_dir: Path, collection_name: str, output_path: Path):
     if count == 0:
         return False
 
-    # 分批获取（ChromaDB 单次 get 有限制）
+    # 分批获取（本地 Qdrant scroll 后在导出层分页）
     batch = 5000
     all_docs, all_metas, all_ids = [], [], []
     for offset in range(0, count, batch):
@@ -196,7 +197,7 @@ def export_collection(db_dir: Path, collection_name: str, output_path: Path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="导出 ChromaDB 向量库为 JSON")
+    parser = argparse.ArgumentParser(description="导出 Qdrant 向量库为 JSON")
     parser.add_argument("--type", choices=["outlines", "chunks", "both"], default="both")
     parser.add_argument("--output", "-o", default="", help="输出目录")
     args = parser.parse_args()

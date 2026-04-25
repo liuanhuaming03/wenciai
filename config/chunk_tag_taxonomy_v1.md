@@ -217,7 +217,7 @@
 - 本章内叙事功能
 
 `semantic_focus_tags_text`
-- 用 `|` 拼接，兼容 Chroma metadata
+- 用 `|` 拼接，兼容向量库 metadata
 
 `retrieval_text`
 - 专门给 embedding 用的拼接文本

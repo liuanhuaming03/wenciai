@@ -8,15 +8,13 @@
   3. outline_chapter_card
 """
 
-from __future__ import annotations
-
 import os
 import sys
+import argparse
 from pathlib import Path
 
-import chromadb
-from chromadb.utils import embedding_functions
 from tqdm import tqdm
+from vector_store_adapter import create_vector_store
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(_PROJECT_ROOT) not in sys.path:
@@ -31,7 +29,7 @@ from generators.outline_schema_v1 import (
 DB_DIR = Path(
     os.getenv(
         "OUTLINE_DB_DIR",
-        str(_PROJECT_ROOT / "data" / "rag_db" / "outline_db"),
+        str(_PROJECT_ROOT / "data" / "rag_db" / "qdrant_db"),
     )
 ).expanduser()
 COLLECTION_NAME = "splitter_outlines"
@@ -74,29 +72,22 @@ def build_outline_db() -> None:
         print(f"未找到梗概拆解结果目录，请检查：{INPUT_DIR}")
         return
 
-    DB_DIR.mkdir(parents=True, exist_ok=True)
-    client = chromadb.PersistentClient(path=str(DB_DIR))
-
     try:
+        DB_DIR.mkdir(parents=True, exist_ok=True)
         print(f"嵌入模型：{EMBED_MODEL}")
+        print("向量后端：qdrant")
         print("首次运行可能需要下载模型，请耐心等待…")
-        embed_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
+        collection = create_vector_store(
+            db_dir=DB_DIR,
+            collection_name=COLLECTION_NAME,
             model_name=EMBED_MODEL,
+            local_files_only=True,
+            reset=RESET_COLLECTION,
         )
-        _ = embed_fn(["warmup"])
+        _ = collection.embedder(["warmup"])
     except Exception as exc:
         print(f"【错误】嵌入模型加载失败：{exc}")
         sys.exit(1)
-
-    if RESET_COLLECTION:
-        try:
-            client.delete_collection(name=COLLECTION_NAME)
-        except Exception:
-            pass
-    collection = client.get_or_create_collection(
-        name=COLLECTION_NAME,
-        embedding_function=embed_fn,
-    )
 
     files = sorted(
         f for f in INPUT_DIR.iterdir()
@@ -222,4 +213,6 @@ def build_outline_db() -> None:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="梗概库构建脚本 v20")
+    parser.parse_args()
     build_outline_db()

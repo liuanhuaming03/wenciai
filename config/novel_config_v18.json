@@ -34,8 +34,8 @@
     "input_dir": "data/input",
     "outline_dir": "data/outline",
     "bestseller_dir": "data/bestseller",
-    "chunk_db_dir": "data/rag_db/chunk_db",
-    "outline_db_dir": "data/rag_db/outline_db",
+    "chunk_db_dir": "data/rag_db/qdrant_db",
+    "outline_db_dir": "data/rag_db/qdrant_db",
     "generated_output_dir": "outputs/generated_novels",
     "chapter_blueprint_output_dir": "outputs/chapter_blueprints",
     "rag_export_output_dir": "outputs/rag_exports",
@@ -45,7 +45,7 @@
   "rag_settings": {
     "_comment": "可选：检索番茄言情语料库，作为风格参考，不直接照抄",
     "enabled": true,
-    "db_dir": "data/rag_db/chunk_db",
+    "db_dir": "data/rag_db/qdrant_db",
     "collection_name": "tomato_novels",
     "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
     "per_query_top_k": 4,
@@ -55,9 +55,9 @@
     "max_total_chars": 1200
   },
   "outline_rag": {
-  "_comment": "Splitter 梗概向量库（v19 分段入库，用于先筛选 Top-N 相似小说）",
+    "_comment": "Splitter 梗概向量库（v19 分段入库，用于先筛选 Top-N 相似小说）",
     "enabled": true,
-    "db_dir": "data/rag_db/outline_db",
+    "db_dir": "data/rag_db/qdrant_db",
     "collection_name": "splitter_outlines",
     "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
     "top_n_sources": 4,
