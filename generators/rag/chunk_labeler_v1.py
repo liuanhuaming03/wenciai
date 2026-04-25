@@ -30,8 +30,8 @@ if not SCHEMA_PATH.exists():
     SCHEMA_PATH = CONFIG_DIR / "chunk_label_schema_v1.json"
 if not PROMPT_PATH.exists():
     PROMPT_PATH = CONFIG_DIR / "chunk_label_prompt_v1.md"
-OUTLINE_DIR = PROJECT_ROOT / "small_data" / "outline"
-CACHE_DIR = PROJECT_ROOT / "small_outputs" / "chunk_label_cache"
+OUTLINE_DIR = PROJECT_ROOT / "data" / "outline"
+CACHE_DIR = PROJECT_ROOT / "outputs" / "chunk_label_cache"
 LABEL_BATCH_SIZE = max(1, int(os.getenv("CHUNK_LABEL_BATCH_SIZE", "8") or "8"))
 SECTION_TEXT_MAX = max(600, int(os.getenv("CHUNK_LABEL_SECTION_MAX", "1600") or "1600"))
 CHAPTER_CONTEXT_MAX = max(400, int(os.getenv("CHUNK_LABEL_CHAPTER_MAX", "1000") or "1000"))

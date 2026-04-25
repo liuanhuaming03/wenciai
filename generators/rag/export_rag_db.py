@@ -25,12 +25,12 @@ _ROOT = Path(__file__).resolve().parent.parent.parent
 
 CONFIGS = {
     "outlines": {
-        "db_dir": _ROOT / "small_data" / "rag_db" / "outline_db",
+        "db_dir": _ROOT / "data" / "rag_db" / "outline_db",
         "collection": "splitter_outlines",
         "label": "梗概库",
     },
     "chunks": {
-        "db_dir": _ROOT / "small_data" / "rag_db" / "chunk_db",
+        "db_dir": _ROOT / "data" / "rag_db" / "chunk_db",
         "collection": "tomato_novels",
         "label": "片段库",
     },
@@ -201,7 +201,7 @@ def main():
     parser.add_argument("--output", "-o", default="", help="输出目录")
     args = parser.parse_args()
 
-    out_dir = Path(args.output) if args.output else (_ROOT / "small_outputs" / "rag_exports")
+    out_dir = Path(args.output) if args.output else (_ROOT / "outputs" / "rag_exports")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     types = ["outlines", "chunks"] if args.type == "both" else [args.type]

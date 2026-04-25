@@ -47,9 +47,11 @@ CFG_PATH   = ROOT.parent / "config" / "novel_config_v18.json"
 FORMAT_CFG_PATH = ROOT.parent / "config" / "format_control_v18.json"
 FORMAT_LIB_PATH = ROOT / "format_control_v18.py"
 KEYS_PATH  = ROOT.parent / "config" / "model_api_keys.json"
-OUT_DIR    = ROOT.parent / "small_outputs" / "generated_novels"
-OL_DIR     = ROOT.parent / "small_data" / "outline"
-BESTSELLER_DIR = ROOT.parent / "small_data" / "bestseller"
+OUT_DIR    = ROOT.parent / "outputs" / "generated_novels"
+BLUEPRINT_DIR = ROOT.parent / "outputs" / "chapter_blueprints"
+INPUT_DIR  = ROOT.parent / "data" / "input"
+OL_DIR     = ROOT.parent / "data" / "outline"
+BESTSELLER_DIR = ROOT.parent / "data" / "bestseller"
 
 
 # ═══════════════════════════════════════════
@@ -91,6 +93,25 @@ def cfgv(key: str, default=None):
         return v
     return c(key, default)
 
+
+def _project_path_from_cfg(key: str, default: str) -> Path:
+    raw = str(c(f"paths.{key}", default) or default).strip()
+    path = Path(raw).expanduser()
+    return path if path.is_absolute() else (ROOT.parent / path).resolve()
+
+
+def _refresh_runtime_paths() -> None:
+    global OUT_DIR, BLUEPRINT_DIR, INPUT_DIR, OL_DIR, BESTSELLER_DIR
+    OUT_DIR = _project_path_from_cfg("generated_output_dir", "outputs/generated_novels")
+    BLUEPRINT_DIR = _project_path_from_cfg("chapter_blueprint_output_dir", "outputs/chapter_blueprints")
+    INPUT_DIR = _project_path_from_cfg("input_dir", "data/input")
+    OL_DIR = _project_path_from_cfg("outline_dir", "data/outline")
+    BESTSELLER_DIR = _project_path_from_cfg("bestseller_dir", "data/bestseller")
+
+
+def prompt_block(key: str, default: str = "") -> str:
+    return str(c(f"prompt_blocks.{key}", default) or default).strip()
+
 def _load_formatter():
     if not FORMAT_LIB_PATH.exists():
         return None
@@ -105,6 +126,7 @@ def _load_formatter():
         return None
 
 FMT = _load_formatter()
+_refresh_runtime_paths()
 
 # 字数参数
 W_MIN    = c("word_count.total_min",    8000)
@@ -122,34 +144,6 @@ OUTLINE_RAG = c("outline_rag", {}) or {}
 BESTSELLER_FEWSHOT_MAX_SOURCES = 3
 BESTSELLER_FEWSHOT_MAX_CHARS = 900
 BESTSELLER_FEWSHOT_PER_EXAMPLE = 320
-
-BLUEPRINT_QUALITY_BOOST = """
-【蓝图强化要求】
-1. 不是复述梗概，而是可执行的写作蓝图。
-2. 每章都要明确：本章要完成什么冲突推进、情绪升级、关系变化、信息揭露。
-3. 重点保证：因果链完整、转折顺序合理、章尾钩子具体、高潮前有蓄压、高潮时有兑现。
-4. 第1章要明确开场暴击事件；第4章要明确付费卡点形式；第5章要明确如何立刻兑现上一章期待。
-5. 蓝图必须服务商业短篇节奏，避免空泛总结。
-""".strip()
-
-SCENE_CARD_QUALITY_BOOST = """
-【场景卡执行要求】
-1. 场景卡必须服务本章真正的冲突推进，不要写成泛泛场面说明。
-2. opening 必须尽快进入异常、威胁、羞辱、揭露、对峙中的一种。
-3. beats 要体现“触发 -> 碰撞 -> 升级 -> 留钩”的顺序。
-4. 第4章如果是付费卡点章，chapter_end_hook 必须明显形成“下一章必须继续看”的中断感。
-""".strip()
-
-NOVEL_QUALITY_BOOST = """
-【正文质量维度】
-1. 框架落实：忠实执行梗概、蓝图、章节信息和场景卡。
-2. 情绪推进：让压抑、好奇、愤怒、期待、爽感逐步抬升，不要平铺直叙。
-3. 因果链完整：关键事件都要写清触发、行为和结果。
-4. 转折顺序合理：遵循“铺垫 -> 触发 -> 爆发 -> 后果”。
-5. 记忆点清晰：每章至少有一个羞辱点、揭露点、反击点、关系拉扯点或章尾钩子。
-6. 高潮兑现：前文压着的情绪、证据和布局，要在关键章节真正爆开。
-7. 第1章优先现场冲突；第4章必须形成付费卡点；第5章开头尽快兑现上一章吊起的期待。
-""".strip()
 
 
 # ═══════════════════════════════════════════
@@ -630,19 +624,6 @@ def _source_names(source_hits: list) -> list:
     return names
 
 
-def _source_to_bestseller_path(source_name: str) -> Path | None:
-    normalized = _normalize_source_name(source_name).replace("_拆解结果", "").strip()
-    if not normalized:
-        return None
-    direct = BESTSELLER_DIR / f"{Path(normalized).stem}.txt"
-    if direct.exists():
-        return direct
-    for path in BESTSELLER_DIR.glob("*.txt"):
-        if _normalize_source_name(path.name).replace("_拆解结果", "") == normalized:
-            return path
-    return None
-
-
 def _extract_fewshot_excerpt(raw_text: str, max_chars: int = BESTSELLER_FEWSHOT_PER_EXAMPLE) -> str:
     lines = [line.strip() for line in str(raw_text or "").replace("\r", "\n").split("\n") if line.strip()]
     picked: list[str] = []
@@ -663,28 +644,73 @@ def _extract_fewshot_excerpt(raw_text: str, max_chars: int = BESTSELLER_FEWSHOT_
     return text[:max_chars].strip()
 
 
-def build_bestseller_fewshot_examples(source_hits: list, max_sources: int = BESTSELLER_FEWSHOT_MAX_SOURCES) -> tuple[str, list[str]]:
+@lru_cache(maxsize=1)
+def _load_intro_chunk_index() -> dict[str, dict]:
+    col = _get_rag_collection()
+    if not col:
+        return {}
+    try:
+        result = col.get(include=["documents", "metadatas"])
+    except Exception:
+        return {}
+    docs = result.get("documents", []) or []
+    metas = result.get("metadatas", []) or []
+    intro_index: dict[str, dict] = {}
+    for doc, meta in zip(docs, metas):
+        meta = meta or {}
+        if str(meta.get("content_role", "") or "") != "intro":
+            continue
+        source = _normalize_source_name(str(meta.get("source", "") or ""))
+        if not source or source in intro_index:
+            continue
+        intro_index[source] = {
+            "source": str(meta.get("source", "") or ""),
+            "title": str(meta.get("title", "") or ""),
+            "chunk_id": str(meta.get("chunk_id", "") or ""),
+            "text": str(doc or ""),
+        }
+    return intro_index
+
+
+def build_bestseller_fewshot_examples(source_hits: list, max_sources: int = BESTSELLER_FEWSHOT_MAX_SOURCES) -> tuple[str, list[dict]]:
     examples: list[str] = []
-    used_sources: list[str] = []
+    used_examples: list[dict] = []
+    intro_index = _load_intro_chunk_index()
+    used_sources: set[str] = set()
     for item in source_hits or []:
         src = item.get("source") if isinstance(item, dict) else item
-        path = _source_to_bestseller_path(str(src or ""))
-        if not path or path.name in used_sources:
+        normalized = _normalize_source_name(str(src or ""))
+        intro_item = intro_index.get(normalized)
+        if not intro_item or normalized in used_sources:
             continue
-        try:
-            excerpt = _extract_fewshot_excerpt(path.read_text(encoding="utf-8", errors="ignore"))
-        except Exception:
-            excerpt = ""
+        excerpt = _extract_fewshot_excerpt(intro_item.get("text", ""))
         if not excerpt:
             continue
-        used_sources.append(path.name)
-        examples.append(f"[示例{len(examples)+1} | 来源:{path.name}]\n{excerpt}")
+        used_sources.add(normalized)
+        used_examples.append({
+            "source": intro_item.get("source", ""),
+            "title": intro_item.get("title", ""),
+            "chunk_id": intro_item.get("chunk_id", ""),
+            "content_role": "intro",
+            "excerpt": excerpt,
+        })
+        source_label = str(intro_item.get("source", "") or normalized)
+        examples.append(f"[示例{len(examples)+1} | 来源:{source_label} | 导语]\n{excerpt}")
         if len(examples) >= max_sources:
             break
     text = "\n\n".join(examples).strip()
     if len(text) > BESTSELLER_FEWSHOT_MAX_CHARS:
         text = text[:BESTSELLER_FEWSHOT_MAX_CHARS].rstrip("，,。.!！?？") + "。"
-    return text, used_sources
+    return text, used_examples
+
+
+def build_framework_guidance(extra_requirement: str = "", humanized: bool = False) -> str:
+    parts = [prompt_block("framework_base_prompt")]
+    if extra_requirement.strip():
+        parts.append(f"【额外要求】\n{extra_requirement.strip()}")
+    if humanized:
+        parts.append(prompt_block("human_flavor_prompt"))
+    return "\n\n".join(part for part in parts if part.strip())
 
 
 def _build_source_limits(source_hits: list, base_limit: int) -> dict:
@@ -1169,7 +1195,7 @@ _LAST_RAG_TRACE = {}
 def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
                    scene_card: dict, prev_summary: dict,
                    sources: list = None,
-                   is_ch4: bool = False) -> tuple:
+                   is_ch4: bool = False) -> str:
     """
     五路查询，适配轻量版 chunk rag v22 metadata。
       - 仅检索 scene
@@ -1180,11 +1206,11 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
     global _LAST_RAG_TRACE
     if not _rag_enabled():
         _LAST_RAG_TRACE = {}
-        return "", "（无）"
+        return ""
     col = _get_rag_collection()
     if not col:
         _LAST_RAG_TRACE = {}
-        return "", "（无）"
+        return ""
 
     per_k          = int(RAG_CFG.get("per_query_top_k", 4))
     max_per_source = int(RAG_CFG.get("max_per_source", 3))
@@ -1320,8 +1346,8 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
         (
             plot_q,
             plot_rerank,
-            _rag_label_where({"semantic_tag": {"$in": ["Plot", "Setting"]}}, scene_levels, ["intro", "chapter_scene"], plot_story_phases, plot_scene_functions),
-            _rag_level_where({"semantic_tag": {"$in": ["Plot", "Setting"]}}, scene_levels, ["intro", "chapter_scene"]),
+            _rag_label_where({"semantic_tag": {"$in": ["Plot", "Setting"]}}, scene_levels, ["chapter_scene"], plot_story_phases, plot_scene_functions),
+            _rag_level_where({"semantic_tag": {"$in": ["Plot", "Setting"]}}, scene_levels, ["chapter_scene"]),
             "动作/叙事参考片段",
             plot_story_phases,
             plot_scene_functions,
@@ -1329,8 +1355,8 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
         (
             emo_q,
             emo_rerank,
-            _rag_label_where({"semantic_tag": "Emotion"}, scene_levels, ["intro", "chapter_scene"], emo_story_phases, emo_scene_functions),
-            _rag_level_where({"semantic_tag": "Emotion"}, scene_levels, ["intro", "chapter_scene"]),
+            _rag_label_where({"semantic_tag": "Emotion"}, scene_levels, ["chapter_scene"], emo_story_phases, emo_scene_functions),
+            _rag_level_where({"semantic_tag": "Emotion"}, scene_levels, ["chapter_scene"]),
             "情绪参考片段",
             emo_story_phases,
             emo_scene_functions,
@@ -1481,7 +1507,7 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
     except Exception as e:
         print(f"【RAG】检索失败：{e}")
         _LAST_RAG_TRACE = {}
-        return "", "（无）"
+        return ""
 
     if not groups:
         _LAST_RAG_TRACE = {
@@ -1489,10 +1515,9 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
             "groups": {},
             "group_items": {},
             "per_source": {},
-            "constraints": "（无）",
             "distances_by_label": {},
         }
-        return "", "（无）"
+        return ""
 
     # 拼接分组文本，总字数限制
     max_total = int(RAG_CFG.get("max_total_chars", 1200))
@@ -1518,16 +1543,14 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
             break
 
     ctx = "\n\n".join(sections)
-    constraints = _extract_rag_constraints(ctx) if bool(RAG_CFG.get("constraints_enabled", True)) else "（无）"
     _LAST_RAG_TRACE = {
         "query_labels": [spec[4] for spec in query_specs],
         "groups": groups,
         "group_items": group_items,
         "per_source": per_source,
-        "constraints": constraints,
         "distances_by_label": distances_by_label,
     }
-    return ctx, constraints
+    return ctx
 
 
 # ═══════════════════════════════════════════
@@ -1627,11 +1650,20 @@ def pick_emotion_label(text: str) -> str:
 # ═══════════════════════════════════════════
 #  蓝图提炼
 # ═══════════════════════════════════════════
-def extract_blueprint(outline: str, model: str) -> dict:
+def extract_blueprint(outline: str, model: str,
+                      extra_requirement: str = "",
+                      humanized: bool = False) -> dict:
     schema = c("blueprint_schema", "{}") or "{}"
     prefix = c("blueprint_prompt_prefix", "") or ""
     sys_p  = c("blueprint_system_prompt", "") or ""
-    prompt = prefix + schema + "\n\n" + BLUEPRINT_QUALITY_BOOST + "\n\nOutline:\n" + outline
+    framework_guidance = build_framework_guidance(extra_requirement, humanized)
+    prompt = "\n\n".join(part for part in [
+        framework_guidance,
+        prompt_block("blueprint_editor_prompt"),
+        prefix + schema,
+        prompt_block("blueprint_quality_boost"),
+        "Outline:\n" + outline,
+    ] if str(part or "").strip())
 
     raw    = llm(sys_p, prompt, model=model, max_tokens=1200,
                  temperature=TEMPS.get("blueprint", 0.25))
@@ -1743,25 +1775,31 @@ def plan_chapters(outline: str, blueprint: dict, model: str) -> list:
 # ═══════════════════════════════════════════
 def build_scene_card(outline: str, blueprint: dict, ch: dict,
                      prev_summary: dict, model: str,
-                     fewshot_examples: str = "") -> dict:
+                     fewshot_examples: str = "",
+                     extra_requirement: str = "",
+                     humanized: bool = False) -> dict:
     sys_p  = c("scene_card_system_prompt", "") or ""
     fmt    = c("scene_card_format", "{}") or "{}"
     hook   = ch.get("hook", "")
-    prompt = (
-        f"梗概：{outline[:500]}\n\n"
-        f"蓝图：{json.dumps(blueprint, ensure_ascii=False)}\n\n"
+    framework_guidance = build_framework_guidance(extra_requirement, humanized)
+    blueprint_execution = prompt_block("blueprint_execution_prompt")
+    prompt_parts = [
+        framework_guidance,
+        blueprint_execution,
+        f"梗概：{outline[:500]}",
+        f"蓝图：{json.dumps(blueprint, ensure_ascii=False)}",
         f"本章：第{ch['chapter']}章 剧情={ch['plot']} 情绪={ch['emotion']} 钩子={hook}\n"
         f"阶段={ch.get('stage','')} 节奏={ch.get('pacing','')} 章节功能={ch.get('chapter_function','')}\n"
         f"冲突={json.dumps(ch.get('conflict_type', []), ensure_ascii=False)}\n"
         f"关键事件={json.dumps(ch.get('key_events', []), ensure_ascii=False)}\n"
         f"关键人物={json.dumps(ch.get('key_characters', []), ensure_ascii=False)}\n"
-        f"场景={json.dumps(ch.get('scene_list', []), ensure_ascii=False)} 证据={json.dumps(ch.get('evidence_list', []), ensure_ascii=False)}\n\n"
-        f"上章摘要：{json.dumps(prev_summary, ensure_ascii=False)}\n\n"
-        f"{SCENE_CARD_QUALITY_BOOST}\n\n"
-        + (f"【Best-Seller Few-Shot（只借冲突推进和钩子组织，不借剧情）】\n{fewshot_examples}\n\n" if fewshot_examples.strip() else "")
-        +
-        f"输出格式：{fmt}"
-    )
+        f"场景={json.dumps(ch.get('scene_list', []), ensure_ascii=False)} 证据={json.dumps(ch.get('evidence_list', []), ensure_ascii=False)}",
+        f"上章摘要：{json.dumps(prev_summary, ensure_ascii=False)}",
+        prompt_block("scene_card_quality_boost"),
+        f"【导语 Few-Shot（只借开头抓手、冲突推进和钩子组织，不借剧情）】\n{fewshot_examples}" if fewshot_examples.strip() else "",
+        f"输出格式：{fmt}",
+    ]
+    prompt = "\n\n".join(part for part in prompt_parts if str(part or "").strip())
     raw    = llm(sys_p, prompt, model=model, max_tokens=800,
                  temperature=TEMPS.get("scene_card", 0.35))
     parsed = parse_json(raw, {})
@@ -1808,7 +1846,9 @@ def generate_chapter(outline: str, blueprint: dict, ch: dict,
                      budget: int, model: str,
                      outline_sources: list = None,
                      is_ch4: bool = False,
-                     fewshot_examples: str = "") -> str:
+                     fewshot_examples: str = "",
+                     extra_requirement: str = "",
+                     humanized: bool = False) -> str:
     # 上章最后两句
     last_lines = prev_summary.get("last_lines", "")
     last_block = f"（必须自然衔接这两句后继续）：{last_lines}" if last_lines else "（第一章，直接从开头写起）"
@@ -1816,11 +1856,15 @@ def generate_chapter(outline: str, blueprint: dict, ch: dict,
     # 第4章付费卡点提示
     paywall = c("chapter4_paywall_prompt", "") if is_ch4 else ""
 
-    sys_p  = c("generate_system_prompt", "") or ""
-    sys_p += "\n" + NOVEL_QUALITY_BOOST
-    sys_p += "\n写作时模仿参考片段和 few-shot 示例的冲突推进、节奏密度、情绪卡点与章尾钩子组织方式，但内容必须完全原创，不得照抄任何片段。"
+    sys_p = "\n\n".join(part for part in [
+        c("generate_system_prompt", "") or "",
+        build_framework_guidance(extra_requirement, humanized),
+        prompt_block("blueprint_execution_prompt"),
+        prompt_block("novel_quality_boost"),
+        "写作时模仿参考片段和 few-shot 示例的冲突推进、节奏密度、情绪卡点与章尾钩子组织方式，但内容必须完全原创，不得照抄任何片段。",
+    ] if str(part or "").strip())
     tmpl   = c("generate_prompt", "") or ""
-    rag_context, rag_constraints = get_rag_bundle(
+    rag_context = get_rag_bundle(
         outline, blueprint, ch, scene_card, prev_summary,
         sources=outline_sources or [],
         is_ch4=is_ch4,
@@ -1835,7 +1879,6 @@ def generate_chapter(outline: str, blueprint: dict, ch: dict,
               .replace("{scene_card}",   json.dumps(scene_card, ensure_ascii=False))
               .replace("{prev_summary}", json.dumps(prev_summary, ensure_ascii=False))
               .replace("{rag_context}",  rag_context)
-              .replace("{rag_constraints}", rag_constraints)
               .replace("{fewshot_examples}", fewshot_examples.strip() or "（无）")
               .replace("{style_rules}",  build_style_rules())
               .replace("{format_rules}", build_format_rules())
@@ -1957,7 +2000,6 @@ def _chapter_reference_payload(ch: dict, scene_card: dict, rag_payload: dict) ->
     group_items = payload.get("group_items") if isinstance(payload.get("group_items"), dict) else {}
     groups = payload.get("groups") if isinstance(payload.get("groups"), dict) else {}
     per_source = payload.get("per_source") if isinstance(payload.get("per_source"), dict) else {}
-    constraints = str(payload.get("constraints", "") or "")
     distances_by_label = payload.get("distances_by_label") if isinstance(payload.get("distances_by_label"), dict) else {}
     return {
         "chapter": int(ch.get("chapter", 0) or 0),
@@ -1969,12 +2011,13 @@ def _chapter_reference_payload(ch: dict, scene_card: dict, rag_payload: dict) ->
         "groups": _copy_jsonable(groups),
         "group_items": _copy_jsonable(group_items),
         "per_source": _copy_jsonable(per_source),
-        "constraints": constraints,
         "distances_by_label": _copy_jsonable(distances_by_label),
     }
 
 
-def _format_reference_markdown(title: str, model: str, outline_sources: list, chapter_refs: list[dict], fewshot_sources: list[str] | None = None) -> str:
+def _format_reference_markdown(title: str, model: str, outline_sources: list, chapter_refs: list[dict],
+                               fewshot_sources: list[str] | None = None,
+                               fewshot_examples: list[dict] | None = None) -> str:
     lines: list[str] = []
     lines.append(f"# 参考片段清单：{title}")
     lines.append("")
@@ -1989,9 +2032,18 @@ def _format_reference_markdown(title: str, model: str, outline_sources: list, ch
             else:
                 lines.append(f"  - `{hit}`")
     if fewshot_sources:
-        lines.append("- Best-Seller Few-Shot 来源：")
+        lines.append("- 导语 Few-Shot 来源：")
         for src in fewshot_sources:
             lines.append(f"  - `{src}`")
+    if fewshot_examples:
+        lines.append("- 导语 Few-Shot 摘录：")
+        for item in fewshot_examples:
+            src = str((item or {}).get("source", "") or "")
+            excerpt = str((item or {}).get("excerpt", "") or "").strip()
+            if not excerpt:
+                continue
+            lines.append(f"  - `{src}`")
+            lines.append(f"    - {excerpt[:220].replace(chr(10), ' / ')}")
     lines.append("")
 
     for chapter_ref in chapter_refs:
@@ -2002,8 +2054,6 @@ def _format_reference_markdown(title: str, model: str, outline_sources: list, ch
         lines.append(f"- 情绪：{chapter_ref.get('emotion', '')}")
         if chapter_ref.get("hook"):
             lines.append(f"- 钩子：{chapter_ref.get('hook', '')}")
-        if chapter_ref.get("constraints"):
-            lines.append(f"- 约束器：{chapter_ref.get('constraints', '')[:300]}")
         per_source = chapter_ref.get("per_source") or {}
         if per_source:
             top_sources = sorted(per_source.items(), key=lambda kv: (-kv[1], kv[0]))[:6]
@@ -2047,7 +2097,8 @@ def _format_reference_markdown(title: str, model: str, outline_sources: list, ch
 
 def save_reference_files(title: str, model: str, base_name: str, ts: str,
                          outline_sources: list, chapter_refs: list[dict],
-                         fewshot_sources: list[str] | None = None) -> tuple[str, str]:
+                         fewshot_sources: list[str] | None = None,
+                         fewshot_examples: list[dict] | None = None) -> tuple[str, str]:
     ref_dir = OUT_DIR / "references"
     ref_dir.mkdir(parents=True, exist_ok=True)
     json_path = ref_dir / f"{base_name}_{ts}_references.json"
@@ -2057,11 +2108,35 @@ def save_reference_files(title: str, model: str, base_name: str, ts: str,
         "model": model,
         "outline_sources": _copy_jsonable(outline_sources or []),
         "fewshot_sources": _copy_jsonable(fewshot_sources or []),
+        "fewshot_examples": _copy_jsonable(fewshot_examples or []),
         "chapters": _copy_jsonable(chapter_refs or []),
     }
     json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    md_path.write_text(_format_reference_markdown(title, model, outline_sources or [], chapter_refs or [], fewshot_sources or []), encoding="utf-8")
+    md_path.write_text(
+        _format_reference_markdown(
+            title,
+            model,
+            outline_sources or [],
+            chapter_refs or [],
+            fewshot_sources or [],
+            fewshot_examples or [],
+        ),
+        encoding="utf-8",
+    )
     return str(json_path), str(md_path)
+
+
+def save_blueprint_bundle(title: str, base_name: str, ts: str,
+                          blueprint: dict, chapters: list[dict]) -> str:
+    BLUEPRINT_DIR.mkdir(parents=True, exist_ok=True)
+    path = BLUEPRINT_DIR / f"{base_name}_{ts}_blueprint.json"
+    payload = {
+        "title": title,
+        "blueprint": _copy_jsonable(blueprint or {}),
+        "chapters": _copy_jsonable(chapters or []),
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return str(path)
 
 
 # ═══════════════════════════════════════════
@@ -2069,17 +2144,28 @@ def save_reference_files(title: str, model: str, base_name: str, ts: str,
 # ═══════════════════════════════════════════
 def generate_novel(outline: str, title: str,
                    model: str, input_filename: str = None,
-                   enable_polish: bool = True) -> str:
+                   enable_polish: bool = True,
+                   extra_requirement: str = "",
+                   humanized: bool = False,
+                   save_blueprint: bool = False) -> str:
 
     print(f"\n{'='*55}")
     print(f"【小说】{title}")
     print(f"【模型】{model}  【目标】{W_MIN}~{W_MAX}字  【润色】{'开' if enable_polish else '关'}")
+    if humanized:
+        print("【生活气】开启")
+    if extra_requirement.strip():
+        print(f"【额外要求】{extra_requirement[:80]}")
     print(f"【配置】{CFG_PATH}")
     print(f"{'='*55}\n")
 
     # ── 阶段1：蓝图 ──
     print("【1/3】提炼故事蓝图...")
-    blueprint = extract_blueprint(outline, model)
+    blueprint = extract_blueprint(
+        outline, model,
+        extra_requirement=extra_requirement,
+        humanized=humanized,
+    )
     print(f"  类型={blueprint.get('genre','')}  引擎={blueprint.get('emotional_engine','')}")
     outline_sources = get_top_sources_from_outline(outline, blueprint)
     if outline_sources:
@@ -2092,11 +2178,16 @@ def generate_novel(outline: str, title: str,
         print(f"  【梗概检索】Top来源: {', '.join(preview)}")
     else:
         print("  【梗概检索】未命中，使用全库检索")
-    fewshot_examples, fewshot_sources = build_bestseller_fewshot_examples(outline_sources)
+    fewshot_examples, fewshot_items = build_bestseller_fewshot_examples(outline_sources)
+    fewshot_sources = [
+        str(item.get("source", "") or "")
+        for item in fewshot_items
+        if str(item.get("source", "") or "").strip()
+    ]
     if fewshot_sources:
-        print(f"  【Few-Shot】来源: {', '.join(fewshot_sources)}")
+        print(f"  【导语 Few-Shot】来源: {', '.join(fewshot_sources)}")
     else:
-        print("  【Few-Shot】未命中 bestseller 示例")
+        print("  【导语 Few-Shot】未命中导语示例")
 
     # ── 阶段2：章节规划 ──
     print("\n【2/3】构建10章节奏表...")
@@ -2120,7 +2211,12 @@ def generate_novel(outline: str, title: str,
         # 场景卡
         print(f"  场景卡...", end=" ", flush=True)
         try:
-            sc = build_scene_card(outline, blueprint, ch, prev_summary, model, fewshot_examples=fewshot_examples)
+            sc = build_scene_card(
+                outline, blueprint, ch, prev_summary, model,
+                fewshot_examples=fewshot_examples,
+                extra_requirement=extra_requirement,
+                humanized=humanized,
+            )
             print("完成")
         except Exception as e:
             sc = {"opening": ch["plot"][:20], "beats": [], "chapter_end_hook": ch.get("hook", "")}
@@ -2133,7 +2229,9 @@ def generate_novel(outline: str, title: str,
                                    budget, model,
                                    outline_sources=outline_sources,
                                    is_ch4=(num == 4),
-                                   fewshot_examples=fewshot_examples)
+                                   fewshot_examples=fewshot_examples,
+                                   extra_requirement=extra_requirement,
+                                   humanized=humanized)
             chapter_refs.append(_chapter_reference_payload(ch, sc, _LAST_RAG_TRACE))
         except Exception as e:
             print(f"\n  【错误】{e}")
@@ -2212,6 +2310,9 @@ def generate_novel(outline: str, title: str,
     final      = sum(count_chars(t) for t in chapters_text)
     ts         = datetime.now().strftime("%Y%m%d_%H%M%S")
     base       = input_filename or re.sub(r'[\\/:" *?<>|]', "_", title).strip("_") or "novel"
+    blueprint_path = ""
+    if save_blueprint:
+        blueprint_path = save_blueprint_bundle(title, base, ts, blueprint, plan)
     result_dir = OUT_DIR / "result"
     result_dir.mkdir(parents=True, exist_ok=True)
     out = result_dir / f"{base}_{ts}.txt"
@@ -2224,11 +2325,14 @@ def generate_novel(outline: str, title: str,
         outline_sources=outline_sources,
         chapter_refs=chapter_refs,
         fewshot_sources=fewshot_sources,
+        fewshot_examples=fewshot_items,
     )
 
     ok = W_MIN <= final <= W_MAX
     print(f"\n{'='*55}")
     print(f"{'【完成】' if ok else '【完成，字数略偏】'}")
+    if blueprint_path:
+        print(f"【蓝图】{blueprint_path}")
     print(f"【输出】{out}")
     print(f"【参考JSON】{ref_json}")
     print(f"【参考Markdown】{ref_md}")
@@ -2256,7 +2360,7 @@ def read_file(path: str) -> tuple:
 def browse_outlines(override: Path = None) -> str:
     target = override or (
         Path(c("outlines_dir", "")).expanduser()
-        if c("outlines_dir") else OL_DIR
+        if c("outlines_dir") else INPUT_DIR
     )
     if not target.exists():
         print(f"【错误】梗概目录不存在: {target}")
@@ -2344,12 +2448,16 @@ def main():
     parser.add_argument("--config", "-c", default="",             help="配置文件路径")
     parser.add_argument("--format-config", default="",             help="格式控制配置路径")
     parser.add_argument("--outline-dir",  default="",             help="梗概目录路径")
+    parser.add_argument("--humanized",    action="store_true",    help="强化生活气与人味要求")
+    parser.add_argument("--extra-requirement", default="",        help="追加本次写作要求")
+    parser.add_argument("--save-blueprint", action="store_true",  help="额外导出本次蓝图与10章规划")
     args = parser.parse_args()
     args.model = DEF_MOD
 
     if args.config and os.path.isfile(args.config):
         CFG_PATH = Path(args.config)
         C = _load(CFG_PATH)
+        _refresh_runtime_paths()
         print(f"【配置】{CFG_PATH}")
 
     if args.format_config and os.path.isfile(args.format_config):
@@ -2401,6 +2509,9 @@ def main():
         outline=content, title=title, model=args.model,
         input_filename=input_filename,
         enable_polish=not args.no_polish,
+        extra_requirement=args.extra_requirement,
+        humanized=args.humanized,
+        save_blueprint=args.save_blueprint,
     )
 
 if __name__ == "__main__":

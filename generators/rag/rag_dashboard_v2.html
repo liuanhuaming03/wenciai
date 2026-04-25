@@ -30,6 +30,10 @@
 .blueprint{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .blueprint .field .k{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px}.blueprint .field .v{font-size:14px;margin-top:2px}
 .source-bar-chart{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.fewshot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.fewshot-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px}
+.fewshot-card .src{font-size:12px;font-family:var(--mono);color:var(--teal);margin-bottom:8px}
+.fewshot-card .excerpt{font-size:12px;color:var(--text2);line-height:1.8;white-space:pre-wrap;word-break:break-word}
 .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .bar-row .name{width:180px;font-size:12px;color:var(--text2);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar-row .bar-wrap{flex:1;height:22px;background:var(--bg4);border-radius:4px;overflow:hidden;position:relative}
@@ -65,7 +69,6 @@
 .heatmap th{background:var(--bg3);padding:6px 8px;font-weight:400;color:var(--text3);text-align:left;position:sticky;top:0}
 .heatmap td{padding:4px 8px;border-bottom:1px solid var(--border)}
 .heatmap .cell{width:28px;height:22px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px}
-.constraints-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;font-size:12px;color:var(--text2);line-height:1.8;white-space:pre-wrap;font-family:var(--mono);max-height:300px;overflow-y:auto}
 .meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:1100px){.meta-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.meta-grid{grid-template-columns:1fr}}
@@ -83,10 +86,10 @@
 <div class="container" id="reportContent">
   <div class="header">
     <h1>RAG 检索追踪仪表盘</h1>
-    <p class="sub">可视化小说生成过程中的 RAG 检索链路、scene 召回分布，以及 `story_phase_tag / scene_function_tag / semantic_focus_tags_text` 等新标签结构</p>
+    <p class="sub">可视化小说生成过程中的 RAG 检索链路、few-shot 示例来源，以及 `story_phase_tag / scene_function_tag / semantic_focus_tags_text` 等新标签结构</p>
     <label class="upload-zone" id="dropZone">
       <input type="file" id="fileInput" accept=".json">
-      <div class="hint">点击或拖拽上传 rag_trace_*.json 文件</div>
+      <div class="hint">点击或拖拽上传 `rag_trace_*.json` 或 `*_references.json` 文件</div>
     </label>
   </div>
 
@@ -116,6 +119,10 @@
       <div class="source-bar-chart" id="outlineBars"></div>
     </div>
     <div class="section">
+      <div class="section-title"><span class="dot" style="background:var(--amber)"></span>Best-Seller Few-Shot</div>
+      <div class="source-bar-chart" id="fewshotWrap"></div>
+    </div>
+    <div class="section">
       <div class="section-title"><span class="dot" style="background:var(--accent)"></span>检索类型分布（全局）</div>
       <div class="source-bar-chart" id="labelBars"></div>
     </div>
@@ -139,15 +146,11 @@
       <div class="section-title"><span class="dot" style="background:var(--green)"></span>来源 × 章节 热力图</div>
       <div class="heatmap-wrap" id="heatmapWrap"></div>
     </div>
-    <div class="section">
-      <div class="section-title"><span class="dot" style="background:var(--amber)"></span>风格约束提取示例（最后一章）</div>
-      <div class="constraints-box" id="constraintsBox">无数据</div>
-    </div>
   </div>
 
   <div class="empty-state" id="emptyState">
     <div class="icon">◇</div>
-    <p>上传 rag_trace JSON 文件以开始分析</p>
+    <p>上传检索 trace 或生成结果 references JSON 以开始分析</p>
   </div>
 </div>
 
@@ -198,8 +201,99 @@ function parseNovelChapters(text){
 function handleFile(file){
   if(!file)return;
   const reader=new FileReader();
-  reader.onload=e=>{try{traceData=JSON.parse(e.target.result);render(traceData)}catch(err){alert("JSON解析失败: "+err.message)}};
+  reader.onload=e=>{try{traceData=normalizeTraceData(JSON.parse(e.target.result));render(traceData)}catch(err){alert("JSON解析失败: "+err.message)}};
   reader.readAsText(file);
+}
+
+function normalizeTraceData(data){
+  if(data&&Array.isArray(data.chapter_retrievals)) return {...data,fewshot_sources:data.fewshot_sources||[],fewshot_examples:data.fewshot_examples||[]};
+  if(data&&Array.isArray(data.chapters)) return normalizeReferenceTrace(data);
+  return data||{};
+}
+
+function normalizeReferenceTrace(data){
+  const outlineHits=(data.outline_sources||[]).map((hit,idx)=>{
+    if(hit&&typeof hit==="object"){
+      return {
+        source:hit.source||hit.title||`source_${idx+1}`,
+        title:hit.title||hit.source||`source_${idx+1}`,
+        score:Number(hit.score||0),
+        hit_count:hit.hit_count||0,
+        section_keys:Array.isArray(hit.section_keys)?hit.section_keys:[],
+      };
+    }
+    return {
+      source:String(hit||`source_${idx+1}`),
+      title:String(hit||`source_${idx+1}`),
+      score:Math.max(0.01,1-(idx*0.08)),
+      hit_count:0,
+      section_keys:[],
+    };
+  });
+
+  const chapterRetrievals=(data.chapters||[]).map((chapter)=>{
+    const queryLabels=Array.isArray(chapter.query_labels)?chapter.query_labels:[];
+    const queries=queryLabels.map((label)=>{
+      const items=Array.isArray(chapter.group_items?.[label])?chapter.group_items[label]:[];
+      return {
+        label,
+        chunk_count:items.length,
+        total_chars:items.reduce((sum,item)=>sum+String(item?.text||"").length,0),
+        chunk_items_preview:items,
+        chunks_preview:items.map(item=>String(item?.text||"")),
+        matched_chapter_beat_distribution:countValues(items,(item)=>item.matched_chapter_beat),
+      };
+    });
+    const allItems=queries.flatMap((query)=>query.chunk_items_preview||[]);
+    const sourceDistribution=Object.entries(countValues(allItems,(item)=>item.source))
+      .sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"zh-CN"))
+      .map(([source,count])=>({source,count}));
+    return {
+      chapter:Number(chapter.chapter||0),
+      plot:chapter.plot||"",
+      emotion:chapter.emotion||"",
+      hook:chapter.hook||"",
+      scene_card:chapter.scene_card||{},
+      total_chunks:allItems.length,
+      total_chars:allItems.reduce((sum,item)=>sum+String(item?.text||"").length,0),
+      unique_sources:Object.keys(chapter.per_source||countValues(allItems,(item)=>item.source)).length,
+      source_distribution:sourceDistribution,
+      queries,
+    };
+  });
+
+  const allItems=chapterRetrievals.flatMap((chapter)=>chapter.queries.flatMap((query)=>query.chunk_items_preview||[]));
+  const labelDist={};
+  chapterRetrievals.forEach((chapter)=>{
+    (chapter.queries||[]).forEach((query)=>{
+      labelDist[query.label]=(labelDist[query.label]||0)+(query.chunk_count||0);
+    });
+  });
+  const totalChunks=allItems.length;
+  const totalChars=allItems.reduce((sum,item)=>sum+String(item?.text||"").length,0);
+  const uniqueSources=Object.keys(countValues(allItems,(item)=>item.source)).length;
+
+  return {
+    title:data.title||"未命名",
+    model:data.model||"",
+    blueprint:data.blueprint||{},
+    outline_retrieval:{
+      source_count:outlineHits.length,
+      top_sources:outlineHits,
+    },
+    summary:{
+      total_chapters:chapterRetrievals.length,
+      total_chunks_retrieved:totalChunks,
+      total_chars_retrieved:totalChars,
+      avg_chunks_per_chapter:chapterRetrievals.length?Math.round(totalChunks/chapterRetrievals.length):0,
+      unique_sources_used:uniqueSources,
+      elapsed_sec:0,
+      label_distribution:labelDist,
+    },
+    chapter_retrievals:chapterRetrievals,
+    fewshot_sources:Array.isArray(data.fewshot_sources)?data.fewshot_sources:[],
+    fewshot_examples:Array.isArray(data.fewshot_examples)?data.fewshot_examples:[],
+  };
 }
 
 function render(data){
@@ -209,8 +303,8 @@ function render(data){
   document.querySelector(".header h1").textContent="RAG 追踪 — "+(data.title||"未命名");
   const metaSummary=buildMetaSummary(data);
   renderStats(data);renderBlueprint(data.blueprint||{});renderOutlineBars(data.outline_retrieval||{});
+  renderFewshot(data);
   renderLabelBars(data.summary||{});renderMetaBars(metaSummary);renderChapters(data.chapter_retrievals||[]);renderHeatmap(data);
-  renderConstraints(data.chapter_retrievals||[]);
 }
 
 function renderStats(data){
@@ -223,9 +317,10 @@ function renderStats(data){
     {label:"来源小说",value:ol.source_count||0,cls:"teal"},
     {label:"检索章节",value:s.total_chapters||0,cls:"blue"},
     {label:"总召回片段",value:s.total_chunks_retrieved||0,cls:"green"},
-    {label:"Scene 片段",value:`${metaLevels.scene||0}`,cls:"teal"},
+    {label:"L1 片段",value:`${metaLevels.L1||metaLevels.scene||0}`,cls:"teal"},
     {label:"总召回字数",value:(s.total_chars_retrieved||0).toLocaleString(),cls:"amber"},
     {label:"章均片段",value:s.avg_chunks_per_chapter||0,cls:"blue"},
+    {label:"Few-Shot 示例",value:(data.fewshot_sources||[]).length||0,cls:"amber"},
     {label:"付费卡点片段",value:roles.paywall_candidate||0,cls:"coral"},
     {label:"阶段标签数",value:Object.keys(storyPhases).length||0,cls:"pink"},
     {label:"功能标签数",value:Object.keys(sceneFunctions).length||0,cls:"teal"},
@@ -252,6 +347,30 @@ function renderOutlineBars(ol){
     if(Array.isArray(h.section_keys)&&h.section_keys.length) extra.push(h.section_keys.join(" / "));
     return`<div class="bar-row"><div class="name" title="${h.source}">${name}</div><div class="bar-wrap"><div class="bar" style="width:${pct}%;background:linear-gradient(90deg,var(--teal),var(--accent))"></div><div class="bar-val">${h.score.toFixed(3)}</div></div></div><div style="margin:-4px 0 10px 190px;font-size:11px;color:var(--text3)">${esc(extra.join(" · "))||'&nbsp;'}</div>`;
   }).join("");
+}
+
+function renderFewshot(data){
+  const wrap=document.getElementById("fewshotWrap");
+  const examples=Array.isArray(data.fewshot_examples)?data.fewshot_examples:[];
+  const sources=examples.length
+    ? examples.map((item)=>String(item?.source||"")).filter(Boolean)
+    : (Array.isArray(data.fewshot_sources)?data.fewshot_sources.filter(Boolean):[]);
+  if(!sources.length){
+    wrap.innerHTML='<div style="color:var(--text3);font-size:13px">本次未使用 best-seller few-shot 示例</div>';
+    return;
+  }
+  const dist={};
+  sources.forEach((source)=>{dist[source]=(dist[source]||0)+1});
+  const entries=Object.entries(dist).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"zh-CN"));
+  const maxVal=Math.max(...entries.map((entry)=>entry[1]),1);
+  let html=entries.map(([source,count])=>{
+    const pct=Math.round((count/maxVal)*100);
+    return `<div class="bar-row"><div class="name">${esc(source.replace(/^\\d+_/,"").replace(/\\.txt$/,""))}</div><div class="bar-wrap"><div class="bar" style="width:${pct}%;background:linear-gradient(90deg,var(--amber),var(--coral))"></div><div class="bar-val">${count}</div></div></div>`;
+  }).join("");
+  if(examples.length){
+    html+=`<div class="fewshot-grid">`+examples.map((item,idx)=>`<div class="fewshot-card"><div class="src">示例${idx+1} · ${esc(String(item?.source||""))}</div><div class="excerpt">${esc(String(item?.excerpt||"（无摘录）"))}</div></div>`).join("")+`</div>`;
+  }
+  wrap.innerHTML=html;
 }
 
 function renderLabelBars(summary){
@@ -486,11 +605,6 @@ function renderHeatmap(data){
   });
   html+='</tbody></table>';
   document.getElementById("heatmapWrap").innerHTML=html;
-}
-
-function renderConstraints(chapters){
-  const last=chapters[chapters.length-1];
-  document.getElementById("constraintsBox").textContent=last?.constraints_snippet||"（无约束数据）";
 }
 
 function collectChunkItems(data){

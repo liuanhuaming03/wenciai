@@ -8,12 +8,12 @@
     "planned": []
   },
   "paths": {
-    "outline_library": "small_data/outline",
-    "bestseller_library": "small_data/bestseller",
-    "reference_results": "small_outputs/generated_novels/result",
-    "generated_output": "small_outputs/generated_novels/result",
-    "score_report_output": "small_outputs/score_reports",
-    "comparison_output": "small_outputs/comparisons",
+    "outline_library": "data/outline",
+    "bestseller_library": "data/bestseller",
+    "reference_results": "outputs/generated_novels/result",
+    "generated_output": "outputs/generated_novels/result",
+    "score_report_output": "outputs/score_reports",
+    "comparison_output": "outputs/comparisons",
     "model_api_keys": "config/model_api_keys.json"
   },
   "generation": {

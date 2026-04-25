@@ -41,7 +41,7 @@ from generators.outline_schema_v1 import (
 DB_DIR = Path(
     os.getenv(
         "CHUNK_DB_DIR",
-        str(_PROJECT_ROOT / "small_data" / "rag_db" / "chunk_db"),
+        str(_PROJECT_ROOT / "data" / "rag_db" / "chunk_db"),
     )
 ).expanduser()
 COLLECTION_NAME = "tomato_novels"
@@ -70,7 +70,7 @@ PAYWALL_TAIL_CHUNKS = 2     # 该章节末尾几个 scene chunk 标记为 paywal
 INPUT_DIR = Path(
     os.getenv(
         "CHUNK_INPUT_DIR",
-        str(_PROJECT_ROOT / "small_data" / "bestseller"),
+        str(_PROJECT_ROOT / "data" / "bestseller"),
     )
 ).expanduser()
 DEFAULT_LABEL_MODEL = os.getenv("CHUNK_LABEL_MODEL", "deepseek").strip() or "deepseek"
@@ -457,6 +457,19 @@ def _join_tags(tags: list[str] | tuple[str, ...] | None) -> str:
     return "|".join(clean)
 
 
+def _clean_tag_values(tags: list[str] | tuple[str, ...] | None, limit: int = 4) -> list[str]:
+    if not tags:
+        return []
+    clean: list[str] = []
+    for tag in tags:
+        val = str(tag).strip()
+        if val and val not in clean:
+            clean.append(val)
+        if len(clean) >= limit:
+            break
+    return clean
+
+
 def _build_retrieval_text(
     *,
     chunk_text: str,
@@ -660,23 +673,11 @@ def _derive_event_tags(text: str, narrative_function: str, chapter_card: dict | 
 
 
 def _derive_emotion_tags(text: str, legacy_semantic_tag: str, chapter_card: dict | None) -> list[str]:
-    fallback = list((chapter_card or {}).get("article_emotion", []) or [])[:3]
-    hits = _tag_list_from_mapping(text, _EMOTION_HINTS, fallback=fallback, limit=3)
-    if hits:
-        return hits
-    default_map = {
-        "Conflict": ["愤怒", "紧张"],
-        "Plot": ["冷静", "悬疑"],
-        "Emotion": ["压抑", "心寒"],
-        "Character": ["疏离"],
-        "Setting": ["冷静"],
-    }
-    return default_map.get(legacy_semantic_tag, fallback or ["冷静"])
+    return _clean_tag_values((chapter_card or {}).get("article_emotion", []) or [], limit=4)
 
 
 def _derive_reader_effect_tags(text: str, chapter_card: dict | None) -> list[str]:
-    fallback = list((chapter_card or {}).get("reader_emotion", []) or [])[:3]
-    return _tag_list_from_mapping(text, _READER_EFFECT_HINTS, fallback=fallback, limit=3) or fallback or ["好奇"]
+    return _clean_tag_values((chapter_card or {}).get("reader_emotion", []) or [], limit=4)
 
 
 def _derive_relation_state(text: str) -> list[str]:
@@ -824,7 +825,7 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
         book_id = source_name_to_book_id(filename)
         sections = _split_novel_sections(text)
         chapter_occurrence_counts: dict[str, int] = {}
-        outline_path = _PROJECT_ROOT / "small_data" / "outline" / f"{Path(filename).stem}_拆解结果.txt"
+        outline_path = _PROJECT_ROOT / "data" / "outline" / f"{Path(filename).stem}_拆解结果.txt"
         outline_book = parse_outline_book(
             outline_path.read_text(encoding="utf-8", errors="ignore"),
             outline_path.name,
@@ -851,20 +852,21 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
             if not sentences:
                 continue
 
-            chunk_entries = _build_chunk_entries(
-                sentences,
-                min_len=L1_CHUNK_MIN,
-                max_len=L1_CHUNK_MAX,
-                min_sentences=L1_CHUNK_MIN_SENTENCES,
-                max_sentences=L1_CHUNK_MAX_SENTENCES,
-            )
-            if is_intro and not chunk_entries:
+            if is_intro:
+                intro_text = _force_sentence_ending("".join(sentences).strip())
+                chunk_entries = [{
+                    "text": intro_text,
+                    "sentence_start": 0,
+                    "sentence_end": max(len(sentences) - 1, 0),
+                    "sentence_count": len(sentences),
+                }] if intro_text else []
+            else:
                 chunk_entries = _build_chunk_entries(
                     sentences,
-                    min_len=0,
-                    max_len=max(L1_CHUNK_MAX, 480),
-                    min_sentences=1,
-                    max_sentences=INTRO_MAX_SENTENCES,
+                    min_len=L1_CHUNK_MIN,
+                    max_len=L1_CHUNK_MAX,
+                    min_sentences=L1_CHUNK_MIN_SENTENCES,
+                    max_sentences=L1_CHUNK_MAX_SENTENCES,
                 )
 
             scene_entries: list[dict] = []
@@ -911,7 +913,7 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
             ) if scene_entries else {}
 
             chapter_card = chapter_cards.get(chapter_no_int, {}) if chapter_no_int > 0 else {}
-            chapter_card_id = str(chapter_card.get("chapter_card_id", "")) or (f"{book_id}_ch{chapter_no_int:02d}" if chapter_no_int > 0 else f"{book_id}_intro")
+            chapter_card_id = str(chapter_card.get("chapter_card_id", "")) if chapter_no_int > 0 else ""
             chapter_prefix = (
                 f"ch{chapter_no_int:02d}"
                 if chapter_no_int > 0 and chapter_occurrence <= 1
@@ -936,6 +938,11 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
                 matched_chapter_beat = str(inherited.get("matched_chapter_beat", ""))[:80]
                 label_source = str(inherited.get("label_source", "scene_fallback"))
                 label_confidence = float(inherited.get("confidence", 0.35) or 0.35)
+                if is_intro:
+                    story_phase_tag = ""
+                    scene_function_tag = ""
+                    semantic_focus_tags = []
+                    matched_chapter_beat = ""
                 narrative_function = _pick_narrative_function(
                     scene_function_tag,
                     str(chapter_card.get("chapter_function", "") or ""),
@@ -945,10 +952,16 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
                 event_tags = _derive_event_tags(chunk_text, narrative_function, chapter_card)
                 emotion_tags = _derive_emotion_tags(chunk_text, semantic_tag, chapter_card)
                 reader_effect_tags = _derive_reader_effect_tags(chunk_text, chapter_card)
-                pacing_tag = str(chapter_card.get("pacing", "") or "中速")
+                pacing_tag = str(chapter_card.get("pacing", "") or "")
                 dialogue_density = _derive_dialogue_density(chunk_text)
                 style_tags = _derive_style_tags(semantic_focus_tags, dialogue_density)
                 character_tags, dominant_character = _derive_character_tags(chunk_text, chapter_card, outline_book)
+                if is_intro:
+                    emotion_tags = []
+                    reader_effect_tags = []
+                    pacing_tag = ""
+                    character_tags = []
+                    dominant_character = ""
                 relation_state = _derive_relation_state(chunk_text)
                 scene_tags = detect_scene_tags(chunk_text, limit=4) or list((chapter_card or {}).get("scene_list", []) or [])[:3]
                 evidence_tags = detect_evidence_tags(chunk_text, limit=4) or list((chapter_card or {}).get("evidence_list", []) or [])[:3]
@@ -1022,7 +1035,7 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
                     "story_phase_tag": story_phase_tag,
                     "scene_function_tag": scene_function_tag,
                     "semantic_focus_tags_text": _join_tags(semantic_focus_tags),
-                    "matched_chapter_beat_index": int(inherited.get("matched_chapter_beat_index", 0) or 0),
+                    "matched_chapter_beat_index": 0 if is_intro else int(inherited.get("matched_chapter_beat_index", 0) or 0),
                     "matched_chapter_beat": matched_chapter_beat,
                     "label_confidence": label_confidence,
                     "label_source": label_source,
@@ -1033,13 +1046,13 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
                     "sentence_end": entry["sentence_end"],
                     "sentence_count": entry["sentence_count"],
                     "char_len": len(chunk_text),
-                    "chapter_function": str(chapter_card.get("chapter_function", "") or ""),
-                    "stage": str(chapter_card.get("stage", "") or ""),
-                    "stage_index": int(chapter_card.get("stage_index", 0) or 0),
-                    "article_emotion_text": _join_tags((chapter_card or {}).get("article_emotion", []) or []),
-                    "reader_emotion_text": _join_tags((chapter_card or {}).get("reader_emotion", []) or []),
-                    "hook_type": str(chapter_card.get("hook_type", "") or ""),
-                    "hook_strength": str(chapter_card.get("hook_strength", "") or ""),
+                    "chapter_function": str(chapter_card.get("chapter_function", "") or "") if not is_intro else "",
+                    "stage": str(chapter_card.get("stage", "") or "") if not is_intro else "",
+                    "stage_index": int(chapter_card.get("stage_index", 0) or 0) if not is_intro else 0,
+                    "article_emotion_text": _join_tags((chapter_card or {}).get("article_emotion", []) or []) if not is_intro else "",
+                    "reader_emotion_text": _join_tags((chapter_card or {}).get("reader_emotion", []) or []) if not is_intro else "",
+                    "hook_type": str(chapter_card.get("hook_type", "") or "") if not is_intro else "",
+                    "hook_strength": str(chapter_card.get("hook_strength", "") or "") if not is_intro else "",
                     "prev_chunk_id": "",
                     "next_chunk_id": "",
                     },

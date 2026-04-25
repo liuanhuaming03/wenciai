@@ -31,7 +31,7 @@ from generators.outline_schema_v1 import (
 DB_DIR = Path(
     os.getenv(
         "OUTLINE_DB_DIR",
-        str(_PROJECT_ROOT / "small_data" / "rag_db" / "outline_db"),
+        str(_PROJECT_ROOT / "data" / "rag_db" / "outline_db"),
     )
 ).expanduser()
 COLLECTION_NAME = "splitter_outlines"
@@ -43,7 +43,7 @@ EMBED_MODEL = os.getenv(
 INPUT_DIR = Path(
     os.getenv(
         "OUTLINE_INPUT_DIR",
-        str(_PROJECT_ROOT / "small_data" / "outline"),
+        str(_PROJECT_ROOT / "data" / "outline"),
     )
 ).expanduser()
 

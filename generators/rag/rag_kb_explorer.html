@@ -70,7 +70,7 @@ tr:hover td{background:rgba(80,162,255,.035)}
 <body>
 <div class="wrap">
   <h1>RAG 知识库浏览器</h1>
-  <p class="sub">适配当前精简版 MVP 结构：重点查看 L1 正文 chunk 及其 `chunk_summary / emotion_tag / reader_effect_tag / pacing_tag / character_tag / mapped_chapter_card_id` 分布。</p>
+  <p class="sub">适配当前精简版 MVP 结构：重点查看 L1 正文 chunk 及其 `chunk_summary / emotion_tag / reader_effect_tag / pacing_tag / character_tag / mapped_chapter_card_id` 分布。当前 `emotion_tag / reader_effect_tag / pacing_tag` 以梗概章节卡为主继承。</p>
 
   <div class="tabs">
     <div class="tab on" onclick="switchTab(event,'outlines')">梗概库</div>
@@ -97,7 +97,7 @@ tr:hover td{background:rgba(80,162,255,.035)}
         <div class="hint">使用 `export_rag_db.py --type chunks` 生成的 `chunks_export.json`</div>
       </label>
     </div>
-    <div id="ckContent" class="empty">上传片段库 JSON 后，这里会展示 L1 chunk 的摘要、情绪、读者反馈、节奏、角色与章节卡映射分布。</div>
+    <div id="ckContent" class="empty">上传片段库 JSON 后，这里会展示 L1 chunk 的摘要、情绪、读者反馈、节奏、角色与章节卡映射分布。其中情绪、读者反馈、节奏默认按章节卡口径展示。</div>
   </div>
 
   <div id="compare" class="panel">
