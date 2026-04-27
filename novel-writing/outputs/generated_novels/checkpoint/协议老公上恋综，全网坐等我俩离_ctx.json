@@ -1,0 +1,112 @@
+{
+  "chapter": 9,
+  "prev_summary": {
+    "what_happened": "顾屿深在孤儿院向许念坦白,他就是当年那个男孩,协议婚姻是为履行约定。",
+    "power_balance": "顾屿深完全掌控局面,许念被动接受真相。",
+    "open_threads": "无新增未解线索。",
+    "cliffhanger": "顾屿深为许念取消直播环节,愿付十倍违约金。"
+  },
+  "char_states": [
+    {
+      "name": "许念",
+      "role": "主角",
+      "emotion": "震惊、释然、感动",
+      "location": "城南慈心孤儿院旧楼二楼房间",
+      "known_info": [
+        "顾屿深就是孤儿院当年的那个男孩,协议婚姻是为履行十五年前的约定",
+        "顾屿深寻找自己十五年,项链代码是他写的第一行指令'Find_Nian_Location'",
+        "顾屿深为取消直播环节愿付十倍违约金"
+      ],
+      "relation_tension": {
+        "顾屿深": "震惊于对方就是童年玩伴及十五年寻找的真相,关系从困惑探究转为感动与情感接纳,因'这次不用再分开了'的承诺而建立新的亲密连接"
+      }
+    },
+    {
+      "name": "顾屿深",
+      "role": "配角",
+      "emotion": "坚定、深情、掌控",
+      "location": "城南慈心孤儿院旧楼二楼房间",
+      "known_info": [
+        "向许念完全坦白自己就是当年男孩及十五年寻找的经过",
+        "解释协议婚姻与'情感修复疗程'条款是为接近并履行约定",
+        "为许念取消节目直播环节,承担十倍违约金"
+      ],
+      "relation_tension": {
+        "许念": "完成真相揭示,通过童年信物、寻找经历及'接你回家'的承诺彻底打动对方,关系张力从掌控揭秘转为建立稳固的情感联结"
+      }
+    },
+    {
+      "name": "林晚晚",
+      "role": "配角",
+      "emotion": "崩溃、恐惧、绝望",
+      "location": "未知（已退出节目录制）",
+      "known_info": [
+        "买黑热搜、偷税漏税等多项铁证在直播中被公开",
+        "顾屿深指示报警,面临法律制裁",
+        "直播被切断,事业与声誉彻底崩塌"
+      ],
+      "relation_tension": {
+        "许念": "被对方公开证据彻底击垮,冲突以自身完败告终",
+        "顾屿深": "被对方完全摧毁,陷入法律与事业双重绝境,恐惧与绝望达到顶点"
+      }
+    }
+  ],
+  "plot_threads": [
+    {
+      "id": "t01",
+      "description": "协议结婚的真实原因",
+      "planted_in_chapter": 1,
+      "status": "resolved",
+      "resolved_in_chapter": 9
+    },
+    {
+      "id": "t02",
+      "description": "顾屿深坚持上节目的真实目的",
+      "planted_in_chapter": 1,
+      "status": "resolved",
+      "resolved_in_chapter": 9
+    },
+    {
+      "id": "t03",
+      "description": "合同附加条款的具体内容",
+      "planted_in_chapter": 1,
+      "status": "resolved",
+      "resolved_in_chapter": 9
+    },
+    {
+      "id": "t15",
+      "description": "顾屿深为何习惯记住所有细节",
+      "planted_in_chapter": 5,
+      "status": "open",
+      "resolved_in_chapter": null
+    },
+    {
+      "id": "t19",
+      "description": "项链代码的具体含义",
+      "planted_in_chapter": 8,
+      "status": "resolved",
+      "resolved_in_chapter": 9
+    },
+    {
+      "id": "t20",
+      "description": "孤儿院的过往真相",
+      "planted_in_chapter": 8,
+      "status": "resolved",
+      "resolved_in_chapter": 9
+    },
+    {
+      "id": "t21",
+      "description": "最后一个任务的地点与答案",
+      "planted_in_chapter": 8,
+      "status": "resolved",
+      "resolved_in_chapter": 9
+    },
+    {
+      "id": "t22",
+      "description": "取消直播的后续影响",
+      "planted_in_chapter": 9,
+      "status": "open",
+      "resolved_in_chapter": null
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "project_name": "小说生成工作台",
+  "default_generator": "novel_generator_v8.py",
+  "default_scorer": "novel_scorer_v6.py",
+  "models": {
+    "available_now": ["volcengine"],
+    "volcengine_backend": "火山引擎ARK（deepseek-v3-2-251201）",
+    "planned": []
+  },
+  "paths": {
+    "outline_library": "system/data/outlines",
+    "bestseller_library": "system/data/bestsellers",
+    "reference_results": "system/outputs/generated_novels/result",
+    "generated_output": "system/outputs/generated_novels/result",
+    "score_report_output": "system/outputs/score_reports",
+    "comparison_output": "system/outputs/comparisons",
+    "model_api_keys": "system/config/model_api_keys.json"
+  },
+  "generation": {
+    "target_chars": 8500,
+    "min_chars": 8000,
+    "max_chars": 12000,
+    "chapters": 10,
+    "enable_polish": true,
+    "dialogue_ratio_target": 0.60,
+    "dialogue_boost_threshold": 0.55
+  },
+  "scoring": {
+    "active_version": "v6",
+    "batch_sample_size": 50
+  },
+  "novel_filter": {
+    "script": "novel_filter.py",
+    "target_count": 60,
+    "ai_batch_size": 300,
+    "ai_confidence_threshold": 0.6
+  }
+}

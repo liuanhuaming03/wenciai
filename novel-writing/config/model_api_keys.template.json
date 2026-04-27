@@ -1,0 +1,7 @@
+{
+  "volcengine": {
+    "api_key": "",
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+    "model_id": "deepseek-v3-2-251201"
+  }
+}
