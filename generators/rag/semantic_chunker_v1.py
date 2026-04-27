@@ -70,6 +70,7 @@ def build_semantic_scene_entries(
     max_sentences: int,
     break_percentile: float = 0.78,
     min_len_ratio: float = 0.55,
+    overlap_sentences: int = 0,
     anchor_texts: list[str] | None = None,
 ):
     if not sentences:
@@ -138,10 +139,13 @@ def build_semantic_scene_entries(
         )
 
         if should_force_break or should_semantic_break or should_anchor_break:
+            overlap_tail = []
+            if overlap_sentences > 0 and cur_sents:
+                overlap_tail = cur_sents[-min(overlap_sentences, len(cur_sents)):]
             flush()
-            cur_sents = [sent]
-            start_idx = idx
-            cur_len = sent_len
+            cur_sents = list(overlap_tail) + [sent]
+            start_idx = max(0, idx - len(overlap_tail))
+            cur_len = sum(len(item) for item in cur_sents)
             continue
 
         cur_sents.append(sent)

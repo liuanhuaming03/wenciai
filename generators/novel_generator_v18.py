@@ -433,7 +433,7 @@ def get_top_sources_from_outline(outline: str, blueprint: dict) -> list:
         kwargs = {
             "query_texts": [query_text],
             "n_results": query_limit,
-            "include": ["metadatas", "distances"],
+            "include": ["metadatas", "distances", "scores"],
         }
         if where_filter:
             kwargs["where"] = where_filter
@@ -444,8 +444,10 @@ def get_top_sources_from_outline(outline: str, blueprint: dict) -> list:
     def absorb_result(res, weight: float):
         metas = (res or {}).get("metadatas", [[]])
         dists = (res or {}).get("distances", [[]])
+        scores = (res or {}).get("scores", [[]])
         metas_local = metas[0] if metas and isinstance(metas[0], list) else []
         dists_local = dists[0] if dists and isinstance(dists[0], list) else []
+        scores_local = scores[0] if scores and isinstance(scores[0], list) else []
         for idx, m in enumerate(metas_local):
             if not isinstance(m, dict):
                 continue
@@ -453,7 +455,10 @@ def get_top_sources_from_outline(outline: str, blueprint: dict) -> list:
             if not src:
                 continue
             dist = dists_local[idx] if idx < len(dists_local) else None
-            sim = 0.0 if dist is None else 1.0 / (1.0 + max(float(dist), 0.0))
+            score = scores_local[idx] if idx < len(scores_local) else None
+            sim = max(float(score or 0.0), 0.0)
+            if sim <= 0.0 and dist is not None:
+                sim = 1.0 / (1.0 + max(float(dist), 0.0))
             section_key = str(m.get("section_key", "") or "").strip()
             cur = aggregated.setdefault(src, {
                 "source": src,
@@ -524,7 +529,7 @@ def get_top_sources_from_outline(outline: str, blueprint: dict) -> list:
 def build_rag_queries(outline: str, blueprint: dict, ch: dict,
                       scene_card: dict, prev_summary: dict) -> list:
     base = [
-        f"梗概:{outline[:300]}",
+        f"梗概:{outline[:500]}",
         f"题材:{(blueprint or {}).get('genre','')}",
         f"主角:{(blueprint or {}).get('protagonist','')}",
     ]
@@ -549,8 +554,8 @@ def build_rag_queries(outline: str, blueprint: dict, ch: dict,
 
 
 def _pack_rag_chunks(docs: list) -> str:
-    max_each = int(RAG_CFG.get("max_chunk_chars", 260))
-    max_total = int(RAG_CFG.get("max_total_chars", 1200))
+    max_each = int(RAG_CFG.get("max_chunk_chars", 600))
+    max_total = int(RAG_CFG.get("max_total_chars", 2500))
     out, total, seen = [], 0, set()
     for d in docs:
         if not d:
@@ -1122,7 +1127,11 @@ def _rerank_chunk_candidates(
     scored = []
     for doc, meta, dist in candidates:
         meta = meta or {}
-        base_sim = 0.0 if dist is None else 1.0 / (1.0 + max(float(dist), 0.0))
+        query_score = meta.get("_query_score")
+        if query_score not in (None, ""):
+            base_sim = max(float(query_score), 0.0)
+        else:
+            base_sim = 0.0 if dist is None else 1.0 / (1.0 + max(float(dist), 0.0))
         overlap = _ngram_overlap_score(rerank_text, _candidate_anchor_text(doc, meta))
         semantic_tag = str(meta.get("semantic_tag", "") or meta.get("style_tag", "") or "")
         content_role = str(meta.get("content_role", "") or "")
@@ -1176,7 +1185,7 @@ def _rerank_chunk_candidates(
             bonus += 0.05
         if str(meta.get("matched_chapter_beat", "") or "").strip():
             bonus += 0.04
-        score = base_sim * 0.85 + overlap * 0.95 + bonus
+        score = base_sim * 0.55 + overlap * 0.20 + min(bonus, 0.50) * 0.25
         scored.append((score, doc, meta, dist))
     scored.sort(key=lambda item: (-item[0], item[3] if item[3] is not None else float("inf")))
     return [(doc, meta, dist) for _, doc, meta, dist in scored]
@@ -1208,7 +1217,7 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
     per_k          = int(RAG_CFG.get("per_query_top_k", 4))
     max_per_source = int(RAG_CFG.get("max_per_source", 3))
     max_chars      = int(RAG_CFG.get("max_query_chars", 600))
-    max_each       = int(RAG_CFG.get("max_chunk_chars", 260))
+    max_each       = int(RAG_CFG.get("max_chunk_chars", 600))
     src_names      = _source_names(sources or [])
     src_set        = set(src_names)
     source_limits  = _build_source_limits(sources or [], max_per_source)
@@ -1245,7 +1254,7 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
         if isinstance(item, dict) and str(item.get("dialogue_trigger", "")).strip()
     ][:4]
     base = [
-        f"梗概:{outline[:300]}",
+        f"梗概:{outline[:500]}",
         f"题材:{bp.get('genre','')}",
         f"主角:{bp.get('protagonist','')}",
     ]
@@ -1262,6 +1271,8 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
         "本章拍点：",
         beat_block,
         f"上章摘要:{(prev_summary or {}).get('what','')}",
+        f"上章揭露:{(prev_summary or {}).get('revealed_info','')}",
+        f"未解悬念:{'|'.join((prev_summary or {}).get('open_threads', []) or [])}",
     ])[:max_chars]
     emo_q = "\n".join(base + [
         f"情绪:{ch.get('emotion','')}",
@@ -1311,8 +1322,8 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
     # 五路查询规格：
     # (query, rerank_text, where_filter, fallback_where, label, target_story_phases, target_scene_functions)
     scene_levels = ["L1"]
-    plot_rerank = "\n".join([ch.get("plot", ""), ch.get("chapter_function", ""), "|".join(ch.get("key_events", []) or []), (scene_card or {}).get("opening", ""), *beat_texts[:5], (prev_summary or {}).get("what", "")])
-    emo_rerank = "\n".join([ch.get("emotion", ""), "|".join(ch.get("article_emotion", []) or []), "|".join(ch.get("reader_emotion", []) or []), bp.get("emotional_engine", ""), *beat_texts[:4], ch.get("hook", "")])
+    plot_rerank = "\n".join([ch.get("plot", ""), ch.get("chapter_function", "") or ch.get("function", ""), ch.get("emotion_arc", ""), "|".join(ch.get("key_events", []) or []), (scene_card or {}).get("opening", ""), *beat_texts[:5], (prev_summary or {}).get("what", ""), (prev_summary or {}).get("revealed_info", "")])
+    emo_rerank = "\n".join([ch.get("emotion", ""), ch.get("emotion_arc", ""), "|".join(ch.get("article_emotion", []) or []), "|".join(ch.get("reader_emotion", []) or []), bp.get("emotional_engine", ""), *beat_texts[:4], ch.get("hook", ""), (prev_summary or {}).get("char_state", "")])
     dia_rerank = "\n".join(dialogue_triggers + beat_texts[:4] + [ch.get("plot", ""), ch.get("chapter_function", "")])
     conflict_rerank = "\n".join([bp.get("core_conflict", ""), ch.get("plot", ""), "|".join(ch.get("conflict_type", []) or []), "|".join(ch.get("evidence_list", []) or []), *beat_texts[:5], ch.get("hook", "")])
     paywall_rerank = "\n".join([ch.get("hook", ""), ch.get("chapter_function", ""), (scene_card or {}).get("chapter_end_hook", ""), *beat_texts[-3:]])
@@ -1399,9 +1410,11 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
             docs  = (res or {}).get("documents", [[]])
             metas = (res or {}).get("metadatas", [[]])
             dists = (res or {}).get("distances", [[]])
+            scores = (res or {}).get("scores", [[]])
             docs  = docs[0]  if docs  and isinstance(docs[0],  list) else []
             metas = metas[0] if metas and isinstance(metas[0], list) else []
             dists = dists[0] if dists and isinstance(dists[0], list) else []
+            scores = scores[0] if scores and isinstance(scores[0], list) else []
 
             if not docs and where_filter != legacy_where:
                 try:
@@ -1416,14 +1429,21 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
                 docs  = (res or {}).get("documents", [[]])
                 metas = (res or {}).get("metadatas", [[]])
                 dists = (res or {}).get("distances", [[]])
+                scores = (res or {}).get("scores", [[]])
                 docs  = docs[0]  if docs  and isinstance(docs[0],  list) else []
                 metas = metas[0] if metas and isinstance(metas[0], list) else []
                 dists = dists[0] if dists and isinstance(dists[0], list) else []
+                scores = scores[0] if scores and isinstance(scores[0], list) else []
 
+            enriched_candidates = []
+            for idx, (doc, meta) in enumerate(zip(docs, metas)):
+                meta_copy = dict(meta or {})
+                meta_copy["_query_score"] = float(scores[idx]) if idx < len(scores) and scores[idx] is not None else None
+                enriched_candidates.append((doc, meta_copy, dists[idx] if idx < len(dists) else None))
             candidates = _rerank_chunk_candidates(
                 label,
                 rerank_text,
-                list(zip(docs, metas, dists or [None] * len(docs))),
+                enriched_candidates,
                 target_story_phases=target_story_phases,
                 target_scene_functions=target_scene_functions,
                 target_emotion_tags=_target_emotion_tags(ch or {}, label),
@@ -1483,6 +1503,7 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
                     "label_confidence": (None if (m or {}).get("label_confidence") in (None, "") else round(float((m or {}).get("label_confidence")), 4)),
                     "sentence_count": int((m or {}).get("sentence_count", 0) or 0),
                     "char_len": int((m or {}).get("char_len", len(s)) or len(s)),
+                    "query_score": (None if (m or {}).get("_query_score") in (None, "") else round(float((m or {}).get("_query_score")), 6)),
                     "distance": None if dist is None else round(float(dist), 6),
                 }
                 groups.setdefault(label, []).append(s)
@@ -1513,7 +1534,7 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
         return ""
 
     # 拼接分组文本，总字数限制
-    max_total = int(RAG_CFG.get("max_total_chars", 1200))
+    max_total = int(RAG_CFG.get("max_total_chars", 2500))
     # 优先顺序：对话 > 冲突/反击 > 动作/叙事 > 情绪 > 付费卡点
     label_order = [
         "对话参考片段", "冲突/反击参考片段",
@@ -1689,11 +1710,22 @@ def _parse_outline_chapters(outline: str) -> list:
     chapters = []
     for card in cards:
         article_emotion = "|".join(card.get("article_emotion", []) or [])
+        scene_count = max(3, min(5, len(card.get("scene_list", []) or []) or len(card.get("key_events", []) or []) or 3))
+        emotions = list(card.get("article_emotion", []) or [])
+        if len(emotions) >= 2:
+            emotion_arc = "->".join(emotions[:3])
+        elif emotions:
+            emotion_arc = f"{emotions[0]}->升级"
+        else:
+            emotion_arc = str(card.get("pacing", "") or "压抑->爆发")
         chapters.append({
             "chapter": int(card.get("chapter_no", 0) or 0),
             "plot": str(card.get("plot_summary", "") or "推进剧情"),
             "emotion": pick_emotion_label(article_emotion),
             "hook": str(card.get("hook_type", "") or ""),
+            "emotion_arc": emotion_arc,
+            "beat_count": scene_count,
+            "function": str(card.get("chapter_function", "") or ""),
             "stage": str(card.get("stage", "") or ""),
             "pacing": str(card.get("pacing", "") or ""),
             "chapter_function": str(card.get("chapter_function", "") or ""),
@@ -1743,11 +1775,18 @@ def plan_chapters(outline: str, blueprint: dict, model: str) -> list:
     result = []
     for i in range(N_CH):
         item = chapters[i] if i < len(chapters) and isinstance(chapters[i], dict) else {}
+        try:
+            beat_count = int(item.get("beat_count", 3) or 3)
+        except Exception:
+            beat_count = 3
         result.append({
             "chapter": i + 1,
             "plot":    item.get("plot", "推进剧情").strip() or "推进剧情",
             "emotion": item.get("emotion", "紧绷压抑").strip() or "紧绷压抑",
             "hook":    item.get("hook", "").strip(),
+            "emotion_arc": str(item.get("emotion_arc", "") or item.get("emotion", "") or ""),
+            "beat_count": max(3, min(5, beat_count)),
+            "function": str(item.get("function", "") or item.get("chapter_function", "") or ""),
             "stage": str(item.get("stage", "") or ""),
             "pacing": str(item.get("pacing", "") or ""),
             "chapter_function": str(item.get("chapter_function", "") or ""),
@@ -1779,10 +1818,11 @@ def build_scene_card(outline: str, blueprint: dict, ch: dict,
     prompt_parts = [
         framework_guidance,
         blueprint_execution,
-        f"梗概：{outline[:500]}",
+        f"梗概：{outline[:800]}",
         f"蓝图：{json.dumps(blueprint, ensure_ascii=False)}",
         f"本章：第{ch['chapter']}章 剧情={ch['plot']} 情绪={ch['emotion']} 钩子={hook}\n"
-        f"阶段={ch.get('stage','')} 节奏={ch.get('pacing','')} 章节功能={ch.get('chapter_function','')}\n"
+        f"阶段={ch.get('stage','')} 节奏={ch.get('pacing','')} 章节功能={ch.get('chapter_function','') or ch.get('function','')}\n"
+        f"情绪弧={ch.get('emotion_arc','')} 拍数={ch.get('beat_count', 3)}\n"
         f"冲突={json.dumps(ch.get('conflict_type', []), ensure_ascii=False)}\n"
         f"关键事件={json.dumps(ch.get('key_events', []), ensure_ascii=False)}\n"
         f"关键人物={json.dumps(ch.get('key_characters', []), ensure_ascii=False)}\n"
@@ -1801,7 +1841,13 @@ def build_scene_card(outline: str, blueprint: dict, ch: dict,
         parsed   = parse_json(repaired, {})
     return parsed if isinstance(parsed, dict) else {
         "opening": ch["plot"][:30],
-        "beats":   [{"beat": ch["plot"], "dialogue_trigger": "冲突", "hook": ch.get("hook", "")}],
+        "beats":   [{
+            "beat": ch["plot"],
+            "dialogue_trigger": "冲突",
+            "hook": ch.get("hook", ""),
+            "beat_budget": "280",
+            "beat_function": ch.get("function", "") or ch.get("chapter_function", ""),
+        }],
         "chapter_end_hook": ch.get("hook", ""),
     }
 
@@ -1827,11 +1873,43 @@ def build_context_rules() -> str:
     lines = []
     if cfgv("context_format_rules.contexts.chat.enabled", True):
         lines.append("聊天/短信文本用【...】；电话通话对白保持“...”。")
-    if cfgv("weibo_hotsearch_rules.enabled", True):
-        prefix = cfgv("weibo_hotsearch_rules.prefix", "微博热搜：")
-        wrap = "并包裹#话题#" if cfgv("weibo_hotsearch_rules.wrap_with_hash", True) else ""
-        lines.append(f"热搜格式统一为：{prefix}{wrap}")
     return "\n".join(f"{i+1}. {r}" for i, r in enumerate(lines))
+
+
+def _compact_scene_card_for_generation(scene_card: dict, ch: dict) -> dict:
+    beats = []
+    max_beats = max(2, min(4, int((ch or {}).get("beat_count", 3) or 3)))
+    for item in (scene_card or {}).get("beats", []) or []:
+        if not isinstance(item, dict):
+            continue
+        beat = {
+            "beat": str(item.get("beat", "") or "").strip(),
+            "dialogue_trigger": str(item.get("dialogue_trigger", "") or "").strip(),
+            "hook": str(item.get("hook", "") or "").strip(),
+            "beat_budget": str(item.get("beat_budget", "") or "").strip(),
+            "beat_function": str(item.get("beat_function", "") or "").strip(),
+        }
+        if any(beat.values()):
+            beats.append(beat)
+        if len(beats) >= max_beats:
+            break
+    return {
+        "opening": str((scene_card or {}).get("opening", "") or "").strip(),
+        "beats": beats,
+        "chapter_end_hook": str((scene_card or {}).get("chapter_end_hook", "") or "").strip(),
+    }
+
+
+def _remove_placeholder_fragments(text: str) -> str:
+    lines = []
+    for line in str(text or "").splitlines():
+        s = line.strip()
+        if re.fullmatch(r"微博热搜[:：]\s*#?\.\.\.#?", s):
+            continue
+        if re.fullmatch(r"热搜话题[:：]\s*#?\.\.\.#?", s):
+            continue
+        lines.append(line)
+    return "\n".join(lines).strip()
 
 
 def generate_chapter(outline: str, blueprint: dict, ch: dict,
@@ -1864,12 +1942,16 @@ def generate_chapter(outline: str, blueprint: dict, ch: dict,
     )
     if not rag_context:
         rag_context = "（无）"
+    scene_card_payload = _compact_scene_card_for_generation(scene_card, ch)
     prompt = (tmpl
-              .replace("{outline}",      outline[:600])
+              .replace("{outline}",      outline[:1200])
               .replace("{blueprint}",    json.dumps(blueprint, ensure_ascii=False))
               .replace("{plot}",         ch["plot"])
               .replace("{emotion}",      ch["emotion"])
-              .replace("{scene_card}",   json.dumps(scene_card, ensure_ascii=False))
+              .replace("{chapter_function}", str(ch.get("chapter_function", "") or ch.get("function", "") or ""))
+              .replace("{emotion_arc}",  str(ch.get("emotion_arc", "") or ""))
+              .replace("{beat_count}",   str(ch.get("beat_count", 3) or 3))
+              .replace("{scene_card}",   json.dumps(scene_card_payload, ensure_ascii=False))
               .replace("{prev_summary}", json.dumps(prev_summary, ensure_ascii=False))
               .replace("{rag_context}",  rag_context)
               .replace("{fewshot_examples}", fewshot_examples.strip() or "（无）")
@@ -1896,21 +1978,35 @@ def polish(text: str, model: str) -> str:
                temperature=TEMPS.get("polish", 0.78))
 
 
+def polish_light(text: str, model: str) -> str:
+    sys_p = c("polish_system_prompt", "") or ""
+    prompt = (c("polish_light_prompt", "") or "").replace("{text}", text)
+    return llm(sys_p, prompt, model=model,
+               max_tokens=min(int(len(text) * 2.0), 2600),
+               temperature=min(TEMPS.get("polish", 0.40), 0.40))
+
+
 # ═══════════════════════════════════════════
 #  章节摘要（用于连贯性）
 # ═══════════════════════════════════════════
 def gen_summary(text: str, model: str) -> dict:
     sys_p  = c("summary_system_prompt", "") or ""
     prompt = (c("summary_prompt", "") or "").replace("{text}", text[:2000])
-    raw    = llm(sys_p, prompt, model=model, max_tokens=300,
+    raw    = llm(sys_p, prompt, model=model, max_tokens=500,
                  temperature=TEMPS.get("summary", 0.3))
     parsed = parse_json(raw, {})
     if not isinstance(parsed, dict):
         parsed = {}
     parsed.setdefault("what", "")
     parsed.setdefault("who_won", "")
+    parsed.setdefault("revealed_info", "")
+    parsed.setdefault("char_state", "")
+    parsed.setdefault("open_threads", [])
     parsed.setdefault("hook", "")
     parsed.setdefault("last_lines", "")
+    if not isinstance(parsed.get("open_threads"), list):
+        parsed["open_threads"] = _split_tag_text(parsed.get("open_threads"))
+    parsed["open_threads"] = [str(item).strip() for item in parsed.get("open_threads", []) if str(item).strip()][:2]
     # 如果模型没有提取last_lines，从原文末尾抠
     if not parsed["last_lines"]:
         sentences = re.split(r"(?<=[。！？])", text.strip())
@@ -1958,11 +2054,16 @@ def global_pad(chapters: list, plan: list, model: str) -> list:
         tail  = chapters[idx][-400:]
         prompt = (pad_prompt
                   .replace("{add}", str(add))
+                  .replace("{plot}", str((plan[idx] or {}).get("plot", "") or ""))
+                  .replace("{chapter_function}", str((plan[idx] or {}).get("chapter_function", "") or (plan[idx] or {}).get("function", "") or ""))
+                  .replace("{emotion_arc}", str((plan[idx] or {}).get("emotion_arc", "") or ""))
+                  .replace("{hook}", str((plan[idx] or {}).get("hook", "") or ""))
                   .replace("{tail}", tail))
         try:
             extra = llm(sys_p, prompt, model=model,
                         max_tokens=int(add * 2.5),
                         temperature=TEMPS.get("global_pad", 0.82))
+            extra = _remove_placeholder_fragments(extra)
             chapters[idx] += "\n" + postprocess_text(extra)
         except Exception:
             break
@@ -1999,6 +2100,9 @@ def _chapter_reference_payload(ch: dict, scene_card: dict, rag_payload: dict) ->
         "plot": str(ch.get("plot", "") or ""),
         "emotion": str(ch.get("emotion", "") or ""),
         "hook": str(ch.get("hook", "") or ""),
+        "emotion_arc": str(ch.get("emotion_arc", "") or ""),
+        "beat_count": int(ch.get("beat_count", 0) or 0),
+        "function": str(ch.get("function", "") or ch.get("chapter_function", "") or ""),
         "scene_card": _copy_jsonable(scene_card or {}),
         "query_labels": list(query_labels),
         "groups": _copy_jsonable(groups),
@@ -2240,6 +2344,7 @@ def generate_novel(outline: str, title: str,
             raw = FMT.clean_text_whitespace(raw) if FMT else clean_text_whitespace(raw)
         if cfgv("preprocess_rules.remove_ch_heading", True):
             raw = FMT.remove_ch_heading(raw) if FMT else remove_ch_heading(raw)
+        raw = _remove_placeholder_fragments(raw)
         raw = FMT.postprocess_text(raw, cfgv) if FMT else postprocess_text(raw)
 
         # 润色
@@ -2251,12 +2356,26 @@ def generate_novel(outline: str, title: str,
                     polished = FMT.clean_text_whitespace(polished) if FMT else clean_text_whitespace(polished)
                 if cfgv("preprocess_rules.remove_ch_heading", True):
                     polished = FMT.remove_ch_heading(polished) if FMT else remove_ch_heading(polished)
+                polished = _remove_placeholder_fragments(polished)
                 polished = FMT.postprocess_text(polished, cfgv) if FMT else postprocess_text(polished)
-                if abs(count_chars(polished) - count_chars(raw)) / max(count_chars(raw), 1) <= 0.15:
+                delta_ratio = abs(count_chars(polished) - count_chars(raw)) / max(count_chars(raw), 1)
+                if delta_ratio <= 0.25:
                     raw = polished
                     print("完成", end=" ", flush=True)
                 else:
-                    print("跳过(偏移)", end=" ", flush=True)
+                    light = polish_light(raw, model)
+                    if cfgv("preprocess_rules.clean_text_whitespace", True):
+                        light = FMT.clean_text_whitespace(light) if FMT else clean_text_whitespace(light)
+                    if cfgv("preprocess_rules.remove_ch_heading", True):
+                        light = FMT.remove_ch_heading(light) if FMT else remove_ch_heading(light)
+                    light = _remove_placeholder_fragments(light)
+                    light = FMT.postprocess_text(light, cfgv) if FMT else postprocess_text(light)
+                    light_delta = abs(count_chars(light) - count_chars(raw)) / max(count_chars(raw), 1)
+                    if light and light_delta <= 0.25:
+                        raw = light
+                        print("轻量完成", end=" ", flush=True)
+                    else:
+                        print("跳过(偏移)", end=" ", flush=True)
             except Exception as e:
                 print(f"失败({e})", end=" ", flush=True)
 
@@ -2276,7 +2395,15 @@ def generate_novel(outline: str, title: str,
                 # 降级：直接从文本末尾取
                 sents = re.split(r"(?<=[。！？])", raw.strip())
                 sents = [s for s in sents if s.strip()]
-                prev_summary = {"last_lines": "".join(sents[-2:]) if len(sents) >= 2 else raw[-100:]}
+                prev_summary = {
+                    "what": "",
+                    "who_won": "",
+                    "revealed_info": "",
+                    "char_state": "",
+                    "open_threads": [],
+                    "hook": "",
+                    "last_lines": "".join(sents[-2:]) if len(sents) >= 2 else raw[-100:],
+                }
                 print(f"降级({e})")
 
         # 断点保存

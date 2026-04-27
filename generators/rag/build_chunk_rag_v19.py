@@ -53,9 +53,9 @@ EMBED_MODEL = os.getenv(
 
 # 切分参数
 L1_CHUNK_MIN = 320
-L1_CHUNK_MAX = 760
+L1_CHUNK_MAX = 1200
 L1_CHUNK_MIN_SENTENCES = 4
-L1_CHUNK_MAX_SENTENCES = 8
+L1_CHUNK_MAX_SENTENCES = 12
 INTRO_MAX_SENTENCES = 5
 CHUNK_MIN = L1_CHUNK_MIN
 CHUNK_MAX = L1_CHUNK_MAX
@@ -63,6 +63,7 @@ CHUNK_MIN_SENTENCES = L1_CHUNK_MIN_SENTENCES
 CHUNK_MAX_SENTENCES = L1_CHUNK_MAX_SENTENCES
 CHUNK_SPLIT_MODE = os.getenv("CHUNK_SPLIT_MODE", "semantic").strip().lower() or "semantic"
 SEMANTIC_BREAK_PERCENTILE = float(os.getenv("SEMANTIC_BREAK_PERCENTILE", "0.78") or 0.78)
+CHUNK_OVERLAP_SENTENCES = int(os.getenv("CHUNK_OVERLAP_SENTENCES", "2") or 2)
 
 # 付费卡点参数（可按需调整）
 PAYWALL_CHAPTER = "4"       # 哪一章视为付费卡点章节
@@ -880,6 +881,7 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
                             min_sentences=L1_CHUNK_MIN_SENTENCES,
                             max_sentences=L1_CHUNK_MAX_SENTENCES,
                             break_percentile=SEMANTIC_BREAK_PERCENTILE,
+                            overlap_sentences=CHUNK_OVERLAP_SENTENCES,
                             anchor_texts=anchor_texts,
                         )
                     except Exception as exc:

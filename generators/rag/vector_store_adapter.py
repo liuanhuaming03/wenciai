@@ -249,19 +249,22 @@ class QdrantCollectionAdapter:
         del include
         query = (query_texts or [""])[0]
         hits = self._hybrid_search(query, n_results, where)
-        docs, metas, ids, dists = [], [], [], []
+        docs, metas, ids, dists, scores = [], [], [], [], []
         for rank, hit in enumerate(hits, 1):
             payload = dict(hit.payload or {})
             doc = str(payload.pop("_document", "") or "")
             docs.append(doc)
             metas.append(payload)
             ids.append(str(payload.get("_record_id", hit.id)))
-            dists.append(float(rank - 1))
+            score = float(getattr(hit, "score", 0.0) or 0.0)
+            scores.append(score)
+            dists.append(max(0.0, 1.0 - score))
         return {
             "documents": [docs],
             "metadatas": [metas],
             "ids": [ids],
             "distances": [dists],
+            "scores": [scores],
         }
 
     def get(self, *, limit: int | None = None, offset: int | None = None, include: list[str] | None = None) -> dict:

@@ -254,6 +254,9 @@ def normalize_weibo_hotsearch(text: str, cfgv) -> str:
             else:
                 topic = s.split("热搜", 1)[-1].strip(" ：:，。!！？?")[:30]
 
+        if topic in {"...", "…", "#...#", "#…#"}:
+            continue
+
         if topic:
             topic_fmt = f"#{topic}#" if wrap_hash else topic
             out_lines.append(f"{prefix}{topic_fmt}")
