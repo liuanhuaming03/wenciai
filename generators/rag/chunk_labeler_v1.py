@@ -436,8 +436,10 @@ def _pick_semantic_focus_tags(
         if tag in SEMANTIC_FOCUS_TAGS and tag not in tags:
             tags.append(tag)
 
-    if "“" in text or "\"" in text:
-        add("dialogue_conflict")
+    # 至少2处有实质内容（≥4字）的台词才视为对话密集片段
+    _dialogue_sentences = re.findall(r'[“””][^”””]{4,}[“””]', text)
+    if len(_dialogue_sentences) >= 2:
+        add(“dialogue_conflict”)
     if any(h in text for h in _EVIDENCE_HINTS) or scene_function_tag in {"evidence_drop", "truth_reveal"}:
         add("evidence_logic")
     if legacy_semantic_tag == "Emotion":
