@@ -1,1 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# 虚拟环境
+backend/venv/
+venv/
+.venv/
+
+# 环境变量
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# 日志与PID
+*.pid
+*.log
+
+# 数据目录（大文件）
 novel-writing/data/
+novel-splitter/input/
+novel-splitter/output/
+novel-writing/outputs/
+
+# 后端输出
+backend/output/

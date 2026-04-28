@@ -1884,7 +1884,98 @@ textarea:focus + .textarea-border {
 }
 
 /* ========================================
-   角色姓名批量替换工具（Stage 7）
+   合并改编设定页分区样式（Stage 4）
+   ======================================== */
+
+.adaptation-section {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.adaptation-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.adaptation-section__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.adaptation-section__title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text-accent);
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+.adaptation-section__meta {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(0, 212, 255, 0.08);
+    border: 1px solid rgba(0, 212, 255, 0.15);
+}
+
+.adaptation-section__body {
+    /* body 容器 */
+}
+
+/* 保持原样按钮 - 内联小尺寸 */
+.btn-skip--inline {
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    margin-left: auto;
+}
+
+.btn-skip--inline .btn-icon {
+    font-size: 0.85rem;
+}
+
+/* 题材区域 placeholder */
+.genre-section-placeholder {
+    padding: 20px;
+    text-align: center;
+    border: 1px dashed rgba(0, 212, 255, 0.18);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.genre-section-placeholder__text {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    letter-spacing: 0.5px;
+}
+
+/* 下拉菜单在合并页中的间距 */
+.adaptation-section .workflow-select {
+    max-width: 360px;
+}
+
+@media (max-width: 768px) {
+    .adaptation-section .workflow-select {
+        max-width: 100%;
+    }
+
+    .adaptation-section__header {
+        gap: 8px;
+    }
+
+    .btn-skip--inline {
+        padding: 5px 10px;
+        font-size: 0.74rem;
+    }
+}
+
+/* ========================================
+   角色姓名批量替换工具（Stage 5）
    ======================================== */
 
 .name-replace-tool {

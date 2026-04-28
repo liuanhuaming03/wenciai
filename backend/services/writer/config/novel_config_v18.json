@@ -1,0 +1,111 @@
+{
+  "_comment": "小说生成器 v16 配置文件 — 番茄热榜短篇风格（已移除AI词语替换）",
+
+  "word_count": {
+    "total_min": 8000,
+    "total_target": 9000,
+    "total_max": 12000,
+    "total_chapters": 10,
+    "chapter_min": 700,
+    "chapter_max": 1400,
+    "chapter_hard_cap": 1500,
+    "boosted_indices": [0, 1, 8, 9],
+    "boosted_extra": 150
+  },
+
+  "llm_settings": {
+    "default_model": "volcengine",
+    "retry_times": 3,
+    "retry_sleep": 2,
+    "supported_models": ["volcengine"],
+    "temperatures": {
+      "blueprint":    0.25,
+      "chapter_plan": 0.2,
+      "scene_card":   0.35,
+      "generate":     0.92,
+      "polish":       0.78,
+      "summary":      0.3,
+      "json_repair":  0.1,
+      "global_pad":   0.82
+    }
+  },
+
+  "rag_settings": {
+    "_comment": "可选：检索番茄言情语料库，作为风格参考，不直接照抄",
+    "enabled": true,
+    "db_dir": "system/data/rag_db/modern_romantic_novel",
+    "collection_name": "tomato_novels",
+    "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "per_query_top_k": 4,
+    "max_per_source": 3,
+    "max_query_chars": 600,
+    "max_chunk_chars": 260,
+    "max_total_chars": 1200,
+    "constraints_enabled": true,
+    "constraint_sample_chars": 900,
+    "sentence_template_path": "system/config/rag_sentence_templates_v18.json"
+  },
+  "outline_rag": {
+  "_comment": "Splitter 梗概向量库（用于先筛选Top-N相似小说）",
+    "enabled": true,
+    "db_dir": "system/data/rag_db/modern_romantic_outlines_skip17_final",
+    "collection_name": "splitter_outlines",
+    "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "top_n_sources": 4,
+    "max_query_chars": 800
+  },
+
+  "model_display_labels": {
+    "volcengine": "火山引擎"
+  },
+
+  "system_prompt": "你是番茄小说热榜作者，擅长都市、豪门、恋综、职场、复仇等题材的短篇爽文。文风贴近番茄热榜：对话密度高、节奏快、情绪直给、每章开头必须有冲突抓手，章尾必须有钩子或悬念。全程第一人称「我」叙事，禁止切换第三人称视角。",
+
+  "style_rules": [
+    "全程第一人称「我」，叙事者即主角，禁止切换为第三人称全知视角。",
+    "对话密度不低于50%，对话必须带情绪、含冲突，不写无意义寒暄。",
+    "每章开头80字内必须出现冲突、异常、威胁或反转，绝不铺垫背景。",
+    "章尾必须留钩：要么信息断裂（突然出现/消失），要么情绪高潮（一句话让读者心跳加速），要么悬念（下一步会怎样）。",
+    "动作句极简：「茶杯哐当落地」而不是「她把茶杯用力摔在地上发出巨响」。",
+    "禁止心理独白式絮叨：不写「我不知道该怎么办，我很纠结，我感到很委屈」。情绪通过动作和对话直给。",
+    "句子短，节奏快。一句话一个信息，不写长从句。",
+    "对话后的动作标签只用「他说」「她说」，禁止「轻声道」「缓缓开口」「幽幽说」。",
+    "禁止总结升华句：不写「从这一刻起」「她知道」「这一夜」「命运如何」。",
+    "环境描写必须贴住当下情绪或压力，不写空镜头。",
+    "连续动作不逐行拆开，最多两句合并成一个完整信息点。",
+    "若出现多个小动作，用“结果/目的/情绪”合并表达，不写“拿起—坐下—叹气—看手机”这种连珠行。",
+    "每段必须推动情节或冲突，纯动作堆叠不超过1行。",
+    "动作要信息化：动作必须带结果、对话或冲突目的。",
+    "连续动作段落后必须接一句对话或冲突信息，避免动作独行。"
+  ],
+
+  "blueprint_system_prompt": "你是短篇爽文策划编辑。只输出严格合法JSON，不要markdown，不要代码块，不要任何解释。",
+
+  "blueprint_prompt_prefix": "请从下面的小说梗概中提炼写作蓝图。只输出合法JSON对象，所有字段保留，内容精简。字段值内禁止使用双引号。\n\n格式：\n",
+
+  "blueprint_schema": "{\"genre\":\"题材类型\",\"protagonist\":\"主角身份（第一人称叙事者）\",\"antagonist\":\"反派身份\",\"opening_hook\":\"开局最强吸引点一句话\",\"core_conflict\":\"全文核心矛盾\",\"emotional_engine\":\"爽/甜/虐/复仇等\",\"core_reversal\":\"最关键的反转\",\"must_payoffs\":[\"结局必须兑现的4-6个爽点\"],\"taboo_phrases\":[\"禁止使用的词或句式\"]}",
+
+  "chapter_plan_system_prompt": "你是短篇爽文策划，只输出严格合法JSON数组，共10项，不输出任何多余内容。",
+
+  "chapter_plan_prompt": "请根据以下梗概和蓝图，规划10章的节奏。\n严格输出合法JSON数组，共10项。\n每项格式：{\"chapter\":N,\"plot\":\"本章核心剧情30字内\",\"emotion\":\"情绪基调2-4字\",\"hook\":\"章尾钩子一句话\"}\n\n蓝图：{blueprint}\n\n梗概：\n{outline}",
+
+  "chapter4_paywall_prompt": "【重要】本章（第4章）是付费卡点章节。结尾必须设计标准番茄付费卡点：\n1. 在章节进行到85%左右时，出现一个「信息炸弹」（揭露一个让主角或读者震惊的事实、物品、对话）\n2. 最后一句话必须戛然而止，留下强烈的「然后呢？」冲动\n3. 经典结构：「我看见了——」「他递过来一样东西——」「那个名字，让我愣在原地」「电话那头的声音，是——」\n4. 禁止在卡点后继续解释，直接结章",
+
+  "scene_card_system_prompt": "你是短篇爽文场景规划师。只输出合法JSON，从第一人称「我」的视角出发。",
+
+  "scene_card_format": "{\"opening\":\"章节第一句话（必须是冲突/动作/异常，从我的视角）\",\"beats\":[{\"beat\":\"场景核心动作\",\"dialogue_trigger\":\"触发对话的核心冲突\",\"hook\":\"场景结束时留下的悬念\"}],\"chapter_end_hook\":\"整章的结尾钩子句\"}",
+
+  "generate_system_prompt": "你是番茄热榜短篇爽文作者。直接输出小说正文，不写任何解释，不写章节标题，不写「第X章」。",
+
+  "generate_prompt": "[梗概]\n{outline}\n\n[蓝图]\n{blueprint}\n\n[本章信息]\n剧情：{plot}\n情绪：{emotion}\n场景卡：{scene_card}\n\n[上章摘要]\n{prev_summary}\n\n[参考片段（仅作风格与细节参考，不照抄、不标注来源）]\n{rag_context}\n\n[写作约束器（从参考片段提炼的语气/节奏提示）]\n{rag_constraints}\n\n[写作规则]\n{style_rules}\n\n[格式规则]\n{format_rules}\n\n[语境格式补充]\n{context_rules}\n\n[硬性禁令（必须遵守）]\n1. 每个句子必须完整闭合，结尾必须是。！？，禁止用“——直到”“——却”这类悬空收尾。\n2. 禁止使用陈词滥调比喻：像、仿佛、好像、犹如、仿若、冰锥、骨头缝、胃被攥住、心脏一沉等。\n3. 禁止文学化疼痛描写和器官情绪化描写，情绪只用可见动作和对话表达。\n4. 动作必须可拍摄、可执行，禁止悬浮动作描写（如“手指悬在键盘上发抖”）。\n5. 不写半截引号，所有引号必须成对闭合。\n6. 不写故作高级的修辞句，优先短句直叙。\n7. 禁止“连环动作拆行”：同一人物同一场景的动作不得连续超过2行。\n8. 禁止“动作列表感”：不要出现“我起身。我走到窗边。我拿起手机。”这种独立短行动作链。\n9. 动作必须“含义化”：动作后必须接因果/目的/冲突信息。\n\n[改写策略]\n- 把抽象比喻改成具体事实。\n- 把心理判断改成动作或台词。\n- 句子宁可短，不可悬空。\n- 连续动作优先合并为一个信息点，保留冲突与结果。\n\n[输出前自检（不展示过程）]\n若出现任一问题：悬空句、比喻套话、引号不闭合、不可拍摄动作、动作流水账，必须先重写再输出。\n\n[字数要求]\n目标字数：约{budget}字，±15%。\n\n[禁止事项]\n- 禁止写章节标题（第X章 / 【第X章】）\n- 禁止写「第一章」「第二章」等任何章节标记\n- 开头不得有任何标题、标注或说明\n- 直接从第一人称「我」的视角切入正文\n{paywall_note}\n\n[上章最后两句（必须接续）]\n{last_lines}\n\n直接输出正文：",
+
+  "polish_system_prompt": "你是番茄爽文编辑。只输出润色后的正文，不写任何解释。",
+
+  "polish_prompt": "对以下章节正文进行润色，目标：\n1. 删掉所有心理絮叨和废话\n2. 对话张力最大化\n3. 保持第一人称「我」视角，字数偏差不超过15%\n4. 保持剧情不变\n\n[正文]\n{text}\n\n直接输出润色后正文：",
+
+  "summary_system_prompt": "你是小说编辑。只输出合法JSON，不要任何解释。",
+
+  "summary_prompt": "用合法JSON概括这章内容，格式：{\"what\":\"发生了什么（30字内）\",\"who_won\":\"谁占了上风\",\"hook\":\"章尾悬念\",\"last_lines\":\"章节最后两句原文\"}\n\n[正文]\n{text}",
+
+  "global_pad_prompt": "在以下章节正文末尾续写一段高压对话（约{add}字），风格一致，第一人称，不总结，不升华，以动作或对话结尾。\n\n[正文末尾]\n{tail}\n\n直接输出续写内容："
+}

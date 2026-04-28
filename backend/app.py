@@ -1,0 +1,1240 @@
+"""
+文辞AI 后端 - 纯 API 服务（前后端分离版）
+
+三大模块合并：
+  - services/splitter   — 小说拆解
+  - services/adapter    — 改编框架生成（LLM + 核心梗匹配）
+  - services/writer     — 内容生成（逐章写作）
+"""
+
+import json
+import os
+import re
+import sys
+import threading
+import time
+import uuid
+from copy import deepcopy
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent
+
+# 加载根目录 .env 文件（兼容 backend/ 和 wenciai/ 两种启动方式）
+for env_path in [BASE_DIR.parent / ".env", BASE_DIR / ".env"]:
+    if env_path.exists():
+        load_dotenv(env_path, override=True)
+        break
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+from flask import Flask, jsonify, request
+from flask_cors import CORS
+
+from services.adapter.llm_extractor import LLMExtractor
+
+app = Flask(__name__, static_folder=None, template_folder=None)
+CORS(app, resources={r"/api/*": {"origins": "*"}})
+
+# 火山引擎 ARK API 配置（默认）
+VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "65b936d0-321e-4e2c-ae07-56bf76586734")
+VOLCENGINE_BASE_URL = os.getenv("VOLCENGINE_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
+
+PROJECT_ROOT = BASE_DIR.parent
+ANALYSIS_FILE = BASE_DIR / "output" / "novel_environment_output" / "novel_analysis_merged.json"
+WORLDVIEW_OPTIONS = ["现代", "年代", "古代", "未来", "玄幻"]
+
+# 模块路径（合并后使用本地包）
+SPLITTER_HOOK_TAGS_PATH = BASE_DIR / "services" / "splitter" / "hook_tags.json"
+
+# 快照保存目录
+SNAPSHOT_DIR = BASE_DIR / "tests" / "snapshots"
+SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+
+# 初始化 LLM 提取器（默认使用火山引擎 ARK）
+extractor = LLMExtractor()
+_SPLITTER_MODULE = None
+_WRITER_MODULE = None
+WRITE_JOBS = {}
+WRITE_JOBS_LOCK = threading.Lock()
+
+
+def get_splitter_module():
+    """懒加载拆解模块"""
+    global _SPLITTER_MODULE
+    if _SPLITTER_MODULE is None:
+        from services.splitter import novel_splitter as mod
+        _SPLITTER_MODULE = mod
+        if SPLITTER_HOOK_TAGS_PATH.exists():
+            _SPLITTER_MODULE.HOOK_TAGS_PATH = SPLITTER_HOOK_TAGS_PATH
+    return _SPLITTER_MODULE
+
+
+def get_writer_module():
+    """懒加载写作模块"""
+    global _WRITER_MODULE
+    if _WRITER_MODULE is None:
+        from services.writer import novel_generator as mod
+        _WRITER_MODULE = mod
+    return _WRITER_MODULE
+
+
+def infer_title_from_framework(framework_text: str) -> str:
+    text = (framework_text or "").strip()
+    if not text:
+        return "改编新小说"
+
+    patterns = [
+        r"【标题】\s*[:：]\s*(.+)",
+        r"【小说标题】\s*[:：]\s*(.+)",
+        r"标题\s*[:：]\s*(.+)",
+        r"一句话卖点\s*[:：]\s*(.+)",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text)
+        if match:
+            candidate = match.group(1).strip()
+            if candidate:
+                return candidate[:40]
+
+    first_line = next((line.strip() for line in text.splitlines() if line.strip()), "")
+    if first_line.startswith("【"):
+        return "改编新小说"
+    return first_line[:40] if first_line else "改编新小说"
+
+
+def save_snapshot(step_name: str, data: dict):
+    """保存工作流快照到 tests/snapshots/ 目录"""
+    try:
+        filepath = SNAPSHOT_DIR / f"{step_name}.json"
+        with open(filepath, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        print(f"  [快照] 已保存 {step_name}.json", flush=True)
+    except Exception as e:
+        print(f"  [快照] 保存失败 {step_name}: {e}", flush=True)
+
+
+def load_snapshot(step_name: str) -> dict | None:
+    """加载工作流快照"""
+    filepath = SNAPSHOT_DIR / f"{step_name}.json"
+    if filepath.exists():
+        with open(filepath, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return None
+
+
+def load_analysis_metadata() -> dict:
+    """加载离线小说环境分析结果，供前端联动选择使用。"""
+    default_data = {
+        "worldviews": WORLDVIEW_OPTIONS,
+        "worldview_genre_mapping": {key: [] for key in WORLDVIEW_OPTIONS},
+        "worldview_scene_mapping": {key: [] for key in WORLDVIEW_OPTIONS},
+        "scene_library": [],
+        "source_file": str(ANALYSIS_FILE),
+        "loaded": False,
+    }
+
+    if not ANALYSIS_FILE.exists():
+        return default_data
+
+    try:
+        with open(ANALYSIS_FILE, "r", encoding="utf-8") as f:
+            payload = json.load(f)
+
+        summary = payload.get("summary", {})
+        worldview_genre_mapping = summary.get("worldview_genre_mapping", {}) or {}
+        worldview_scene_mapping = summary.get("worldview_scene_mapping", {}) or {}
+        scene_library = summary.get("scene_library", []) or []
+        scene_distribution = summary.get("scene_distribution", {}) or {}
+
+        all_scenes_sorted = sorted(scene_distribution.keys(), key=lambda s: scene_distribution[s], reverse=True)
+
+        return {
+            "worldviews": WORLDVIEW_OPTIONS,
+            "worldview_genre_mapping": {
+                key: worldview_genre_mapping.get(key, []) for key in WORLDVIEW_OPTIONS
+            },
+            "worldview_scene_mapping": {
+                key: worldview_scene_mapping.get(key, []) for key in WORLDVIEW_OPTIONS
+            },
+            "all_scenes": all_scenes_sorted,
+            "scene_distribution": scene_distribution,
+            "scene_library": scene_library,
+            "source_file": str(ANALYSIS_FILE),
+            "loaded": True,
+        }
+    except Exception:
+        return default_data
+
+
+ANALYSIS_METADATA = load_analysis_metadata()
+
+
+def create_write_job_record(job_id: str, title: str, model: str, enable_polish: bool) -> dict:
+    now = time.time()
+    return {
+        "job_id": job_id,
+        "status": "queued",
+        "title": title,
+        "model": model,
+        "enable_polish": enable_polish,
+        "created_at": now,
+        "updated_at": now,
+        "current_stage": "排队中",
+        "current_chapter": None,
+        "chapter_count": 10,
+        "completed_chapters": 0,
+        "chapters": [],
+        "output_path": "",
+        "novel_text": "",
+        "word_count": 0,
+        "error": "",
+    }
+
+
+def upsert_job_chapter(job: dict, chapter_no: int) -> dict:
+    chapters = job.setdefault("chapters", [])
+    for chapter in chapters:
+        if int(chapter.get("chapter", 0)) == int(chapter_no):
+            return chapter
+
+    chapter = {
+        "chapter": int(chapter_no),
+        "status": "pending",
+        "plot": "",
+        "emotion": "",
+        "hook": "",
+        "budget": 0,
+        "text": "",
+        "word_count": 0,
+        "checkpoint_path": "",
+        "summary": {},
+    }
+    chapters.append(chapter)
+    chapters.sort(key=lambda item: int(item.get("chapter", 0)))
+    return chapter
+
+
+def run_write_job(job_id: str, framework_text: str, title: str, model: str, enable_polish: bool):
+    try:
+        writer_mod = get_writer_module()
+        final_title = title or infer_title_from_framework(framework_text)
+
+        def on_progress(event: dict):
+            with WRITE_JOBS_LOCK:
+                job = WRITE_JOBS.get(job_id)
+                if not job:
+                    return
+
+                job["updated_at"] = time.time()
+                event_name = str(event.get("event", "")).strip()
+
+                if event_name == "started":
+                    job["status"] = "running"
+                    job["current_stage"] = "正在准备蓝图与章节规划"
+                    job["title"] = event.get("title", final_title) or final_title
+                    return
+
+                if event_name == "blueprint_ready":
+                    job["current_stage"] = "蓝图完成，正在构建章节规划"
+                    return
+
+                if event_name == "plan_ready":
+                    plan = event.get("plan") or []
+                    job["chapter_count"] = int(event.get("chapter_count") or len(plan) or 10)
+                    job["chapters"] = []
+                    for index, item in enumerate(plan, start=1):
+                        chapter = upsert_job_chapter(job, int(item.get("chapter", 0) or index))
+                        chapter["plot"] = str(item.get("plot", "")).strip()
+                        chapter["emotion"] = str(item.get("emotion", "")).strip()
+                        chapter["hook"] = str(item.get("hook", "")).strip()
+                    job["current_stage"] = "章节规划完成，开始逐章写作"
+                    return
+
+                if event_name == "chapter_started":
+                    chapter_no = int(event.get("chapter", 0) or 0)
+                    chapter = upsert_job_chapter(job, chapter_no)
+                    chapter["status"] = "generating"
+                    chapter["plot"] = str(event.get("plot", "")).strip()
+                    chapter["emotion"] = str(event.get("emotion", "")).strip()
+                    chapter["hook"] = str(event.get("hook", "")).strip()
+                    chapter["budget"] = int(event.get("budget", 0) or 0)
+                    job["current_chapter"] = chapter_no
+                    job["current_stage"] = f"正在生成第 {chapter_no} 章"
+                    return
+
+                if event_name == "chapter_completed":
+                    chapter_no = int(event.get("chapter", 0) or 0)
+                    chapter = upsert_job_chapter(job, chapter_no)
+                    chapter["status"] = "completed"
+                    chapter["plot"] = str(event.get("plot", "")).strip()
+                    chapter["emotion"] = str(event.get("emotion", "")).strip()
+                    chapter["hook"] = str(event.get("hook", "")).strip()
+                    chapter["text"] = str(event.get("text", "") or "")
+                    chapter["word_count"] = int(event.get("word_count", 0) or 0)
+                    chapter["checkpoint_path"] = str(event.get("checkpoint_path", "") or "")
+                    chapter["summary"] = event.get("summary") or {}
+                    job["completed_chapters"] = len([item for item in job["chapters"] if item.get("status") == "completed"])
+                    job["current_chapter"] = chapter_no
+                    job["current_stage"] = f"已完成第 {chapter_no} 章"
+                    return
+
+                if event_name == "completed":
+                    job["status"] = "completed"
+                    job["current_stage"] = "整本正文生成完成"
+                    job["current_chapter"] = None
+                    job["output_path"] = str(event.get("output_path", "") or "")
+                    job["novel_text"] = str(event.get("novel_text", "") or "")
+                    job["word_count"] = int(event.get("word_count", 0) or 0)
+                    chapters = event.get("chapters") or []
+                    for item in chapters:
+                        chapter = upsert_job_chapter(job, int(item.get("chapter", 0) or 0))
+                        chapter["status"] = "completed"
+                        chapter["text"] = str(item.get("text", "") or "")
+                        chapter["word_count"] = int(item.get("word_count", 0) or 0)
+                    job["completed_chapters"] = len([item for item in job["chapters"] if item.get("status") == "completed"])
+
+        output_path = writer_mod.generate_novel(
+            outline=framework_text,
+            title=final_title,
+            model=model,
+            input_filename=final_title,
+            enable_polish=enable_polish,
+            progress_callback=on_progress,
+        )
+
+        with WRITE_JOBS_LOCK:
+            job = WRITE_JOBS.get(job_id)
+            if job and not job.get("output_path"):
+                output_file = Path(output_path)
+                novel_text = output_file.read_text(encoding="utf-8") if output_file.exists() else ""
+                word_count = writer_mod.count_chars(novel_text) if novel_text else 0
+                job["status"] = "completed"
+                job["current_stage"] = "整本正文生成完成"
+                job["output_path"] = str(output_file)
+                job["novel_text"] = novel_text
+                job["word_count"] = word_count
+                job["completed_chapters"] = len([item for item in job.get("chapters", []) if item.get("status") == "completed"])
+
+        save_snapshot("step9_written_novel", {"job_id": job_id, "title": final_title, "model": model})
+        print(f"========== [Pipeline Step 8] 小说正文任务完成: {job_id} ==========\n", flush=True)
+    except Exception as e:
+        with WRITE_JOBS_LOCK:
+            job = WRITE_JOBS.get(job_id)
+            if job:
+                job["status"] = "error"
+                job["error"] = f"小说正文生成失败: {str(e)}"
+                job["current_stage"] = "生成失败"
+                job["updated_at"] = time.time()
+        print(f"[Error] 小说正文任务失败 {job_id}: {e}", flush=True)
+
+
+def bad_request(message: str):
+    return jsonify({"error": message}), 400
+
+
+# ========================================
+# 新线性工作流接口
+# ========================================
+
+
+@app.route("/api/workflow/metadata", methods=["GET"])
+def workflow_metadata():
+    """返回世界观 / 题材 / 场景联动元数据。"""
+    return jsonify(ANALYSIS_METADATA)
+
+
+@app.route("/api/workflow/parse", methods=["POST"])
+def workflow_parse():
+    """解析爆款小说拆解输入 + 同时抽取人物关系（合并为一次请求）"""
+    print("\n========== [Step 1] 开始解析爆款小说拆解文本 + 人物关系抽取 ==========", flush=True)
+    data = request.get_json()
+
+    if not data:
+        return bad_request("请提供请求数据")
+
+    text = (data.get("text") or "").strip()
+    model = data.get("model", "volcengine")
+
+    if not text:
+        return bad_request("请输入爆款小说拆解结果")
+    if len(text) < 80:
+        return bad_request("输入内容过短，请至少提供较完整的爆款小说拆解内容")
+
+    result = extractor.parse_and_extract(text=text, model=model)
+    parsed_outline = result.get("parsed_outline", {})
+
+    if "error" in parsed_outline and not parsed_outline.get("raw_text"):
+        return jsonify({"error": parsed_outline.get("error", "解析失败")}), 500
+
+    save_snapshot("step1_parse", {
+        "input": {"text": text[:500] + "...(truncated)" if len(text) > 500 else text},
+        "output": result,
+    })
+
+    print("========== [Step 1] 解析 + 人物关系抽取完成 ==========\n", flush=True)
+    return jsonify(result)
+
+
+@app.route("/api/workflow/relationships", methods=["POST"])
+def workflow_relationships():
+    """提取人物关系"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    outline_text = (data.get("outline_text") or "").strip()
+    model = data.get("model", "volcengine")
+    if not outline_text:
+        return bad_request("请先提供爆款小说拆解内容")
+
+    result = extractor.extract_relationships_from_outline(outline_text=outline_text, model=model)
+    if "error" in result:
+        return jsonify(result), 500
+    return jsonify(result)
+
+
+@app.route("/api/workflow/environment", methods=["POST"])
+def workflow_environment():
+    """基于世界观和题材生成 3 个候选小说方向。"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    original_outline_text = (data.get("original_outline_text") or "").strip()
+    parsed_outline = data.get("parsed_outline") or {}
+    relationship_data = data.get("relationship_data") or {}
+    selected_worldview = (data.get("selected_worldview") or "").strip()
+    selected_genres = data.get("selected_genres") or []
+    user_note = (data.get("user_note") or "").strip()
+    model = data.get("model", "volcengine")
+
+    if not original_outline_text:
+        return bad_request("缺少原始爆款拆解文本")
+    if not parsed_outline:
+        return bad_request("缺少已解析的爆款拆解结构")
+    if not relationship_data:
+        return bad_request("缺少人物关系数据")
+    if selected_worldview not in WORLDVIEW_OPTIONS:
+        return bad_request("请选择有效的世界观")
+    if not isinstance(selected_genres, list):
+        return bad_request("题材参数格式错误")
+
+    target_audience = (data.get("target_audience") or "").strip()
+    selected_genres = [str(item).strip() for item in selected_genres if str(item).strip()]
+    if not selected_genres:
+        return bad_request("请至少选择一个题材")
+    if len(selected_genres) > 1:
+        return bad_request("题材最多只能选择 1 个")
+
+    result = extractor.replace_environment(
+        original_outline_text=original_outline_text,
+        parsed_outline=parsed_outline,
+        relationship_data=relationship_data,
+        target_environment=user_note,
+        selected_worldview=selected_worldview,
+        selected_genres=selected_genres,
+        target_audience=target_audience,
+        model=model,
+    )
+
+    if "error" in result:
+        return jsonify(result), 500
+
+    save_snapshot("step5_environment", {
+        "input": {"selected_worldview": selected_worldview, "selected_genres": selected_genres},
+        "output": result,
+    })
+
+    result["selected_worldview"] = selected_worldview
+    result["selected_genres"] = selected_genres
+    return jsonify(result)
+
+
+@app.route("/api/workflow/environment_bundle", methods=["POST"])
+def workflow_environment_bundle():
+    """合并生成候选方向 + 场景推荐 + 人物替换"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    original_outline_text = (data.get("original_outline_text") or "").strip()
+    parsed_outline = data.get("parsed_outline") or {}
+    relationship_data = data.get("relationship_data") or {}
+    selected_worldview = (data.get("selected_worldview") or "").strip()
+    selected_genres = data.get("selected_genres") or []
+    target_audience = (data.get("target_audience") or "").strip()
+    scene_pool = data.get("scene_pool") or []
+    user_note = (data.get("user_note") or "").strip()
+    user_instruction = (data.get("user_instruction") or "").strip()
+    model = data.get("model", "volcengine")
+
+    if not original_outline_text:
+        return bad_request("缺少原始爆款拆解文本")
+    if not parsed_outline:
+        return bad_request("缺少已解析的爆款拆解结构")
+    if not relationship_data:
+        return bad_request("缺少人物关系数据")
+    if selected_worldview not in WORLDVIEW_OPTIONS:
+        return bad_request("请选择有效的世界观")
+    if not isinstance(selected_genres, list):
+        return bad_request("题材参数格式错误")
+
+    selected_genres = [str(item).strip() for item in selected_genres if str(item).strip()]
+    if not selected_genres:
+        return bad_request("请至少选择一个题材")
+    if len(selected_genres) > 1:
+        return bad_request("题材最多只能选择 1 个")
+
+    if not isinstance(scene_pool, list) or not scene_pool:
+        scene_pool = ANALYSIS_METADATA.get("all_scenes") or ANALYSIS_METADATA.get("worldview_scene_mapping", {}).get(selected_worldview, [])[:80]
+
+    result = extractor.generate_environment_characters_bundle(
+        original_outline_text=original_outline_text,
+        parsed_outline=parsed_outline,
+        relationship_data=relationship_data,
+        target_environment=user_note,
+        selected_worldview=selected_worldview,
+        selected_genres=selected_genres,
+        target_audience=target_audience,
+        scene_pool=scene_pool,
+        user_instruction=user_instruction,
+        model=model,
+    )
+
+    if "error" in result:
+        return jsonify(result), 500
+
+    save_snapshot("step5_bundle", {
+        "input": {"selected_worldview": selected_worldview, "selected_genres": selected_genres},
+        "output": result,
+    })
+
+    return jsonify(result)
+
+
+@app.route("/api/workflow/characters", methods=["POST"])
+def workflow_characters():
+    """替换人物信息"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    parsed_outline = data.get("parsed_outline") or {}
+    relationship_data = data.get("relationship_data") or {}
+    environment_result = data.get("environment_result") or {}
+    user_instruction = (data.get("user_instruction") or "").strip()
+    target_audience = (data.get("target_audience") or "").strip()
+    model = data.get("model", "volcengine")
+
+    if not parsed_outline:
+        return bad_request("缺少已解析的爆款拆解结构")
+    if not relationship_data:
+        return bad_request("缺少人物关系数据")
+    if not environment_result:
+        return bad_request("缺少候选小说方向 / 场景数据")
+
+    result = extractor.replace_characters_with_constraints(
+        parsed_outline=parsed_outline,
+        relationship_data=relationship_data,
+        environment_result=environment_result,
+        user_instruction=user_instruction,
+        target_audience=target_audience,
+        model=model,
+    )
+
+    if "error" in result:
+        return jsonify(result), 500
+
+    save_snapshot("step6_characters", {"output": result})
+    return jsonify(result)
+
+
+@app.route("/api/workflow/storyline", methods=["POST"])
+def workflow_storyline():
+    """生成新的故事主线"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    parsed_outline = data.get("parsed_outline") or {}
+    environment_result = data.get("environment_result") or {}
+    character_result = data.get("character_result") or {}
+    user_instruction = (data.get("user_instruction") or "").strip()
+    target_audience = (data.get("target_audience") or "").strip()
+    model = data.get("model", "volcengine")
+
+    if not parsed_outline:
+        return bad_request("缺少已解析的爆款拆解结构")
+    if not environment_result:
+        return bad_request("缺少候选小说方向 / 场景结果")
+    if not character_result:
+        return bad_request("缺少人物替换结果")
+
+    result = extractor.generate_new_storyline(
+        parsed_outline=parsed_outline,
+        environment_result=environment_result,
+        character_result=character_result,
+        user_instruction=user_instruction,
+        target_audience=target_audience,
+        model=model,
+    )
+
+    if "error" in result:
+        return jsonify(result), 500
+
+    save_snapshot("step7_storyline", {"output": result})
+    return jsonify(result)
+
+
+@app.route("/api/workflow/framework_bundle", methods=["POST"])
+def workflow_framework_bundle():
+    """合并生成新的故事主线 + 完整小说框架"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    original_outline_text = (data.get("original_outline_text") or "").strip()
+    parsed_outline = data.get("parsed_outline") or {}
+    relationship_data = data.get("relationship_data") or {}
+    environment_result = data.get("environment_result") or {}
+    character_result = data.get("character_result") or {}
+    user_instruction = (data.get("user_instruction") or "").strip()
+    target_audience = (data.get("target_audience") or "").strip()
+    model = data.get("model", "volcengine")
+
+    if not original_outline_text:
+        return bad_request("缺少原始爆款拆解文本")
+    if not parsed_outline:
+        return bad_request("缺少已解析的爆款拆解结构")
+    if not relationship_data:
+        return bad_request("缺少人物关系数据")
+    if not environment_result:
+        return bad_request("缺少候选小说方向 / 场景结果")
+    if not character_result:
+        return bad_request("缺少人物替换结果")
+
+    result = extractor.generate_full_framework_bundle(
+        original_outline_text=original_outline_text,
+        parsed_outline=parsed_outline,
+        relationship_data=relationship_data,
+        environment_result=environment_result,
+        character_result=character_result,
+        user_instruction=user_instruction,
+        target_audience=target_audience,
+        model=model,
+    )
+
+    if "error" in result:
+        return jsonify(result), 500
+
+    save_snapshot("step6_framework_bundle", {"output": result})
+    return jsonify(result)
+
+
+@app.route("/api/workflow/framework", methods=["POST"])
+def workflow_framework():
+    """生成新的完整小说框架"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    original_outline_text = (data.get("original_outline_text") or "").strip()
+    parsed_outline = data.get("parsed_outline") or {}
+    relationship_data = data.get("relationship_data") or {}
+    environment_result = data.get("environment_result") or {}
+    character_result = data.get("character_result") or {}
+    storyline_result = data.get("storyline_result") or {}
+    user_instruction = (data.get("user_instruction") or "").strip()
+    target_audience = (data.get("target_audience") or "").strip()
+    model = data.get("model", "volcengine")
+
+    if not original_outline_text:
+        return bad_request("缺少原始爆款拆解文本")
+    if not parsed_outline:
+        return bad_request("缺少已解析的爆款拆解结构")
+    if not relationship_data:
+        return bad_request("缺少人物关系数据")
+    if not environment_result:
+        return bad_request("缺少候选小说方向 / 场景结果")
+    if not character_result:
+        return bad_request("缺少人物替换结果")
+    if not storyline_result:
+        return bad_request("缺少新故事主线结果")
+
+    result = extractor.generate_new_framework(
+        original_outline_text=original_outline_text,
+        parsed_outline=parsed_outline,
+        relationship_data=relationship_data,
+        environment_result=environment_result,
+        character_result=character_result,
+        storyline_result=storyline_result,
+        user_instruction=user_instruction,
+        target_audience=target_audience,
+        model=model,
+    )
+
+    if "error" in result:
+        return jsonify(result), 500
+
+    save_snapshot("step8_framework", {"output": result})
+    return jsonify(result)
+
+
+# ========================================
+# 完整链路接口
+# ========================================
+
+
+@app.route("/api/pipeline/split", methods=["POST"])
+def pipeline_split():
+    """将原始小说正文拆解为标准化框架文本。"""
+    print("\n========== [Pipeline Step 1] 开始拆解原始小说 ==========", flush=True)
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    raw_text = (data.get("text") or "").strip()
+    if not raw_text:
+        return bad_request("请输入原始小说正文")
+    if len(raw_text) < 200:
+        return bad_request("原始小说内容过短，请至少提供 200 字以上正文")
+
+    try:
+        splitter_mod = get_splitter_module()
+        preset = splitter_mod.API_PRESETS.get("volcengine")
+        if not preset:
+            return bad_request("无效的拆解模型预设")
+
+        config = splitter_mod.SplitConfig(
+            api_key=os.getenv(preset["api_key_env"], "").strip() or str(preset.get("default_api_key", "")).strip(),
+            base_url=preset["url"],
+            model=preset["model"],
+            temperature=float(preset.get("temperature", 0.2)),
+            max_tokens=int(preset.get("max_tokens", 4000)),
+        )
+        result_text = splitter_mod.generate_split_result(
+            config,
+            raw_text,
+            use_openai_lib=False,
+        )
+
+        hook_tags = splitter_mod.load_hook_tags()
+        final_tags = []
+        if hook_tags:
+            selected_hook_tags = splitter_mod.retrieve_relevant_hook_tags(
+                result_text,
+                hook_tags,
+                top_k=splitter_mod.HOOK_TAG_RETRIEVAL_TOP_K,
+            )
+            calibrated_tags, ai_tags, _ = splitter_mod.calibrate_hook_tags(
+                result_text,
+                selected_hook_tags,
+                hook_tags,
+                top_k=min(6, splitter_mod.HOOK_TAG_RETRIEVAL_TOP_K),
+            )
+            final_tags = [str(tag.get("tag", "")).strip() for tag in calibrated_tags if str(tag.get("tag", "")).strip()]
+            result_text = splitter_mod.apply_calibrated_core_tags(result_text, calibrated_tags, ai_tags)
+
+        chapter_count = len(re.findall(r"(?m)^第(\d+)章[:：]?", result_text))
+        payload = {
+            "split_result": result_text,
+            "api_preset": "volcengine",
+            "chapter_count": chapter_count,
+            "final_tags": final_tags,
+        }
+        save_snapshot("step0_split", {"input": {"text_preview": raw_text[:500]}, "output": payload})
+
+        print("========== [Pipeline Step 1] 原始小说拆解完成 ==========\n", flush=True)
+        return jsonify(payload)
+    except Exception as e:
+        print(f"[Error] 原始小说拆解失败: {e}", flush=True)
+        return jsonify({"error": f"原始小说拆解失败: {str(e)}"}), 500
+
+
+@app.route("/api/pipeline/write", methods=["POST"])
+def pipeline_write():
+    """根据最终框架生成完整小说正文。"""
+    print("\n========== [Pipeline Step 8] 开始生成小说正文 ==========", flush=True)
+    data = request.get_json()
+
+    if not data:
+        return bad_request("请提供请求数据")
+
+    framework_text = (data.get("framework_text") or "").strip()
+    title = (data.get("title") or "").strip()
+    model = "volcengine"
+    enable_polish = bool(data.get("enable_polish", True))
+
+    if not framework_text:
+        return bad_request("缺少最终框架文本")
+    if len(framework_text) < 120:
+        return bad_request("最终框架内容过短，请先生成较完整的新框架")
+
+    try:
+        writer_mod = get_writer_module()
+        final_title = title or infer_title_from_framework(framework_text)
+        output_path = writer_mod.generate_novel(
+            outline=framework_text,
+            title=final_title,
+            model=model,
+            input_filename=final_title,
+            enable_polish=enable_polish,
+        )
+        output_file = Path(output_path)
+        novel_text = output_file.read_text(encoding="utf-8") if output_file.exists() else ""
+        word_count = writer_mod.count_chars(novel_text) if novel_text else 0
+
+        payload = {
+            "title": final_title,
+            "model": model,
+            "enable_polish": enable_polish,
+            "output_path": str(output_file),
+            "novel_text": novel_text,
+            "word_count": word_count,
+        }
+        save_snapshot("step9_written_novel", {"input": {"title": final_title, "model": model}, "output": payload})
+
+        print("========== [Pipeline Step 8] 小说正文生成完成 ==========\n", flush=True)
+        return jsonify(payload)
+    except Exception as e:
+        print(f"[Error] 小说正文生成失败: {e}", flush=True)
+        return jsonify({"error": f"小说正文生成失败: {str(e)}"}), 500
+
+
+@app.route("/api/pipeline/write/start", methods=["POST"])
+def pipeline_write_start():
+    """启动逐章正文生成任务，供前端轮询进度。"""
+    print("\n========== [Pipeline Step 8] 启动逐章正文生成任务 ==========", flush=True)
+    data = request.get_json()
+
+    if not data:
+        return bad_request("请提供请求数据")
+
+    framework_text = (data.get("framework_text") or "").strip()
+    title = (data.get("title") or "").strip()
+    model = "volcengine"
+    enable_polish = bool(data.get("enable_polish", True))
+
+    if not framework_text:
+        return bad_request("缺少最终框架文本")
+    if len(framework_text) < 120:
+        return bad_request("最终框架内容过短，请先生成较完整的新框架")
+
+    final_title = title or infer_title_from_framework(framework_text)
+    job_id = uuid.uuid4().hex
+    record = create_write_job_record(job_id, final_title, model, enable_polish)
+
+    with WRITE_JOBS_LOCK:
+        WRITE_JOBS[job_id] = record
+
+    worker = threading.Thread(
+        target=run_write_job,
+        args=(job_id, framework_text, final_title, model, enable_polish),
+        daemon=True,
+    )
+    worker.start()
+
+    return jsonify({
+        "job_id": job_id,
+        "status": "queued",
+        "title": final_title,
+        "model": model,
+        "enable_polish": enable_polish,
+    })
+
+
+@app.route("/api/pipeline/write/status/<job_id>", methods=["GET"])
+def pipeline_write_status(job_id: str):
+    """返回逐章正文生成任务状态。"""
+    with WRITE_JOBS_LOCK:
+        job = WRITE_JOBS.get(job_id)
+        if not job:
+            return jsonify({"error": "未找到对应的正文生成任务"}), 404
+        return jsonify(deepcopy(job))
+
+
+# ========================================
+# 兼容旧接口
+# ========================================
+
+
+@app.route("/api/worldview", methods=["POST"])
+def generate_worldview():
+    """生成世界观设定"""
+    data = request.get_json()
+
+    if not data:
+        return bad_request("请提供请求数据")
+
+    model = data.get("model", "volcengine")
+    prompt_mode = data.get("prompt_mode", "builtin")
+    custom_prompt = data.get("custom_prompt", "")
+    core_instruction = data.get("core_instruction", "")
+    mythology = data.get("mythology", "")
+    extra_info = data.get("extra_info", "")
+
+    if prompt_mode == "custom" and len(custom_prompt) > 3000:
+        return bad_request("自定义 Prompt 不能超过3000字")
+    if len(core_instruction) > 500:
+        return bad_request("核心指令不能超过500字")
+    if len(mythology) > 500:
+        return bad_request("神话体系不能超过500字")
+    if len(extra_info) > 500:
+        return bad_request("补充信息不能超过500字")
+
+    result = extractor.generate_worldview(
+        model=model,
+        prompt_mode=prompt_mode,
+        custom_prompt=custom_prompt,
+        core_instruction=core_instruction,
+        mythology=mythology,
+        extra_info=extra_info,
+    )
+
+    if "error" in result:
+        return jsonify(result), 500
+
+    return jsonify(result)
+
+
+@app.route("/api/character_gen", methods=["POST"])
+def generate_characters():
+    """生成人物设定"""
+    data = request.get_json()
+
+    if not data:
+        return bad_request("请提供请求数据")
+
+    model = data.get("model", "volcengine")
+    prompt_mode = data.get("prompt_mode", "builtin")
+    custom_prompt = data.get("custom_prompt", "")
+    genre = data.get("genre", "")
+    char_count = data.get("char_count", "")
+    worldview = data.get("worldview", "")
+    extra_info = data.get("extra_info", "")
+
+    if not genre.strip():
+        return bad_request("请填写题材类型")
+
+    if len(genre) > 15:
+        return bad_request("题材类型不能超过15字")
+    if len(char_count) > 20:
+        return bad_request("人设数量不能超过20字")
+    if prompt_mode == "custom" and len(custom_prompt) > 3000:
+        return bad_request("自定义 Prompt 不能超过3000字")
+    if len(worldview) > 500:
+        return bad_request("世界观不能超过500字")
+    if len(extra_info) > 500:
+        return bad_request("补充信息不能超过500字")
+
+    result = extractor.generate_characters(
+        model=model,
+        prompt_mode=prompt_mode,
+        custom_prompt=custom_prompt,
+        genre=genre,
+        char_count=char_count,
+        worldview=worldview,
+        extra_info=extra_info,
+    )
+
+    if "error" in result:
+        return jsonify(result), 500
+
+    return jsonify(result)
+
+
+@app.route("/api/demo_text", methods=["GET"])
+def get_demo_text():
+    """返回示例文本"""
+    demo_path = BASE_DIR / "data" / "demo_text.txt"
+    try:
+        with open(demo_path, "r", encoding="utf-8") as f:
+            text = f.read()
+        return jsonify({"text": text})
+    except FileNotFoundError:
+        return jsonify({"error": "示例文本文件不存在"}), 404
+
+
+@app.route("/api/analyze", methods=["POST"])
+def analyze_text():
+    """兼容旧版人物关系分析接口"""
+    data = request.get_json()
+
+    if not data or "text" not in data:
+        return bad_request("请提供小说文本")
+
+    text = data["text"].strip()
+
+    if not text:
+        return bad_request("文本内容不能为空")
+
+    if len(text) < 50:
+        return bad_request("文本内容太短，请提供更多小说内容（至少50个字符）")
+
+    result = extractor.extract_characters(text)
+
+    if "error" in result:
+        return jsonify(result), 500
+
+    return jsonify(result)
+
+
+# ========================================
+# 快照与测试接口
+# ========================================
+
+
+@app.route("/api/snapshots", methods=["GET"])
+def list_snapshots():
+    """列出所有已保存的快照"""
+    snapshots = {}
+    for f in sorted(SNAPSHOT_DIR.glob("*.json")):
+        snapshots[f.stem] = {
+            "file": f.name,
+            "size": f.stat().st_size,
+            "modified": f.stat().st_mtime,
+        }
+    return jsonify({"snapshot_dir": str(SNAPSHOT_DIR), "snapshots": snapshots})
+
+
+@app.route("/api/snapshots/<step_name>", methods=["GET"])
+def get_snapshot(step_name):
+    """获取指定步骤的快照数据"""
+    data = load_snapshot(step_name)
+    if data is None:
+        return jsonify({"error": f"快照 {step_name} 不存在"}), 404
+    return jsonify(data)
+
+
+# ========================================
+# 新改编工作流接口（重构版）
+# ========================================
+
+
+@app.route("/api/workflow/analyze_outline", methods=["POST"])
+def workflow_analyze_outline():
+    """一次请求完成：结构化解析 + 人物关系抽取 + 大纲元信息分析（世界观/频道/题材/核心场景）"""
+    print("\n========== [新流程 Step 1] 开始解析+元信息分析 ==========", flush=True)
+    data = request.get_json()
+
+    if not data:
+        return bad_request("请提供请求数据")
+
+    text = (data.get("text") or "").strip()
+    model = data.get("model", "volcengine")
+
+    if not text:
+        return bad_request("请输入爆款小说拆解结果")
+    if len(text) < 80:
+        return bad_request("输入内容过短，请至少提供较完整的爆款小说拆解内容")
+
+    print("[Info] 正在调用大模型进行结构化解析 + 人物关系抽取 + 元信息分析...", flush=True)
+    result = extractor.analyze_outline_metadata(text=text, model=model)
+
+    parsed_outline = result.get("parsed_outline", {})
+    if "error" in parsed_outline and not parsed_outline.get("raw_text"):
+        print(f"[Error] 解析失败: {parsed_outline.get('error')}", flush=True)
+        return jsonify({"error": parsed_outline.get("error", "解析失败")}), 500
+
+    save_snapshot("step1_analyze", {
+        "input": {"text": text[:500] + "...(truncated)" if len(text) > 500 else text},
+        "output": result,
+    })
+
+    print("========== [新流程 Step 1] 解析+元信息分析完成 ==========\n", flush=True)
+    return jsonify(result)
+
+
+@app.route("/api/workflow/match_scenes", methods=["POST"])
+def workflow_match_scenes():
+    """从场景库中匹配与原始核心场景相似的场景（本地计算，不需要LLM）"""
+    print("\n========== [新流程] 场景匹配 ==========", flush=True)
+    data = request.get_json()
+
+    if not data:
+        return bad_request("请提供请求数据")
+
+    original_scene = (data.get("original_scene") or "").strip()
+    worldview = (data.get("worldview") or "").strip()
+    top_k = data.get("top_k", 10)
+
+    if not original_scene:
+        return bad_request("缺少原始核心场景")
+
+    scene_pool = []
+    if worldview:
+        scene_pool = ANALYSIS_METADATA.get("worldview_scene_mapping", {}).get(worldview, [])
+    if not scene_pool:
+        scene_pool = ANALYSIS_METADATA.get("all_scenes", [])
+
+    matched = []
+    original_chars = set(original_scene)
+    for scene_name in scene_pool:
+        if scene_name == original_scene:
+            continue
+        score = 0
+        scene_chars = set(scene_name)
+        overlap = len(original_chars & scene_chars)
+        score += overlap
+        for char in original_scene:
+            if char in scene_name:
+                score += 0.5
+        if score > 0:
+            matched.append({"name": scene_name, "score": round(score, 1)})
+
+    matched.sort(key=lambda x: x["score"], reverse=True)
+
+    print(f"[Info] 场景匹配完成: 从 {len(scene_pool)} 个场景中匹配到 {len(matched)} 个, 返回前 {top_k} 个", flush=True)
+    return jsonify({
+        "matched_scenes": matched[:top_k],
+        "total_scenes": len(scene_pool),
+        "original_scene": original_scene,
+        "worldview": worldview,
+    })
+
+
+@app.route("/api/workflow/generate_characters", methods=["POST"])
+def workflow_generate_characters():
+    """基于用户选择的世界观/题材/场景，AI生成候选人物小传"""
+    print("\n========== [新流程] AI生成候选人物小传 ==========", flush=True)
+    data = request.get_json()
+
+    if not data:
+        return bad_request("请提供请求数据")
+
+    original_characters = (data.get("original_characters") or "").strip()
+    worldview = (data.get("worldview") or "").strip()
+    genre = (data.get("genre") or "").strip()
+    audience = (data.get("audience") or "").strip()
+    core_scene = (data.get("core_scene") or "").strip()
+    original_outline = (data.get("original_outline") or "").strip()
+    model = data.get("model", "volcengine")
+
+    if not original_characters and not original_outline:
+        return bad_request("缺少原始人物或大纲信息")
+
+    print(f"[Info] 世界观: {worldview}, 题材: {genre}, 频道: {audience}, 场景: {core_scene}", flush=True)
+    print("[Info] 正在调用大模型生成候选人物小传...", flush=True)
+
+    prompt = f"""你是一个专业的小说创作专家。
+
+请基于以下原始人物小传，结合新的世界观、题材和场景设定，生成一套全新的候选人物小传。
+
+要求：
+1. 保持原始人物的数量和基本关系结构不变
+2. 根据新的世界观（{worldview}）、题材（{genre}）、频道（{audience}）和核心场景（{core_scene}）来重新设计人物的身份、背景、性格特点
+3. 每个人物需要包含：姓名、年龄、身份/职业、性格特点、人物小传（3-5句话）
+4. 保持人物之间的冲突关系和情感纠葛的基本结构
+
+【原始人物小传】
+{original_characters}
+
+【原始大纲参考】
+{original_outline[:2000] if original_outline else "无"}
+
+请直接输出新的人物小传文本，不需要 JSON 格式。"""
+
+    try:
+        system_prompt = "你是一个专业的小说创作专家，擅长根据不同的世界观和题材设定来创造生动的人物。"
+        result = extractor._chat(model=model, system_prompt=system_prompt, user_prompt=prompt)
+        new_bios = result if isinstance(result, str) else str(result)
+
+        print("========== [新流程] 候选人物小传生成完成 ==========\n", flush=True)
+        return jsonify({
+            "character_bios": new_bios,
+            "new_characters": new_bios,
+            "worldview": worldview,
+            "genre": genre,
+            "audience": audience,
+        })
+    except Exception as e:
+        print(f"[Error] 候选人物生成失败: {e}", flush=True)
+        return jsonify({"error": f"候选人物生成失败: {str(e)}"}), 500
+
+
+@app.route("/api/workflow/generate_new_outline", methods=["POST"])
+def workflow_generate_new_outline():
+    """基于用户选择生成新大纲"""
+    print("\n========== [新流程 Step 6] 开始生成新大纲 ==========", flush=True)
+    data = request.get_json()
+
+    if not data:
+        return bad_request("请提供请求数据")
+
+    original_outline_text = (data.get("original_outline") or data.get("original_outline_text") or "").strip()
+    parsed_outline = data.get("parsed_outline") or {}
+    relationship_data = data.get("relationship_data") or {}
+    selected_worldview = data.get("worldview") or data.get("selected_worldview") or ""
+    selected_genre = data.get("genre") or data.get("selected_genre") or ""
+    target_audience = data.get("audience") or data.get("target_audience") or ""
+    selected_scene = data.get("core_scene") or data.get("selected_scene") or ""
+    character_result = data.get("character_bios") or data.get("character_result")
+    kept_wv = data.get("kept_original_worldview", False)
+    kept_genre = data.get("kept_original_genre", False)
+    kept_scene = data.get("kept_original_scene", False)
+    kept_chars = data.get("kept_original_characters", False)
+    all_kept_original = data.get("all_kept_original", False) or (kept_wv and kept_genre and kept_scene and kept_chars)
+    model = data.get("model", "volcengine")
+
+    if not original_outline_text:
+        return bad_request("缺少原始拆解文本")
+
+    print(f"[Info] 全部保持原样: {all_kept_original}", flush=True)
+    print(f"[Info] 世界观: {selected_worldview}, 题材: {selected_genre}, 频道: {target_audience}", flush=True)
+    print(f"[Info] 核心场景: {selected_scene}", flush=True)
+
+    result = extractor.generate_new_outline(
+        original_outline_text=original_outline_text,
+        parsed_outline=parsed_outline,
+        relationship_data=relationship_data,
+        selected_worldview=selected_worldview,
+        selected_genre=selected_genre,
+        target_audience=target_audience,
+        selected_scene=selected_scene,
+        character_result=character_result,
+        all_kept_original=all_kept_original,
+        model=model,
+    )
+
+    if "error" in result:
+        print(f"[Error] 生成新大纲失败: {result['error']}", flush=True)
+        return jsonify(result), 500
+
+    save_snapshot("step_new_outline", {"output": result})
+
+    print("========== [新流程 Step 6] 新大纲生成完成 ==========\n", flush=True)
+    return jsonify(result)
+
+
+@app.route("/api/workflow/match_hooks", methods=["POST"])
+def workflow_match_hooks():
+    """独立核心梗匹配接口"""
+    print("\n========== [核心梗匹配] 独立匹配请求 ==========", flush=True)
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    candidate_keywords = data.get("candidate_keywords") or []
+    story_summary = data.get("story_summary")
+    environment = data.get("environment", "")
+    genre = data.get("genre", "")
+    worldview = data.get("worldview", "")
+    model = data.get("model", "volcengine")
+
+    result = extractor.match_hooks_standalone(
+        candidate_keywords=candidate_keywords,
+        story_summary=story_summary,
+        environment=environment,
+        genre=genre,
+        worldview=worldview,
+        model=model,
+    )
+
+    print(f"  [核心梗匹配] 结果: {result.get('final_tags', [])}", flush=True)
+    return jsonify(result)
+
+
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=5002)
