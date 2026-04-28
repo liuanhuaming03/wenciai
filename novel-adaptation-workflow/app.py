@@ -18,7 +18,7 @@ app = Flask(__name__)
 CORS(app)
 
 # 火山引擎 ARK API 配置（默认）
-VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "65b936d0-321e-4e2c-ae07-56bf76586734")
+VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "b925bea7-c62a-4577-891f-8ae834aa0fb7")
 VOLCENGINE_BASE_URL = os.getenv("VOLCENGINE_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
 
 BASE_DIR = Path(__file__).resolve().parent

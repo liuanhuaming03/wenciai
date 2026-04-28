@@ -3,7 +3,7 @@
 
   "volcengine": {
     "_comment": "火山引擎 ARK 平台，使用 /responses 接口",
-    "api_key": "65b936d0-321e-4e2c-ae07-56bf76586734",
+    "api_key": "b925bea7-c62a-4577-891f-8ae834aa0fb7",
     "base_url": "https://ark.cn-beijing.volces.com/api/v3",
     "model_id": "deepseek-v3-2-251201"
   }
