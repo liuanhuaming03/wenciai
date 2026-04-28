@@ -1160,7 +1160,9 @@ def _rerank_chunk_candidates(
         if scene_function_tag and scene_function_tag in target_scene_functions:
             bonus += 0.28
         if focus_tags and focus_tags & expected_focus_tags:
-            bonus += 0.16
+            bonus += 0.26
+        elif expected_focus_tags and label == "对话参考片段":
+            bonus -= 0.10
         if target_emotion_tags and emotion_tags & target_emotion_tags:
             bonus += 0.14
         if target_reader_effect_tags and reader_effect_tags & target_reader_effect_tags:
@@ -1341,8 +1343,8 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
         (
             dia_q,
             dia_rerank,
-            _rag_label_where(None, scene_levels, ["chapter_scene"], dia_story_phases, dia_scene_functions),
-            _rag_level_where(None, scene_levels, ["chapter_scene"]),
+            _rag_label_where({"semantic_tag": {"$in": ["Conflict", "Plot"]}}, scene_levels, ["chapter_scene"], dia_story_phases, dia_scene_functions),
+            _rag_level_where({"semantic_tag": {"$in": ["Conflict", "Plot"]}}, scene_levels, ["chapter_scene"]),
             "对话参考片段",
             dia_story_phases,
             dia_scene_functions,
