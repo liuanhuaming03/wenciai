@@ -1,0 +1,111 @@
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Callable
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+ENGINE_ROOT = PROJECT_ROOT / "novel-rewrite-engine"
+ENGINE_ENTRY = ENGINE_ROOT / "scripts" / "backend_generate.py"
+
+
+def count_chars(text: str) -> int:
+    raw = str(text or "")
+    return len("".join(raw.split()))
+
+
+def _pick_python() -> str:
+    for candidate in ("python3.13",):
+        path = shutil.which(candidate)
+        if path:
+            return path
+    return sys.executable
+
+
+def _build_env() -> dict[str, str]:
+    env = os.environ.copy()
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["VOLC_API_KEY"] = env.get("VOLC_API_KEY") or env.get("VOLCENGINE_API_KEY", "")
+    env["VOLC_BASE_URL"] = env.get("VOLC_BASE_URL") or env.get("VOLCENGINE_BASE_URL", "")
+    env["VOLC_MODEL_ID"] = env.get("VOLC_MODEL_ID") or env.get("VOLCENGINE_MODEL", "deepseek-v3-2-251201")
+    return env
+
+
+def generate_novel(
+    *,
+    outline: str,
+    title: str,
+    model: str = "volc",
+    input_filename: str | None = None,
+    enable_polish: bool = True,
+    progress_callback: Callable[[dict], None] | None = None,
+    extra_requirement: str = "",
+    humanized: bool = False,
+    save_blueprint: bool = True,
+) -> str:
+    if not ENGINE_ENTRY.exists():
+        raise RuntimeError(f"第三部分引擎入口不存在: {ENGINE_ENTRY}")
+
+    payload = {
+        "outline": outline,
+        "title": title,
+        "model": model or "volc",
+        "input_filename": input_filename or title,
+        "enable_polish": bool(enable_polish),
+        "extra_requirement": extra_requirement,
+        "humanized": bool(humanized),
+        "save_blueprint": bool(save_blueprint),
+    }
+
+    proc = subprocess.Popen(
+        [_pick_python(), str(ENGINE_ENTRY)],
+        cwd=str(ENGINE_ROOT),
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=_build_env(),
+        bufsize=1,
+    )
+
+    assert proc.stdin is not None
+    proc.stdin.write(json.dumps(payload, ensure_ascii=False))
+    proc.stdin.close()
+
+    result_payload: dict = {}
+    error_message = ""
+
+    assert proc.stdout is not None
+    for line in proc.stdout:
+        text = line.strip()
+        if not text:
+            continue
+        try:
+            event = json.loads(text)
+        except Exception:
+            continue
+        event_type = str(event.get("type") or "").strip()
+        data = event.get("payload") or {}
+        if event_type == "progress" and progress_callback:
+            progress_callback(data)
+        elif event_type == "result":
+            result_payload = data if isinstance(data, dict) else {}
+        elif event_type == "error":
+            error_message = str((data or {}).get("message") or "第三部分引擎执行失败")
+
+    code = proc.wait()
+    if code != 0:
+        raise RuntimeError(error_message or f"第三部分引擎执行失败，退出码: {code}")
+
+    output_path = str(result_payload.get("output_path") or "").strip()
+    if not output_path:
+        raise RuntimeError("第三部分引擎未返回输出路径")
+    return output_path
+

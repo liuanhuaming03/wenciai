@@ -46,6 +46,7 @@ PROJECT_ROOT = BASE_DIR.parent
 ANALYSIS_FILE = BASE_DIR / "output" / "novel_environment_output" / "novel_analysis_merged.json"
 WORLDVIEW_OPTIONS = ["现代", "年代", "古代", "未来", "玄幻"]
 HISTORY_REFERENCE_RUNS_DIR = PROJECT_ROOT / "novel-splitter" / "runs"
+REWRITE_ENGINE_DIR = PROJECT_ROOT / "novel-rewrite-engine"
 
 # 模块路径（合并后使用本地包）
 SPLITTER_HOOK_TAGS_PATH = BASE_DIR / "services" / "splitter" / "hook_tags.json"
@@ -79,7 +80,10 @@ def get_writer_module():
     """懒加载写作模块"""
     global _WRITER_MODULE
     if _WRITER_MODULE is None:
-        from services.writer import novel_generator as mod
+        if REWRITE_ENGINE_DIR.exists():
+            from services.rewrite_engine import bridge as mod
+        else:
+            from services.writer import novel_generator as mod
         _WRITER_MODULE = mod
     return _WRITER_MODULE
 
@@ -768,7 +772,7 @@ def pipeline_write():
 
     framework_text = (data.get("framework_text") or "").strip()
     title = (data.get("title") or "").strip()
-    model = "volcengine"
+    model = "volc" if REWRITE_ENGINE_DIR.exists() else "volcengine"
     enable_polish = bool(data.get("enable_polish", True))
 
     if not framework_text:
@@ -818,7 +822,7 @@ def pipeline_write_start():
 
     framework_text = (data.get("framework_text") or "").strip()
     title = (data.get("title") or "").strip()
-    model = "volcengine"
+    model = "volc" if REWRITE_ENGINE_DIR.exists() else "volcengine"
     enable_polish = bool(data.get("enable_polish", True))
 
     if not framework_text:

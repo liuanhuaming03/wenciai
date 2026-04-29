@@ -2828,6 +2828,15 @@ def save_blueprint_bundle(title: str, base_name: str, ts: str,
     return str(path)
 
 
+def _emit_progress(callback, event: dict) -> None:
+    if not callback:
+        return
+    try:
+        callback(_copy_jsonable(event or {}))
+    except Exception as e:
+        print(f"【进度回调警告】{e}")
+
+
 # ═══════════════════════════════════════════
 #  主流程
 # ═══════════════════════════════════════════
@@ -2836,7 +2845,8 @@ def generate_novel(outline: str, title: str,
                    enable_polish: bool = True,
                    extra_requirement: str = "",
                    humanized: bool = False,
-                   save_blueprint: bool = False) -> str:
+                   save_blueprint: bool = False,
+                   progress_callback = None) -> str:
 
     print(f"\n{'='*55}")
     print(f"【小说】{title}")
@@ -2847,6 +2857,11 @@ def generate_novel(outline: str, title: str,
         print(f"【额外要求】{extra_requirement[:80]}")
     print(f"【配置】{CFG_PATH}")
     print(f"{'='*55}\n")
+    _emit_progress(progress_callback, {
+        "event": "started",
+        "title": title,
+        "model": model,
+    })
 
     # ── 阶段1：蓝图 ──
     print("【1/3】提炼故事蓝图...")
@@ -2877,12 +2892,25 @@ def generate_novel(outline: str, title: str,
         print(f"  【导语 Few-Shot】来源: {', '.join(fewshot_sources)}")
     else:
         print("  【导语 Few-Shot】未命中导语示例")
+    _emit_progress(progress_callback, {
+        "event": "blueprint_ready",
+        "title": title,
+        "blueprint": blueprint,
+        "outline_sources": outline_sources,
+        "fewshot_sources": fewshot_sources,
+    })
 
     # ── 阶段2：章节规划 ──
     print("\n【2/3】构建10章节奏表...")
     plan = plan_chapters(outline, blueprint, model)
     for ch in plan:
         print(f"  第{ch['chapter']}章 [{ch['emotion']}] {ch['plot'][:28]}")
+    _emit_progress(progress_callback, {
+        "event": "plan_ready",
+        "title": title,
+        "chapter_count": len(plan),
+        "plan": plan,
+    })
 
     # ── 阶段3：逐章写作 ──
     chapters_text: list = []
@@ -2896,6 +2924,14 @@ def generate_novel(outline: str, title: str,
         num    = ch["chapter"]
         budget = calc_budget(i, total_done, N_CH - i)
         print(f"【第{num}章】{ch['plot'][:28]}")
+        _emit_progress(progress_callback, {
+            "event": "chapter_started",
+            "chapter": num,
+            "plot": str(ch.get("plot", "") or ""),
+            "emotion": str(ch.get("emotion", "") or ""),
+            "hook": str(ch.get("hook", "") or ""),
+            "budget": int(budget),
+        })
 
         # 场景卡
         print(f"  场景卡...", end=" ", flush=True)
@@ -3027,12 +3063,14 @@ def generate_novel(outline: str, title: str,
         print(f"→ {cc}字（累计{total_done}字）")
 
         chapters_text.append(raw)
+        chapter_summary = {}
 
         # 摘要（用于下一章连贯）
         if i < len(plan) - 1:
             print(f"  摘要...", end=" ", flush=True)
             try:
                 prev_summary = gen_summary(raw, model)
+                chapter_summary = dict(prev_summary or {})
                 print(f"✓  钩={prev_summary.get('hook','')[:20]}")
             except Exception as e:
                 # 降级：直接从文本末尾取
@@ -3047,11 +3085,23 @@ def generate_novel(outline: str, title: str,
                     "hook": "",
                     "last_lines": "".join(sents[-2:]) if len(sents) >= 2 else raw[-100:],
                 }
+                chapter_summary = dict(prev_summary)
                 print(f"降级({e})")
 
         # 断点保存
         cp = save_ckpt(title, chapters_text)
         print(f"  断点: {cp}")
+        _emit_progress(progress_callback, {
+            "event": "chapter_completed",
+            "chapter": num,
+            "plot": str(ch.get("plot", "") or ""),
+            "emotion": str(ch.get("emotion", "") or ""),
+            "hook": str(ch.get("hook", "") or ""),
+            "text": raw,
+            "word_count": int(cc),
+            "checkpoint_path": str(cp),
+            "summary": _copy_jsonable(chapter_summary),
+        })
         time.sleep(1)
 
     # ── 字数调节 ──
@@ -3101,6 +3151,16 @@ def generate_novel(outline: str, title: str,
     print(f"【参考Markdown】{ref_md}")
     print(f"【字数】{final}字（目标{W_MIN}~{W_MAX}）")
     print(f"{'='*55}\n")
+    _emit_progress(progress_callback, {
+        "event": "completed",
+        "title": title,
+        "output_path": str(out),
+        "reference_json_path": str(ref_json),
+        "reference_md_path": str(ref_md),
+        "blueprint_path": str(blueprint_path or ""),
+        "novel_text": novel,
+        "word_count": int(final),
+    })
     return str(out)
 
 
