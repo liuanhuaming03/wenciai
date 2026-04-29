@@ -328,7 +328,7 @@ function useCurrentFrameworkForWriting() {
     workflowState.finalFramework = workflowState.finalFramework || {};
     workflowState.finalFramework.final_text = sourceText;
     if (getEl("novel-title-input") && !getEl("novel-title-input").value.trim()) getEl("novel-title-input").value = inferNovelTitle();
-    showSuccess("已带入当前工作流框架，可以直接生成正文");
+    showSuccess("已带入当前内容，可以直接生成正文");
 }
 
 // ========================================
