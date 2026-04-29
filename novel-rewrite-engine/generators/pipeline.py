@@ -6,6 +6,7 @@ import os
 import re
 import time
 from datetime import datetime
+from typing import Callable
 
 from generators import runtime_facade as runtime
 from generators.writing.postprocess import fallback_summary_from_text
@@ -19,10 +20,15 @@ def generate_novel(
     model: str,
     input_filename: str | None = None,
     enable_polish: bool = True,
+    progress_callback: Callable[[dict], None] | None = None,
     extra_requirement: str = "",
     humanized: bool = False,
     save_blueprint: bool = False,
 ) -> str:
+    def emit_progress(payload: dict) -> None:
+        if progress_callback:
+            progress_callback(payload)
+
     w_min, w_max = runtime.target_word_range()
     print(f"\n{'='*55}")
     print(f"【小说】{title}")
@@ -33,6 +39,8 @@ def generate_novel(
         print(f"【额外要求】{extra_requirement[:80]}")
     print(f"【配置】{runtime.config_path()}")
     print(f"{'='*55}\n")
+
+    emit_progress({"event": "started", "title": title})
 
     print("【1/3】提炼故事蓝图...")
     blueprint = runtime.extract_blueprint(
@@ -63,11 +71,27 @@ def generate_novel(
         print(f"  【导语 Few-Shot】来源: {', '.join(fewshot_sources)}")
     else:
         print("  【导语 Few-Shot】未命中导语示例")
+    emit_progress({"event": "blueprint_ready"})
 
     print("\n【2/3】构建10章节奏表...")
     plan = runtime.plan_chapters(outline, blueprint, model)
     for ch in plan:
         print(f"  第{ch['chapter']}章 [{ch['emotion']}] {ch['plot'][:28]}")
+    emit_progress(
+        {
+            "event": "plan_ready",
+            "chapter_count": len(plan),
+            "plan": [
+                {
+                    "chapter": ch["chapter"],
+                    "plot": ch.get("plot", ""),
+                    "emotion": ch.get("emotion", ""),
+                    "hook": ch.get("hook", ""),
+                }
+                for ch in plan
+            ],
+        }
+    )
 
     chapters_text: list[str] = []
     chapter_refs: list[dict] = []
@@ -80,6 +104,16 @@ def generate_novel(
         num = ch["chapter"]
         budget = runtime.calc_budget(i, total_done, runtime.total_chapters() - i)
         print(f"【第{num}章】{ch['plot'][:28]}")
+        emit_progress(
+            {
+                "event": "chapter_started",
+                "chapter": num,
+                "plot": ch.get("plot", ""),
+                "emotion": ch.get("emotion", ""),
+                "hook": ch.get("hook", ""),
+                "budget": budget,
+            }
+        )
 
         print("  场景卡...", end=" ", flush=True)
         try:
@@ -194,6 +228,19 @@ def generate_novel(
 
         cp = runtime.save_ckpt(title, chapters_text)
         print(f"  断点: {cp}")
+        emit_progress(
+            {
+                "event": "chapter_completed",
+                "chapter": num,
+                "plot": ch.get("plot", ""),
+                "emotion": ch.get("emotion", ""),
+                "hook": ch.get("hook", ""),
+                "text": raw,
+                "word_count": cc,
+                "checkpoint_path": cp,
+                "summary": prev_summary if i < len(plan) - 1 else {},
+            }
+        )
         time.sleep(1)
 
     total = sum(runtime.count_chars(t) for t in chapters_text)
@@ -240,4 +287,20 @@ def generate_novel(
     print(f"【参考Markdown】{ref_md}")
     print(f"【字数】{final}字（目标{w_min}~{w_max}）")
     print(f"{'='*55}\n")
+    emit_progress(
+        {
+            "event": "completed",
+            "output_path": str(out),
+            "novel_text": novel,
+            "word_count": final,
+            "chapters": [
+                {
+                    "chapter": idx + 1,
+                    "text": chapters_text[idx],
+                    "word_count": runtime.count_chars(chapters_text[idx]),
+                }
+                for idx in range(len(chapters_text))
+            ],
+        }
+    )
     return str(out)
