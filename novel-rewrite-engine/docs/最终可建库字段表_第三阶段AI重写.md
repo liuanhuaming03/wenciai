@@ -1,94 +1,175 @@
 # 最终可建库字段表：第三阶段 AI 重写
 
-本文档已按当前项目真实结构修订，主要对齐这些事实：
+本文档已按当前 `wenciai` merged 仓库的真实结构修订。
 
-- 当前主生成入口是 `generators/novel_generator_v18.py`
-- 当前梗概结构来自 `generators/outline_schema_v1.py`
-- 当前持久化结果主要是：
-  - `outputs/chapter_blueprints/*_blueprint.json`
-  - `outputs/generated_novels/result/*.txt`
-  - `outputs/generated_novels/references/*_references.json`
-  - `outputs/generated_novels/references/*_references.md`
-  - `data/rag_db/qdrant_db/*`
-- 当前项目不是“平台编辑系统”，代码里并没有真实落库的 `user_id`、`editor_id`、`project_id`、`edited_content`
+这里的“当前真实结构”不再只指 `novel-rewrite-engine` 内核本身，而是指整条已经接入主项目后的调用链：
+
+```text
+frontend
+-> backend/app.py
+-> backend/services/rewrite_engine/bridge.py
+-> novel-rewrite-engine/scripts/backend_generate.py
+-> novel-rewrite-engine/generators/novel_generator_v18.py
+```
+
+当前相关真实路径主要包括：
+
+- 后端接入入口：
+  - `backend/app.py`
+  - `backend/services/rewrite_engine/bridge.py`
+- 第三部分引擎入口：
+  - `novel-rewrite-engine/scripts/backend_generate.py`
+  - `novel-rewrite-engine/generators/novel_generator_v18.py`
+  - `novel-rewrite-engine/generators/outline_schema_v1.py`
+- 当前真实持久化结果：
+  - `novel-rewrite-engine/outputs/chapter_blueprints/*_blueprint.json`
+  - `novel-rewrite-engine/outputs/generated_novels/result/*.txt`
+  - `novel-rewrite-engine/outputs/generated_novels/references/*_references.json`
+  - `novel-rewrite-engine/outputs/generated_novels/references/*_references.md`
+  - `novel-rewrite-engine/data/rag_db/qdrant_db/*`
+- 当前后端运行态快照：
+  - `backend/tests/snapshots/step9_written_novel.json`
 
 ---
 
-## 1. 先修正旧稿里的几个不一致点
+## 1. 先修正 merged 仓库下的真实口径
 
-旧稿里有几处和当前项目结构不一致，已经按下面口径收敛：
+当前 merged 仓库里，第三部分已经不是“一个独立脚本目录”，而是“主项目后端可调用的独立引擎模块”。
 
-1. 不再把 `outline_stage` 当成必建独立表。
-   当前代码里阶段信息主要落在章节卡字段 `stage`、`stage_index` 上；`stage_outline` 只是从章节卡聚合出来的结果。
+因此建库时要分清 3 层：
 
-2. 不再把 `session / novel / novel_chapter` 设计成带编辑流的平台表。
-   当前项目只产出生成结果，没有真实的在线编辑字段流。
+1. 引擎内核层
+   对应 `novel-rewrite-engine/generators/*`
 
-3. 不再把 `chapter_plan`、`scene_card` 说成已经有独立文件持久化。
-   当前实际情况是：
-   - `chapter_plan` 落在 `*_blueprint.json` 的 `chapters`
-   - `scene_card` 落在 `*_references.json` 的每章 `scene_card`
+2. 引擎产物层
+   对应 `novel-rewrite-engine/outputs/*`
 
-4. 运行主键更适合统一成 `run_id`，而不是先假设平台级 `session_id`。
+3. 主项目运行层
+   对应 `backend/app.py` 里的 `WRITE_JOBS`、`job_id`、章节进度、任务状态
+
+旧稿在 merged 仓库语境下有 3 处不够准确：
+
+1. 只写了 `generators/novel_generator_v18.py`，没写当前真实调用入口。
+   现在用户侧实际入口先经过 `backend/app.py` 和 `backend/services/rewrite_engine/bridge.py`。
+
+2. 只拆了“运行产物表”，没覆盖“后端任务运行态”。
+   当前主项目已经真实存在 `job_id / status / chapters / current_stage / checkpoint_path` 这一层。
+
+3. 输出路径需要带上模块边界。
+   现在这些输出都属于 `novel-rewrite-engine/outputs/*`，不是仓库根目录直接输出。
 
 ---
 
 ## 2. 最推荐的建库方式
 
-按当前项目，建议拆成两层：
+按当前 merged 仓库，建议拆成 3 层：
 
-1. 运行层：
-   对应一次次小说生成，直接承接当前输出文件。
+1. 后端任务层
+   对应前端发起写作、后端维护进度轮询的运行态。
 
-2. 语料层：
-   对应 `data/outline`、`data/bestseller` 和 Qdrant payload 的关系型镜像。
+2. 引擎运行层
+   对应一次真正的第三部分小说生成任务及其蓝图、章节规划、scene card、references。
 
-如果要最快落地，先建运行层；如果后面要做 RAG 排查和工作台，再补语料层。
+3. 语料层
+   对应 `novel-rewrite-engine/data/outline`、`data/bestseller`、Qdrant payload 的关系型镜像。
+
+如果你们只想先把当前 merged 仓库落成可追踪系统，建议先建前两层。
 
 ---
 
-## 3. 现在最建议先建的核心表
+## 3. 当前最建议先建的核心表
 
-### 3.1 运行层必建
+### 3.1 后端任务层必建
 
-1. `generation_runs`
-2. `generation_blueprints`
-3. `generation_chapter_plans`
-4. `generation_scene_cards`
-5. `generation_chapters`
-6. `generation_summaries`
-7. `generation_reference_traces`
-8. `generation_reference_hits`
+1. `write_jobs`
+2. `write_job_chapters`
 
-### 3.2 语料层建议补建
+### 3.2 引擎运行层必建
 
-9. `source_books`
-10. `source_outlines`
-11. `source_characters`
-12. `source_chapter_cards`
-13. `rag_records`
+3. `generation_runs`
+4. `generation_blueprints`
+5. `generation_chapter_plans`
+6. `generation_scene_cards`
+7. `generation_chapters`
+8. `generation_summaries`
+9. `generation_reference_traces`
+10. `generation_reference_hits`
 
-### 3.3 可选表
+### 3.3 语料层建议补建
 
-14. `chapter_versions`
+11. `source_books`
+12. `source_outlines`
+13. `source_characters`
+14. `source_chapter_cards`
+15. `rag_records`
 
-这张表只在后面真的接入人工编辑时再建。
+### 3.4 可选表
+
+16. `chapter_versions`
+
+只有后面真的引入人工编辑和回滚时再建。
 
 ---
 
 ## 4. 最终字段表
 
-### 4.1 `generation_runs`
+### 4.1 `write_jobs`
 
-对应一次完整生成任务，直接映射当前脚本运行和输出文件。
+对应 `backend/app.py` 中的 `WRITE_JOBS[job_id]` 运行态。
+
+| 字段名 | 类型建议 | 说明 |
+|---|---|---|
+| `job_id` | varchar(64) | 主键，对应后端任务 ID |
+| `title` | varchar(255) | 标题 |
+| `model_name` | varchar(64) | 当前模型，merged 仓库下默认走 `volc` |
+| `enable_polish` | tinyint / bool | 是否润色 |
+| `status` | varchar(32) | `queued` / `running` / `completed` / `error` |
+| `current_stage` | varchar(128) | 当前阶段文字，如“正在生成第 3 章” |
+| `current_chapter` | int | 当前章节号 |
+| `chapter_count` | int | 章节总数 |
+| `completed_chapters` | int | 已完成章节数 |
+| `output_path` | varchar(500) | 最终输出路径 |
+| `novel_text` | longtext | 最终全文缓存 |
+| `word_count` | int | 总字数 |
+| `error_message` | text | 失败信息 |
+| `created_at` | datetime | 创建时间 |
+| `updated_at` | datetime | 更新时间 |
+
+### 4.2 `write_job_chapters`
+
+对应后端任务里的 `chapters[]`。
+
+| 字段名 | 类型建议 | 说明 |
+|---|---|---|
+| `job_chapter_id` | varchar(64) | 主键 |
+| `job_id` | varchar(64) | 所属任务 ID |
+| `chapter_no` | int | 章节号 |
+| `status` | varchar(32) | `pending` / `generating` / `completed` |
+| `plot` | text | 本章剧情 |
+| `emotion` | varchar(128) | 本章情绪 |
+| `hook` | text | 本章钩子 |
+| `budget` | int | 本章预算字数 |
+| `text` | longtext | 本章正文 |
+| `word_count` | int | 本章字数 |
+| `checkpoint_path` | varchar(500) | 断点文件路径 |
+| `summary_json` | longtext | 本章摘要结构 |
+| `created_at` | datetime | 创建时间 |
+| `updated_at` | datetime | 更新时间 |
+
+### 4.3 `generation_runs`
+
+对应一次真正进入第三部分引擎的生成运行。
 
 | 字段名 | 类型建议 | 说明 |
 |---|---|---|
 | `run_id` | varchar(64) | 主键，建议 `title_timestamp` 或 UUID |
+| `job_id` | varchar(64) / null | 对应后端任务 ID；CLI 直跑时可空 |
 | `title` | varchar(255) | 小说标题 |
-| `input_path` | varchar(500) | 输入梗概路径 |
+| `input_outline_text` | longtext | 实际传入引擎的框架文本 |
 | `input_filename` | varchar(255) | 输入文件名 |
-| `model_name` | varchar(128) | 使用模型 |
+| `engine_entry` | varchar(255) | 当前可记录为 `novel-rewrite-engine/scripts/backend_generate.py` |
+| `generator_entry` | varchar(255) | 当前可记录为 `novel-rewrite-engine/generators/novel_generator_v18.py` |
+| `model_name` | varchar(64) | 使用模型 |
 | `target_min_chars` | int | 目标最小字数 |
 | `target_max_chars` | int | 目标最大字数 |
 | `actual_chars` | int | 最终字数 |
@@ -107,9 +188,9 @@
 | `started_at` | datetime | 开始时间 |
 | `finished_at` | datetime | 结束时间 |
 
-### 4.2 `generation_blueprints`
+### 4.4 `generation_blueprints`
 
-对应 `extract_blueprint()` 输出和 `*_blueprint.json` 的 `blueprint` 部分。
+对应 `extract_blueprint()` 输出和 `novel-rewrite-engine/outputs/chapter_blueprints/*_blueprint.json` 的 `blueprint`。
 
 | 字段名 | 类型建议 | 说明 |
 |---|---|---|
@@ -129,9 +210,9 @@
 | `raw_blueprint_json` | longtext | 原始蓝图 JSON |
 | `created_at` | datetime | 创建时间 |
 
-### 4.3 `generation_chapter_plans`
+### 4.5 `generation_chapter_plans`
 
-对应 `plan_chapters()` 输出和 `*_blueprint.json` 的 `chapters` 列表。
+对应 `plan_chapters()` 输出和 `*_blueprint.json` 的 `chapters`。
 
 | 字段名 | 类型建议 | 说明 |
 |---|---|---|
@@ -159,9 +240,9 @@
 | `raw_plan_json` | longtext | 原始章节规划 JSON |
 | `created_at` | datetime | 创建时间 |
 
-### 4.4 `generation_scene_cards`
+### 4.6 `generation_scene_cards`
 
-对应 `build_scene_card()` 结果；当前虽然没有单独文件，但每章 `scene_card` 已进入 references JSON。
+对应 `build_scene_card()` 结果；当前真实落点仍在 references JSON 中。
 
 | 字段名 | 类型建议 | 说明 |
 |---|---|---|
@@ -175,25 +256,27 @@
 | `raw_scene_card_json` | longtext | 原始场景卡 JSON |
 | `created_at` | datetime | 创建时间 |
 
-### 4.5 `generation_chapters`
+### 4.7 `generation_chapters`
 
-对应最终逐章正文。这里按当前项目真实结构，只保留生成结果，不预埋编辑平台字段。
+对应最终逐章正文。
 
 | 字段名 | 类型建议 | 说明 |
 |---|---|---|
 | `chapter_id` | varchar(64) | 主键 |
 | `run_id` | varchar(64) | 所属运行 ID |
+| `job_id` | varchar(64) / null | 对应后端任务 ID |
 | `chapter_plan_id` | varchar(64) | 对应章节规划 ID |
 | `scene_card_id` | varchar(64) | 对应场景卡 ID |
 | `chapter_no` | int | 章节号 |
-| `chapter_title` | varchar(255) | 章节标题，可由 `第X章` 或后续规则生成 |
+| `chapter_title` | varchar(255) | 章节标题 |
 | `chapter_text` | longtext | 最终保存正文 |
 | `word_count` | int | 本章字数 |
+| `checkpoint_path` | varchar(500) / null | 当前章节断点路径 |
 | `result_path` | varchar(500) | 所属结果文件路径 |
 | `created_at` | datetime | 创建时间 |
 | `updated_at` | datetime | 更新时间 |
 
-### 4.6 `generation_summaries`
+### 4.8 `generation_summaries`
 
 对应 `gen_summary()` 返回结构。
 
@@ -213,7 +296,7 @@
 | `raw_summary_json` | longtext | 原始摘要 JSON |
 | `created_at` | datetime | 创建时间 |
 
-### 4.7 `generation_reference_traces`
+### 4.9 `generation_reference_traces`
 
 对应每章 references 里的聚合级检索结果。
 
@@ -239,7 +322,7 @@
 | `raw_trace_json` | longtext | 原始 trace JSON |
 | `created_at` | datetime | 创建时间 |
 
-### 4.8 `generation_reference_hits`
+### 4.10 `generation_reference_hits`
 
 对应 references 里 `group_items` 展开的单条召回记录。
 
@@ -247,7 +330,7 @@
 |---|---|---|
 | `trace_hit_id` | varchar(64) | 主键 |
 | `trace_id` | varchar(64) | 所属 trace ID |
-| `query_label` | varchar(64) | 如 `对话参考片段` |
+| `query_label` | varchar(64) | 检索类别 |
 | `source_file` | varchar(255) | 来源文件 |
 | `source_title` | varchar(255) | 来源标题 |
 | `chunk_id` | varchar(128) | 命中 chunk ID |
@@ -259,19 +342,19 @@
 | `style_tag` | varchar(64) | 风格标签 |
 | `scene_function_tag` | varchar(64) | 场景功能标签 |
 | `story_phase_tag` | varchar(64) | 故事阶段标签 |
-| `matched_chapter_beat` | text | 命中的拍点 |
+| `matched_chapter_beat` | text | 命中拍点 |
 | `distance` | decimal(10,6) | 向量距离 |
 | `text_content` | longtext | 命中文本 |
-| `payload_json` | longtext | 原始命中 payload |
+| `payload_json` | longtext | 原始 payload |
 | `created_at` | datetime | 创建时间 |
 
-### 4.9 `source_books`
+### 4.11 `source_books`
 
-对应 `data/bestseller/*.txt` 和 `data/outline/*.txt` 的来源书级资产。
+对应 `novel-rewrite-engine/data/bestseller/*.txt` 和 `data/outline/*.txt` 的来源书级资产。
 
 | 字段名 | 类型建议 | 说明 |
 |---|---|---|
-| `book_id` | varchar(64) | 主键，如 `novel_009` |
+| `book_id` | varchar(64) | 主键 |
 | `source_file` | varchar(255) | 来源文件名 |
 | `title` | varchar(255) | 标题 |
 | `source_type` | varchar(32) | `bestseller` / `outline` / `generated` |
@@ -280,7 +363,7 @@
 | `extra_json` | longtext | 其他附加字段 |
 | `created_at` | datetime | 创建时间 |
 
-### 4.10 `source_outlines`
+### 4.12 `source_outlines`
 
 对应 `parse_outline_book()` 的书级梗概结构。
 
@@ -306,7 +389,7 @@
 | `schema_version` | varchar(64) | 当前为 `outline_schema_v1` |
 | `created_at` | datetime | 创建时间 |
 
-### 4.11 `source_characters`
+### 4.13 `source_characters`
 
 对应 `character_list`。
 
@@ -325,7 +408,7 @@
 | `extra_attributes_json` | json / text | 扩展字段 |
 | `created_at` | datetime | 创建时间 |
 
-### 4.12 `source_chapter_cards`
+### 4.14 `source_chapter_cards`
 
 对应 `chapter_cards`。
 
@@ -356,9 +439,9 @@
 | `notes` | text | 备注 |
 | `created_at` | datetime | 创建时间 |
 
-### 4.13 `rag_records`
+### 4.15 `rag_records`
 
-对应 Qdrant payload 的关系型镜像表，用来承接 `splitter_outlines` 和 `tomato_novels`。
+对应 Qdrant payload 的关系型镜像表。
 
 | 字段名 | 类型建议 | 说明 |
 |---|---|---|
@@ -389,7 +472,7 @@
 | `payload_json` | longtext | 完整 payload |
 | `created_at` | datetime | 创建时间 |
 
-### 4.14 `chapter_versions`
+### 4.16 `chapter_versions`
 
 只有接入人工编辑后再启用。
 
@@ -408,10 +491,8 @@
 ## 5. 最终推荐关系
 
 ```text
-source_books
--> source_outlines
--> source_characters
--> source_chapter_cards
+write_jobs
+-> write_job_chapters
 
 generation_runs
 -> generation_blueprints
@@ -421,6 +502,11 @@ generation_runs
 -> generation_summaries
 -> generation_reference_traces
 -> generation_reference_hits
+
+source_books
+-> source_outlines
+-> source_characters
+-> source_chapter_cards
 
 rag_records
 ```
@@ -436,16 +522,14 @@ generation_chapters
 
 ## 6. 现在最推荐的落地策略
 
-如果你们现在想最快落库：
+如果你们现在要围绕 merged 仓库先快速建库：
 
-1. 先建 `generation_runs` 到 `generation_reference_hits` 这 8 张运行层表。
-2. 先把现有 `outputs/` 里的 JSON 和 TXT 扫进去。
-3. 后面如果要做 RAG 排查，再补 `source_*` 和 `rag_records`。
+1. 先建 `write_jobs`、`write_job_chapters`
+2. 再建 `generation_runs` 到 `generation_reference_hits`
+3. 最后按需要补 `source_*` 和 `rag_records`
 
-如果你们想一步到位：
+这样才能同时覆盖：
 
-1. 运行层 8 张
-2. 语料层 5 张
-3. 可选编辑表 1 张
-
-这样和当前项目文件、函数输出、Qdrant payload 才是完全对齐的。
+1. 前端发起任务后的后端运行态
+2. 第三部分引擎的真实输出物
+3. 语料与 RAG 的来源追踪
