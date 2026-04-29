@@ -21,11 +21,25 @@ wenciai/
 │   │   └── writer/          # 小说生成器
 │   └── data/                # 数据文件
 │
+├── novel-rewrite-engine/    # 第三部分 AI 重写引擎（独立合入模块）
+│   ├── config/              # 配置
+│   ├── data/                # 最小样例数据
+│   ├── docs/                # 第三部分设计文档
+│   ├── generators/          # 生成主链与 RAG
+│   ├── scorer/              # 评分器
+│   └── scripts/             # 启动脚本
+│
 ├── deploy/nginx.conf        # Nginx配置模板
 ├── wsgi.py                  # 根目录部署入口
 ├── gunicorn_conf.py         # Gunicorn配置
 └── .env                     # 环境变量（API密钥等）
 ```
+
+### 第三部分说明
+
+`novel-rewrite-engine/` 是本次新增的第三部分模块，当前先以独立引擎方式合入，避免直接覆盖现有 `backend/services/writer` 和 `novel-writing` 目录。
+
+后续如果要和主站后端打通，建议由 `backend` 新增调用层，而不是直接把第三部分代码塞进旧 writer 模块。
 
 ---
 
