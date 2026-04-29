@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG 知识库浏览器</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{--bg:#08090d;--bg2:#10121a;--bg3:#181c28;--bg4:#222738;--text:#e4e6ed;--text2:#8e93a8;--text3:#555a70;--accent:#3b82f6;--accent2:#818cf8;--green:#22c55e;--amber:#eab308;--coral:#ef4444;--teal:#14b8a6;--pink:#ec4899;--border:rgba(255,255,255,.06);--r:10px;--font:'Noto Sans SC',sans-serif;--mono:'IBM Plex Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.6}
+.wrap{max-width:1280px;margin:0 auto;padding:20px}
+h1{font-size:20px;font-weight:500;margin-bottom:4px}
+.sub{color:var(--text2);font-size:12px;margin-bottom:16px}
+.tabs{display:flex;gap:2px;margin-bottom:20px;background:var(--bg2);border-radius:var(--r);padding:3px;width:fit-content}
+.tab{padding:8px 20px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text2);transition:all .15s;user-select:none}
+.tab.on{background:var(--accent);color:#fff;font-weight:500}
+.panel{display:none}.panel.on{display:block}
+/* Upload */
+.upload-row{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.upload-box{flex:1;min-width:280px;padding:16px;border:1.5px dashed var(--text3);border-radius:var(--r);text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.upload-box:hover{border-color:var(--accent);background:rgba(59,130,246,.04)}
+.upload-box input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-box .lbl{font-size:13px;font-weight:500;margin-bottom:4px}.upload-box .hint{font-size:11px;color:var(--text3)}
+.upload-box.loaded{border-color:var(--green);border-style:solid}.upload-box.loaded .lbl{color:var(--green)}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:12px}
+.sc .l{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px}
+.sc .v{font-size:22px;font-weight:600;font-family:var(--mono)}
+.blue{color:var(--accent)}.grn{color:var(--green)}.amb{color:var(--amber)}.crl{color:var(--coral)}.tl{color:var(--teal)}.pk{color:var(--pink)}
+/* Table */
+.tbl-wrap{overflow-x:auto;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:var(--bg3);padding:8px 10px;text-align:left;font-weight:500;color:var(--text2);position:sticky;top:0;z-index:1}
+td{padding:6px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:hover td{background:rgba(59,130,246,.03)}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:500;font-family:var(--mono)}
+.tag-dialogue{background:rgba(59,130,246,.15);color:#7db4fc}
+.tag-action{background:rgba(234,179,8,.15);color:#eab308}
+.tag-emotion{background:rgba(236,72,153,.15);color:#ec4899}
+.tag-conflict{background:rgba(239,68,68,.15);color:#ef4444}
+.tag-paywall{background:rgba(20,184,166,.15);color:#14b8a6}
+.tag-mixed{background:rgba(142,147,168,.12);color:#8e93a8}
+.preview{max-width:400px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2);cursor:pointer;transition:color .15s}
+.preview:hover{color:var(--text);white-space:normal}
+/* Search */
+.search-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.search-bar input,.search-bar select{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:13px;font-family:var(--font);outline:none}
+.search-bar input:focus{border-color:var(--accent)}.search-bar input{flex:1;min-width:200px}
+.search-bar select{min-width:120px}
+/* Charts */
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+@media(max-width:768px){.chart-row{grid-template-columns:1fr}}
+.chart-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.chart-box .ct{font-size:13px;font-weight:500;margin-bottom:12px}
+.bar-r{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.bar-r .nm{width:100px;font-size:11px;color:var(--text2);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-r .bw{flex:1;height:18px;background:var(--bg4);border-radius:3px;overflow:hidden;position:relative}
+.bar-r .bf{height:100%;border-radius:3px;transition:width .5s}
+.bar-r .bv{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:10px;font-family:var(--mono);color:var(--text2)}
+.empty{text-align:center;padding:60px 20px;color:var(--text3)}
+.badge{font-size:11px;padding:3px 8px;border-radius:4px;background:var(--bg3);color:var(--text2);margin-left:6px;font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>RAG 知识库浏览器</h1>
+<p class="sub">查看梗概向量库与小说片段向量库的内容、分布和变化</p>
+
+<div class="tabs">
+  <div class="tab on" onclick="switchTab('outlines')">梗概库</div>
+  <div class="tab" onclick="switchTab('chunks')">片段库</div>
+  <div class="tab" onclick="switchTab('compare')">对比分析</div>
+</div>
+
+<!-- ===== Outline Panel ===== -->
+<div id="outlines" class="panel on">
+  <div class="upload-row">
+    <label class="upload-box" id="olBox">
+      <input type="file" accept=".json" onchange="loadOutlines(event)">
+      <div class="lbl">上传梗概库导出 JSON</div>
+      <div class="hint">使用 export_rag_db.py 导出的 outlines_export.json</div>
+    </label>
+  </div>
+  <div id="olContent" class="empty">上传梗概库 JSON 文件以开始浏览</div>
+</div>
+
+<!-- ===== Chunk Panel ===== -->
+<div id="chunks" class="panel">
+  <div class="upload-row">
+    <label class="upload-box" id="ckBox">
+      <input type="file" accept=".json" onchange="loadChunks(event)">
+      <div class="lbl">上传片段库导出 JSON</div>
+      <div class="hint">使用 export_rag_db.py 导出的 chunks_export.json</div>
+    </label>
+  </div>
+  <div id="ckContent" class="empty">上传片段库 JSON 文件以开始浏览</div>
+</div>
+
+<!-- ===== Compare Panel ===== -->
+<div id="compare" class="panel">
+  <div id="cmpContent" class="empty">需要同时上传梗概库和片段库才能对比分析</div>
+</div>
+</div>
+
+<script>
+let olData=null,ckData=null;
+function normalizeSourceName(name){
+  const s=(name||'').trim();
+  return s.replace(/^0*(\d+)_/,(_,n)=>`${parseInt(n,10)}_`);
+}
+function normalizeTitle(title){
+  return (title||'').trim()
+    .replace(/\s+/g,'')
+    .replace(/，/g,',')
+    .replace(/。/g,'.')
+    .replace(/：/g,':')
+    .replace(/；/g,';')
+    .replace(/！/g,'!')
+    .replace(/？/g,'?');
+}
+function switchTab(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  event.target.classList.add('on');
+}
+function loadOutlines(e){
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{try{olData=JSON.parse(ev.target.result);document.getElementById('olBox').classList.add('loaded');document.querySelector('#olBox .lbl').textContent='✓ '+f.name;renderOutlines();if(ckData)renderCompare();}catch(err){alert('JSON解析失败: '+err.message)}};
+  r.readAsText(f);
+}
+function loadChunks(e){
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{try{ckData=JSON.parse(ev.target.result);document.getElementById('ckBox').classList.add('loaded');document.querySelector('#ckBox .lbl').textContent='✓ '+f.name;renderChunks();if(olData)renderCompare();}catch(err){alert('JSON解析失败: '+err.message)}};
+  r.readAsText(f);
+}
+
+function normalizeData(raw){
+  // Support multiple export formats
+  if(Array.isArray(raw)) return raw;
+  if(raw.documents && Array.isArray(raw.documents)){
+    const docs=raw.documents, metas=raw.metadatas||[], ids=raw.ids||[];
+    return docs.map((d,i)=>({id:ids[i]||`doc_${i}`,text:d,metadata:metas[i]||{}}));
+  }
+  if(raw.data && Array.isArray(raw.data)) return raw.data;
+  if(raw.items && Array.isArray(raw.items)) return raw.items;
+  // Try to find any array
+  for(const k of Object.keys(raw)){if(Array.isArray(raw[k])&&raw[k].length>0)return raw[k]}
+  return [];
+}
+
+function renderOutlines(){
+  const items=normalizeData(olData);
+  if(!items.length){document.getElementById('olContent').innerHTML='<div class="empty">数据为空或格式不支持</div>';return}
+  const sources=new Set(), titles=new Set();
+  items.forEach(it=>{const m=it.metadata||it;sources.add(m.source||'');titles.add(m.title||'')});
+  let html=`<div class="stats">
+    <div class="sc"><div class="l">梗概总数</div><div class="v blue">${items.length}</div></div>
+    <div class="sc"><div class="l">不重复来源</div><div class="v grn">${sources.size}</div></div>
+    <div class="sc"><div class="l">平均字数</div><div class="v amb">${Math.round(items.reduce((s,it)=>{const t=it.text||it.document||'';return s+t.length},0)/Math.max(items.length,1))}</div></div>
+  </div>`;
+  html+=`<div class="search-bar"><input type="text" placeholder="搜索标题或内容..." oninput="filterOlTable(this.value)"></div>`;
+  html+=`<div class="tbl-wrap"><table id="olTable"><thead><tr><th style="width:50px">#</th><th style="width:200px">标题</th><th style="width:140px">来源文件</th><th>梗概内容预览</th><th style="width:60px">字数</th></tr></thead><tbody>`;
+  items.forEach((it,i)=>{
+    const m=it.metadata||it;
+    const text=it.text||it.document||'';
+    const title=m.title||'—';
+    const src=m.source||'—';
+    html+=`<tr data-search="${(title+src+text).toLowerCase()}"><td style="color:var(--text3);font-family:var(--mono)">${i+1}</td><td style="font-weight:500">${esc(title)}</td><td style="font-size:11px;color:var(--text2)">${esc(src)}</td><td class="preview" onclick="this.style.whiteSpace=this.style.whiteSpace==='normal'?'nowrap':'normal'">${esc(text.slice(0,200))}</td><td style="font-family:var(--mono);color:var(--text3)">${text.length}</td></tr>`;
+  });
+  html+='</tbody></table></div>';
+  document.getElementById('olContent').innerHTML=html;
+}
+
+function filterOlTable(q){
+  const lq=q.toLowerCase();
+  document.querySelectorAll('#olTable tbody tr').forEach(tr=>{
+    tr.style.display=tr.dataset.search.includes(lq)?'':'none';
+  });
+}
+
+function renderChunks(){
+  const items=normalizeData(ckData);
+  if(!items.length){document.getElementById('ckContent').innerHTML='<div class="empty">数据为空或格式不支持</div>';return}
+  const sources={},tags={},lengths=[];
+  items.forEach(it=>{
+    const m=it.metadata||it;
+    const src=m.source||'unknown';
+    const tag=m.style_tag||'mixed';
+    const text=it.text||it.document||'';
+    sources[src]=(sources[src]||0)+1;
+    tags[tag]=(tags[tag]||0)+1;
+    lengths.push(text.length);
+  });
+  const avgLen=Math.round(lengths.reduce((a,b)=>a+b,0)/Math.max(lengths.length,1));
+  const srcEntries=Object.entries(sources).sort((a,b)=>b[1]-a[1]);
+  const tagEntries=Object.entries(tags).sort((a,b)=>b[1]-a[1]);
+  const maxSrc=Math.max(...srcEntries.map(e=>e[1]),1);
+  const maxTag=Math.max(...tagEntries.map(e=>e[1]),1);
+  const TAG_COLORS={dialogue:'#3b82f6',action:'#eab308',emotion:'#ec4899',conflict:'#ef4444',paywall:'#14b8a6',mixed:'#8e93a8'};
+
+  let html=`<div class="stats">
+    <div class="sc"><div class="l">总片段数</div><div class="v blue">${items.length}</div></div>
+    <div class="sc"><div class="l">来源小说</div><div class="v grn">${srcEntries.length}</div></div>
+    <div class="sc"><div class="l">平均片段长度</div><div class="v amb">${avgLen}</div></div>
+    <div class="sc"><div class="l">标签类型</div><div class="v tl">${tagEntries.length}</div></div>
+  </div>`;
+
+  // Charts
+  html+=`<div class="chart-row">`;
+  // Tag distribution
+  html+=`<div class="chart-box"><div class="ct">Style Tag 分布</div>`;
+  tagEntries.forEach(([tag,cnt])=>{
+    const pct=Math.round(cnt/maxTag*100);
+    const color=TAG_COLORS[tag]||'#888';
+    html+=`<div class="bar-r"><div class="nm">${tag}</div><div class="bw"><div class="bf" style="width:${pct}%;background:${color}"></div><div class="bv">${cnt} (${Math.round(cnt/items.length*100)}%)</div></div></div>`;
+  });
+  html+=`</div>`;
+  // Top sources
+  html+=`<div class="chart-box"><div class="ct">来源小说 Top 15</div>`;
+  srcEntries.slice(0,15).forEach(([src,cnt])=>{
+    const pct=Math.round(cnt/maxSrc*100);
+    const name=src.replace(/^\d+_/,'').replace(/\.txt$/,'');
+    html+=`<div class="bar-r"><div class="nm" title="${src}">${name}</div><div class="bw"><div class="bf" style="width:${pct}%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div><div class="bv">${cnt}</div></div></div>`;
+  });
+  html+=`</div></div>`;
+
+  // Table
+  html+=`<div class="search-bar"><input type="text" placeholder="搜索片段内容..." oninput="filterCkTable(this.value)">
+    <select onchange="filterCkTag(this.value)"><option value="">全部标签</option>${tagEntries.map(([t])=>`<option value="${t}">${t}</option>`).join('')}</select>
+    <select onchange="filterCkSrc(this.value)"><option value="">全部来源</option>${srcEntries.slice(0,30).map(([s])=>`<option value="${s}">${s.replace(/^\d+_/,'').replace(/\.txt$/,'').slice(0,20)}</option>`).join('')}</select>
+  </div>`;
+  html+=`<div class="tbl-wrap"><table id="ckTable"><thead><tr><th style="width:40px">#</th><th style="width:60px">标签</th><th style="width:140px">来源</th><th>片段内容</th><th style="width:50px">字数</th></tr></thead><tbody>`;
+  items.slice(0,500).forEach((it,i)=>{
+    const m=it.metadata||it;
+    const text=it.text||it.document||'';
+    const tag=m.style_tag||'mixed';
+    const src=m.source||'—';
+    html+=`<tr data-search="${text.toLowerCase()}" data-tag="${tag}" data-src="${src}"><td style="color:var(--text3);font-family:var(--mono);font-size:11px">${i+1}</td><td><span class="tag tag-${tag}">${tag}</span></td><td style="font-size:11px;color:var(--text2);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(src)}">${esc(src.replace(/^\d+_/,'').replace(/\.txt$/,''))}</td><td class="preview" onclick="this.style.whiteSpace=this.style.whiteSpace==='normal'?'nowrap':'normal'">${esc(text.slice(0,200))}</td><td style="font-family:var(--mono);color:var(--text3);font-size:11px">${text.length}</td></tr>`;
+  });
+  if(items.length>500) html+=`<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:12px">仅显示前 500 条，共 ${items.length} 条</td></tr>`;
+  html+='</tbody></table></div>';
+  document.getElementById('ckContent').innerHTML=html;
+}
+
+function filterCkTable(q){const lq=q.toLowerCase();document.querySelectorAll('#ckTable tbody tr').forEach(tr=>{if(!tr.dataset.search)return;tr.style.display=tr.dataset.search.includes(lq)?'':'none'})}
+function filterCkTag(t){document.querySelectorAll('#ckTable tbody tr').forEach(tr=>{if(!tr.dataset.tag)return;tr.style.display=(!t||tr.dataset.tag===t)?'':'none'})}
+function filterCkSrc(s){document.querySelectorAll('#ckTable tbody tr').forEach(tr=>{if(!tr.dataset.src)return;tr.style.display=(!s||tr.dataset.src===s)?'':'none'})}
+
+function renderCompare(){
+  if(!olData||!ckData){document.getElementById('cmpContent').innerHTML='<div class="empty">需要同时上传梗概库和片段库</div>';return}
+  const ols=normalizeData(olData), cks=normalizeData(ckData);
+  const outlineByTitle={};
+  const chunkByTitle={};
+  const olSources=new Set(), ckSources=new Set();
+
+  ols.forEach(it=>{
+    const m=it.metadata||it;
+    const title=m.title||'';
+    const normTitle=normalizeTitle(title);
+    const src=m.source||'';
+    olSources.add(normalizeSourceName(src));
+    if(normTitle&&!outlineByTitle[normTitle]){
+      outlineByTitle[normTitle]={title,source:src,text:it.text||it.document||''};
+    }
+  });
+
+  cks.forEach(it=>{
+    const m=it.metadata||it;
+    const title=m.title||'';
+    const normTitle=normalizeTitle(title);
+    const src=m.source||'';
+    const text=it.text||it.document||'';
+    ckSources.add(normalizeSourceName(src));
+    if(!normTitle)return;
+    if(!chunkByTitle[normTitle]){
+      chunkByTitle[normTitle]={title,sources:new Set(),count:0,styleTags:{},preview:text};
+    }
+    chunkByTitle[normTitle].sources.add(src);
+    chunkByTitle[normTitle].count+=1;
+    const tag=m.style_tag||'mixed';
+    chunkByTitle[normTitle].styleTags[tag]=(chunkByTitle[normTitle].styleTags[tag]||0)+1;
+  });
+
+  const outlineTitles=new Set(Object.keys(outlineByTitle));
+  const chunkTitles=new Set(Object.keys(chunkByTitle));
+  const bothTitles=[...outlineTitles].filter(t=>chunkTitles.has(t));
+  const olOnlyTitles=[...outlineTitles].filter(t=>!chunkTitles.has(t));
+  const ckOnlyTitles=[...chunkTitles].filter(t=>!outlineTitles.has(t));
+  const bothSources=[...olSources].filter(s=>ckSources.has(s));
+  const olOnly=[...olSources].filter(s=>!ckSources.has(s));
+  const ckOnly=[...ckSources].filter(s=>!olSources.has(s));
+
+  let html=`<div class="stats">
+    <div class="sc"><div class="l">梗概条目</div><div class="v blue">${outlineTitles.size}</div></div>
+    <div class="sc"><div class="l">片段标题</div><div class="v grn">${chunkTitles.size}</div></div>
+    <div class="sc"><div class="l">标题已对应</div><div class="v amb">${bothTitles.length}</div></div>
+    <div class="sc"><div class="l">标题覆盖率</div><div class="v tl">${outlineTitles.size?Math.round(bothTitles.length/outlineTitles.size*100):0}%</div></div>
+    <div class="sc"><div class="l">来源名重叠</div><div class="v pk">${bothSources.length}</div></div>
+    <div class="sc"><div class="l">来源覆盖率</div><div class="v crl">${olSources.size?Math.round(bothSources.length/olSources.size*100):0}%</div></div>
+  </div>`;
+
+  html+=`<div class="chart-box" style="margin-bottom:16px"><div class="ct">梗概 ↔ 小说片段 对应总览（按标题）</div>`;
+  html+=`<div style="font-size:12px;color:var(--text2);margin-bottom:10px">标题匹配能反映内容是否对应；来源文件名匹配能反映命名是否一致。两者不一致时，通常说明库内容同源，但文件命名体系不同。</div>`;
+  html+=`<div class="tbl-wrap"><table><thead><tr><th>标题</th><th style="width:180px">梗概来源</th><th style="width:220px">片段来源</th><th style="width:70px">片段数</th><th style="width:90px">状态</th></tr></thead><tbody>`;
+  const allTitles=new Set([...outlineTitles,...chunkTitles]);
+  [...allTitles].sort().forEach(key=>{
+    const ol=outlineByTitle[key];
+    const ck=chunkByTitle[key];
+    const title=(ol&&ol.title)||(ck&&ck.title)||key;
+    const outlineSource=ol?.source||'—';
+    const chunkSourceList=ck?[...ck.sources].sort():[];
+    const chunkSourceText=chunkSourceList.length?chunkSourceList.map(s=>s.replace(/^\d+_/,'').replace(/\.txt$/,'')).join(' / '):'—';
+    const status=ol&&ck?'<span style="color:var(--green)">✓ 已对应</span>':ol?'<span style="color:var(--coral)">仅梗概</span>':'<span style="color:var(--amber)">仅片段</span>';
+    html+=`<tr><td style="font-size:12px;font-weight:500">${esc(title)}</td><td style="font-size:11px;color:var(--text2)" title="${esc(outlineSource)}">${esc(outlineSource.replace(/^\d+_/,'').replace(/\.txt$/,''))}</td><td style="font-size:11px;color:var(--text2)" title="${esc(chunkSourceList.join(' | '))}">${esc(chunkSourceText)}</td><td style="text-align:center;font-family:var(--mono)">${ck?ck.count:0}</td><td>${status}</td></tr>`;
+  });
+  html+='</tbody></table></div></div>';
+
+  if(olOnlyTitles.length>0||ckOnlyTitles.length>0||olOnly.length>0||ckOnly.length>0){
+    html+=`<div class="chart-row">`;
+    html+=`<div class="chart-box" style="border-color:rgba(239,68,68,.2)"><div class="ct" style="color:var(--coral)">标题层未对应</div><div style="font-size:12px;color:var(--text2);margin-bottom:8px">只在一侧存在的标题，才说明内容层面可能真的缺失。</div>`;
+    html+=`<div style="font-size:12px;color:var(--text2)">仅梗概库：${olOnlyTitles.length}；仅片段库：${ckOnlyTitles.length}</div>`;
+    if(olOnlyTitles.length){
+      html+=`<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px">${olOnlyTitles.slice(0,20).map(t=>`<span class="badge">${esc((outlineByTitle[t]?.title)||t)}</span>`).join('')}</div>`;
+    }
+    html+=`</div>`;
+    html+=`<div class="chart-box" style="border-color:rgba(234,179,8,.2)"><div class="ct" style="color:var(--amber)">来源文件名未对齐</div><div style="font-size:12px;color:var(--text2);margin-bottom:8px">如果这里很多，但上面的“标题覆盖率”很高，就说明库内容基本对应，只是文件命名体系不同。</div>`;
+    html+=`<div style="font-size:12px;color:var(--text2)">仅梗概来源：${olOnly.length}；仅片段来源：${ckOnly.length}</div>`;
+    if(olOnly.length){
+      html+=`<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px">${olOnly.slice(0,20).map(s=>`<span class="badge">${esc(s.replace(/^\d+_/,'').replace(/\.txt$/,''))}</span>`).join('')}</div>`;
+    }
+    html+=`</div></div>`;
+  }
+  document.getElementById('cmpContent').innerHTML=html;
+}
+
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+</script>
+</body>
+</html>
