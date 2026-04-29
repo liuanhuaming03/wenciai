@@ -32,6 +32,7 @@ if str(BASE_DIR) not in sys.path:
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
+from routes.history_reference import init_history_reference_routes
 from services.adapter.llm_extractor import LLMExtractor
 
 app = Flask(__name__, static_folder=None, template_folder=None)
@@ -44,6 +45,7 @@ VOLCENGINE_BASE_URL = os.getenv("VOLCENGINE_BASE_URL", "https://ark.cn-beijing.v
 PROJECT_ROOT = BASE_DIR.parent
 ANALYSIS_FILE = BASE_DIR / "output" / "novel_environment_output" / "novel_analysis_merged.json"
 WORLDVIEW_OPTIONS = ["现代", "年代", "古代", "未来", "玄幻"]
+HISTORY_REFERENCE_RUNS_DIR = PROJECT_ROOT / "novel-splitter" / "runs"
 
 # 模块路径（合并后使用本地包）
 SPLITTER_HOOK_TAGS_PATH = BASE_DIR / "services" / "splitter" / "hook_tags.json"
@@ -58,6 +60,8 @@ _SPLITTER_MODULE = None
 _WRITER_MODULE = None
 WRITE_JOBS = {}
 WRITE_JOBS_LOCK = threading.Lock()
+
+init_history_reference_routes(app, runs_dir=HISTORY_REFERENCE_RUNS_DIR)
 
 
 def get_splitter_module():

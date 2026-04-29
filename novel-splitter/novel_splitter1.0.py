@@ -52,7 +52,7 @@ except ImportError:
     HAS_OPENAI = False
 
 
-VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "65b936d0-321e-4e2c-ae07-56bf76586734")
+VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "b925bea7-c62a-4577-891f-8ae834aa0fb7")
 VOLCENGINE_BASE_URL = os.getenv("VOLCENGINE_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3/responses")
 VOLCENGINE_MODEL = os.getenv("VOLCENGINE_MODEL", "deepseek-v3-2-251201")
 
@@ -122,11 +122,30 @@ API_PRESETS = {
     },
 }
 
+GENRE_OPTIONS = [
+    "恋爱婚姻",
+    "职场奋斗",
+    "悬疑推理",
+    "豪门恩怨",
+    "女性成长",
+    "都市爽文",
+    "校园生活",
+    "复仇翻案",
+    "仙侠玄幻",
+    "穿越重生",
+    "市井生活",
+    "赘婿逆袭",
+    "娱乐圈",
+    "军旅热血",
+    "竞技体育",
+    "养生励志",
+]
+
 
 PROMPT_RULES = """# 爆款短篇小说逻辑框架拆解 AI直用脚本提示词
 
 你需要完成**爆款短篇小说逻辑框架标准化拆解**。  
-输入为一篇完整短篇小说文本，输出必须严格遵循**固定七大模块 + 10章大纲结构**，适配所有题材。
+输入为一篇完整短篇小说文本，输出必须严格遵循**固定八大模块 + 10章大纲结构**，适配所有题材。
 
 ## 一、总体要求
 1. 全程使用**具象化表述**，拒绝抽象、空泛、概念化表达。
@@ -150,6 +169,14 @@ PROMPT_RULES = """# 爆款短篇小说逻辑框架拆解 AI直用脚本提示词
 - 古代世界
 - 仙侠世界
 - 民国时期
+【男/女频】：必须由大模型结合全文整体判断，只能二选一输出「男频」或「女频」，不得写解释
+· 判断时综合主视角、情绪重心、核心爽点、主要关系冲突、目标读者偏好
+· 偏恋爱婚姻、情感博弈、女性成长、婚恋打脸，优先判为「女频」
+· 偏逆袭升级、事业争霸、热血成长、赘婿翻身、竞技强冲突，优先判为「男频」
+· 如存在混合倾向，也必须按全文最主要的情绪驱动力做单一判断，不可输出中间态
+【题材】：必须从以下 16 个题材中强制单选 1 个，不得自造题材，不得多选
+· 恋爱婚姻、职场奋斗、悬疑推理、豪门恩怨、女性成长、都市爽文、校园生活、复仇翻案、仙侠玄幻、穿越重生、市井生活、赘婿逆袭、娱乐圈、军旅热血、竞技体育、养生励志
+· 选择标准：以故事主线冲突、主要阅读期待、最核心的情绪兑现方向为准
 
 
 ### 【二、核心梗】
@@ -157,6 +184,9 @@ PROMPT_RULES = """# 爆款短篇小说逻辑框架拆解 AI直用脚本提示词
 · 必须是网文赛道具象叙事套路，而非背景设定或抽象主题
 · 每个梗必须是读者能立即联想到具体情节和情绪的经典套路
 【核心冲突】：按「核心人物 + 核心矛盾行为 + 核心结果/核心诉求」一句话具象表述
+【核心冲突场景】：只概括核心冲突发生的主要场景，优先输出地点/场域类名词短语，不展开事件过程，不写人物动作和结果，控制在10-20字内
+· 禁止写成事件句，尽量避免“被、当众、发现、目睹、爬行、啃食、拉来”等动作或结果描述
+· 参考：可写「许曼经营的旋转寿司店」，不要写「许曼的旋转寿司店内，老鼠在传送带上爬行啃食寿司，被同事亲眼目睹」
 
 ### 【三、故事背景】
 按「具体时空/场景 + 场景核心特质」具象描述。
@@ -174,7 +204,17 @@ PROMPT_RULES = """# 爆款短篇小说逻辑框架拆解 AI直用脚本提示词
 按「具象场景 + 核心冲突 + 结局结果 + 情绪递进爽点」表述，50字内，要求有画面感、戳情绪，不能只写设定或单一冲突
 
 
-### 【六、人物小传】
+### 【六、人物关系】
+【关系总述】：用 1-2 句话概括整个人物关系链的核心对立与协作结构
+【核心人物】
+- 每行一个人物，格式固定为：人物名｜人物定位｜所属阵营｜3-4个性格/功能标签
+- 最多保留 3-6 个关键人物，优先保留主角、核心对手、关键盟友、主要情感对象
+【核心关系】
+- 每行一组关系，格式固定为：人物A × 人物B：关系类型；一句话关系描述
+- 关系类型示例：前任 / 对立、夫妻 / 猜忌、上司 / 盟友、母女 / 控制
+- source/target 中的人物名必须与【核心人物】中的人物名完全一致
+
+### 【七、人物小传】
 按以下顺序依次输出，但不要写 1、2、3、4 等编号：
 核心主角
 核心反派/对立角色
@@ -197,7 +237,7 @@ PROMPT_RULES = """# 爆款短篇小说逻辑框架拆解 AI直用脚本提示词
 - **核心主角排序**：偏女频优先女主在前，偏男频优先男主在前
 - **主情感线人物不得缺席**：如果全文存在明确恋爱/婚恋/暧昧主线，另一位主情感线人物不能写“无”；若未列入核心主角，必须写入“关键女配/男配”或“正面配角/守护者”
 
-### 【七、小说大纲】
+### 【八、小说大纲】
 按四阶段输出，且**总章数必须固定为 10 章**，结构不可更改：
 - 即使原文没有明确章节、章节数不足10章，或原文章节结构混乱，也必须强制整理成标准10章大纲
 - 没有10章的小说，不允许照搬原文字数或自然段数量，必须按故事推进重新拆分成10章
@@ -245,7 +285,7 @@ PROMPT_RULES = """# 爆款短篇小说逻辑框架拆解 AI直用脚本提示词
 
 ## 四、输出格式要求
 1. 严格按上述模块顺序依次输出。
-2. 保留所有【】标注的模块名；但【七、小说大纲】内部的阶段标题和章节字段，必须使用示例中的无【】写法。
+2. 保留所有【】标注的模块名；但【八、小说大纲】内部的阶段标题和章节字段，必须使用示例中的无【】写法。
 3. 层级清晰，纯文本呈现。
 4. 不要输出多余排版说明、解释性文字、前言后语。
 
@@ -390,13 +430,13 @@ def build_chapter_alignment_rules(novel_text: str) -> str:
     if chapter_count == 10:
         strict_note = (
             f"已识别到原文共 {chapter_count} 个章节。"
-            "输出【七、小说大纲】时，若填写第X章，则只能概括原文同编号第X章的内容，"
+            "输出【八、小说大纲】时，若填写第X章，则只能概括原文同编号第X章的内容，"
             "不得把原文第X+1章或第X-1章的事件提前、延后、拆借或合并进去。"
         )
     else:
         strict_note = (
             f"已识别到原文共 {chapter_count} 个章节，原文不是标准10章结构。"
-            "输出【七、小说大纲】时，仍必须强制整理成固定10章结构，"
+            "输出【八、小说大纲】时，仍必须强制整理成固定10章结构，"
             "不得简单按原文章节数照搬。"
             "请按故事推进重新拆分：0%-30%归【起】，30%-60%归【承】，60%-80%归【转】，80%-100%归【合】；"
             "其中故事推进到约40%的位置时，必须仍在【承】阶段，不能提前进入【转】。"
@@ -500,13 +540,13 @@ def build_user_prompt(novel_text: str, force_complete: bool = False) -> str:
         completion_guard = """
 
 ## 【完整输出强约束】
-1. 必须完整输出七大模块，不得缺少任何一级模块。
+1. 必须完整输出八大模块，不得缺少任何一级模块。
 2. 必须完整输出第1章到第10章，不得省略、跳章、合并章节。
 3. 如果篇幅较长，也必须优先保证结构完整，再补充细节，不要提前收束。
 4. 不要因为内容较长而简化为概括版，必须按要求逐项写完。
-5. 只有在【七、小说大纲】第10章写完后，才允许停止输出。
+5. 只有在【八、小说大纲】第10章写完后，才允许停止输出。
 6. 若已识别到原文章节，则输出第X章时只能对应原文第X章，不得跨章挪用剧情。
-7. 【七、小说大纲】中的“剧情”必须写成一段完整、细致的剧情摘要，按时间顺序讲清楚本章主要推进，方便后续逐章分析剧情，不得写成一句含混总结；整行建议约100-200字。
+7. 【八、小说大纲】中的“剧情”必须写成一段完整、细致的剧情摘要，按时间顺序讲清楚本章主要推进，方便后续逐章分析剧情，不得写成一句含混总结；整行建议约100-200字。
 """
 
     return f"""{PROMPT_RULES}{chapter_alignment_rules}{completion_guard}
@@ -528,14 +568,14 @@ def build_messages(
         "你是一个严格遵守格式的短篇小说拆解助手。"
         "必须只输出最终拆解结果，不要解释，不要分析过程，不要添加任何多余内容。"
         "所有原文无明确依据的信息统一写「无」。"
-        "必须严格保持七大模块和10章结构。"
+        "必须严格保持八大模块和10章结构。"
         "如果原文存在明确章节，输出第X章时必须只概括原文第X章，不得跨章借用事件。"
-        "【七、小说大纲】里每章的“剧情”必须写成一段完整、细致的剧情摘要，按时间顺序讲清楚本章主要推进。"
+        "【八、小说大纲】里每章的“剧情”必须写成一段完整、细致的剧情摘要，按时间顺序讲清楚本章主要推进。"
         "每章“剧情”尽量写到100-200字，写到只看这一行就能基本看懂本章发生了什么。"
     )
 
     if force_complete:
-        system_message += "必须完整写完全部七大模块和10章大纲，禁止提前结束或省略后半部分。"
+        system_message += "必须完整写完全部八大模块和10章大纲，禁止提前结束或省略后半部分。"
 
     user_message = build_user_prompt(novel_text, force_complete)
     if retry_feedback.strip():
@@ -913,8 +953,8 @@ def build_alignment_retry_feedback(
         if str(chapter.get("content", "")).strip()
     }
     lines = [
-        "你上一次输出的【七、小说大纲】存在跨章借用剧情，属于严格禁止的剧透/漂移。",
-        "请重写整份拆解结果，尤其是【七、小说大纲】；每一章只能概括原文同编号章节，不得引用原文前后相邻章节的事件。",
+        "你上一次输出的【八、小说大纲】存在跨章借用剧情，属于严格禁止的剧透/漂移。",
+        "请重写整份拆解结果，尤其是【八、小说大纲】；每一章只能概括原文同编号章节，不得引用原文前后相邻章节的事件。",
         "重写时，请严格以对应章锚点为准：写拆解第X章时，只能使用原文第X章锚点，不得提前或延后借用相邻章锚点。",
         "发现的问题：",
     ]
@@ -954,8 +994,8 @@ def build_plot_detail_retry_feedback(issues: list[str]) -> str:
     if not issues:
         return ""
     lines = [
-        "你上一次输出的【七、小说大纲】里，部分章节的“剧情”写得太短、太粗，不利于后续分析。",
-        "请重写整份拆解结果，尤其是【七、小说大纲】里的“剧情”字段。",
+        "你上一次输出的【八、小说大纲】里，部分章节的“剧情”写得太短、太粗，不利于后续分析。",
+        "请重写整份拆解结果，尤其是【八、小说大纲】里的“剧情”字段。",
         "每章“剧情”必须满足：",
         "- 写成一段完整、连贯、细致的剧情摘要，不要再用“->”",
         "- 整行尽量写到约100-200字",
@@ -1070,7 +1110,7 @@ def build_single_chapter_messages(
     """Build messages to rewrite one outline chapter from one original chapter only."""
     system_message = (
         "你是一个严格遵守格式的短篇小说拆解助手。"
-        "你现在只重写【七、小说大纲】中的单个章节块。"
+        "你现在只重写【八、小说大纲】中的单个章节块。"
         "必须只输出这个章节块，不要输出阶段标题，不要输出其他章节，不要解释。"
         "剧情必须写成一段完整、细致、按时间顺序推进的摘要，不要使用“->”。"
     )
@@ -1202,11 +1242,11 @@ def rewrite_outline_chapters_individually(
             outline_lines.append("")
 
     outline_text = "\n".join(outline_lines).strip()
-    if "【七、小说大纲】" not in base_result:
+    if "【八、小说大纲】" not in base_result:
         return base_result
 
-    prefix, _, _ = base_result.partition("【七、小说大纲】")
-    rebuilt = prefix.rstrip() + "\n\n【七、小说大纲】\n" + outline_text + "\n"
+    prefix, _, _ = base_result.partition("【八、小说大纲】")
+    rebuilt = prefix.rstrip() + "\n\n【八、小说大纲】\n" + outline_text + "\n"
     return rebuilt
 
 
@@ -1276,8 +1316,11 @@ def build_semantic_query_text(source_text: str) -> str:
 
     parts: list[str] = []
     for pattern in [
+        r"【男/女频】\s*[:：]\s*(.+)",
+        r"【题材】\s*[:：]\s*(.+)",
         r"【核心梗】\s*[:：]\s*(.+)",
         r"【核心冲突】\s*[:：]\s*(.+)",
+        r"【核心冲突场景】\s*[:：]\s*(.+)",
         r"【一句话卖点】\s*[:：]\s*(.+)",
         r"【开场冲突】\s*[:：]\s*(.+)",
         r"【主线事件】\s*[:：]\s*(.+)",
@@ -1934,8 +1977,14 @@ def sanitize_outline_bullets(text: str) -> str:
         return text
 
     replacements = (
+        (r"(?m)^\s*-\s*(【男/女频】\s*[:：])", r"\1"),
+        (r"(?m)^\s*-\s*(【题材】\s*[:：])", r"\1"),
         (r"(?m)^\s*-\s*(【核心梗】\s*[:：])", r"\1"),
         (r"(?m)^\s*-\s*(【核心冲突】\s*[:：])", r"\1"),
+        (r"(?m)^\s*-\s*(【核心冲突场景】\s*[:：])", r"\1"),
+        (r"(?m)^\s*-\s*(【关系总述】\s*[:：])", r"\1"),
+        (r"(?m)^\s*-\s*(【核心人物】\s*[:：]?)", r"\1"),
+        (r"(?m)^\s*-\s*(【核心关系】\s*[:：]?)", r"\1"),
         (r"(?m)^\s*-\s*(【开场冲突】\s*[:：])", r"\1"),
         (r"(?m)^\s*-\s*(【主角画像】\s*[:：])", r"\1"),
         (r"(?m)^\s*-\s*(【主线事件】\s*[:：])", r"\1"),
@@ -1952,6 +2001,96 @@ def sanitize_outline_bullets(text: str) -> str:
     return normalized
 
 
+def extract_single_field(result_text: str, label: str) -> str:
+    match = re.search(rf"{re.escape(label)}\s*[:：]\s*(.+)", result_text)
+    return match.group(1).strip() if match else ""
+
+
+def extract_relationship_data_from_result(result_text: str) -> dict:
+    text = sanitize_outline_bullets(str(result_text or ""))
+    summary = extract_single_field(text, "【关系总述】")
+
+    section_match = re.search(
+        r"【六、人物关系】([\s\S]*?)(?:\n\s*【七、人物小传】|\n\s*1\.\s*核心主角|\n\s*核心主角|\n\s*2\.\s*核心反派|$)",
+        text,
+    )
+    section = section_match.group(1) if section_match else ""
+    lines = [line.strip() for line in section.splitlines() if line.strip()]
+
+    characters: list[dict] = []
+    relationships: list[dict] = []
+    mode = ""
+    for line in lines:
+        if line.startswith("【关系总述】"):
+            continue
+        if line.startswith("【核心人物】"):
+            mode = "characters"
+            continue
+        if line.startswith("【核心关系】"):
+            mode = "relationships"
+            continue
+        if not line.startswith("-"):
+            continue
+
+        content = line[1:].strip()
+        if mode == "characters":
+            parts = [part.strip() for part in content.split("｜")]
+            if len(parts) < 4:
+                continue
+            name, role, group, traits_text = parts[:4]
+            traits = [item.strip() for item in re.split(r"[、,，/]", traits_text) if item.strip()]
+            characters.append(
+                {
+                    "id": str(len(characters) + 1),
+                    "name": name,
+                    "description": f"{role}；{'、'.join(traits)}" if traits else role,
+                    "group": group,
+                    "role_function": role,
+                    "traits": traits,
+                }
+            )
+        elif mode == "relationships":
+            left, sep, right = content.partition("：")
+            if not sep:
+                left, sep, right = content.partition(":")
+            if not sep:
+                continue
+            source_target = [item.strip() for item in re.split(r"\s*[×xX]\s*", left) if item.strip()]
+            if len(source_target) != 2:
+                continue
+            relation, desc_sep, description = right.partition("；")
+            if not desc_sep:
+                relation, desc_sep, description = right.partition(";")
+            relationships.append(
+                {
+                    "source": source_target[0],
+                    "target": source_target[1],
+                    "relation": relation.strip(),
+                    "description": description.strip() if desc_sep else right.strip(),
+                }
+            )
+
+    return {
+        "characters": characters,
+        "relationships": relationships,
+        "relationship_summary": summary,
+    }
+
+
+def build_sidecar_payload(result_text: str) -> dict:
+    return {
+        "target_audience": extract_single_field(result_text, "【男/女频】"),
+        "genre": extract_single_field(result_text, "【题材】"),
+        "relationship_data": extract_relationship_data_from_result(result_text),
+    }
+
+
+def save_sidecar_json(output_path: str, payload: dict) -> str:
+    sidecar_path = f"{output_path}.relationship.json"
+    Path(sidecar_path).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return sidecar_path
+
+
 def save_output(output_path: str, content: str) -> None:
     """Save text content to a UTF-8 file."""
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
@@ -1966,12 +2105,11 @@ def save_output(output_path: str, content: str) -> None:
 
 
 def build_output_path(input_path: Optional[str], output_path: Optional[str] = None) -> Optional[str]:
-    """Build output file path and always save under the output directory."""
+    """Build output file path, respecting an explicit output destination."""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     if output_path:
-        output_name = Path(output_path).name
-        return str(OUTPUT_DIR / output_name)
+        return str(Path(output_path).expanduser())
 
     if input_path:
         input_file = Path(input_path)
@@ -2226,7 +2364,9 @@ def run_cli(args: argparse.Namespace) -> int:
 
     final_output_path = build_output_path(args.input, args.output)
     save_output(final_output_path, result)
+    sidecar_path = save_sidecar_json(final_output_path, build_sidecar_payload(result))
     print(f"结果已保存到：{final_output_path}")
+    print(f"结构化关系数据已保存到：{sidecar_path}")
 
     return 0
 

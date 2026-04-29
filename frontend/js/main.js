@@ -57,6 +57,12 @@ const workflowState = {
     keptOriginalGenre: false,
     newCharacterBios: null,
     newOutlineText: "",
+    isHistoryReferenceExpanded: false,
+    historicalReferenceDates: [],
+    historicalReferenceBooks: [],
+    historicalReferenceDetail: null,
+    selectedHistoricalDate: "",
+    selectedHistoricalBookId: "",
 };
 
 // ========================================
@@ -388,6 +394,218 @@ function switchToStep(step) {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function renderHistoryReferencePanel() {
+    const panel = getEl("history-reference-panel");
+    const toggle = getEl("history-reference-toggle");
+    if (!panel || !toggle) return;
+    const expanded = Boolean(workflowState.isHistoryReferenceExpanded);
+    panel.style.display = expanded ? "block" : "none";
+    toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+    toggle.classList.toggle("is-active", expanded);
+}
+
+function renderHistoryReferenceStatus() {
+    const dateEl = getEl("history-reference-current-date");
+    const bookEl = getEl("history-reference-current-book");
+    const autoStatusEl = getEl("history-reference-auto-status");
+    if (dateEl) dateEl.textContent = workflowState.selectedHistoricalDate || "未选择";
+    if (bookEl) bookEl.textContent = workflowState.historicalReferenceDetail?.title || "未选择";
+    if (autoStatusEl) {
+        if (workflowState.historicalReferenceDates.length) {
+            autoStatusEl.textContent = "当前展示的是已落盘的历史爆款参考数据。";
+        } else {
+            autoStatusEl.textContent = "近一周暂无可用的历史爆款参考数据。";
+        }
+    }
+}
+
+function toggleHistoryReferencePanel() {
+    workflowState.isHistoryReferenceExpanded = !workflowState.isHistoryReferenceExpanded;
+    renderHistoryReferencePanel();
+}
+
+function closeHistoryReferencePanel() {
+    if (!workflowState.isHistoryReferenceExpanded) return;
+    workflowState.isHistoryReferenceExpanded = false;
+    renderHistoryReferencePanel();
+}
+
+function renderHistoryReferenceDates() {
+    const container = getEl("history-reference-dates");
+    if (!container) return;
+    const dates = workflowState.historicalReferenceDates || [];
+    if (!dates.length) {
+        container.innerHTML = '<div class="history-reference-empty">近一周暂无可用历史爆款参考</div>';
+        renderHistoryReferenceStatus();
+        return;
+    }
+    container.innerHTML = dates.map((item) => `
+        <button
+            type="button"
+            class="history-reference-item ${workflowState.selectedHistoricalDate === item.date ? "is-active" : ""}"
+            onclick="selectHistoricalDate('${escapeHTML(item.date)}')"
+        >
+            <span class="history-reference-item__title">${escapeHTML(item.date)}</span>
+            <span class="history-reference-item__meta">${escapeHTML(item.available_count + " 本")}${item.is_priority ? " · 前一日" : ""}</span>
+        </button>
+    `).join("");
+}
+
+function renderHistoryReferenceBooks() {
+    const container = getEl("history-reference-books");
+    if (!container) return;
+    const books = workflowState.historicalReferenceBooks || [];
+    if (!workflowState.selectedHistoricalDate) {
+        container.innerHTML = '<div class="history-reference-empty">请先选择日期</div>';
+        renderHistoryReferenceStatus();
+        return;
+    }
+    if (!books.length) {
+        container.innerHTML = '<div class="history-reference-empty">该日期暂无已拆解完成的历史爆款</div>';
+        renderHistoryReferenceStatus();
+        return;
+    }
+    container.innerHTML = books.map((item) => `
+        <button
+            type="button"
+            class="history-reference-item ${workflowState.selectedHistoricalBookId === item.book_id ? "is-active" : ""}"
+            onclick="selectHistoricalBook('${escapeHTML(item.book_id)}')"
+        >
+            <span class="history-reference-item__title">TOP${escapeHTML(String(item.rank))} · ${escapeHTML(item.title)}</span>
+            <span class="history-reference-item__meta">书籍ID：${escapeHTML(item.book_id)}</span>
+        </button>
+    `).join("");
+}
+
+function renderHistoryReferenceDetail() {
+    const preview = getEl("history-reference-preview");
+    const fillBtn = getEl("history-reference-fill-btn");
+    const goBtn = getEl("history-reference-go-step2-btn");
+    const detail = workflowState.historicalReferenceDetail;
+    if (!preview || !fillBtn || !goBtn) return;
+    if (!detail || !detail.split_result) {
+        preview.value = "";
+        fillBtn.disabled = true;
+        goBtn.disabled = true;
+        renderHistoryReferenceStatus();
+        return;
+    }
+    preview.value = detail.split_result;
+    fillBtn.disabled = false;
+    goBtn.disabled = false;
+    renderHistoryReferenceStatus();
+}
+
+async function loadHistoricalReferenceDates(options = {}) {
+    const { preserveSelection = true, silent = false } = options;
+    const previousDate = preserveSelection ? workflowState.selectedHistoricalDate : "";
+    const previousBookId = preserveSelection ? workflowState.selectedHistoricalBookId : "";
+    try {
+        const res = await fetch(`${API_BASE}/api/history_reference/dates?max_days=7`);
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "加载日期失败");
+        workflowState.historicalReferenceDates = data.dates || [];
+        renderHistoryReferenceDates();
+        if (workflowState.historicalReferenceDates.length) {
+            const targetDate = workflowState.historicalReferenceDates.some((item) => item.date === previousDate)
+                ? previousDate
+                : workflowState.historicalReferenceDates[0].date;
+            await selectHistoricalDate(targetDate, { preferredBookId: previousBookId, silent: true });
+        } else {
+            workflowState.selectedHistoricalDate = "";
+            workflowState.selectedHistoricalBookId = "";
+            workflowState.historicalReferenceDetail = null;
+            renderHistoryReferenceBooks();
+            renderHistoryReferenceDetail();
+        }
+    } catch (err) {
+        if (!silent) showError(err.message || "历史爆款参考加载失败");
+    }
+}
+
+async function selectHistoricalDate(dateText, options = {}) {
+    const { preferredBookId = "", silent = false } = options;
+    workflowState.selectedHistoricalDate = dateText;
+    workflowState.selectedHistoricalBookId = "";
+    workflowState.historicalReferenceBooks = [];
+    workflowState.historicalReferenceDetail = null;
+    renderHistoryReferenceDates();
+    renderHistoryReferenceBooks();
+    renderHistoryReferenceDetail();
+    try {
+        const res = await fetch(`${API_BASE}/api/history_reference/books?date=${encodeURIComponent(dateText)}`);
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "加载书单失败");
+        workflowState.historicalReferenceBooks = data.books || [];
+        renderHistoryReferenceBooks();
+        if (workflowState.historicalReferenceBooks.length) {
+            const targetBookId = workflowState.historicalReferenceBooks.some((item) => item.book_id === preferredBookId)
+                ? preferredBookId
+                : workflowState.historicalReferenceBooks[0].book_id;
+            await selectHistoricalBook(targetBookId, { silent: true });
+        }
+    } catch (err) {
+        if (!silent) showError(err.message || "加载历史爆款书单失败");
+    }
+}
+
+async function selectHistoricalBook(bookId, options = {}) {
+    const { silent = false } = options;
+    workflowState.selectedHistoricalBookId = bookId;
+    workflowState.historicalReferenceDetail = null;
+    renderHistoryReferenceBooks();
+    renderHistoryReferenceDetail();
+    try {
+        const dateText = workflowState.selectedHistoricalDate;
+        const res = await fetch(`${API_BASE}/api/history_reference/detail?date=${encodeURIComponent(dateText)}&book_id=${encodeURIComponent(bookId)}`);
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "加载详情失败");
+        workflowState.historicalReferenceDetail = data;
+        renderHistoryReferenceDetail();
+    } catch (err) {
+        if (!silent) showError(err.message || "加载历史爆款详情失败");
+    }
+}
+
+function fillHistoricalReferenceToStep2() {
+    const detail = workflowState.historicalReferenceDetail;
+    if (!detail?.split_result) return showError("请先选择一份历史爆款拆解框架");
+    getEl("input-outline-text").value = detail.split_result;
+    workflowState.originalOutlineText = detail.split_result;
+    showSuccess(`已填入《${detail.title || "历史爆款"}》的拆解框架`);
+}
+
+function goToStep2WithHistoricalReference() {
+    fillHistoricalReferenceToStep2();
+    switchToStep(2);
+    getEl("input-outline-text")?.focus();
+}
+
+function hideRelationshipResult() {
+    const card = getEl("step1-relationship-card");
+    if (card) card.style.display = "none";
+    if (graphChart) {
+        graphChart.dispose();
+        graphChart = null;
+    }
+}
+
+function renderRelationshipResult(data) {
+    const characters = data.characters || [];
+    const relationships = data.relationships || [];
+    const groups = new Set(characters.map((c) => c.group || "未分组"));
+    getEl("stat-characters").textContent = characters.length;
+    getEl("stat-relations").textContent = relationships.length;
+    getEl("stat-groups").textContent = groups.size;
+    getEl("relationship-summary-text").textContent = data.relationship_summary || "";
+    getEl("step1-relationship-card").style.display = "block";
+    if (graphChart) {
+        graphChart.dispose();
+        graphChart = null;
+    }
+    graphChart = renderRelationshipGraph("graph-chart", data);
+}
+
 // ========================================
 // 元数据
 // ========================================
@@ -446,6 +664,13 @@ async function analyzeOutlineStep() {
         workflowState.outlineAnalysis = data.outline_analysis || {};
         workflowState.splitterResultText = text;
 
+        if (workflowState.relationshipData?.characters?.length) {
+            renderRelationshipResult(workflowState.relationshipData);
+        } else {
+            hideRelationshipResult();
+            showError("人物关系数据为空，可能解析异常。");
+        }
+
         // 直接到合并设定页(stage-4)
         switchToStep(4);
 
@@ -466,7 +691,7 @@ async function analyzeOutlineStep() {
             }
         }
 
-        showSuccess("解析+元信息分析完成，请配置改编设定");
+        showSuccess("解析+元信息分析完成，已直接进入改编设定");
     } catch (err) { showError(err.message || "解析失败"); }
     finally { hidePageLoading(); }
 }
@@ -476,7 +701,7 @@ async function parseOutlineStep() { return analyzeOutlineStep(); }
 // ========================================
 // Step 3: 人物关系确认 (保留但跳过)
 // ========================================
-function confirmRelationships() { switchToStep(4); showSuccess("人物关系已确认，请配置改编设定"); }
+function confirmRelationships() { switchToStep(4); showSuccess("已进入改编设定"); }
 
 // ========================================
 // Step 4: 合并设定页 — 世界观+题材+男女频+场景
@@ -911,5 +1136,13 @@ function initChapterEditorEvents() {
 // DOMContentLoaded
 // ========================================
 document.addEventListener("DOMContentLoaded", () => {
-    initParticles(); initFileUpload(); initChapterEditorEvents(); loadWorkflowMetadata(); switchToStep(1);
+    initParticles();
+    initFileUpload();
+    initChapterEditorEvents();
+    loadWorkflowMetadata();
+    renderHistoryReferencePanel();
+    renderHistoryReferenceStatus();
+    loadHistoricalReferenceDates({ preserveSelection: false, silent: true });
+    hideRelationshipResult();
+    switchToStep(1);
 });

@@ -55,7 +55,105 @@
                         <h2 class="stage-title">第一步 · AI拆解</h2>
                         <p class="stage-desc">先把原始小说正文送入 novel-splitter，自动生成标准化拆解框架。你也可以跳过这一步，直接使用已有拆解稿。</p>
                     </div>
-                    <div class="stage-badge">当前步骤</div>
+                    <div class="stage-header-actions">
+                        <button
+                            type="button"
+                            id="history-reference-toggle"
+                            class="stage-header-toggle"
+                            aria-expanded="false"
+                            aria-controls="history-reference-panel"
+                            onclick="toggleHistoryReferencePanel()"
+                        >
+                            <span class="stage-header-toggle__text">历史爆款参考</span>
+                            <span class="stage-header-toggle__icon">▾</span>
+                        </button>
+                        <div class="stage-badge">当前步骤</div>
+                    </div>
+                </div>
+
+                <div class="stage-card stage-card--popover" id="history-reference-panel" style="display:none;">
+                    <div class="history-reference-workbench">
+                        <div class="history-reference-workbench__header">
+                            <div class="history-reference-workbench__intro">
+                                <div class="history-reference-workbench__eyebrow">Reference Console</div>
+                                <div class="history-reference-workbench__title-row">
+                                    <div class="field-label history-reference-workbench__title">历史爆款参考</div>
+                                    <span class="history-reference-badge history-reference-badge--highlight">近7天</span>
+                                    <span class="history-reference-badge">已拆解</span>
+                                    <span class="history-reference-badge">可直接带入</span>
+                                </div>
+                                <p class="summary-text history-reference-workbench__summary">从近一周上榜次数=1且已拆解完成的历史爆款中选取参考样本，完成查看、对比和一键带入。</p>
+                            </div>
+                            <div class="history-reference-workbench__status">
+                                <div class="history-reference-status-card">
+                                    <span class="history-reference-status-card__label">当前日期</span>
+                                    <strong class="history-reference-status-card__value" id="history-reference-current-date">未选择</strong>
+                                </div>
+                                <div class="history-reference-status-card">
+                                    <span class="history-reference-status-card__label">当前书目</span>
+                                    <strong class="history-reference-status-card__value" id="history-reference-current-book">未选择</strong>
+                                </div>
+                                <button type="button" class="history-reference-close" onclick="closeHistoryReferencePanel()">收起</button>
+                            </div>
+                        </div>
+
+                        <div class="history-reference-workbench__body">
+                            <section class="history-reference-pane history-reference-pane--dates">
+                                <div class="history-reference-pane__header">
+                                    <div>
+                                        <div class="history-reference-pane__title">近一周日期</div>
+                                        <div class="history-reference-pane__desc">优先展示前一日，可切换查看近 7 天样本。</div>
+                                    </div>
+                                </div>
+                                <div id="history-reference-dates" class="history-reference-list history-reference-list--dates"></div>
+                            </section>
+
+                            <section class="history-reference-pane history-reference-pane--books">
+                                <div class="history-reference-pane__header">
+                                    <div>
+                                        <div class="history-reference-pane__title">当天爆款书</div>
+                                        <div class="history-reference-pane__desc">仅展示当日符合条件且已拆解完成的书目。</div>
+                                    </div>
+                                </div>
+                                <div id="history-reference-books" class="history-reference-list history-reference-list--books"></div>
+                            </section>
+
+                            <section class="history-reference-pane history-reference-pane--preview">
+                                <div class="history-reference-pane__header">
+                                    <div>
+                                        <div class="history-reference-pane__title">拆解框架预览</div>
+                                        <div class="history-reference-pane__desc">只读查看当前样本的完整拆解结果。</div>
+                                    </div>
+                                    <span class="history-reference-badge">只读</span>
+                                </div>
+                                <div class="history-reference-preview-shell">
+                                    <label class="field-label history-reference-preview-shell__label" for="history-reference-preview">已拆解框架预览</label>
+                                    <textarea
+                                        id="history-reference-preview"
+                                        class="workflow-textarea workflow-textarea--xl history-reference-preview"
+                                        placeholder="请选择日期和历史爆款书名，系统会自动展示已拆解好的框架..."
+                                        spellcheck="false"
+                                        readonly
+                                    ></textarea>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div class="history-reference-workbench__footer">
+                            <div class="history-reference-footer__hint" id="history-reference-auto-status">当前展示的是已落盘的历史爆款参考数据。</div>
+                            <div class="history-reference-footer__actions">
+                                <button class="btn btn-secondary" id="history-reference-fill-btn" onclick="fillHistoricalReferenceToStep2()" disabled>
+                                    <span class="btn-icon">📥</span>
+                                    <span class="btn-text">填入第二步拆解输入框</span>
+                                </button>
+                                <button class="btn btn-primary" id="history-reference-go-step2-btn" onclick="goToStep2WithHistoricalReference()" disabled>
+                                    <span class="btn-icon">➡️</span>
+                                    <span class="btn-text">填入后进入第二步</span>
+                                    <span class="btn-glow"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="stage-card">
                     <label class="field-label" for="raw-novel-text">原始小说正文</label>
@@ -78,6 +176,28 @@
                             <span class="btn-icon">⏭️</span>
                             <span class="btn-text">跳过拆解，直接使用已有拆解稿</span>
                         </button>
+                    </div>
+                </div>
+
+                <div class="stage-card relationship-result-card" id="step1-relationship-card" style="display:none;">
+                    <div class="relationship-result-card__header">
+                        <div>
+                            <div class="relationship-result-card__title">人物关系图</div>
+                            <div class="relationship-result-card__desc">解析完成后，会在这里展示当前拆解稿的人物关系与阵营结构，方便回看和校对。</div>
+                        </div>
+                        <span class="history-reference-badge">自动生成</span>
+                    </div>
+                    <div class="graph-container">
+                        <div id="graph-chart" class="graph-chart"></div>
+                    </div>
+                    <div class="stats-bar">
+                        <div class="stat-item"><span class="stat-value" id="stat-characters">0</span><span class="stat-label">人物角色</span></div>
+                        <div class="stat-item"><span class="stat-value" id="stat-relations">0</span><span class="stat-label">关系连线</span></div>
+                        <div class="stat-item"><span class="stat-value" id="stat-groups">0</span><span class="stat-label">阵营分组</span></div>
+                    </div>
+                    <div class="relationship-summary-box">
+                        <div class="field-label">人物关系摘要</div>
+                        <p id="relationship-summary-text" class="summary-text"></p>
                     </div>
                 </div>
             </section>
@@ -121,30 +241,12 @@
                 <div class="stage-header">
                     <div>
                         <h2 class="stage-title">第二步 · AI改编</h2>
-                        <p class="stage-desc">从拆解结果中提取人物关系，作为后续改编的基础。</p>
+                        <p class="stage-desc">人物关系图谱已并入第一页底部展示，这里保留为兼容中转页，不再作为必经步骤。</p>
                     </div>
                     <div class="stage-badge">当前步骤</div>
                 </div>
-                <div class="stage-card" id="step2-graph-card" style="display:none;">
-                    <div class="graph-container">
-                        <div id="graph-chart" class="graph-chart"></div>
-                    </div>
-                    <div class="stats-bar">
-                        <div class="stat-item"><span class="stat-value" id="stat-characters">0</span><span class="stat-label">人物角色</span></div>
-                        <div class="stat-item"><span class="stat-value" id="stat-relations">0</span><span class="stat-label">关系连线</span></div>
-                        <div class="stat-item"><span class="stat-value" id="stat-groups">0</span><span class="stat-label">阵营分组</span></div>
-                    </div>
-                    <div class="relationship-summary-box">
-                        <div class="field-label">人物关系摘要</div>
-                        <p id="relationship-summary-text" class="summary-text"></p>
-                    </div>
-                    <div class="button-group button-group--left" style="margin-top:20px;">
-                        <button class="btn btn-primary" onclick="confirmRelationships()">
-                            <span class="btn-icon">✅</span>
-                            <span class="btn-text">确认人物关系，进入改编设定</span>
-                            <span class="btn-glow"></span>
-                        </button>
-                    </div>
+                <div class="stage-card stage-card--muted">
+                    <div class="summary-text">当前版本解析成功后会直接进入改编设定，人物关系图会展示在第一页尾部，便于随时回看。</div>
                 </div>
             </section>
 
