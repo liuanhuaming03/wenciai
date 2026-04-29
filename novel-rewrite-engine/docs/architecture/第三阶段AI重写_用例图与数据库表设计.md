@@ -1,102 +1,80 @@
-# 第三阶段 AI 重写：当前 merged 仓库用例图与数据库表设计
+# 第三阶段 AI 重写：当前项目用例图与数据库表设计
 
-本文档已按当前 `wenciai` merged 仓库真实结构重写。
+本文档已按当前项目真实文件结构重写，主要参考：
 
-这里的“当前真实结构”包括两层：
-
-1. 第三部分生成引擎本体
-   - `novel-rewrite-engine/generators/*`
-
-2. 主项目后端接入层
-   - `backend/app.py`
-   - `backend/services/rewrite_engine/bridge.py`
-
-当前用户侧真实调用链是：
-
-```text
-frontend
--> backend/app.py
--> backend/services/rewrite_engine/bridge.py
--> novel-rewrite-engine/scripts/backend_generate.py
--> novel-rewrite-engine/generators/novel_generator_v18.py
-```
+- `generators/novel_generator_v18.py`
+- `generators/outline_schema_v1.py`
+- `generators/rag/build_outline_rag_v19.py`
+- `generators/rag/build_chunk_rag_v19.py`
+- `docs/architecture/当前系统数据库表设计.md`
+- `docs/architecture/当前项目目录总览.md`
+- `outputs/chapter_blueprints/*_blueprint.json`
+- `outputs/generated_novels/references/*_references.json`
 
 ---
 
 ## 1. 先说明和旧稿不同的地方
 
-这次修订，重点把文档从“只描述第三部分引擎内核”改成“描述 merged 仓库里已经接入后的真实结构”。
+这次修订，重点把文档从“平台化设想”改成“当前项目真实结构”。
 
 ### 1.1 已修正的不一致点
 
-1. 不再只写 `generators/novel_generator_v18.py` 为入口。
-   在 merged 仓库中，前端真正发起写作时先进入 `backend/app.py`，再走 `backend/services/rewrite_engine/bridge.py`。
+1. 删掉了旧的不存在路径。
+   旧稿里的 `generators/legacy/novel_generator_v18_monolith.py` 并不在当前项目中，真实文件是 `generators/novel_generator_v18.py`。
 
-2. 不再忽略主项目后端运行态。
-   当前仓库里已经真实存在 `WRITE_JOBS`、`job_id`、章节进度、轮询状态，这些属于第三部分的“对外运行形态”。
+2. 不再把 `outline_stage` 当成独立主对象。
+   当前阶段信息主要在 `chapter_cards[*].stage`、`chapter_cards[*].stage_index` 中；`stage_outline` 是聚合结果，不是当前项目里的独立持久化实体。
 
-3. 不再把输出路径写成仓库根目录视角。
-   第三部分生成产物当前落在：
-   - `novel-rewrite-engine/outputs/chapter_blueprints`
-   - `novel-rewrite-engine/outputs/generated_novels/result`
-   - `novel-rewrite-engine/outputs/generated_novels/references`
+3. 不再把 `session / user / project / editor` 当成当前代码已有字段。
+   当前项目是本地生成链路，真实持久化的是文件和 Qdrant，不是在线平台编辑系统。
 
-4. 不再只把“第三阶段 AI 重写”理解成离线脚本链。
-   当前在 merged 仓库中，它已经是：
-   - 前端可触发
-   - 后端可轮询
-   - 引擎子进程可执行
-   - 输出物可落盘
+4. 不再假设 `chapter_plan` 和 `scene_card` 已经有独立文件。
+   当前实际落点是：
+   - `chapter_plan` 在 `outputs/chapter_blueprints/*_blueprint.json` 的 `chapters`
+   - `scene_card` 在 `outputs/generated_novels/references/*_references.json` 的每章 `scene_card`
+
+5. 不再把“重写”理解成独立任务系统。
+   当前“第三阶段 AI 重写”在项目里实际表现为：
+   输入梗概 -> 蓝图 -> 分章规划 -> 场景卡 -> RAG 检索 -> 逐章生成 -> 摘要接续 -> 输出整本小说
 
 ---
 
-## 2. 当前 merged 仓库定位
+## 2. 当前项目定位
 
-可以把当前 merged 仓库中的第三部分理解成一个“已接入主站后端的独立 AI 重写引擎”。
+可以把当前项目理解成一个“梗概驱动、逐章生成、带 RAG 召回和章节接续”的小说生成系统。
 
 对外主链是：
 
 ```text
-前端输入最终框架
--> 后端创建写作任务 job
--> bridge 调起第三部分引擎
--> 引擎解析梗概结构
--> 提炼蓝图
+输入梗概
+-> 解析梗概结构
+-> 提炼故事蓝图
 -> 生成章节规划
--> 每章生成 scene card
+-> 每章生成场景卡
 -> 每章执行正文 RAG 检索
 -> 每章生成正文
--> 每章生成摘要接续
--> 输出整本小说
--> 后端持续返回任务进度
+-> 生成上章摘要
+-> 拼接整本小说
 ```
 
-对当前 merged 仓库来说，最关键的资产不再只有“引擎输出文件”，而是 4 类：
+对当前项目来说，最关键的不是“平台上的编辑状态”，而是下面三类真实资产：
 
-1. 前端交互层
-   `frontend/`
+1. 语料资产：
+   `data/outline`、`data/bestseller`
 
-2. 后端运行层
-   `backend/app.py`
+2. 检索资产：
+   `data/rag_db/qdrant_db`，集合 `splitter_outlines`、`tomato_novels`
 
-3. 第三部分引擎层
-   `novel-rewrite-engine/`
-
-4. 语料 / 检索 / 产物层
-   `novel-rewrite-engine/data/`
-   `novel-rewrite-engine/outputs/`
-   `novel-rewrite-engine/data/rag_db/`
+3. 运行产物：
+   `outputs/chapter_blueprints`、`outputs/generated_novels/result`、`outputs/generated_novels/references`
 
 ---
 
-## 3. 当前 merged 仓库里的核心对象
+## 3. 当前项目里的核心对象
 
-按当前代码真实存在的结构，主对象建议整理成 4 层：
+按当前代码和输出结构，主对象建议整理成这几层：
 
 ```text
-write_job
--> write_job_chapter
-
 source_book
 -> source_outline
 -> source_character
@@ -114,118 +92,90 @@ generation_run
 rag_record
 ```
 
-其中最重要的对应关系是：
+其中最重要的几个对应关系是：
 
-- `write_job`、`write_job_chapter`
-  - 来自 `backend/app.py` 中的任务态结构
-- `source_outline`、`source_character`、`source_chapter_card`
-  - 来自 `parse_outline_book()`
-- `generation_blueprint`
-  - 来自 `extract_blueprint()`
-- `generation_chapter_plan`
-  - 来自 `plan_chapters()`
-- `generation_scene_card`
-  - 来自 `build_scene_card()`
-- `generation_summary`
-  - 来自 `gen_summary()`
-- `generation_reference_trace`
-  - 来自 `_chapter_reference_payload()` 与 `save_reference_files()`
-- `rag_record`
-  - 对应 Qdrant payload 镜像
+- `source_outline`、`source_character`、`source_chapter_card` 来自 `parse_outline_book()`
+- `generation_blueprint` 来自 `extract_blueprint()`
+- `generation_chapter_plan` 来自 `plan_chapters()`
+- `generation_scene_card` 来自 `build_scene_card()`
+- `generation_reference_trace` 来自 `_chapter_reference_payload()` 和 `save_reference_files()`
+- `generation_summary` 来自 `gen_summary()`
+- `rag_record` 是 Qdrant payload 的关系型镜像
 
 ---
 
 ## 4. 当前用例图
 
-下面用 Mermaid 表达当前 merged 仓库下的真实调用链。
+下面用 Mermaid 表达当前项目的真实生成链路。
 
 ```mermaid
 flowchart LR
-    U[用户]
-    FE[前端页面]
+    U[使用者]
 
-    subgraph BE[主项目后端]
-        B1(创建写作任务)
-        B2(维护 job 状态)
-        B3(轮询返回章节进度)
-        B4(bridge 调用第三部分)
+    subgraph SYS[第三阶段 AI 重写系统]
+        A(输入梗概 txt)
+        B(解析结构化梗概)
+        C(提炼蓝图 blueprint)
+        D(梗概库检索 splitter_outlines)
+        E(抽取导语 few-shot)
+        F(生成章节规划 chapter plan)
+        G(逐章生成 scene card)
+        H(正文库检索 tomato_novels)
+        I(生成章节正文)
+        J(可选润色)
+        K(生成上章摘要)
+        L(保存 references)
+        M(拼接整本小说)
+        N(输出 result txt)
     end
 
-    subgraph ENG[第三部分 AI 重写引擎]
-        E1(输入框架文本)
-        E2(解析梗概结构)
-        E3(提炼蓝图 blueprint)
-        E4(梗概库检索 splitter_outlines)
-        E5(抽取导语 few-shot)
-        E6(生成章节规划 chapter plan)
-        E7(逐章生成 scene card)
-        E8(正文库检索 tomato_novels)
-        E9(生成章节正文)
-        E10(可选润色)
-        E11(生成上章摘要)
-        E12(保存 references)
-        E13(拼接整本小说)
-        E14(输出 result txt)
-    end
+    S1[(data/outline)]
+    S2[(data/bestseller)]
+    S3[(Qdrant)]
+    S4[(outputs)]
 
-    S1[(outline/bestseller)]
-    S2[(Qdrant)]
-    S3[(engine outputs)]
+    U --> A
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    C --> F
+    F --> G
+    G --> H
+    E --> I
+    H --> I
+    G --> I
+    I --> J
+    J --> K
+    I --> L
+    K --> G
+    J --> M
+    M --> N
 
-    U --> FE
-    FE --> B1
-    B1 --> B2
-    B2 --> B4
-    FE --> B3
-    B3 --> FE
-
-    B4 --> E1
-    E1 --> E2
-    E2 --> E3
-    E3 --> E4
-    E4 --> E5
-    E3 --> E6
-    E6 --> E7
-    E7 --> E8
-    E5 --> E9
-    E8 --> E9
-    E7 --> E9
-    E9 --> E10
-    E10 --> E11
-    E9 --> E12
-    E11 --> E7
-    E10 --> E13
-    E13 --> E14
-
-    S1 --> E2
-    S1 --> S2
-    E4 --> S2
-    E8 --> S2
-    E3 --> S3
-    E6 --> S3
-    E12 --> S3
-    E14 --> S3
-
-    E3 --> B2
-    E6 --> B2
-    E9 --> B2
-    E11 --> B2
-    E14 --> B2
+    S1 --> B
+    S2 --> S3
+    B --> S3
+    D --> S3
+    H --> S3
+    C --> S4
+    F --> S4
+    L --> S4
+    N --> S4
 ```
 
 ---
 
 ## 5. 当前数据主线
 
-把这条主线换成数据库语言后，更准确的表达是：
+把这条链路换成数据库语言后，更准确的表达是：
 
 ```text
-frontend action
--> write_job
--> write_job_chapter
+source_book
+-> source_outline
+-> source_character
+-> source_chapter_card
 
-write_job
--> generation_run
+generation_run
 -> generation_blueprint
 -> generation_chapter_plan
 -> generation_scene_card
@@ -233,40 +183,18 @@ write_job
 -> generation_summary
 -> generation_reference_trace
 -> generation_reference_hit
-
-source_book
--> source_outline
--> source_character
--> source_chapter_card
-
-rag_record
 ```
 
-这里有 3 个关键点：
+这里有两个关键点：
 
-1. `stage` 仍然不是独立主表，而是 `source_chapter_card` 和 `generation_chapter_plan` 的字段。
-2. `scene_card` 现在是章节级对象，真实落点仍在 references JSON。
-3. merged 仓库下已经多了一层 `write_job` 任务态，这一层必须纳入文档。
+1. `stage` 不是当前项目的独立主表，而是 `source_chapter_card` 和 `generation_chapter_plan` 的字段。
+2. `scene_card` 现在是章节级对象，已经有真实结构，但真实落点在 references JSON 里，而不是独立文件。
 
 ---
 
 ## 6. 当前真实持久化结构
 
-### 6.1 后端运行态
-
-当前后端真实维护的任务结构位于 `backend/app.py`：
-
-- `WRITE_JOBS[job_id]`
-- `chapters[]`
-- `status`
-- `current_stage`
-- `current_chapter`
-- `checkpoint_path`
-- `summary`
-
-这部分当前主要存在于内存和快照中，不是引擎输出文件。
-
-### 6.2 梗概库
+### 6.1 梗概库
 
 当前梗概库集合：
 
@@ -278,18 +206,15 @@ rag_record
 - `character_profile`
 - `chapter_card`
 
-来源：
+这些记录的来源是 `generators/rag/build_outline_rag_v19.py`，底层结构来自 `parse_outline_book()`。
 
-- `novel-rewrite-engine/generators/rag/build_outline_rag_v19.py`
-- `parse_outline_book()`
-
-### 6.3 正文库
+### 6.2 正文库
 
 当前正文库集合：
 
 - `tomato_novels`
 
-关键维度：
+当前正文记录最关键的维度有：
 
 - `content_role`
   - `intro`
@@ -298,29 +223,54 @@ rag_record
 - `chunk_level`
   - 当前主用 `L1`
 
-### 6.4 蓝图输出
+### 6.3 蓝图输出
 
-当前蓝图真实路径：
-
-- `novel-rewrite-engine/outputs/chapter_blueprints/*_blueprint.json`
-
-稳定结构仍为：
+`outputs/chapter_blueprints/*_blueprint.json` 当前稳定结构是：
 
 ```json
 {
   "title": "...",
-  "blueprint": {},
-  "chapters": []
+  "blueprint": {
+    "genre": "...",
+    "protagonist": "...",
+    "antagonist": "...",
+    "opening_hook": "...",
+    "core_conflict": "...",
+    "emotional_engine": "...",
+    "core_reversal": "...",
+    "must_payoffs": [],
+    "chapter_functions": [],
+    "escalation_curve": [],
+    "taboo_phrases": []
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "plot": "...",
+      "emotion": "...",
+      "hook": "...",
+      "emotion_arc": "...",
+      "beat_count": 4,
+      "function": "...",
+      "stage": "...",
+      "pacing": "...",
+      "chapter_function": "...",
+      "conflict_type": [],
+      "article_emotion": [],
+      "reader_emotion": [],
+      "key_events": [],
+      "key_characters": [],
+      "scene_list": [],
+      "evidence_list": [],
+      "hook_strength": "..."
+    }
+  ]
 }
 ```
 
-### 6.5 References 输出
+### 6.4 References 输出
 
-当前 references 真实路径：
-
-- `novel-rewrite-engine/outputs/generated_novels/references/*_references.json`
-
-稳定结构仍为：
+`outputs/generated_novels/references/*_references.json` 当前稳定结构是：
 
 ```json
 {
@@ -339,7 +289,11 @@ rag_record
       "emotion_arc": "...",
       "beat_count": 4,
       "function": "...",
-      "scene_card": {},
+      "scene_card": {
+        "opening": "...",
+        "beats": [],
+        "chapter_end_hook": "..."
+      },
       "query_labels": [],
       "groups": {},
       "group_items": {},
@@ -352,64 +306,19 @@ rag_record
 }
 ```
 
-### 6.6 正文输出
+这也是为什么当前数据库表设计一定要有：
 
-当前正文真实路径：
-
-- `novel-rewrite-engine/outputs/generated_novels/result/*.txt`
+- `generation_scene_card`
+- `generation_reference_trace`
+- `generation_reference_hit`
 
 ---
 
 ## 7. 推荐数据库表结构
 
-下面按“当前 merged 仓库真实结构可直接映射”的方式设计。
+下面按“当前项目真实结构可直接映射”的方式设计。
 
-### 7.1 后端任务表
-
-#### `write_jobs`
-
-前端触发写作后的任务主表。
-
-| 字段名 | 含义 |
-|---|---|
-| `job_id` | 任务 ID |
-| `title` | 标题 |
-| `model_name` | 模型名 |
-| `enable_polish` | 是否润色 |
-| `status` | 任务状态 |
-| `current_stage` | 当前阶段 |
-| `current_chapter` | 当前章节 |
-| `chapter_count` | 章节总数 |
-| `completed_chapters` | 已完成章节数 |
-| `output_path` | 最终输出路径 |
-| `novel_text` | 最终全文缓存 |
-| `word_count` | 最终字数 |
-| `error_message` | 错误信息 |
-| `created_at` | 创建时间 |
-| `updated_at` | 更新时间 |
-
-#### `write_job_chapters`
-
-任务章节进度表。
-
-| 字段名 | 含义 |
-|---|---|
-| `job_chapter_id` | 主键 |
-| `job_id` | 所属任务 ID |
-| `chapter_no` | 章节号 |
-| `status` | 状态 |
-| `plot` | 本章剧情 |
-| `emotion` | 本章情绪 |
-| `hook` | 本章钩子 |
-| `budget` | 预算字数 |
-| `text` | 本章正文 |
-| `word_count` | 本章字数 |
-| `checkpoint_path` | 断点路径 |
-| `summary_json` | 摘要 JSON |
-| `created_at` | 创建时间 |
-| `updated_at` | 更新时间 |
-
-### 7.2 语料资产表
+### 7.1 语料资产表
 
 #### `source_books`
 
@@ -420,10 +329,10 @@ rag_record
 | `book_id` | 书 ID |
 | `source_file` | 来源文件 |
 | `title` | 标题 |
-| `source_type` | 来源类型 |
+| `source_type` | `bestseller` / `outline` / `generated` |
 | `chapter_count` | 章节数 |
 | `character_count` | 人物数 |
-| `extra_json` | 其他信息 |
+| `extra_json` | 其他补充信息 |
 | `created_at` | 创建时间 |
 
 #### `source_outlines`
@@ -496,13 +405,13 @@ rag_record
 | `evidence_list_json` | 证据列表 |
 | `hook_type` | 钩子类型 |
 | `hook_strength` | 钩子强度 |
-| `input_status` | 映射状态 |
+| `input_status` | 输入映射状态 |
 | `mapped_chunk_ids_json` | 已映射 chunk |
 | `next_chapter_expectation` | 下章期待 |
 | `notes` | 备注 |
 | `created_at` | 创建时间 |
 
-### 7.3 RAG 镜像表
+### 7.2 RAG 镜像表
 
 #### `rag_records`
 
@@ -537,21 +446,18 @@ Qdrant payload 镜像。
 | `payload_json` | 完整 payload |
 | `created_at` | 创建时间 |
 
-### 7.4 引擎运行表
+### 7.3 生成运行表
 
 #### `generation_runs`
 
-记录一次真正进入第三部分引擎的生成。
+一次完整生成。
 
 | 字段名 | 含义 |
 |---|---|
 | `run_id` | 运行 ID |
-| `job_id` | 对应后端任务 ID |
 | `title` | 标题 |
-| `input_outline_text` | 传入框架文本 |
+| `input_path` | 输入路径 |
 | `input_filename` | 输入文件名 |
-| `engine_entry` | 引擎入口脚本 |
-| `generator_entry` | 生成器入口 |
 | `model_name` | 模型名 |
 | `target_min_chars` | 目标最小字数 |
 | `target_max_chars` | 目标最大字数 |
@@ -562,10 +468,10 @@ Qdrant payload 镜像。
 | `extra_requirement` | 额外要求 |
 | `config_path` | 配置路径 |
 | `format_config_path` | 格式配置路径 |
-| `result_path` | 正文路径 |
+| `result_path` | 结果路径 |
 | `blueprint_path` | 蓝图路径 |
 | `reference_json_path` | references JSON 路径 |
-| `reference_md_path` | references MD 路径 |
+| `reference_md_path` | references Markdown 路径 |
 | `status` | 状态 |
 | `error_message` | 错误信息 |
 | `started_at` | 开始时间 |
@@ -647,21 +553,19 @@ Qdrant payload 镜像。
 |---|---|
 | `chapter_id` | 章节 ID |
 | `run_id` | 所属运行 ID |
-| `job_id` | 对应后端任务 ID |
 | `chapter_plan_id` | 所属章节规划 ID |
 | `scene_card_id` | 所属场景卡 ID |
 | `chapter_no` | 章节号 |
 | `chapter_title` | 章节标题 |
 | `chapter_text` | 最终正文 |
 | `word_count` | 字数 |
-| `checkpoint_path` | 断点路径 |
 | `result_path` | 结果文件路径 |
 | `created_at` | 创建时间 |
 | `updated_at` | 更新时间 |
 
 #### `generation_summaries`
 
-章节摘要。
+章节摘要，用于下一章接续。
 
 | 字段名 | 含义 |
 |---|---|
@@ -681,7 +585,7 @@ Qdrant payload 镜像。
 
 #### `generation_reference_traces`
 
-每章检索轨迹聚合表。
+每章检索轨迹的聚合表。
 
 | 字段名 | 含义 |
 |---|---|
@@ -735,18 +639,16 @@ Qdrant payload 镜像。
 
 ## 8. 最小可落地 MVP
 
-如果你们现在要围绕当前 merged 仓库先快速建库，最小建议是先建这 10 张：
+如果你们现在只想先把“第三阶段 AI 重写项目”落成可查库结构，最小建议是先建这 8 张：
 
-1. `write_jobs`
-2. `write_job_chapters`
-3. `generation_runs`
-4. `generation_blueprints`
-5. `generation_chapter_plans`
-6. `generation_scene_cards`
-7. `generation_chapters`
-8. `generation_summaries`
-9. `generation_reference_traces`
-10. `generation_reference_hits`
+1. `generation_runs`
+2. `generation_blueprints`
+3. `generation_chapter_plans`
+4. `generation_scene_cards`
+5. `generation_chapters`
+6. `generation_summaries`
+7. `generation_reference_traces`
+8. `generation_reference_hits`
 
 如果后面要做语料侧检索诊断，再补这 5 张：
 
@@ -762,13 +664,10 @@ Qdrant payload 镜像。
 
 ```mermaid
 erDiagram
-    write_jobs ||--o{ write_job_chapters : has
-
     source_books ||--o{ source_outlines : has
     source_outlines ||--o{ source_characters : has
     source_outlines ||--o{ source_chapter_cards : has
 
-    write_jobs ||--o{ generation_runs : triggers
     generation_runs ||--|| generation_blueprints : generates
     generation_runs ||--o{ generation_chapter_plans : expands
     generation_chapter_plans ||--o{ generation_scene_cards : derives
@@ -782,26 +681,24 @@ erDiagram
 
 ## 10. 结论
 
-如果完全按当前 merged 仓库真实代码和真实文件结构来看，第三阶段 AI 重写最稳的数据库主干不再只是：
+如果完全按当前项目真实代码和真实文件结构来建库，最稳的主干不是旧稿里的：
 
 ```text
-outline -> blueprint -> chapter_plan -> scene_card -> novel_chapter
+outline -> blueprint -> chapter_plan -> scene_card -> novel_chapter(带编辑流)
 ```
 
 而应该是：
 
 ```text
-write_job -> write_job_chapter
-write_job -> generation_run
+source_outline -> source_chapter_card
 generation_run -> generation_blueprint -> generation_chapter_plan -> generation_scene_card
 generation_run -> generation_chapter -> generation_summary -> generation_reference_trace -> generation_reference_hit
-source_outline -> source_chapter_card
 rag_record
 ```
 
 这样做有 4 个直接好处：
 
-1. 和 merged 仓库当前真实运行入口一致。
-2. 和前端任务轮询、后端任务态一致。
-3. 和第三部分引擎真实输出文件一致。
-4. 后续如果再接人工编辑、评分、复盘，不需要推翻现在结构。
+1. 和当前代码结构一致，不需要为了文档去发明项目里并不存在的对象。
+2. 和当前输出文件一致，可以直接把 `outputs/` 和 Qdrant 数据回填进库。
+3. 后面如果要接工作台、复盘、评分分析，字段已经够用。
+4. 如果未来真要做人工编辑，再单独补 `chapter_versions` 即可，不会破坏当前主链。

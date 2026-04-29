@@ -8,9 +8,10 @@
   3. outline_chapter_card
 """
 
+import argparse
+import json
 import os
 import sys
-import argparse
 from pathlib import Path
 
 from tqdm import tqdm
@@ -26,17 +27,34 @@ from generators.outline_schema_v1 import (
     build_outline_book_retrieval_text,
     parse_outline_book,
 )
+CONFIG_DIR = _PROJECT_ROOT / "config"
+OUTLINE_BUILD_CONFIG_PATH = CONFIG_DIR / "rag_outline_build_v19.json"
+
+
+def _load_json(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+OUTLINE_BUILD_CONFIG = _load_json(OUTLINE_BUILD_CONFIG_PATH)
+VECTOR_STORE_CFG = OUTLINE_BUILD_CONFIG.get("vector_store", {}) if isinstance(OUTLINE_BUILD_CONFIG, dict) else {}
+INPUT_CFG = OUTLINE_BUILD_CONFIG.get("input", {}) if isinstance(OUTLINE_BUILD_CONFIG, dict) else {}
+
 DB_DIR = Path(
     os.getenv(
         "OUTLINE_DB_DIR",
         str(_PROJECT_ROOT / "data" / "rag_db" / "qdrant_db"),
     )
 ).expanduser()
-COLLECTION_NAME = "splitter_outlines"
-RESET_COLLECTION = True
+COLLECTION_NAME = str(VECTOR_STORE_CFG.get("collection_name", "splitter_outlines") or "splitter_outlines")
+RESET_COLLECTION = bool(VECTOR_STORE_CFG.get("reset_collection", True))
 EMBED_MODEL = os.getenv(
     "RAG_EMBED_MODEL",
-    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    str(VECTOR_STORE_CFG.get("embed_model", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2") or "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"),
 )
 INPUT_DIR = Path(
     os.getenv(
@@ -44,6 +62,7 @@ INPUT_DIR = Path(
         str(_PROJECT_ROOT / "data" / "outline"),
     )
 ).expanduser()
+INPUT_FILE_SUFFIX = str(INPUT_CFG.get("file_suffix", "_拆解结果.txt") or "_拆解结果.txt")
 
 
 def _safe_add_record(
@@ -91,7 +110,7 @@ def build_outline_db() -> None:
 
     files = sorted(
         f for f in INPUT_DIR.iterdir()
-        if f.is_file() and f.suffix == ".txt" and f.name.endswith("_拆解结果.txt")
+        if f.is_file() and f.suffix == ".txt" and f.name.endswith(INPUT_FILE_SUFFIX)
     )
     if not files:
         print(f"未找到拆解结果文件，请检查目录：{INPUT_DIR}")

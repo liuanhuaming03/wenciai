@@ -10,6 +10,7 @@
 """
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -38,36 +39,57 @@ from generators.outline_schema_v1 import (
 # ============================================================
 # 配置
 # ============================================================
+CONFIG_DIR = _PROJECT_ROOT / "config"
+RAG_BUILD_CONFIG_PATH = CONFIG_DIR / "rag_chunk_build_v19.json"
+
+
+def _load_json(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+RAG_BUILD_CONFIG = _load_json(RAG_BUILD_CONFIG_PATH)
+VECTOR_STORE_CFG = RAG_BUILD_CONFIG.get("vector_store", {}) if isinstance(RAG_BUILD_CONFIG, dict) else {}
+CHUNKING_CFG = RAG_BUILD_CONFIG.get("chunking", {}) if isinstance(RAG_BUILD_CONFIG, dict) else {}
+PAYWALL_CFG = RAG_BUILD_CONFIG.get("paywall", {}) if isinstance(RAG_BUILD_CONFIG, dict) else {}
+SEMANTIC_TAGGING_CFG = RAG_BUILD_CONFIG.get("semantic_tagging", {}) if isinstance(RAG_BUILD_CONFIG, dict) else {}
+ACTION_ANALYSIS_CFG = RAG_BUILD_CONFIG.get("action_analysis", {}) if isinstance(RAG_BUILD_CONFIG, dict) else {}
+SCENE_INFERENCE_CFG = RAG_BUILD_CONFIG.get("scene_inference", {}) if isinstance(RAG_BUILD_CONFIG, dict) else {}
+
 DB_DIR = Path(
     os.getenv(
         "CHUNK_DB_DIR",
         str(_PROJECT_ROOT / "data" / "rag_db" / "qdrant_db"),
     )
 ).expanduser()
-COLLECTION_NAME = "tomato_novels"
-RESET_COLLECTION = True
+COLLECTION_NAME = str(VECTOR_STORE_CFG.get("collection_name", "tomato_novels") or "tomato_novels")
+RESET_COLLECTION = bool(VECTOR_STORE_CFG.get("reset_collection", True))
 EMBED_MODEL = os.getenv(
     "RAG_EMBED_MODEL",
-    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    str(VECTOR_STORE_CFG.get("embed_model", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2") or "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"),
 )
 
 # 切分参数
-L1_CHUNK_MIN = 320
-L1_CHUNK_MAX = 1200
-L1_CHUNK_MIN_SENTENCES = 4
-L1_CHUNK_MAX_SENTENCES = 12
-INTRO_MAX_SENTENCES = 5
+L1_CHUNK_MIN = int(CHUNKING_CFG.get("l1_chunk_min", 320) or 320)
+L1_CHUNK_MAX = int(CHUNKING_CFG.get("l1_chunk_max", 1200) or 1200)
+L1_CHUNK_MIN_SENTENCES = int(CHUNKING_CFG.get("l1_chunk_min_sentences", 4) or 4)
+L1_CHUNK_MAX_SENTENCES = int(CHUNKING_CFG.get("l1_chunk_max_sentences", 12) or 12)
+INTRO_MAX_SENTENCES = int(CHUNKING_CFG.get("intro_max_sentences", 5) or 5)
 CHUNK_MIN = L1_CHUNK_MIN
 CHUNK_MAX = L1_CHUNK_MAX
 CHUNK_MIN_SENTENCES = L1_CHUNK_MIN_SENTENCES
 CHUNK_MAX_SENTENCES = L1_CHUNK_MAX_SENTENCES
-CHUNK_SPLIT_MODE = os.getenv("CHUNK_SPLIT_MODE", "semantic").strip().lower() or "semantic"
-SEMANTIC_BREAK_PERCENTILE = float(os.getenv("SEMANTIC_BREAK_PERCENTILE", "0.78") or 0.78)
-CHUNK_OVERLAP_SENTENCES = int(os.getenv("CHUNK_OVERLAP_SENTENCES", "2") or 2)
+CHUNK_SPLIT_MODE = os.getenv("CHUNK_SPLIT_MODE", str(CHUNKING_CFG.get("split_mode", "semantic") or "semantic")).strip().lower() or "semantic"
+SEMANTIC_BREAK_PERCENTILE = float(os.getenv("SEMANTIC_BREAK_PERCENTILE", str(CHUNKING_CFG.get("semantic_break_percentile", 0.78) or 0.78)) or 0.78)
+CHUNK_OVERLAP_SENTENCES = int(os.getenv("CHUNK_OVERLAP_SENTENCES", str(CHUNKING_CFG.get("chunk_overlap_sentences", 2) or 2)) or 2)
 
 # 付费卡点参数（可按需调整）
-PAYWALL_CHAPTER = "4"       # 哪一章视为付费卡点章节
-PAYWALL_TAIL_CHUNKS = 2     # 该章节末尾几个 scene chunk 标记为 paywall_candidate
+PAYWALL_CHAPTER = str(PAYWALL_CFG.get("chapter", "4") or "4")
+PAYWALL_TAIL_CHUNKS = int(PAYWALL_CFG.get("tail_chunks", 2) or 2)
 
 # 输入目录：小说原文 .txt 文件所在目录
 INPUT_DIR = Path(
@@ -76,7 +98,10 @@ INPUT_DIR = Path(
         str(_PROJECT_ROOT / "data" / "bestseller"),
     )
 ).expanduser()
-DEFAULT_LABEL_MODEL = os.getenv("CHUNK_LABEL_MODEL", "volc").strip() or "volc"
+DEFAULT_LABEL_MODEL = os.getenv(
+    "CHUNK_LABEL_MODEL",
+    str(VECTOR_STORE_CFG.get("default_label_model", "volc") or "volc"),
+).strip() or "volc"
 
 # ============================================================
 # 章节识别 & 噪声过滤（与 v19 一致）
@@ -104,74 +129,28 @@ NOISE_PATTERNS = [
 # ============================================================
 # 语义标签词表（v20：合并为 5 组，每组对应一个标签）
 # ============================================================
-CONFLICT_KEYWORDS = [
-    "揭穿", "反杀", "凭什么", "翻盘", "当众", "打脸", "算账",
-    "反击", "质问", "讽刺", "冷笑", "挑衅", "威胁",
-    "你敢", "闭嘴", "滚",
-]
-PLOT_KEYWORDS = [
-    "发现", "知道", "原来", "竟然", "显示", "记录", "转账",
-    "证据", "监控", "合同", "报告", "结果", "消息", "通知",
-    "突然", "就在这时", "下一秒", "门开了", "手机震了",
-    "电话响了", "他来了", "递过来",
-]
-CHARACTER_KEYWORDS = [
-    "她是", "他是", "向来", "一向", "从来", "骨子里",
-    "习惯", "性子", "脾气", "眼神", "嘴角", "声音",
-    "模样", "性格", "冷静", "隐忍", "偏执", "温柔",
-]
-EMOTION_KEYWORDS = [
-    "委屈", "崩溃", "绝望", "心凉", "心冷", "难受",
-    "慌", "紧张", "害怕", "不甘", "恨", "愤怒",
-    "甜", "酸", "心疼", "发抖", "发寒",
-    "眼眶", "鼻尖", "哽咽", "窒息", "心口",
-    "疼", "痛", "怕", "汗", "抖", "颤", "冷", "麻",
-]
-SETTING_KEYWORDS = [
-    "客厅", "卧室", "医院", "学校", "教室", "公司",
-    "办公室", "别墅", "走廊", "门口", "群里", "同学群",
-    "深夜", "清晨", "回国", "婚礼", "宴会", "雨夜",
-]
-
-ACTION_VERBS = (
-    "抓", "拽", "扯", "按", "推", "撞", "退", "避", "躲", "抽回", "甩开",
-    "攥", "掐", "压", "逼", "堵", "扑", "跪", "抬", "掀", "甩", "拍",
-    "砸", "冲", "盯", "钉", "转身", "绕开", "离开", "放下", "抬手", "扣住",
-)
-ACTION_NOISE_WORDS = (
-    "存款", "生活费", "工资", "工作", "辞职", "辞了工作", "备孕", "财产",
-    "转账", "首付", "每月", "开始给", "发现家庭", "一点点被",
-)
-
-_BODY_REACTION_HINTS = {
-    "攥紧": ("攥紧", "攥成", "攥住", "掐进", "指节发白"),
-    "后退": ("后退", "退开", "退后", "往后退", "退了半步"),
-    "避开": ("避开", "躲开", "偏开", "侧身", "绕开"),
-    "发僵": ("僵住", "发僵", "僵硬", "愣住"),
-    "抬眼": ("抬眼", "抬起眼", "抬头看", "抬眸"),
-    "压声": ("压低声音", "压着嗓子", "声音发紧", "声音发哑"),
-    "发抖": ("发抖", "手抖", "指尖发颤", "发颤", "哆嗦"),
-    "抽回": ("抽回", "抽出", "猛地抽回"),
-    "转身": ("转身", "扭头就走", "没回头", "头也不回"),
+_TAG_PRIORITY = {
+    str(key): int(value)
+    for key, value in (SEMANTIC_TAGGING_CFG.get("tag_priority", {}) or {}).items()
 }
-
-_ACTION_PATTERN_HINTS = {
-    "逼近压迫": ("逼近", "堵住", "按住", "抓住", "拽住", "扯住", "压过来", "掐住"),
-    "后撤防御": ("后退", "退开", "躲开", "避开", "抽回", "甩开", "挣开"),
-    "冷处理离场": ("放下", "转身", "离开", "绕开", "没回头", "头也不回"),
-    "动作反击": ("甩过去", "推开", "砸过去", "掀开", "按回去", "踹", "撞开"),
-    "取证操作": ("截图", "录音", "调监控", "保存", "拍下", "翻出", "点开"),
-    "照料安抚": ("扶住", "抱起", "拍了拍", "擦掉", "护在身后", "搂住"),
-}
-
-# 标签判定的固定优先级（命中数相同时按此排序）
-_TAG_PRIORITY = {"Conflict": 0, "Plot": 1, "Character": 2, "Emotion": 3, "Setting": 4}
 _TAG_WORDLISTS = {
-    "Conflict": CONFLICT_KEYWORDS,
-    "Plot": PLOT_KEYWORDS,
-    "Character": CHARACTER_KEYWORDS,
-    "Emotion": EMOTION_KEYWORDS,
-    "Setting": SETTING_KEYWORDS,
+    str(tag): [str(word) for word in (words or []) if str(word).strip()]
+    for tag, words in (SEMANTIC_TAGGING_CFG.get("tag_wordlists", {}) or {}).items()
+}
+CONFLICT_KEYWORDS = _TAG_WORDLISTS.get("Conflict", [])
+PLOT_KEYWORDS = _TAG_WORDLISTS.get("Plot", [])
+CHARACTER_KEYWORDS = _TAG_WORDLISTS.get("Character", [])
+EMOTION_KEYWORDS = _TAG_WORDLISTS.get("Emotion", [])
+SETTING_KEYWORDS = _TAG_WORDLISTS.get("Setting", [])
+ACTION_VERBS = tuple(str(word) for word in (ACTION_ANALYSIS_CFG.get("verbs", []) or []) if str(word).strip())
+ACTION_NOISE_WORDS = tuple(str(word) for word in (ACTION_ANALYSIS_CFG.get("noise_words", []) or []) if str(word).strip())
+_BODY_REACTION_HINTS = {
+    str(tag): tuple(str(word) for word in (words or []) if str(word).strip())
+    for tag, words in (ACTION_ANALYSIS_CFG.get("body_reaction_hints", {}) or {}).items()
+}
+_ACTION_PATTERN_HINTS = {
+    str(tag): tuple(str(word) for word in (words or []) if str(word).strip())
+    for tag, words in (ACTION_ANALYSIS_CFG.get("action_pattern_hints", {}) or {}).items()
 }
 
 # ============================================================
@@ -582,99 +561,24 @@ def _build_retrieval_text(
 
 
 _EVENT_HINTS = {
-    "收到指控": ("指控", "骚扰", "跟踪", "威胁报警"),
-    "遭遇羞辱": ("羞辱", "辱骂", "嘲讽", "网暴"),
-    "被迫离开": ("离开", "赶下车", "滚", "搬走"),
-    "线索发现": ("发现", "看见", "异常", "不对劲"),
-    "怀疑加深": ("怀疑", "疑惑", "确信有人"),
-    "调查取证": ("调查", "调取", "核实", "查到"),
-    "身份异常": ("冒用", "旧手机号", "身份", "复印件"),
-    "证据对比": ("对比", "比对", "吻合", "截图"),
-    "不在场证明": ("不在场", "出入境", "合影"),
-    "社交舆论攻击": ("微博", "舆论", "热搜", "评论"),
-    "职场受波及": ("HR", "公司", "匿名举报", "工作"),
-    "监控调取": ("监控", "调取监控"),
-    "证据锁定": ("锁定", "关键证据", "人脸比对"),
-    "主角布局": ("布局", "设局", "安排"),
-    "三方对峙": ("三方对峙", "对峙", "当众"),
-    "宴会入场": ("宴会", "会场", "入场"),
-    "证据公开": ("公开", "甩出", "展示证据"),
-    "反派狡辩": ("狡辩", "哭诉", "委屈"),
-    "反派崩溃": ("崩溃", "跪地", "绝望"),
-    "真相自曝": ("自曝", "亲口承认", "承认"),
-    "警方立案": ("立案", "警方", "报案", "笔录"),
-    "舆论反转": ("舆论反转", "长微博", "传播"),
-    "财产返还": ("返还", "退还", "还钱"),
-    "最后通话": ("最后一通电话", "道歉", "挂断"),
-    "关系切断": ("切断", "拒绝复合", "分手"),
-    "新生开启": ("新生活", "重新开始", "回归正轨"),
-    "生产危机": ("生产", "产房", "宫缩"),
-    "孩子身世疑点": ("孩子身世", "一模一样", "亲子"),
-    "关键信物揭示": ("名片", "信物", "玉佩"),
-    "报案咨询": ("咨询", "律师", "警官"),
-    "法律制裁": ("判刑", "制裁", "拘留"),
+    str(tag): tuple(str(word) for word in (words or []) if str(word).strip())
+    for tag, words in (SCENE_INFERENCE_CFG.get("event_hints", {}) or {}).items()
 }
 _EMOTION_HINTS = {
-    "冷静": ("冷静", "平静", "理性"),
-    "压抑": ("压抑", "沉默", "喘不过气"),
-    "紧张": ("紧张", "绷住", "手心全是汗"),
-    "不安": ("不安", "发慌", "心里发沉"),
-    "困惑": ("困惑", "疑惑", "不明白"),
-    "疏离": ("疏离", "冷淡", "陌生"),
-    "心寒": ("心寒", "心冷", "寒意"),
-    "愤怒": ("愤怒", "恨", "火气"),
-    "决绝": ("决绝", "不再", "彻底"),
-    "冰冷": ("冰冷", "冷冰冰"),
-    "疲惫": ("疲惫", "倦", "累"),
-    "释然": ("释然", "如释重负"),
-    "温暖": ("温暖", "暖意"),
-    "希望": ("希望", "期待", "新的开始"),
-    "羞辱": ("羞辱", "难堪"),
-    "绝望": ("绝望", "崩溃"),
-    "坚定": ("坚定", "必须", "决定"),
-    "悬疑": ("诡异", "悬疑", "异常"),
-    "讽刺": ("讽刺", "冷笑"),
-    "爽感": ("解气", "痛快", "打脸"),
+    str(tag): tuple(str(word) for word in (words or []) if str(word).strip())
+    for tag, words in (SCENE_INFERENCE_CFG.get("emotion_hints", {}) or {}).items()
 }
 _READER_EFFECT_HINTS = {
-    "好奇": ("好奇", "悬念", "异常"),
-    "疑惑": ("疑惑", "不解", "异常"),
-    "揪心": ("揪心", "压抑", "紧张"),
-    "愤怒": ("愤怒", "憋闷", "不公"),
-    "不公感": ("冤", "诬陷", "不公"),
-    "憋闷": ("压抑", "憋屈"),
-    "期待反击": ("反击", "布局", "证据"),
-    "解气": ("打脸", "翻盘", "崩溃"),
-    "紧张期待": ("对峙", "即将", "马上"),
-    "释然": ("释然", "恢复"),
-    "畅快": ("痛快", "畅快", "清算"),
-    "心疼主角": ("心疼", "委屈", "无助"),
-    "厌恶反派": ("绿茶", "虚伪", "恶心"),
-    "毛骨悚然": ("毛骨悚然", "后背发凉"),
-    "豁然开朗": ("真相", "终于知道"),
-    "对新关系期待": ("靠近", "守护", "新生活"),
+    str(tag): tuple(str(word) for word in (words or []) if str(word).strip())
+    for tag, words in (SCENE_INFERENCE_CFG.get("reader_effect_hints", {}) or {}).items()
 }
 _RELATION_STATE_HINTS = {
-    "前任对立": ("前男友", "前夫", "前妻"),
-    "婚姻破裂": ("离婚", "婚姻", "分开"),
-    "母子依附": ("方母", "妈宝", "母亲说"),
-    "闺蜜支持": ("闺蜜", "徐可", "朋友帮忙"),
-    "被误解": ("误会", "被指控", "不相信"),
-    "暂时合作": ("合作", "一起查", "配合"),
-    "守护者介入": ("警官", "闺蜜", "帮她"),
-    "公开决裂": ("公开翻脸", "众人面前"),
-    "情感切断": ("拒绝", "挂断", "彻底结束"),
-    "缓慢靠近": ("靠近", "陪着", "守着"),
-    "信任建立": ("相信", "站在我这边"),
+    str(tag): tuple(str(word) for word in (words or []) if str(word).strip())
+    for tag, words in (SCENE_INFERENCE_CFG.get("relation_state_hints", {}) or {}).items()
 }
 _HOOK_TAG_MAP = {
-    "trigger_abnormal": ["悬念钩子", "危机钩子"],
-    "evidence_drop": ["证据钩子"],
-    "truth_reveal": ["反转钩子", "证据钩子"],
-    "pressure_escalation": ["情绪钩子", "危机钩子"],
-    "hook_suspend": ["悬念钩子"],
-    "public_face_slap": ["反转钩子"],
-    "ending_release": ["收束钩子"],
+    str(tag): [str(word) for word in (words or []) if str(word).strip()]
+    for tag, words in (SCENE_INFERENCE_CFG.get("hook_tag_map", {}) or {}).items()
 }
 
 

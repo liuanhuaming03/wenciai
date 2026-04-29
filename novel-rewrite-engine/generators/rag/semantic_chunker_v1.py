@@ -1,10 +1,31 @@
 from __future__ import annotations
 
+import json
 import math
 import re
+from pathlib import Path
 
 
 _TOKEN_RE = re.compile(r"[A-Za-z0-9_]+|[\u4e00-\u9fff]")
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+_CONFIG_PATH = _PROJECT_ROOT / "config" / "semantic_chunker_v1.json"
+
+
+def _load_json(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+_SEMANTIC_CHUNKER_CFG = _load_json(_CONFIG_PATH)
+_THRESHOLDS_CFG = _SEMANTIC_CHUNKER_CFG.get("thresholds", {}) if isinstance(_SEMANTIC_CHUNKER_CFG, dict) else {}
+_ANCHOR_OVERLAP_THRESHOLD = float(_THRESHOLDS_CFG.get("anchor_overlap_threshold", 0.08) or 0.08)
+_DEFAULT_BREAK_PERCENTILE = float(_THRESHOLDS_CFG.get("default_break_percentile", 0.78) or 0.78)
+_DEFAULT_MIN_LEN_RATIO = float(_THRESHOLDS_CFG.get("default_min_len_ratio", 0.55) or 0.55)
+_DEFAULT_OVERLAP_SENTENCES = int(_THRESHOLDS_CFG.get("default_overlap_sentences", 0) or 0)
 
 
 def _cosine(left: list[float], right: list[float]) -> float:
@@ -46,7 +67,7 @@ def _overlap_score(left: str, right: str) -> float:
     return inter / max(min(len(lg), len(rg)), 1)
 
 
-def _anchor_sentence_indexes(sentences: list[str], anchor_texts: list[str], threshold: float = 0.08) -> set[int]:
+def _anchor_sentence_indexes(sentences: list[str], anchor_texts: list[str], threshold: float = _ANCHOR_OVERLAP_THRESHOLD) -> set[int]:
     indexes: set[int] = set()
     clean_anchors = [text for text in (anchor_texts or []) if str(text or "").strip()]
     if not clean_anchors:
@@ -68,9 +89,9 @@ def build_semantic_scene_entries(
     max_len: int,
     min_sentences: int,
     max_sentences: int,
-    break_percentile: float = 0.78,
-    min_len_ratio: float = 0.55,
-    overlap_sentences: int = 0,
+    break_percentile: float = _DEFAULT_BREAK_PERCENTILE,
+    min_len_ratio: float = _DEFAULT_MIN_LEN_RATIO,
+    overlap_sentences: int = _DEFAULT_OVERLAP_SENTENCES,
     anchor_texts: list[str] | None = None,
 ):
     if not sentences:

@@ -24,17 +24,13 @@ def build_volc_model_cfg(keys_config: dict) -> dict:
 
     return {
         "volc": {
-            "api_key": pick(["VOLC_API_KEY", "VOLCENGINE_API_KEY", "ARK_API_KEY"], "api_key"),
+            "api_key": pick(["VOLC_API_KEY", "ARK_API_KEY"], "api_key"),
             "base_url": pick(
-                ["VOLC_BASE_URL", "VOLCENGINE_BASE_URL", "ARK_BASE_URL"],
+                ["VOLC_BASE_URL", "ARK_BASE_URL"],
                 "base_url",
                 "https://ark.cn-beijing.volces.com/api/v3",
             ),
-            "model_id": pick(
-                ["VOLC_MODEL_ID", "VOLCENGINE_MODEL", "ARK_MODEL_ID"],
-                "model_id",
-                "deepseek-v3-2-251201",
-            ),
+            "model_id": pick(["VOLC_MODEL_ID", "ARK_MODEL_ID"], "model_id", "deepseek-v3-2-251201"),
         }
     }
 
@@ -85,3 +81,4 @@ def call_responses_api(
                 print(f"\n  【重试{attempt}】{exc}")
                 time.sleep(int(retry_sleep) * attempt)
     raise last_err if last_err is not None else RuntimeError("模型调用失败")
+

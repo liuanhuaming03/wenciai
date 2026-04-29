@@ -32,104 +32,11 @@ if not PROMPT_PATH.exists():
     raise FileNotFoundError(f"缺少 chunk 标注 prompt：{PROMPT_PATH}")
 OUTLINE_DIR = PROJECT_ROOT / "data" / "outline"
 CACHE_DIR = PROJECT_ROOT / "outputs" / "chunk_label_cache"
-LABEL_BATCH_SIZE = max(1, int(os.getenv("CHUNK_LABEL_BATCH_SIZE", "8") or "8"))
-SECTION_TEXT_MAX = max(600, int(os.getenv("CHUNK_LABEL_SECTION_MAX", "1600") or "1600"))
-CHAPTER_CONTEXT_MAX = max(400, int(os.getenv("CHUNK_LABEL_CHAPTER_MAX", "1000") or "1000"))
+LABELER_CONFIG_PATH = CONFIG_DIR / "chunk_labeler_v1.json"
 
 OUTLINE_SECTION_RE = re.compile(r"^【([一二三四五六七]+)、([^】]+)】\s*$")
 CHAPTER_HEADER_RE = re.compile(r"^第(\d+)章[:：]?\s*$")
 PLOT_LINE_RE = re.compile(r"^-+\s*剧情[:：]\s*(.+)$")
-
-PRIMARY_OUTLINE_TAGS = {
-    "世界观": "worldview",
-    "故事背景": "background",
-    "人物小传": "characters",
-    "核心梗": "core_hook",
-    "故事梗概": "synopsis",
-    "一句话卖点": "selling_point",
-    "小说大纲": "chapter_outline",
-}
-VALID_PRIMARY_OUTLINE_TAGS = {
-    "worldview",
-    "background",
-    "characters",
-    "core_hook",
-    "synopsis",
-    "selling_point",
-    "chapter_outline",
-}
-LEGACY_SEMANTIC_MAP = {
-    "Hook": "Conflict",
-    "Conflict": "Conflict",
-    "Reveal": "Plot",
-    "Plot": "Plot",
-    "Emotion": "Emotion",
-    "Character": "Character",
-    "Setting": "Setting",
-    "Transition": "Setting",
-    "Payoff": "Plot",
-    "Paywall": "Plot",
-}
-SECTION_OUTLINE_RULE_MAP = {
-    "worldview": ("worldview", []),
-    "background": ("background", []),
-    "characters": ("characters", []),
-    "core_hook": ("core_hook", ["selling_point"]),
-    "synopsis": ("synopsis", []),
-    "selling_point": ("selling_point", []),
-    "chapter_outline": ("chapter_outline", ["synopsis"]),
-    "chapter": ("chapter_outline", ["synopsis"]),
-}
-STORY_PHASE_TAGS = {
-    "opening_hook",
-    "status_lock",
-    "pressure_build",
-    "truth_assembly",
-    "first_counter",
-    "paywall_turn",
-    "public_reversal",
-    "harvest_payoff",
-    "ending_release",
-}
-SCENE_FUNCTION_TAGS = {
-    "trigger_abnormal",
-    "status_confirmation",
-    "lie_coverup",
-    "probe_questioning",
-    "evidence_drop",
-    "truth_reveal",
-    "pressure_escalation",
-    "decision_commit",
-    "counterattack_execute",
-    "public_face_slap",
-    "relationship_shift",
-    "hook_suspend",
-    "payoff_settlement",
-    "ending_release",
-}
-SEMANTIC_FOCUS_TAGS = {
-    "dialogue_conflict",
-    "evidence_logic",
-    "emotion_pressure",
-    "identity_status",
-    "action_reaction",
-    "relationship_tension",
-    "setting_support",
-    "hook_signal",
-    "payoff_emotion",
-    "transition_bridge",
-}
-_QUESTION_HINTS = ("？", "?", "凭什么", "为什么", "怎么", "谁", "是不是", "到底")
-_LIE_HINTS = ("误会", "只是", "开玩笑", "别多想", "你听我解释", "帮忙", "同学", "朋友", "顺路", "没什么")
-_EVIDENCE_HINTS = ("证据", "截图", "录音", "监控", "转账", "合同", "报告", "记录", "聊天", "视频", "照片", "亲子鉴定", "名片", "u盘", "U盘")
-_TRUTH_HINTS = ("原来", "竟然", "真相", "就是", "承认", "揭穿", "戳穿", "摊牌", "暴露", "曝光")
-_DECISION_HINTS = ("决定", "我要", "我得", "必须", "准备", "打算", "报警", "报案", "起诉", "离婚", "赴约", "回去", "反击")
-_EXECUTE_HINTS = ("发出", "拨通", "拿出", "甩出", "安排", "设局", "走进", "冲进", "直播", "发帖", "报警", "报案", "递过去", "当场")
-_PUBLIC_HINTS = ("当众", "全场", "所有人", "众人", "围观", "直播", "群里", "会议室", "宴会", "台上")
-_RELATIONSHIP_HINTS = ("离婚", "分手", "结婚", "母亲", "婆婆", "老公", "老婆", "前夫", "前妻", "父亲", "儿子", "女儿", "站队", "合作")
-_HOOK_HINTS = ("门开了", "手机震了", "电话响了", "下一秒", "就在这时", "递过来", "我看见", "名字", "声音", "突然")
-_PAYOFF_HINTS = ("追回", "赔偿", "判决", "坐牢", "开除", "辞退", "封杀", "升职", "卖房", "还钱", "报应", "道歉", "终于")
-_ENDING_HINTS = ("后来", "从那以后", "几个月后", "一年后", "如今", "那天之后", "故事到这里", "尘埃落定", "新生活")
 
 
 def _load_json(path: Path) -> dict:
@@ -142,9 +49,60 @@ def _load_json(path: Path) -> dict:
 
 
 MODEL_CFG = _load_json(MODEL_KEYS_PATH)
+LABELER_CFG = _load_json(LABELER_CONFIG_PATH)
+RUNTIME_CFG = LABELER_CFG.get("runtime", {}) if isinstance(LABELER_CFG, dict) else {}
+OUTLINE_MAPPING_CFG = LABELER_CFG.get("outline_mapping", {}) if isinstance(LABELER_CFG, dict) else {}
+TAG_SETS_CFG = LABELER_CFG.get("tag_sets", {}) if isinstance(LABELER_CFG, dict) else {}
+HINT_WORDS_CFG = LABELER_CFG.get("hint_words", {}) if isinstance(LABELER_CFG, dict) else {}
 SCHEMA_TEXT = json.dumps(_load_json(SCHEMA_PATH), ensure_ascii=False, indent=2)
 PROMPT_TEMPLATE = PROMPT_PATH.read_text(encoding="utf-8").strip() if PROMPT_PATH.exists() else ""
 SCHEMA_SIGNATURE = hashlib.sha1((SCHEMA_TEXT + "\n" + PROMPT_TEMPLATE).encode("utf-8")).hexdigest()[:16]
+LABEL_BATCH_SIZE = max(1, int(os.getenv("CHUNK_LABEL_BATCH_SIZE", str(RUNTIME_CFG.get("label_batch_size", 8) or 8)) or "8"))
+SECTION_TEXT_MAX = max(600, int(os.getenv("CHUNK_LABEL_SECTION_MAX", str(RUNTIME_CFG.get("section_text_max", 1600) or 1600)) or "1600"))
+CHAPTER_CONTEXT_MAX = max(400, int(os.getenv("CHUNK_LABEL_CHAPTER_MAX", str(RUNTIME_CFG.get("chapter_context_max", 1000) or 1000)) or "1000"))
+PRIMARY_OUTLINE_TAGS = {
+    str(key): str(value)
+    for key, value in (OUTLINE_MAPPING_CFG.get("primary_outline_tags", {}) or {}).items()
+    if str(key).strip() and str(value).strip()
+}
+VALID_PRIMARY_OUTLINE_TAGS = {
+    str(item)
+    for item in (OUTLINE_MAPPING_CFG.get("valid_primary_outline_tags", []) or [])
+    if str(item).strip()
+}
+LEGACY_SEMANTIC_MAP = {
+    str(key): str(value)
+    for key, value in (OUTLINE_MAPPING_CFG.get("legacy_semantic_map", {}) or {}).items()
+    if str(key).strip() and str(value).strip()
+}
+SECTION_OUTLINE_RULE_MAP = {
+    str(key): (
+        str(value[0]),
+        [str(item) for item in (value[1] or []) if str(item).strip()],
+    )
+    for key, value in (OUTLINE_MAPPING_CFG.get("section_outline_rule_map", {}) or {}).items()
+    if isinstance(value, list) and len(value) >= 2
+}
+STORY_PHASE_TAGS = {
+    str(item) for item in (TAG_SETS_CFG.get("story_phase_tags", []) or []) if str(item).strip()
+}
+SCENE_FUNCTION_TAGS = {
+    str(item) for item in (TAG_SETS_CFG.get("scene_function_tags", []) or []) if str(item).strip()
+}
+SEMANTIC_FOCUS_TAGS = {
+    str(item) for item in (TAG_SETS_CFG.get("semantic_focus_tags", []) or []) if str(item).strip()
+}
+_QUESTION_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("question_hints", []) or []) if str(item).strip())
+_LIE_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("lie_hints", []) or []) if str(item).strip())
+_EVIDENCE_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("evidence_hints", []) or []) if str(item).strip())
+_TRUTH_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("truth_hints", []) or []) if str(item).strip())
+_DECISION_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("decision_hints", []) or []) if str(item).strip())
+_EXECUTE_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("execute_hints", []) or []) if str(item).strip())
+_PUBLIC_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("public_hints", []) or []) if str(item).strip())
+_RELATIONSHIP_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("relationship_hints", []) or []) if str(item).strip())
+_HOOK_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("hook_hints", []) or []) if str(item).strip())
+_PAYOFF_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("payoff_hints", []) or []) if str(item).strip())
+_ENDING_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("ending_hints", []) or []) if str(item).strip())
 
 
 def _pick_model_config(model_name: str = "volc") -> dict[str, str]:

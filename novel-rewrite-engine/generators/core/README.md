@@ -8,6 +8,7 @@
 - `llm_client.py`：火山引擎 ARK / DeepSeek Responses API 调用。
 - `json_utils.py`：LLM JSON 输出提取与裸引号修复。
 - `text_utils.py`：字数统计和硬截断。
+- `budgeting.py`：章节字数预算、整本裁剪、整本补写。
 
 设计原则：
 
