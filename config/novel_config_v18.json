@@ -36,14 +36,14 @@
   },
   "paths": {
     "input_dir": "data/input",
-    "outline_dir": "data/outline",
-    "bestseller_dir": "data/bestseller",
+    "outline_dir": "data/corpus/outline",
+    "bestseller_dir": "data/corpus/bestseller",
     "chunk_db_dir": "data/rag_db/qdrant_db",
     "outline_db_dir": "data/rag_db/qdrant_db",
-    "generated_output_dir": "outputs/generated_novels",
-    "chapter_blueprint_output_dir": "outputs/chapter_blueprints",
-    "rag_export_output_dir": "outputs/rag_exports",
-    "chunk_label_cache_dir": "outputs/chunk_label_cache"
+    "generated_output_dir": "data/output/generated_novels",
+    "chapter_blueprint_output_dir": "data/output/chapter_blueprints",
+    "rag_export_output_dir": "data/output/rag_exports",
+    "chunk_label_cache_dir": "data/output/chunk_label_cache"
   },
   "text_quality_control": {
     "_comment": "生成后文本质检：用轻量规则发现问题，再交给润色器修复，尽量避免硬编码替换具体句子",

@@ -18,12 +18,12 @@
     }
   },
   "paths": {
-    "outline_library": "data/outline",
-    "bestseller_library": "data/bestseller",
-    "reference_results": "outputs/generated_novels/result",
-    "generated_output": "outputs/generated_novels/result",
-    "score_report_output": "outputs/scorer_reports",
-    "comparison_output": "outputs/comparisons"
+    "outline_library": "data/corpus/outline",
+    "bestseller_library": "data/corpus/bestseller",
+    "reference_results": "data/output/generated_novels/result",
+    "generated_output": "data/output/generated_novels/result",
+    "score_report_output": "data/output/scorer_reports",
+    "comparison_output": "data/output/comparisons"
   },
   "generation": {
     "target_chars": 8500,
