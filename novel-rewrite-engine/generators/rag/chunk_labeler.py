@@ -32,7 +32,7 @@ if not PROMPT_PATH.exists():
     raise FileNotFoundError(f"缺少 chunk 标注 prompt：{PROMPT_PATH}")
 OUTLINE_DIR = PROJECT_ROOT / "data" / "outline"
 CACHE_DIR = PROJECT_ROOT / "outputs" / "chunk_label_cache"
-LABELER_CONFIG_PATH = CONFIG_DIR / "chunk_labeler_v1.json"
+LABELER_CONFIG_PATH = CONFIG_DIR / "chunk_labeler.json"
 
 OUTLINE_SECTION_RE = re.compile(r"^【([一二三四五六七]+)、([^】]+)】\s*$")
 CHAPTER_HEADER_RE = re.compile(r"^第(\d+)章[:：]?\s*$")
@@ -106,17 +106,35 @@ _ENDING_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("ending_hints", 
 
 
 def _pick_model_config(model_name: str = "volc") -> dict[str, str]:
-    # 标注器与主生成器保持一致：只读取火山引擎 ARK DeepSeek 配置。
-    raw = MODEL_CFG.get("volc", {}) if isinstance(MODEL_CFG, dict) else {}
+    alias = str(model_name or "deepseek").strip().lower() or "deepseek"
+    if alias == "volc":
+        alias = "deepseek"
+    raw = MODEL_CFG.get(alias, {}) if isinstance(MODEL_CFG, dict) else {}
     if not isinstance(raw, dict):
         raw = {}
-    api_key = os.getenv("VOLC_API_KEY", "").strip() or os.getenv("ARK_API_KEY", "").strip() or str(raw.get("api_key", "")).strip()
-    base_url = os.getenv("VOLC_BASE_URL", "").strip() or os.getenv("ARK_BASE_URL", "").strip() or str(raw.get("base_url", "")).strip()
-    model_id = os.getenv("VOLC_MODEL_ID", "").strip() or os.getenv("ARK_MODEL_ID", "").strip() or str(raw.get("model_id", "")).strip()
+    env_prefix = alias.upper()
+    api_key = (
+        os.getenv(f"{env_prefix}_API_KEY", "").strip()
+        or os.getenv("VOLC_API_KEY", "").strip()
+        or os.getenv("ARK_API_KEY", "").strip()
+        or str(raw.get("api_key", "")).strip()
+    )
+    base_url = (
+        os.getenv(f"{env_prefix}_BASE_URL", "").strip()
+        or os.getenv("VOLC_BASE_URL", "").strip()
+        or os.getenv("ARK_BASE_URL", "").strip()
+        or str(raw.get("base_url", "")).strip()
+    )
+    model_id = (
+        os.getenv(f"{env_prefix}_MODEL_ID", "").strip()
+        or (os.getenv("VOLC_MODEL_ID", "").strip() if alias == "deepseek" else "")
+        or (os.getenv("ARK_MODEL_ID", "").strip() if alias == "deepseek" else "")
+        or str(raw.get("model_id", "")).strip()
+    )
     return {
         "api_key": api_key,
         "base_url": base_url or "https://ark.cn-beijing.volces.com/api/v3",
-        "model_id": model_id or "deepseek-v3-2-251201",
+        "model_id": model_id,
     }
 
 
@@ -126,7 +144,7 @@ def _llm_call(system_prompt: str, user_prompt: str, model_name: str = "volc", ma
     base_url = conf.get("base_url", "")
     model_id = conf.get("model_id", "")
     if not api_key or not base_url or not model_id:
-        raise RuntimeError("火山引擎 ARK DeepSeek 配置不完整")
+        raise RuntimeError(f"火山引擎 ARK 模型配置不完整：{model_name}")
 
     is_responses = "volces.com" in base_url
     headers = {

@@ -15,7 +15,7 @@
 当前文档基于这两套真实结构整理：
 
 - 独立生成器仓库：
-  - `generators/novel_generator_v18.py`
+  - `generators/novel_generator.py`
   - `outputs/chapter_blueprints/*`
   - `outputs/generated_novels/checkpoint/*`
   - `outputs/generated_novels/references/*`
@@ -222,11 +222,11 @@ Step3_task，状态值
 |---|---|---|---|
 | `project_id` | bigint | 项目主键 | 当前项目里还没有，需要新增 |
 | `user_id` | bigint | 所属用户 | 未来关联 `users.user_id` |
-| `title` | varchar(255) | 项目标题 / 小说标题 | 来自 [generators/novel_generator_v18.py:2834](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2834) 的 `title` 入参 |
+| `title` | varchar(255) | 项目标题 / 小说标题 | 来自 [generators/novel_generator.py:2834](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2834) 的 `title` 入参 |
 | `source_outline_text` | longtext | 第三步最终框架输入 | 来自 merged 仓库 [backend/app.py:227](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:227) 的 `framework_text` |
-| `blueprint_path` | varchar(500);存文本 | 本项目最新蓝图文件路径 | 来自 [generators/novel_generator_v18.py:3076](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3076) 到 [3078](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3078) |
-| `reference_json_path` | varchar(500)（路径不用存） | 最新 references JSON 路径 | 来自 [generators/novel_generator_v18.py:3083](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3083) 到 [3092](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3092) |
-| `result_path` | varchar(500) | 最终正文文件路径 | 来自 [generators/novel_generator_v18.py:3079](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3079) 到 [3082](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3082) |
+| `blueprint_path` | varchar(500);存文本 | 本项目最新蓝图文件路径 | 来自 [generators/novel_generator.py:3076](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3076) 到 [3078](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3078) |
+| `reference_json_path` | varchar(500)（路径不用存） | 最新 references JSON 路径 | 来自 [generators/novel_generator.py:3083](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3083) 到 [3092](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3092) |
+| `result_path` | varchar(500) | 最终正文文件路径 | 来自 [generators/novel_generator.py:3079](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3079) 到 [3082](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3082) |
 | `current_status` | varchar(32) | 项目当前状态：draft/running/completed/failed | 参考 merged 仓库 [backend/app.py:186](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:186)、[242](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:242)、[292](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:292)、[334](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:334) |
 | `created_at` | datetime | 创建时间 | 当前项目里还没有，需要新增 |
 | `updated_at` | datetime | 更新时间 | 当前项目里还没有，需要新增 |
@@ -290,8 +290,8 @@ Step3_task，状态值
 - merged 仓库运行态章节字段：
   - [backend/app.py:204](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:204) 到 [224](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:224)
 - 独立生成器真实产物字段：
-  - [generators/novel_generator_v18.py:2661](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2661) 到 [2686](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2686)
-  - [generators/novel_generator_v18.py:2895](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2895) 到 [3055](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3055)
+  - [generators/novel_generator.py:2661](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2661) 到 [2686](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2686)
+  - [generators/novel_generator.py:2895](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2895) 到 [3055](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3055)
 
 建议字段：
 
@@ -300,19 +300,19 @@ Step3_task，状态值
 | `chapter_id` | bigint | 章节主键 | 当前项目里还没有，需要新增 |
 | `project_id` | bigint | 所属项目 | 当前项目里还没有，需要新增 |
 | `job_id` | bigint | 来源任务 | 当前项目里还没有，需要新增 |
-| `chapter_no` | int | 章节序号 | merged 仓库 [backend/app.py:211](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:211) 的 `chapter`；独立生成器 [generators/novel_generator_v18.py:2671](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2671) |
+| `chapter_no` | int | 章节序号 | merged 仓库 [backend/app.py:211](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:211) 的 `chapter`；独立生成器 [generators/novel_generator.py:2671](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2671) |
 | `chapter_title` | varchar(255) | 章节标题 | 当前第三步代码里没有稳定单独标题，可先留空 |
-| `plot` | text | 章节剧情规划 | merged 仓库 [backend/app.py:213](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:213)、[257](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:257)；独立生成器 [generators/novel_generator_v18.py:2672](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2672) |
-| `emotion` | varchar(255) | 章节情绪 | merged 仓库 [backend/app.py:214](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:214)、[258](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:258)；独立生成器 [generators/novel_generator_v18.py:2673](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2673) |
-| `hook` | text | 本章钩子 | merged 仓库 [backend/app.py:215](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:215)、[259](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:259)；独立生成器 [generators/novel_generator_v18.py:2674](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2674) |
+| `plot` | text | 章节剧情规划 | merged 仓库 [backend/app.py:213](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:213)、[257](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:257)；独立生成器 [generators/novel_generator.py:2672](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2672) |
+| `emotion` | varchar(255) | 章节情绪 | merged 仓库 [backend/app.py:214](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:214)、[258](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:258)；独立生成器 [generators/novel_generator.py:2673](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2673) |
+| `hook` | text | 本章钩子 | merged 仓库 [backend/app.py:215](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:215)、[259](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:259)；独立生成器 [generators/novel_generator.py:2674](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2674) |
 | `status` | varchar(32) | pending/generating/completed/edited | merged 仓库 [backend/app.py:212](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:212)、[266](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:266)、[278](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:278) |
-| `budget` | int | 本章预算字数 | merged 仓库 [backend/app.py:216](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:216)、[270](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:270)；独立生成器 [generators/novel_generator_v18.py:2897](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2897) |
-| `ai_draft_text` | longtext | AI 生成后的当前稿 | merged 仓库 [backend/app.py:217](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:217)、[282](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:282)；独立生成器 [generators/novel_generator_v18.py:3029](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3029) |
+| `budget` | int | 本章预算字数 | merged 仓库 [backend/app.py:216](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:216)、[270](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:270)；独立生成器 [generators/novel_generator.py:2897](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2897) |
+| `ai_draft_text` | longtext | AI 生成后的当前稿 | merged 仓库 [backend/app.py:217](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:217)、[282](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:282)；独立生成器 [generators/novel_generator.py:3029](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3029) |
 | `user_final_text` | longtext | 用户编辑后的最终稿 | 当前项目里还没有，需要新增 |
-| `summary_json` | json | 本章摘要，供下一章衔接 | merged 仓库 [backend/app.py:220](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:220)、[285](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:285)；独立生成器 [generators/novel_generator_v18.py:3031](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3031) 到 [3050](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3050) |
-| `checkpoint_path`（或许可以与ai_draft合并） | varchar(500) | 当前整本断点文件路径 | merged 仓库 [backend/app.py:219](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:219)、[284](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:284)；独立生成器 [generators/novel_generator_v18.py:2646](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2646) 到 [2654](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2654) |
-| `scene_card_json` | json | 本章场景卡 | 来自独立生成器 [generators/novel_generator_v18.py:2678](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:2678)；当前 merged 仓库还没单独接这层 |
-| `word_count_ai` | int | AI 稿字数 | merged 仓库 [backend/app.py:218](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:218)、[283](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:283)；独立生成器 [generators/novel_generator_v18.py:3025](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3025) |
+| `summary_json` | json | 本章摘要，供下一章衔接 | merged 仓库 [backend/app.py:220](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:220)、[285](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:285)；独立生成器 [generators/novel_generator.py:3031](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3031) 到 [3050](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3050) |
+| `checkpoint_path`（或许可以与ai_draft合并） | varchar(500) | 当前整本断点文件路径 | merged 仓库 [backend/app.py:219](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:219)、[284](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:284)；独立生成器 [generators/novel_generator.py:2646](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2646) 到 [2654](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2654) |
+| `scene_card_json` | json | 本章场景卡 | 来自独立生成器 [generators/novel_generator.py:2678](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:2678)；当前 merged 仓库还没单独接这层 |
+| `word_count_ai` | int | AI 稿字数 | merged 仓库 [backend/app.py:218](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:218)、[283](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:283)；独立生成器 [generators/novel_generator.py:3025](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3025) |
 | `word_count_final` | int | 用户最终稿字数 | 当前项目里还没有，需要新增 |
 | `created_at` | datetime | 创建时间 | 当前项目里还没有，需要新增 |
 | `updated_at` | datetime | 更新时间 | 当前项目里还没有，需要新增 |
@@ -338,7 +338,7 @@ Step3_task，状态值
 | `version_id` | bigint | 版本主键 | 当前项目里还没有，需要新增 |
 | `chapter_id` | bigint | 所属章节 | 当前项目里还没有，需要新增 |
 | `version_type` | varchar(32) | `ai_draft` / `user_edited` | 当前项目里还没有，需要新增 |
-| `content` | longtext | 版本正文内容 | `ai_draft` 来自 [backend/app.py:282](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:282) 或 [generators/novel_generator_v18.py:3029](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator_v18.py:3029)；`user_edited` 未来来自前端保存接口 |
+| `content` | longtext | 版本正文内容 | `ai_draft` 来自 [backend/app.py:282](/Users/xiaoruan/Desktop/wenciai_part2_edit/backend/app.py:282) 或 [generators/novel_generator.py:3029](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/novel_generator.py:3029)；`user_edited` 未来来自前端保存接口 |
 | `operator_user_id` | bigint | 操作者用户 ID | 当前项目里还没有，需要新增 |
 | `created_at` | datetime | 版本生成时间 | 当前项目里还没有，需要新增 |
 

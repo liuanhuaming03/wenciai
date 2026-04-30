@@ -17,11 +17,13 @@
     "boosted_extra": 150
   },
   "llm_settings": {
-    "default_model": "volc",
+    "default_model": "deepseek",
     "retry_times": 3,
     "retry_sleep": 2,
     "supported_models": [
-      "volc"
+      "deepseek",
+      "doubao",
+      "kimi"
     ],
     "temperatures": {
       "blueprint": 0.25,
@@ -36,14 +38,14 @@
   },
   "paths": {
     "input_dir": "data/input",
-    "outline_dir": "data/outline",
-    "bestseller_dir": "data/bestseller",
+    "outline_dir": "data/corpus/outline",
+    "bestseller_dir": "data/corpus/bestseller",
     "chunk_db_dir": "data/rag_db/qdrant_db",
     "outline_db_dir": "data/rag_db/qdrant_db",
-    "generated_output_dir": "outputs/generated_novels",
-    "chapter_blueprint_output_dir": "outputs/chapter_blueprints",
-    "rag_export_output_dir": "outputs/rag_exports",
-    "chunk_label_cache_dir": "outputs/chunk_label_cache"
+    "generated_output_dir": "data/output/generated_novels",
+    "chapter_blueprint_output_dir": "data/output/chapter_blueprints",
+    "rag_export_output_dir": "data/output/rag_exports",
+    "chunk_label_cache_dir": "data/output/chunk_label_cache"
   },
   "text_quality_control": {
     "_comment": "生成后文本质检：用轻量规则发现问题，再交给润色器修复，尽量避免硬编码替换具体句子",
@@ -1056,7 +1058,10 @@
     ]
   },
   "model_display_labels": {
-    "volc": "火山引擎 ARK"
+    "deepseek": "火山方舟 DeepSeek",
+    "doubao": "火山方舟 豆包",
+    "kimi": "火山方舟 Kimi",
+    "volc": "火山方舟 DeepSeek（兼容别名）"
   },
   "prompt_blocks": {
     "framework_base_prompt": "【商业短篇总纲】\n1. 必须忠实执行输入梗概、蓝图、章节信息和场景卡，不得偏离主线。\n2. 要主动保证：框架落实、情绪推进、因果链、转折顺序、记忆点、高潮兑现。\n3. 第1章必须开场暴击，第4章必须形成强付费卡点，第5章要尽快兑现上一章吊起的期待。\n4. 关键冲突、羞辱、试探、拉扯、反击场，优先通过高信息密度的场面和对话推进。\n5. 任何高潮都必须建立在前文铺垫上，不能硬转、跳转、乱序。",

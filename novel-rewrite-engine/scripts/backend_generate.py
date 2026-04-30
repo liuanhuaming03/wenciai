@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from generators.core.text_utils import count_chars
-from generators.novel_generator_v18 import generate_novel
+from generators.generation_pipeline import generate_novel
 
 
 def emit(event_type: str, payload: dict) -> None:

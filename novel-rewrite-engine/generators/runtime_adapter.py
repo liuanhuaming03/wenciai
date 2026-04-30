@@ -1,13 +1,11 @@
-"""Runtime facade that centralizes access to the legacy v18 compatibility layer."""
+"""Runtime adapter that centralizes access to shared generator runtime helpers."""
 
 from __future__ import annotations
 
-import generators.novel_generator_v18 as runtime
+import generators.novel_generator as runtime
 from generators.core.budgeting import calc_budget as core_calc_budget
 from generators.core.budgeting import global_pad as core_global_pad
 from generators.core.budgeting import global_trim as core_global_trim
-from generators.format_control_v18 import clean_text_whitespace as format_clean_text_whitespace
-from generators.format_control_v18 import remove_ch_heading as format_remove_ch_heading
 from generators.io.output_writer import save_blueprint_bundle as io_save_blueprint_bundle
 from generators.io.output_writer import save_ckpt as io_save_ckpt
 from generators.io.output_writer import save_reference_files as io_save_reference_files
@@ -19,11 +17,15 @@ from generators.rag.runtime.fewshot_builder import build_bestseller_fewshot_exam
 from generators.rag.runtime.fewshot_builder import build_intro_chunk_index as rag_build_intro_chunk_index
 from generators.rag.runtime.retrieval_pipeline import get_top_sources_from_outline as rag_get_top_sources_from_outline
 from generators.writing.chapter_writer import generate_chapter as writing_generate_chapter
+from generators.writing.chapter_writer import build_style_rules as writing_build_style_rules
+from generators.writing.chapter_writer import build_format_rules as writing_build_format_rules
+from generators.writing.chapter_writer import build_context_rules as writing_build_context_rules
 from generators.writing.polisher import polish as writing_polish
 from generators.writing.polisher import polish_light as writing_polish_light
 from generators.writing.polisher import polish_low_signal as writing_polish_low_signal
 from generators.writing.polisher import polish_text_quality as writing_polish_text_quality
 from generators.writing.postprocess import postprocess_generated_text
+from generators.writing.postprocess import remove_placeholder_fragments as writing_remove_placeholder_fragments
 from generators.writing.quality_checks import collect_text_quality_issues as writing_collect_text_quality_issues
 from generators.writing.quality_checks import fix_language_precision_issues as writing_fix_language_precision_issues
 from generators.writing.quality_checks import has_low_signal_block as writing_has_low_signal_block
@@ -181,9 +183,9 @@ def generate_chapter(
         get_config=runtime.c,
         prompt_block=runtime.prompt_block,
         build_framework_guidance=runtime.build_framework_guidance,
-        build_style_rules=runtime.build_style_rules,
-        build_format_rules=runtime.build_format_rules,
-        build_context_rules=runtime.build_context_rules,
+        build_style_rules=lambda: writing_build_style_rules(get_config=runtime.c),
+        build_format_rules=lambda: writing_build_format_rules(get_format_value=runtime.cfgv),
+        build_context_rules=lambda: writing_build_context_rules(get_format_value=runtime.cfgv),
         get_rag_bundle=runtime.get_rag_bundle,
         temperatures=runtime.TEMPS,
         outline_sources=outline_sources,
@@ -207,8 +209,8 @@ def postprocess_chapter_text(text: str) -> str:
         text,
         cfgv=runtime.cfgv,
         formatter=runtime.FMT,
-        clean_text_whitespace=format_clean_text_whitespace,
-        remove_ch_heading=format_remove_ch_heading,
+        clean_text_whitespace=runtime.clean_text_whitespace,
+        remove_ch_heading=runtime.remove_ch_heading,
         postprocess_text=lambda raw: runtime.postprocess_text(raw, runtime.cfgv),
         fix_language_precision_issues=lambda raw: writing_fix_language_precision_issues(raw, get_config=runtime.c),
     )
@@ -310,7 +312,7 @@ def global_pad(chapters: list[str], plan: list[dict], model: str) -> list[str]:
         llm=runtime.llm,
         count_chars=runtime.count_chars,
         postprocess_text=postprocess_chapter_text,
-        remove_placeholder_fragments=runtime._remove_placeholder_fragments,
+        remove_placeholder_fragments=writing_remove_placeholder_fragments,
         temperatures=runtime.TEMPS,
     )
 

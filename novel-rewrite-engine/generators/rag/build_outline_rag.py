@@ -15,20 +15,20 @@ import sys
 from pathlib import Path
 
 from tqdm import tqdm
-from vector_store_adapter import create_vector_store
+from vector_store import create_vector_store
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(_PROJECT_ROOT) not in sys.path:
     sys.path.append(str(_PROJECT_ROOT))
 
-from generators.outline_schema_v1 import (
+from generators.outline_schema import (
     build_character_retrieval_text,
     build_chapter_card_retrieval_text,
     build_outline_book_retrieval_text,
     parse_outline_book,
 )
 CONFIG_DIR = _PROJECT_ROOT / "config"
-OUTLINE_BUILD_CONFIG_PATH = CONFIG_DIR / "rag_outline_build_v19.json"
+OUTLINE_BUILD_CONFIG_PATH = CONFIG_DIR / "rag_outline_build.json"
 
 
 def _load_json(path: Path) -> dict:

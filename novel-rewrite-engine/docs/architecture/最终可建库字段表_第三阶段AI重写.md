@@ -2,8 +2,8 @@
 
 本文档已按当前项目真实结构修订，主要对齐这些事实：
 
-- 当前主生成入口是 `generators/novel_generator_v18.py`
-- 当前梗概结构来自 `generators/outline_schema_v1.py`
+- 当前主生成入口是 `generators/novel_generator.py`
+- 当前梗概结构来自 `generators/outline_schema.py`
 - 当前持久化结果主要是：
   - `outputs/chapter_blueprints/*_blueprint.json`
   - `outputs/generated_novels/result/*.txt`
@@ -303,7 +303,7 @@
 | `style_tags_json` | json / text | 风格标签 |
 | `stage_outline_json` | json / text | 阶段聚合信息 |
 | `raw_sections_json` | longtext | 原始分段 |
-| `schema_version` | varchar(64) | 当前为 `outline_schema_v1` |
+| `schema_version` | varchar(64) | 当前为 `outline_schema` |
 | `created_at` | datetime | 创建时间 |
 
 ### 4.11 `source_characters`

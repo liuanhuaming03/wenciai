@@ -8,7 +8,7 @@ import time
 from datetime import datetime
 from typing import Callable
 
-from generators import runtime_facade as runtime
+from generators import runtime_adapter as runtime
 from generators.writing.postprocess import fallback_summary_from_text
 
 __all__ = ["generate_novel"]
@@ -39,7 +39,6 @@ def generate_novel(
         print(f"【额外要求】{extra_requirement[:80]}")
     print(f"【配置】{runtime.config_path()}")
     print(f"{'='*55}\n")
-
     emit_progress({"event": "started", "title": title})
 
     print("【1/3】提炼故事蓝图...")
