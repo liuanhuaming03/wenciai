@@ -342,6 +342,90 @@ def bad_request(message: str):
     return jsonify({"error": message}), 400
 
 
+def extract_section_text(text: str, section_title: str) -> str:
+    """从标准拆解文本中提取指定章节内容。"""
+    if not text:
+        return ""
+    pattern = rf"【[^】]*{re.escape(section_title)}[^】]*】\s*([\s\S]*?)(?=\n\s*【[^】]+】|$)"
+    match = re.search(pattern, text)
+    return match.group(1).strip() if match else ""
+
+
+def infer_outline_analysis_from_text(text: str, parsed_outline: dict | None = None) -> dict:
+    """LLM 元信息分析失败时，从拆解文本中做本地兜底提取。"""
+    parsed_outline = parsed_outline or {}
+    raw_text = text or parsed_outline.get("raw_text") or ""
+
+    worldview_text = (
+        parsed_outline.get("worldview")
+        or extract_section_text(raw_text, "世界观")
+        or parsed_outline.get("environment")
+        or ""
+    )
+    original_worldview = ""
+    for option in WORLDVIEW_OPTIONS:
+        if option in worldview_text:
+            original_worldview = option
+            break
+    if not original_worldview and ("都市" in worldview_text or "当代" in worldview_text):
+        original_worldview = "现代"
+
+    hook_section = extract_section_text(raw_text, "核心梗")
+    original_genre = ""
+    genre_patterns = [
+        r"【?题材】?\s*[:：]\s*([^\n，,；;、]+)",
+        r"题材\s*[:：]\s*([^\n，,；;、]+)",
+        r"【?核心梗】?\s*[:：]\s*([^\n]+)",
+    ]
+    for pattern in genre_patterns:
+        match = re.search(pattern, raw_text)
+        if match:
+            candidate = match.group(1).strip()
+            if candidate:
+                original_genre = re.split(r"[、，,；;\s]+", candidate)[0].strip()
+                break
+    if not original_genre and hook_section:
+        cleaned = re.sub(r"【?核心梗】?\s*[:：]?", "", hook_section).strip()
+        original_genre = re.split(r"[、，,；;\n\s]+", cleaned)[0].strip()
+
+    full_for_audience = raw_text + "\n" + json.dumps(parsed_outline, ensure_ascii=False)
+    original_audience = "女频" if "女频" in full_for_audience else ("男频" if "男频" in full_for_audience else "")
+
+    background = (
+        parsed_outline.get("story_summary", {}).get("background", "")
+        if isinstance(parsed_outline.get("story_summary"), dict)
+        else ""
+    )
+    scene_text = extract_section_text(raw_text, "故事背景") or background or parsed_outline.get("environment") or ""
+    original_core_scene = ""
+    if scene_text:
+        first_part = re.split(r"[+＋。；;\n]", scene_text)[0].strip()
+        first_part = re.sub(r"^(现代|都市|现代都市|古代|年代|未来|玄幻)", "", first_part).strip(" ，,。")
+        original_core_scene = first_part or scene_text.strip()
+
+    return {
+        "original_worldview": original_worldview,
+        "original_audience": original_audience,
+        "original_genre": original_genre,
+        "original_core_scene": original_core_scene,
+    }
+
+
+def merge_outline_analysis_with_fallback(text: str, result: dict) -> dict:
+    """补齐 outline_analysis 中为空的字段，避免前端保持原样拿不到数据。"""
+    fallback = infer_outline_analysis_from_text(text, result.get("parsed_outline") or {})
+    analysis = result.get("outline_analysis") or {}
+    if not isinstance(analysis, dict):
+        analysis = {}
+
+    for key, value in fallback.items():
+        if not str(analysis.get(key) or "").strip() and value:
+            analysis[key] = value
+
+    result["outline_analysis"] = analysis
+    return result
+
+
 # ========================================
 # 新线性工作流接口
 # ========================================
@@ -1040,6 +1124,7 @@ def workflow_analyze_outline():
 
     print("[Info] 正在调用大模型进行结构化解析 + 人物关系抽取 + 元信息分析...", flush=True)
     result = extractor.analyze_outline_metadata(text=text, model=model)
+    result = merge_outline_analysis_with_fallback(text, result)
 
     parsed_outline = result.get("parsed_outline", {})
     if "error" in parsed_outline and not parsed_outline.get("raw_text"):

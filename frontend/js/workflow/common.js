@@ -1,0 +1,636 @@
+// 此文件由 frontend/js/main.js 按任务域拆分而来；保持原 index.html 页面风格、DOM 与交互不变。
+
+// ========================================
+// 文辞AI - 前端主逻辑（合并改编设定页版本）
+// ========================================
+
+// API 基地址：生产环境为空（同域 Nginx 代理），开发环境改为 'http://localhost:5002'
+const API_BASE = 'http://localhost:5002';
+
+let graphChart = null;
+let originalGraphChart = null;
+let newGraphChart = null;
+
+const GROUP_COLOR_POOL = ["#00d4ff", "#ff006e", "#ffbe0b", "#8892a4", "#00f5d4", "#b24bff", "#39ff14", "#fb5607", "#8338ec", "#3a86ff"];
+const TOTAL_STEPS = 7;
+const TOTAL_PROGRESS_STEPS = 3;
+const MAX_GENRE_SELECTION = 1;
+
+const WORLDVIEW_OPTIONS_MAP = {
+    "现代": "现代", "都市": "现代", "职场": "现代", "校园": "现代", "当代": "现代",
+    "年代": "年代", "民国": "年代", "建国": "年代",
+    "古代": "古代", "宫廷": "古代", "江湖": "古代", "王朝": "古代",
+    "未来": "未来", "科幻": "未来", "末世": "未来", "星际": "未来",
+    "玄幻": "玄幻", "仙侠": "玄幻", "修真": "玄幻", "奇幻": "玄幻",
+};
+
+const workflowState = {
+    rawNovelText: "",
+    splitterResultText: "",
+    originalOutlineText: "",
+    parsedOutline: null,
+    relationshipData: null,
+    metadata: null,
+    outlineAnalysis: null,
+    selectedWorldview: "",
+    availableGenres: [],
+    selectedGenres: [],
+    targetAudience: "",
+    selectedScenes: [],
+    recommendedScenes: [],
+    environmentResult: null,
+    characterResult: null,
+    storylineResult: null,
+    finalFramework: null,
+    generatedNovel: null,
+    chapterDrafts: [],
+    selectedDraftChapter: 1,
+    autoFollowDraftChapter: true,
+    writeJobId: "",
+    writeJobStatus: "idle",
+    writePollBusy: false,
+    writePollTimer: null,
+    writeLastNotifiedStatus: "",
+    currentStep: 1,
+    selectedCoreScene: "",
+    keptOriginalScene: false,
+    keptOriginalCharacters: false,
+    keptOriginalWorldview: false,
+    keptOriginalGenre: false,
+    newCharacterBios: null,
+    newOutlineText: "",
+    isHistoryReferenceExpanded: false,
+    historicalReferenceDates: [],
+    historicalReferenceBooks: [],
+    historicalReferenceDetail: null,
+    selectedHistoricalDate: "",
+    selectedHistoricalBookId: "",
+};
+
+// ========================================
+// 粒子背景
+// ========================================
+function initParticles() {
+    const canvas = document.getElementById("particles-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener("resize", resize);
+    class Particle {
+        constructor() { this.reset(); }
+        reset() {
+            this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 0.5; this.speedX = (Math.random() - 0.5) * 0.5;
+            this.speedY = (Math.random() - 0.5) * 0.5; this.opacity = Math.random() * 0.5 + 0.1;
+            this.color = Math.random() > 0.5 ? "0, 212, 255" : "0, 245, 212";
+        }
+        update() { this.x += this.speedX; this.y += this.speedY; if (this.x < 0 || this.x > canvas.width) this.speedX *= -1; if (this.y < 0 || this.y > canvas.height) this.speedY *= -1; }
+        draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`; ctx.fill(); }
+    }
+    const count = Math.min(80, Math.floor(window.innerWidth * window.innerHeight / 15000));
+    const particles = Array.from({ length: count }, () => new Particle());
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => { p.update(); p.draw(); });
+        for (let i = 0; i < particles.length; i += 1) {
+            for (let j = i + 1; j < particles.length; j += 1) {
+                const dx = particles[i].x - particles[j].x; const dy = particles[i].y - particles[j].y;
+                const d = Math.sqrt(dx * dx + dy * dy);
+                if (d < 150) { ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.strokeStyle = `rgba(0, 212, 255, ${(1 - d / 150) * 0.15})`; ctx.lineWidth = 0.5; ctx.stroke(); }
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+    animate();
+}
+
+// ========================================
+// 通用工具
+// ========================================
+function getEl(id) { return document.getElementById(id); }
+
+function showToast(msg, isSuccess = false) {
+    const toast = getEl("error-toast"); const msgEl = getEl("error-msg");
+    const iconEl = toast.querySelector(".error-icon");
+    iconEl.textContent = isSuccess ? "✓" : "⚠"; msgEl.textContent = msg;
+    toast.style.display = "flex";
+    toast.style.borderColor = isSuccess ? "#00f5d4" : "rgba(255, 0, 110, 0.3)";
+    toast.style.color = isSuccess ? "#00f5d4" : "";
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => { toast.style.display = "none"; }, isSuccess ? 2500 : 4000);
+}
+function showError(msg) { showToast(msg, false); }
+function showSuccess(msg) { showToast(msg, true); }
+
+function downloadTextAsTxt(text, filename) {
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" }); const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+function showPageLoading(text = "AI 正在处理中...") {
+    const overlay = getEl("page-loading"); const textEl = getEl("page-loading-text"); const bar = getEl("page-progress-bar");
+    textEl.textContent = text; overlay.style.display = "flex"; bar.style.width = "0%";
+    let progress = 0;
+    window._pageLoadingInterval = setInterval(() => { progress += Math.random() * 12; if (progress > 90) progress = 90; bar.style.width = `${progress}%`; }, 500);
+}
+function hidePageLoading() {
+    if (window._pageLoadingInterval) clearInterval(window._pageLoadingInterval);
+    const bar = getEl("page-progress-bar"); bar.style.width = "100%";
+    setTimeout(() => { getEl("page-loading").style.display = "none"; }, 250);
+}
+
+async function postJSON(url, payload) {
+    const res = await fetch(API_BASE + url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const data = await res.json(); if (!res.ok || data.error) throw new Error(data.error || "请求失败"); return data;
+}
+
+function copyTextFromTextarea(id) {
+    const el = getEl(id); if (!el) return;
+    navigator.clipboard.writeText(el.value || "").then(() => showSuccess("已复制到剪贴板")).catch(() => showError("复制失败，请手动复制"));
+}
+
+function escapeHTML(str) { const div = document.createElement("div"); div.textContent = String(str || ""); return div.innerHTML; }
+
+function resetDownstreamFromWorldview() {
+    workflowState.availableGenres = []; workflowState.selectedGenres = []; workflowState.targetAudience = "";
+    workflowState.selectedScenes = []; workflowState.recommendedScenes = [];
+    workflowState.environmentResult = null; workflowState.characterResult = null; workflowState.storylineResult = null;
+    workflowState.finalFramework = null; workflowState.generatedNovel = null; workflowState.chapterDrafts = [];
+    workflowState.selectedDraftChapter = 1; workflowState.autoFollowDraftChapter = true;
+    workflowState.writeJobId = ""; workflowState.writeJobStatus = "idle"; workflowState.writeLastNotifiedStatus = "";
+    workflowState.selectedCoreScene = ""; workflowState.keptOriginalScene = false;
+    workflowState.keptOriginalCharacters = false; workflowState.newCharacterBios = null; workflowState.newOutlineText = "";
+    stopWriteJobPolling();
+    if (getEl("genre-user-note")) getEl("genre-user-note").value = "";
+    // 重置题材区域
+    const genreContainer = getEl("genre-selection");
+    if (genreContainer) genreContainer.innerHTML = "";
+    const placeholder = getEl("genre-placeholder");
+    if (placeholder) placeholder.style.display = "block";
+    const preview = getEl("selected-genres-preview");
+    if (preview) preview.style.display = "none";
+    const genreCount = getEl("selected-genre-count");
+    if (genreCount) genreCount.textContent = "已选 0 / 1";
+    // 重置audience下拉
+    const audienceSelect = getEl("audience-select");
+    if (audienceSelect) audienceSelect.selectedIndex = 0;
+    // 重置skip info
+    const skipGenreInfo = getEl("skip-genre-info");
+    if (skipGenreInfo) skipGenreInfo.classList.remove("is-visible");
+    const skipSceneInfo = getEl("skip-scene-info");
+    if (skipSceneInfo) skipSceneInfo.classList.remove("is-visible");
+    // 重置场景匹配区域
+    const matchedArea = getEl("matched-scenes-area");
+    if (matchedArea) matchedArea.style.display = "none";
+    updateAdaptationConfirmButton();
+}
+
+function hideResultSections() {
+    ["environment-candidates-area", "scene-recommendation-card", "character-result-card",
+     "storyline-result-card", "framework-result-card", "novel-generation-card",
+     "generated-novel-card", "new-outline-result-card"].forEach((id) => {
+        const el = getEl(id); if (el) el.style.display = "none";
+    });
+}
+
+function getCurrentOutlineText() {
+    return (getEl("input-outline-text")?.value || workflowState.originalOutlineText || workflowState.splitterResultText || "").trim();
+}
+function getCurrentFrameworkText() {
+    return (getEl("rewrite-framework-text")?.value || workflowState.finalFramework?.final_text || getEl("new-outline-text")?.value || "").trim();
+}
+function countDraftChars(text) { return String(text || "").replace(/\s+/g, "").length; }
+
+function stopWriteJobPolling() {
+    if (workflowState.writePollTimer) { clearInterval(workflowState.writePollTimer); workflowState.writePollTimer = null; }
+    workflowState.writePollBusy = false;
+}
+function getPreferredFollowChapter() {
+    const running = workflowState.generatedNovel?.current_chapter;
+    if (running) return Number(running);
+    const latestCompleted = [...workflowState.chapterDrafts].filter((item) => String(item.text || "").trim()).sort((a, b) => Number(b.chapter) - Number(a.chapter))[0];
+    return latestCompleted ? Number(latestCompleted.chapter) : 1;
+}
+function updateChapterFollowButton() {
+    const btn = getEl("chapter-follow-toggle-btn"); if (!btn) return;
+    const textEl = btn.querySelector(".btn-text"); if (!textEl) return;
+    textEl.textContent = workflowState.autoFollowDraftChapter ? "自动跟随生成中" : "恢复跟随生成";
+}
+function toggleChapterAutoFollow() {
+    workflowState.autoFollowDraftChapter = !workflowState.autoFollowDraftChapter;
+    if (workflowState.autoFollowDraftChapter) {
+        workflowState.selectedDraftChapter = getPreferredFollowChapter();
+        renderChapterDraftList(); renderChapterEditor();
+        showSuccess("已恢复跟随当前生成章节");
+    } else { showSuccess("已锁定当前查看章节，后续生成不会自动跳转"); }
+    updateChapterFollowButton();
+}
+function ensureChapterDrafts(count = 10) {
+    const total = Math.max(1, Number(count) || 10);
+    if (workflowState.chapterDrafts.length === total) return;
+    workflowState.chapterDrafts = Array.from({ length: total }, (_, idx) => {
+        const existing = workflowState.chapterDrafts[idx];
+        return existing || { chapter: idx + 1, status: "pending", plot: "", emotion: "", hook: "", text: "", generatedText: "", wordCount: 0, edited: false };
+    });
+}
+function getChapterDraft(chapterNo) { return workflowState.chapterDrafts.find((item) => Number(item.chapter) === Number(chapterNo)) || null; }
+function getMergedNovelDraftText() {
+    const title = (getEl("generated-novel-title")?.textContent || getEl("novel-title-input")?.value || inferNovelTitle() || "改编新小说").trim();
+    const filled = workflowState.chapterDrafts.filter((item) => String(item.text || "").trim());
+    if (!filled.length) return "";
+    const blocks = filled.map((item) => `第${item.chapter}章\n\n${item.text}`);
+    return `${title}\n\n${blocks.join("\n\n" + "─".repeat(20) + "\n\n")}`;
+}
+function updateMergedNovelPreview() {
+    const mergedText = getMergedNovelDraftText();
+    if (getEl("generated-novel-text")) getEl("generated-novel-text").value = mergedText;
+    const totalWords = workflowState.chapterDrafts.reduce((sum, item) => sum + countDraftChars(item.text || ""), 0);
+    if (getEl("generated-novel-word-count")) getEl("generated-novel-word-count").textContent = `${totalWords} 字`;
+    if (mergedText) getEl("generated-novel-card").style.display = "block";
+}
+function renderChapterDraftList() {
+    const container = getEl("chapter-draft-list"); if (!container) return; container.innerHTML = "";
+    workflowState.chapterDrafts.forEach((item) => {
+        const button = document.createElement("button"); button.type = "button"; button.className = "chapter-draft-item";
+        if (Number(item.chapter) === Number(workflowState.selectedDraftChapter)) button.classList.add("is-active");
+        const statusClass = item.edited ? "is-edited" : item.status === "completed" ? "is-completed" : item.status === "generating" ? "is-generating" : "";
+        const statusText = item.edited ? "已修改" : item.status === "completed" ? "已完成" : item.status === "generating" ? "生成中" : "待生成";
+        button.innerHTML = `<div class="chapter-draft-item__title">第${item.chapter}章</div><div class="chapter-draft-item__meta">${escapeHTML((item.plot || "尚未开始生成").slice(0, 24))}</div><span class="chapter-draft-item__status ${statusClass}">${statusText}</span>`;
+        button.addEventListener("click", () => { workflowState.autoFollowDraftChapter = false; workflowState.selectedDraftChapter = item.chapter; renderChapterDraftList(); renderChapterEditor(); updateChapterFollowButton(); });
+        container.appendChild(button);
+    });
+}
+function renderChapterEditor() {
+    const draft = getChapterDraft(workflowState.selectedDraftChapter) || workflowState.chapterDrafts[0]; if (!draft) return;
+    if (getEl("chapter-editor-title")) getEl("chapter-editor-title").value = `第${draft.chapter}章`;
+    if (getEl("chapter-editor-word-count")) getEl("chapter-editor-word-count").value = `${countDraftChars(draft.text || "")} 字`;
+    if (getEl("chapter-editor-text") && getEl("chapter-editor-text") !== document.activeElement) getEl("chapter-editor-text").value = draft.text || "";
+    const metaParts = [];
+    if (draft.plot) metaParts.push(`剧情：${draft.plot}`); if (draft.emotion) metaParts.push(`情绪：${draft.emotion}`);
+    if (draft.hook) metaParts.push(`钩子：${draft.hook}`); if (draft.edited) metaParts.push("当前章节已手动修改");
+    if (getEl("chapter-editor-meta")) getEl("chapter-editor-meta").textContent = metaParts.join(" · ") || "生成后可在这里实时查看并修改每章正文";
+}
+function copyCurrentChapterDraft() {
+    const draft = getChapterDraft(workflowState.selectedDraftChapter);
+    if (!draft || !String(draft.text || "").trim()) return showError("当前章节还没有可复制的内容");
+    navigator.clipboard.writeText(draft.text || "").then(() => showSuccess(`第${draft.chapter}章已复制到剪贴板`)).catch(() => showError("复制失败"));
+}
+function applyWriteJobStatus(job) {
+    workflowState.writeJobStatus = job.status || "running"; workflowState.generatedNovel = job;
+    ensureChapterDrafts(job.chapter_count || (job.chapters || []).length || 10);
+    (job.chapters || []).forEach((chapterData) => {
+        const chapter = getChapterDraft(chapterData.chapter); if (!chapter) return;
+        chapter.status = chapterData.status || chapter.status; chapter.plot = chapterData.plot || chapter.plot;
+        chapter.emotion = chapterData.emotion || chapter.emotion; chapter.hook = chapterData.hook || chapter.hook;
+        chapter.wordCount = Number(chapterData.word_count || chapter.wordCount || 0);
+        chapter.checkpointPath = chapterData.checkpoint_path || chapter.checkpointPath || "";
+        chapter.summary = chapterData.summary || chapter.summary || {};
+        const incomingText = String(chapterData.text || "");
+        if (incomingText) { chapter.generatedText = incomingText; if (!chapter.edited || !String(chapter.text || "").trim()) chapter.text = incomingText; }
+    });
+    if (workflowState.autoFollowDraftChapter) workflowState.selectedDraftChapter = getPreferredFollowChapter();
+    else if (!getChapterDraft(workflowState.selectedDraftChapter)?.text) {
+        const firstCompleted = workflowState.chapterDrafts.find((item) => String(item.text || "").trim());
+        if (firstCompleted) workflowState.selectedDraftChapter = firstCompleted.chapter;
+    }
+    getEl("novel-generation-card").style.display = "block";
+    if (getEl("novel-job-status")) getEl("novel-job-status").textContent = job.current_stage || job.status || "进行中";
+    if (getEl("novel-job-progress")) getEl("novel-job-progress").textContent = `${job.completed_chapters || 0} / ${job.chapter_count || workflowState.chapterDrafts.length}`;
+    if (getEl("novel-job-current-chapter")) getEl("novel-job-current-chapter").textContent = job.current_chapter ? `第 ${job.current_chapter} 章` : "—";
+    if (getEl("generated-novel-title")) getEl("generated-novel-title").textContent = job.title || inferNovelTitle();
+    if (getEl("generated-novel-output-path")) getEl("generated-novel-output-path").textContent = job.output_path || "生成中";
+    renderChapterDraftList(); renderChapterEditor(); updateChapterFollowButton(); updateMergedNovelPreview();
+    if (job.status === "completed" && workflowState.writeLastNotifiedStatus !== "completed") { workflowState.writeLastNotifiedStatus = "completed"; showSuccess("整本小说已逐章生成完成"); }
+    else if (job.status === "error" && workflowState.writeLastNotifiedStatus !== "error") { workflowState.writeLastNotifiedStatus = "error"; showError(job.error || "正文生成失败"); }
+}
+async function pollWriteJobStatus(jobId) {
+    if (!jobId || workflowState.writePollBusy) return; workflowState.writePollBusy = true;
+    try {
+        const res = await fetch(`${API_BASE}/api/pipeline/write/status/${jobId}`); const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "获取正文生成状态失败");
+        applyWriteJobStatus(data);
+        if (data.status === "completed" || data.status === "error") stopWriteJobPolling();
+    } catch (err) { stopWriteJobPolling(); showError(err.message || "获取正文生成状态失败"); }
+    finally { workflowState.writePollBusy = false; }
+}
+function startWriteJobPolling(jobId) { stopWriteJobPolling(); workflowState.writeJobId = jobId; pollWriteJobStatus(jobId); workflowState.writePollTimer = setInterval(() => pollWriteJobStatus(jobId), 1800); }
+
+function syncRewriteFrameworkInput() {
+    const rewriteInput = getEl("rewrite-framework-text"); if (!rewriteInput) return;
+    const currentText = rewriteInput.value.trim();
+    const sourceText = (workflowState.finalFramework?.final_text || workflowState.newOutlineText || getEl("new-outline-text")?.value || "").trim();
+    if (!currentText && sourceText) rewriteInput.value = sourceText;
+}
+function useCurrentFrameworkForWriting() {
+    const sourceText = (workflowState.finalFramework?.final_text || workflowState.newOutlineText || getEl("new-outline-text")?.value || "").trim();
+    if (!sourceText) return showError("当前工作流里还没有可带入的最终框架");
+    getEl("rewrite-framework-text").value = sourceText;
+    workflowState.finalFramework = workflowState.finalFramework || {};
+    workflowState.finalFramework.final_text = sourceText;
+    if (getEl("novel-title-input") && !getEl("novel-title-input").value.trim()) getEl("novel-title-input").value = inferNovelTitle();
+    showSuccess("已带入当前内容，可以直接生成正文");
+}
+
+// ========================================
+// 模块入口 & 步骤切换
+// ========================================
+// 新步骤映射: 1=拆解, 2=拆解输入, 3=人物关系(跳过), 4=合并设定页, 5=人物替换, 6=新大纲, 7=AI重写
+
+function enterModule(module) {
+    if (module === "split") { switchToStep(1); getEl("raw-novel-text")?.focus(); showSuccess("已进入 AI拆解模块"); return; }
+    if (module === "adapt") {
+        if (workflowState.outlineAnalysis || workflowState.relationshipData) {
+            const lastStep = workflowState.currentStep;
+            if (lastStep >= 4 && lastStep <= 6) switchToStep(lastStep);
+            else switchToStep(4);
+            showSuccess("已回到 AI改编模块，继续当前进度");
+        } else { switchToStep(2); getEl("input-outline-text")?.focus(); showSuccess("已进入 AI改编模块，请粘贴或上传拆解稿"); }
+        return;
+    }
+    if (module === "write") {
+        syncRewriteFrameworkInput(); switchToStep(7); getEl("rewrite-framework-text")?.focus();
+        if (getCurrentFrameworkText()) showSuccess("已进入 AI重写模块，可以直接生成正文");
+        else showSuccess("已进入 AI重写模块，请先粘贴或上传最终框架");
+    }
+}
+
+function getProgressStepForStage(step) {
+    if (step <= 1) return 1;
+    if (step <= 6) return 2;
+    return 3;
+}
+
+function updateAdaptationSubsteps(step) {
+    const container = getEl("adaptation-substeps");
+    if (container) {
+        const isAdaptationStage = step >= 2 && step <= 6;
+        container.classList.toggle("is-visible", isAdaptationStage);
+        container.classList.toggle("is-muted", !isAdaptationStage);
+    }
+    document.querySelectorAll(".progress-substep").forEach((node) => {
+        const stage = Number(node.dataset.stage);
+        node.classList.remove("is-active", "is-done");
+        if (step >= 7) { node.classList.add("is-done"); return; }
+        if (step > stage) node.classList.add("is-done");
+        else if (step === stage) node.classList.add("is-active");
+    });
+}
+
+function switchToStep(step) {
+    workflowState.currentStep = step;
+    const progressStep = getProgressStepForStage(step);
+    document.querySelectorAll(".progress-step").forEach((node) => {
+        const n = Number(node.dataset.step);
+        node.classList.remove("is-active", "is-done");
+        if (n < progressStep) node.classList.add("is-done");
+        else if (n === progressStep) node.classList.add("is-active");
+    });
+    updateAdaptationSubsteps(step);
+    if (step === 7) syncRewriteFrameworkInput();
+    for (let i = 1; i <= TOTAL_STEPS; i += 1) {
+        const el = getEl(`stage-${i}`);
+        if (el) el.style.display = i === step ? "block" : "none";
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHistoryReferencePanel() {
+    const panel = getEl("history-reference-panel");
+    const toggle = getEl("history-reference-toggle");
+    if (!panel || !toggle) return;
+    const expanded = Boolean(workflowState.isHistoryReferenceExpanded);
+    panel.style.display = expanded ? "block" : "none";
+    toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+    toggle.classList.toggle("is-active", expanded);
+}
+
+function renderHistoryReferenceStatus() {
+    const dateEl = getEl("history-reference-current-date");
+    const bookEl = getEl("history-reference-current-book");
+    const autoStatusEl = getEl("history-reference-auto-status");
+    if (dateEl) dateEl.textContent = workflowState.selectedHistoricalDate || "未选择";
+    if (bookEl) bookEl.textContent = workflowState.historicalReferenceDetail?.title || "未选择";
+    if (autoStatusEl) {
+        if (workflowState.historicalReferenceDates.length) {
+            autoStatusEl.textContent = "当前展示的是已落盘的历史爆款参考数据。";
+        } else {
+            autoStatusEl.textContent = "近一周暂无可用的历史爆款参考数据。";
+        }
+    }
+}
+
+function toggleHistoryReferencePanel() {
+    workflowState.isHistoryReferenceExpanded = !workflowState.isHistoryReferenceExpanded;
+    renderHistoryReferencePanel();
+}
+
+function closeHistoryReferencePanel() {
+    if (!workflowState.isHistoryReferenceExpanded) return;
+    workflowState.isHistoryReferenceExpanded = false;
+    renderHistoryReferencePanel();
+}
+
+function renderHistoryReferenceDates() {
+    const container = getEl("history-reference-dates");
+    if (!container) return;
+    const dates = workflowState.historicalReferenceDates || [];
+    if (!dates.length) {
+        container.innerHTML = '<div class="history-reference-empty">近一周暂无可用历史爆款参考</div>';
+        renderHistoryReferenceStatus();
+        return;
+    }
+    container.innerHTML = dates.map((item) => `
+        <button
+            type="button"
+            class="history-reference-item ${workflowState.selectedHistoricalDate === item.date ? "is-active" : ""}"
+            onclick="selectHistoricalDate('${escapeHTML(item.date)}')"
+        >
+            <span class="history-reference-item__title">${escapeHTML(item.date)}</span>
+            <span class="history-reference-item__meta">${escapeHTML(item.available_count + " 本")}${item.is_priority ? " · 前一日" : ""}</span>
+        </button>
+    `).join("");
+}
+
+function renderHistoryReferenceBooks() {
+    const container = getEl("history-reference-books");
+    if (!container) return;
+    const books = workflowState.historicalReferenceBooks || [];
+    if (!workflowState.selectedHistoricalDate) {
+        container.innerHTML = '<div class="history-reference-empty">请先选择日期</div>';
+        renderHistoryReferenceStatus();
+        return;
+    }
+    if (!books.length) {
+        container.innerHTML = '<div class="history-reference-empty">该日期暂无已拆解完成的历史爆款</div>';
+        renderHistoryReferenceStatus();
+        return;
+    }
+    container.innerHTML = books.map((item) => `
+        <button
+            type="button"
+            class="history-reference-item ${workflowState.selectedHistoricalBookId === item.book_id ? "is-active" : ""}"
+            onclick="selectHistoricalBook('${escapeHTML(item.book_id)}')"
+        >
+            <span class="history-reference-item__title">TOP${escapeHTML(String(item.rank))} · ${escapeHTML(item.title)}</span>
+            <span class="history-reference-item__meta">书籍ID：${escapeHTML(item.book_id)}</span>
+        </button>
+    `).join("");
+}
+
+function renderHistoryReferenceDetail() {
+    const preview = getEl("history-reference-preview");
+    const fillBtn = getEl("history-reference-fill-btn");
+    const goBtn = getEl("history-reference-go-step2-btn");
+    const detail = workflowState.historicalReferenceDetail;
+    if (!preview || !fillBtn || !goBtn) return;
+    if (!detail || !detail.split_result) {
+        preview.value = "";
+        fillBtn.disabled = true;
+        goBtn.disabled = true;
+        renderHistoryReferenceStatus();
+        return;
+    }
+    preview.value = detail.split_result;
+    fillBtn.disabled = false;
+    goBtn.disabled = false;
+    renderHistoryReferenceStatus();
+}
+
+async function loadHistoricalReferenceDates(options = {}) {
+    const { preserveSelection = true, silent = false } = options;
+    const previousDate = preserveSelection ? workflowState.selectedHistoricalDate : "";
+    const previousBookId = preserveSelection ? workflowState.selectedHistoricalBookId : "";
+    try {
+        const res = await fetch(`${API_BASE}/api/history_reference/dates?max_days=7`);
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "加载日期失败");
+        workflowState.historicalReferenceDates = data.dates || [];
+        renderHistoryReferenceDates();
+        if (workflowState.historicalReferenceDates.length) {
+            const targetDate = workflowState.historicalReferenceDates.some((item) => item.date === previousDate)
+                ? previousDate
+                : workflowState.historicalReferenceDates[0].date;
+            await selectHistoricalDate(targetDate, { preferredBookId: previousBookId, silent: true });
+        } else {
+            workflowState.selectedHistoricalDate = "";
+            workflowState.selectedHistoricalBookId = "";
+            workflowState.historicalReferenceDetail = null;
+            renderHistoryReferenceBooks();
+            renderHistoryReferenceDetail();
+        }
+    } catch (err) {
+        if (!silent) showError(err.message || "历史爆款参考加载失败");
+    }
+}
+
+async function selectHistoricalDate(dateText, options = {}) {
+    const { preferredBookId = "", silent = false } = options;
+    workflowState.selectedHistoricalDate = dateText;
+    workflowState.selectedHistoricalBookId = "";
+    workflowState.historicalReferenceBooks = [];
+    workflowState.historicalReferenceDetail = null;
+    renderHistoryReferenceDates();
+    renderHistoryReferenceBooks();
+    renderHistoryReferenceDetail();
+    try {
+        const res = await fetch(`${API_BASE}/api/history_reference/books?date=${encodeURIComponent(dateText)}`);
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "加载书单失败");
+        workflowState.historicalReferenceBooks = data.books || [];
+        renderHistoryReferenceBooks();
+        if (workflowState.historicalReferenceBooks.length) {
+            const targetBookId = workflowState.historicalReferenceBooks.some((item) => item.book_id === preferredBookId)
+                ? preferredBookId
+                : workflowState.historicalReferenceBooks[0].book_id;
+            await selectHistoricalBook(targetBookId, { silent: true });
+        }
+    } catch (err) {
+        if (!silent) showError(err.message || "加载历史爆款书单失败");
+    }
+}
+
+async function selectHistoricalBook(bookId, options = {}) {
+    const { silent = false } = options;
+    workflowState.selectedHistoricalBookId = bookId;
+    workflowState.historicalReferenceDetail = null;
+    renderHistoryReferenceBooks();
+    renderHistoryReferenceDetail();
+    try {
+        const dateText = workflowState.selectedHistoricalDate;
+        const res = await fetch(`${API_BASE}/api/history_reference/detail?date=${encodeURIComponent(dateText)}&book_id=${encodeURIComponent(bookId)}`);
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "加载详情失败");
+        workflowState.historicalReferenceDetail = data;
+        renderHistoryReferenceDetail();
+    } catch (err) {
+        if (!silent) showError(err.message || "加载历史爆款详情失败");
+    }
+}
+
+function fillHistoricalReferenceToStep2() {
+    const detail = workflowState.historicalReferenceDetail;
+    if (!detail?.split_result) return showError("请先选择一份历史爆款拆解框架");
+    getEl("input-outline-text").value = detail.split_result;
+    workflowState.originalOutlineText = detail.split_result;
+    showSuccess(`已填入《${detail.title || "历史爆款"}》的拆解框架`);
+}
+
+function goToStep2WithHistoricalReference() {
+    fillHistoricalReferenceToStep2();
+    switchToStep(2);
+    getEl("input-outline-text")?.focus();
+}
+
+function hideRelationshipResult() {
+    const card = getEl("step1-relationship-card");
+    if (card) card.style.display = "none";
+    if (graphChart) {
+        graphChart.dispose();
+        graphChart = null;
+    }
+}
+
+function renderRelationshipResult(data) {
+    const characters = data.characters || [];
+    const relationships = data.relationships || [];
+    const groups = new Set(characters.map((c) => c.group || "未分组"));
+    getEl("stat-characters").textContent = characters.length;
+    getEl("stat-relations").textContent = relationships.length;
+    getEl("stat-groups").textContent = groups.size;
+    getEl("relationship-summary-text").textContent = data.relationship_summary || "";
+    getEl("step1-relationship-card").style.display = "block";
+    if (graphChart) {
+        graphChart.dispose();
+        graphChart = null;
+    }
+    graphChart = renderRelationshipGraph("graph-chart", data);
+}
+
+// ========================================
+// 元数据
+// ========================================
+async function loadWorkflowMetadata() {
+    try { const res = await fetch(API_BASE + "/api/workflow/metadata"); workflowState.metadata = await res.json(); }
+    catch { workflowState.metadata = { loaded: false, worldviews: ["现代", "年代", "古代", "未来", "玄幻"], worldview_genre_mapping: {}, worldview_scene_mapping: {}, all_scenes: [], scene_library: [] }; }
+}
+
+// ========================================
+// 上传
+// ========================================
+function initFileUpload() {
+    function bindFileInput(inputId, targetId) {
+        const fileInput = getEl(inputId); if (!fileInput) return;
+        fileInput.addEventListener("change", (e) => {
+            const file = e.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => { const target = getEl(targetId); if (target) target.value = ev.target.result; showSuccess(`已加载文件：${file.name}`); };
+            reader.readAsText(file);
+        });
+    }
+    bindFileInput("upload-raw-file", "raw-novel-text");
+    bindFileInput("upload-txt-file", "input-outline-text");
+    bindFileInput("upload-framework-file", "rewrite-framework-text");
+}
+

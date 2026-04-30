@@ -691,7 +691,7 @@ async function analyzeOutlineStep() {
             }
         }
 
-        showSuccess("解析+元信息分析完成，已直接进入改编设定");
+        showSuccess("解析+元信息分析完成，请配置改编设定");
     } catch (err) { showError(err.message || "解析失败"); }
     finally { hidePageLoading(); }
 }
@@ -790,14 +790,44 @@ function keepOriginalGenre() {
     const originalAudience = analysis.original_audience || parsed.audience || parsed["频道"] || "";
     workflowState.keptOriginalGenre = true;
     if (originalGenre) {
-        workflowState.selectedGenres = [originalGenre];
+        let matchedGenre = originalGenre;
         let matched = false;
-        document.querySelectorAll(".genre-tag").forEach((tag) => {
-            const isMatch = tag.dataset.value === originalGenre;
-            tag.classList.toggle("genre-tag--selected", isMatch);
-            if (isMatch) matched = true;
+        const allTags = document.querySelectorAll(".genre-tag");
+        // 精确匹配
+        allTags.forEach((tag) => {
+            if (tag.dataset.value === originalGenre) matched = true;
         });
-        if (!matched) document.querySelectorAll(".genre-tag").forEach((tag) => tag.classList.remove("genre-tag--selected"));
+        // 模糊匹配：子串包含
+        if (!matched) {
+            allTags.forEach((tag) => {
+                if (matched) return;
+                const v = tag.dataset.value || "";
+                if (v.includes(originalGenre) || originalGenre.includes(v)) {
+                    matchedGenre = v;
+                    matched = true;
+                }
+            });
+        }
+        // 模糊匹配：共同字符最多
+        if (!matched && allTags.length > 0) {
+            let bestScore = 0, bestVal = "";
+            allTags.forEach((tag) => {
+                const v = tag.dataset.value || "";
+                let score = 0;
+                for (const ch of originalGenre) { if (v.includes(ch)) score++; }
+                if (score > bestScore) { bestScore = score; bestVal = v; }
+            });
+            if (bestScore >= 2) { matchedGenre = bestVal; matched = true; }
+        }
+        workflowState.selectedGenres = [matchedGenre];
+        allTags.forEach((tag) => {
+            tag.classList.toggle("genre-tag--selected", tag.dataset.value === matchedGenre);
+        });
+        if (!matched) {
+            console.warn(`[keepOriginalGenre] 无法匹配题材 "${originalGenre}"，请手动选择`);
+            allTags.forEach((tag) => tag.classList.remove("genre-tag--selected"));
+            workflowState.selectedGenres = [];
+        }
     }
     if (originalAudience) {
         workflowState.targetAudience = originalAudience;
