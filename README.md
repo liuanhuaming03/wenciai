@@ -37,7 +37,7 @@ wenciai/
 
 ### 第三部分说明
 
-`novel-rewrite-engine/` 是本次新增的第三部分模块，当前先以独立引擎方式合入，避免直接覆盖现有 `backend/services/writer` 和 `novel-writing` 目录。
+`novel-rewrite-engine/` 是当前第三部分正文生成模块，现已作为独立引擎接入主工作流，由 `backend/services/rewrite_engine` 负责桥接调用。
 
 后续如果要和主站后端打通，建议由 `backend` 新增调用层，而不是直接把第三部分代码塞进旧 writer 模块。
 
