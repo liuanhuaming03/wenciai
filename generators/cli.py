@@ -8,14 +8,14 @@ import re
 import sys
 from pathlib import Path
 
-import generators.novel_generator_v18 as runtime
-from generators.pipeline import generate_novel
+import generators.novel_generator as runtime
+from generators.generation_pipeline import generate_novel
 
 __all__ = ["main"]
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="番茄热榜短篇小说生成器 v18")
+    parser = argparse.ArgumentParser(description="番茄热榜短篇小说生成器")
     parser.add_argument("input", nargs="?", default="", help="梗概文件路径")
     parser.add_argument("--title", "-t", default="", help="小说标题")
     parser.add_argument("--target", type=int, default=runtime.W_TARGET)

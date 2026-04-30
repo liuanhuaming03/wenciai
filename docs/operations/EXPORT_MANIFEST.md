@@ -44,7 +44,7 @@ python3.13 scripts/validate_config.py
 
 - 主入口：`scripts/run_generation.py`
 - CLI：`generators/cli.py`
-- 生成内核：`generators/novel_generator_v18.py`
+- 生成内核：`generators/novel_generator.py`
 - 配置加载：`generators/core/config_loader.py`
 - 模型调用：`generators/core/llm_client.py`
 - RAG 运行时：`generators/rag/runtime/`

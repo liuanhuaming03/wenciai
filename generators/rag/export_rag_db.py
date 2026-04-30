@@ -19,7 +19,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.append(str(_ROOT / "generators" / "rag"))
-from vector_store_adapter import create_vector_store
+from vector_store import create_vector_store
 
 CONFIGS = {
     "outlines": {

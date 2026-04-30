@@ -447,7 +447,7 @@ def parse_outline_book(text: str, source_name: str) -> dict[str, Any]:
         "genre_tags": genre_tags,
         "style_tags": style_tags,
         "source_file": source_name,
-        "version": "outline_schema_v1",
+        "version": "outline_schema",
         "created_at": "",
         "raw_sections": sections,
     }

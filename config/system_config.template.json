@@ -1,6 +1,6 @@
 {
   "project_name": "小说生成工作台",
-  "default_generator": "novel_generator_v18.py",
+  "default_generator": "novel_generator.py",
   "default_scorer": "scorer/final_rule_scorer.py",
   "models": {
     "available_now": ["volc"],

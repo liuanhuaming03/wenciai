@@ -18,15 +18,15 @@ from pathlib import Path
 
 from tqdm import tqdm
 
-from chunk_labeler_v1 import label_scene_chunks
-from semantic_chunker_v1 import build_semantic_scene_entries
-from vector_store_adapter import create_vector_store
+from chunk_labeler import label_scene_chunks
+from semantic_chunker import build_semantic_scene_entries
+from vector_store import create_vector_store
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(_PROJECT_ROOT) not in sys.path:
     sys.path.append(str(_PROJECT_ROOT))
 
-from generators.outline_schema_v1 import (
+from generators.outline_schema import (
     build_chapter_card_retrieval_text,
     chapter_card_map,
     detect_conflict_types,
@@ -40,7 +40,7 @@ from generators.outline_schema_v1 import (
 # 配置
 # ============================================================
 CONFIG_DIR = _PROJECT_ROOT / "config"
-RAG_BUILD_CONFIG_PATH = CONFIG_DIR / "rag_chunk_build_v19.json"
+RAG_BUILD_CONFIG_PATH = CONFIG_DIR / "rag_chunk_build.json"
 
 
 def _load_json(path: Path) -> dict:
@@ -104,7 +104,7 @@ DEFAULT_LABEL_MODEL = os.getenv(
 ).strip() or "volc"
 
 # ============================================================
-# 章节识别 & 噪声过滤（与 v19 一致）
+# 章节识别与噪声过滤
 # ============================================================
 CHAPTER_HEADER_PATTERNS = [
     re.compile(r"^\s*第0*(\d{1,3})章(?:\s*[:：\-—]\s*.*|\s+.*)?\s*$"),
@@ -127,7 +127,7 @@ NOISE_PATTERNS = [
 ]
 
 # ============================================================
-# 语义标签词表（v20：合并为 5 组，每组对应一个标签）
+# 语义标签词表（合并为 5 组，每组对应一个标签）
 # ============================================================
 _TAG_PRIORITY = {
     str(key): int(value)
@@ -163,7 +163,7 @@ _CLOSING_QUOTES = set('”’」』》）)]')
 
 
 # ============================================================
-# 语义标签判定（v20 精简版）
+# 语义标签判定
 # ============================================================
 def _tag_semantic(text: str, section_type: str = "") -> str:
     """
@@ -199,7 +199,7 @@ def _tag_semantic(text: str, section_type: str = "") -> str:
 
 
 # ============================================================
-# 句子切分（与 v19 完全一致）
+# 句子切分
 # ============================================================
 def _extend_cut_to_sentence_closers(text: str, cut: int) -> int:
     n = len(text)
@@ -324,7 +324,7 @@ def _collect_sentences(text: str) -> list[str]:
 
 
 # ============================================================
-# chunk 组装（与 v19 完全一致）
+# chunk 组装
 # ============================================================
 def _build_chunk_entries(
     sentences: list[str],
@@ -405,7 +405,7 @@ def _build_chunk_entries(
 
 
 # ============================================================
-# 章节拆分 & 文本清洗（与 v19 完全一致）
+# 章节拆分与文本清洗
 # ============================================================
 def _is_noise_line(s: str) -> bool:
     if not s:

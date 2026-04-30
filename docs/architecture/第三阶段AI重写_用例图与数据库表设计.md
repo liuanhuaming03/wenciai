@@ -2,10 +2,10 @@
 
 本文档已按当前项目真实文件结构重写，主要参考：
 
-- `generators/novel_generator_v18.py`
-- `generators/outline_schema_v1.py`
-- `generators/rag/build_outline_rag_v19.py`
-- `generators/rag/build_chunk_rag_v19.py`
+- `generators/novel_generator.py`
+- `generators/outline_schema.py`
+- `generators/rag/build_outline_rag.py`
+- `generators/rag/build_chunk_rag.py`
 - `docs/architecture/当前系统数据库表设计.md`
 - `docs/architecture/当前项目目录总览.md`
 - `outputs/chapter_blueprints/*_blueprint.json`
@@ -20,7 +20,7 @@
 ### 1.1 已修正的不一致点
 
 1. 删掉了旧的不存在路径。
-   旧稿里的 `generators/legacy/novel_generator_v18_monolith.py` 并不在当前项目中，真实文件是 `generators/novel_generator_v18.py`。
+   旧稿里的 `generators/legacy/novel_generator_monolith.py` 并不在当前项目中，真实文件是 `generators/novel_generator.py`。
 
 2. 不再把 `outline_stage` 当成独立主对象。
    当前阶段信息主要在 `chapter_cards[*].stage`、`chapter_cards[*].stage_index` 中；`stage_outline` 是聚合结果，不是当前项目里的独立持久化实体。
@@ -206,7 +206,7 @@ generation_run
 - `character_profile`
 - `chapter_card`
 
-这些记录的来源是 `generators/rag/build_outline_rag_v19.py`，底层结构来自 `parse_outline_book()`。
+这些记录的来源是 `generators/rag/build_outline_rag.py`，底层结构来自 `parse_outline_book()`。
 
 ### 6.2 正文库
 

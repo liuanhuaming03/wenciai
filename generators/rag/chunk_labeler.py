@@ -32,7 +32,7 @@ if not PROMPT_PATH.exists():
     raise FileNotFoundError(f"缺少 chunk 标注 prompt：{PROMPT_PATH}")
 OUTLINE_DIR = PROJECT_ROOT / "data" / "outline"
 CACHE_DIR = PROJECT_ROOT / "outputs" / "chunk_label_cache"
-LABELER_CONFIG_PATH = CONFIG_DIR / "chunk_labeler_v1.json"
+LABELER_CONFIG_PATH = CONFIG_DIR / "chunk_labeler.json"
 
 OUTLINE_SECTION_RE = re.compile(r"^【([一二三四五六七]+)、([^】]+)】\s*$")
 CHAPTER_HEADER_RE = re.compile(r"^第(\d+)章[:：]?\s*$")

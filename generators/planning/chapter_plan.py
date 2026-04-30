@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import Callable
 
-from generators.outline_schema_v1 import parse_outline_book
+from generators.outline_schema import parse_outline_book
 
 
 def pick_emotion_label(text: str) -> str:

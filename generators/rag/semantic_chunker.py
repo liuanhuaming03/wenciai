@@ -8,7 +8,7 @@ from pathlib import Path
 
 _TOKEN_RE = re.compile(r"[A-Za-z0-9_]+|[\u4e00-\u9fff]")
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
-_CONFIG_PATH = _PROJECT_ROOT / "config" / "semantic_chunker_v1.json"
+_CONFIG_PATH = _PROJECT_ROOT / "config" / "semantic_chunker.json"
 
 
 def _load_json(path: Path) -> dict:

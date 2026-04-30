@@ -7,7 +7,7 @@ import re
 import time
 from datetime import datetime
 
-from generators import runtime_facade as runtime
+from generators import runtime_adapter as runtime
 from generators.writing.postprocess import fallback_summary_from_text
 
 __all__ = ["generate_novel"]

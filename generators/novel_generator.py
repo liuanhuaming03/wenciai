@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-番茄热榜短篇小说生成器 v18
+番茄热榜短篇小说生成器
 
 功能：
   - 根据梗概生成10章短篇小说（8k-12k字）
@@ -11,11 +11,11 @@
   - 单模型接口：火山引擎 ARK
   - 中文小说排版：顶格/缩进可配置，段间格式可配置
   - 爆款格式后处理：短句切分、噪音行清理、对话段落化
-  - [兼容v22库] 适配分段梗概库与 scene 片段库，
+  - 兼容当前梗概库与 scene 片段库，
     检索时优先按梗概结构、legacy 语义标签和章节拍点重排
 
 依赖：
-  novel_config_v18.json   — 提示词和参数
+  novel_config.json   — 提示词和参数
   model_api_keys.json     — API密钥
 """
 
@@ -31,7 +31,7 @@ RAG_DIR = PROJECT_ROOT / "generators" / "rag"
 if str(RAG_DIR) not in sys.path:
     sys.path.append(str(RAG_DIR))
 
-from generators.outline_schema_v1 import (
+from generators.outline_schema import (
     build_outline_book_retrieval_text,
     chapter_card_map,
     parse_outline_book,
@@ -93,7 +93,7 @@ from generators.rag.runtime.source_utils import (
     source_aliases as rag_source_aliases,
     source_names as rag_source_names,
 )
-from vector_store_adapter import create_vector_store
+from vector_store import create_vector_store
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
@@ -102,9 +102,9 @@ os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 #  路径
 # ═══════════════════════════════════════════
 ROOT       = Path(__file__).resolve().parent
-CFG_PATH   = ROOT.parent / "config" / "novel_config_v18.json"
-FORMAT_CFG_PATH = ROOT.parent / "config" / "format_control_v18.json"
-FORMAT_LIB_PATH = ROOT / "format_control_v18.py"
+CFG_PATH   = ROOT.parent / "config" / "novel_config.json"
+FORMAT_CFG_PATH = ROOT.parent / "config" / "format_control.json"
+FORMAT_LIB_PATH = ROOT / "format_control.py"
 KEYS_PATH  = ROOT.parent / "config" / "model_api_keys.json"
 OUT_DIR    = ROOT.parent / "outputs" / "generated_novels"
 BLUEPRINT_DIR = ROOT.parent / "outputs" / "chapter_blueprints"
@@ -156,7 +156,7 @@ def _load_formatter():
         return None
     try:
         import importlib.util
-        spec = importlib.util.spec_from_file_location("format_control_v18", FORMAT_LIB_PATH)
+        spec = importlib.util.spec_from_file_location("format_control", FORMAT_LIB_PATH)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         return mod
@@ -864,7 +864,7 @@ def get_input(source: str, outline_dir: Path = None):
 def main():
     global W_TARGET, CFG_PATH, FORMAT_CFG_PATH, C, FC, KC, MODEL_CFG
 
-    parser = argparse.ArgumentParser(description="番茄热榜短篇小说生成器 v18")
+    parser = argparse.ArgumentParser(description="番茄热榜短篇小说生成器")
     parser.add_argument("input",          nargs="?", default="",  help="梗概文件路径")
     parser.add_argument("--title",  "-t", default="",             help="小说标题")
     parser.add_argument("--target",       type=int, default=W_TARGET)
@@ -930,7 +930,7 @@ def main():
         line  = re.sub(r"[\U0001F300-\U0001F9FF\u2600-\u26FF\d\uFE0F]", "", line)
         title = line[:20].strip() or "novel"
 
-    from generators.pipeline import generate_novel as pipeline_generate_novel
+    from generators.generation_pipeline import generate_novel as pipeline_generate_novel
     pipeline_generate_novel(
         outline=content, title=title, model=args.model,
         input_filename=input_filename,

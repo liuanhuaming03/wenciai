@@ -1,8 +1,8 @@
-"""Runtime facade that centralizes access to the legacy v18 compatibility layer."""
+"""Runtime adapter that centralizes access to shared generator runtime helpers."""
 
 from __future__ import annotations
 
-import generators.novel_generator_v18 as runtime
+import generators.novel_generator as runtime
 from generators.core.budgeting import calc_budget as core_calc_budget
 from generators.core.budgeting import global_pad as core_global_pad
 from generators.core.budgeting import global_trim as core_global_trim

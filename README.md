@@ -46,12 +46,12 @@ small_system_v2/
 │   └── clean_runtime_artifacts.py
 │
 ├── generators/                 # 核心实现层
-│   ├── pipeline.py             # 主流程编排（蓝图→章节规划→逐章写作）
-│   ├── runtime_facade.py       # 运行时适配器（依赖注入桥接）
-│   ├── novel_generator_v18.py  # 兼容层（共享状态、配置、LLM、RAG 初始化）
-│   ├── cli.py                  # CLI 解析，调 pipeline.py
-│   ├── format_control_v18.py   # 格式后处理实现
-│   ├── outline_schema_v1.py    # 梗概结构解析（历史位置，被多处 import）
+│   ├── generation_pipeline.py             # 主流程编排（蓝图→章节规划→逐章写作）
+│   ├── runtime_adapter.py       # 运行时适配器（依赖注入桥接）
+│   ├── novel_generator.py  # 兼容层（共享状态、配置、LLM、RAG 初始化）
+│   ├── cli.py                  # CLI 解析，调 generation_pipeline.py
+│   ├── format_control.py   # 格式后处理实现
+│   ├── outline_schema.py    # 梗概结构解析（历史位置，被多处 import）
 │   │
 │   ├── core/                   # 基础设施（无业务逻辑）
 │   │   ├── llm_client.py       # 火山引擎 ARK / OpenAI 兼容接口
@@ -76,11 +76,11 @@ small_system_v2/
 │   │   └── prompt_builder.py   # Prompt 模板组装
 │   │
 │   ├── rag/                    # RAG 层
-│   │   ├── build_chunk_rag_v19.py    # 构建正文向量库（tomato_novels）
-│   │   ├── build_outline_rag_v19.py  # 构建梗概向量库（splitter_outlines）
-│   │   ├── chunk_labeler_v1.py       # chunk 自动标注
-│   │   ├── semantic_chunker_v1.py    # 语义分块
-│   │   ├── vector_store_adapter.py   # Qdrant 适配器
+│   │   ├── build_chunk_rag.py    # 构建正文向量库（tomato_novels）
+│   │   ├── build_outline_rag.py  # 构建梗概向量库（splitter_outlines）
+│   │   ├── chunk_labeler.py       # chunk 自动标注
+│   │   ├── semantic_chunker.py    # 语义分块
+│   │   ├── vector_store.py   # Qdrant 适配器
 │   │   ├── export_rag_db.py          # 导出 RAG 数据（供工作台用）
 │   │   ├── run_rag_workspace.py      # 启动本地工作台服务
 │   │   ├── rag_workspace.html        # RAG 可视化工作台
@@ -96,12 +96,12 @@ small_system_v2/
 │       └── trace_writer.py     # 写出 RAG trace 元数据
 │
 ├── config/                     # 配置（改风格/流程先看这里）
-│   ├── novel_config_v18.json       # 主配置：prompt、RAG、质检、路径、字数
-│   ├── format_control_v18.json     # 格式后处理规则
-│   ├── rag_chunk_build_v19.json    # 正文向量库构建参数
-│   ├── rag_outline_build_v19.json  # 梗概向量库构建参数
-│   ├── chunk_labeler_v1.json       # chunk 标注参数
-│   ├── semantic_chunker_v1.json    # 语义分块阈值
+│   ├── novel_config.json       # 主配置：prompt、RAG、质检、路径、字数
+│   ├── format_control.json     # 格式后处理规则
+│   ├── rag_chunk_build.json    # 正文向量库构建参数
+│   ├── rag_outline_build.json  # 梗概向量库构建参数
+│   ├── chunk_labeler.json       # chunk 标注参数
+│   ├── semantic_chunker.json    # 语义分块阈值
 │   ├── outline_schema_taxonomy.json
 │   ├── outline_schema_hints.json
 │   ├── chunk_label_schema_v2.json
@@ -183,9 +183,9 @@ data/input/xxx_拆解结果.txt
 ```
 scripts/            ← 用户入口，不含业务逻辑
     └─► generators/cli.py
-            └─► generators/pipeline.py      ← 流程编排，只调 runtime_facade
-                    └─► generators/runtime_facade.py   ← 依赖注入适配层
-                            ├─► generators/novel_generator_v18.py  ← 共享状态
+            └─► generators/generation_pipeline.py      ← 流程编排，只调 runtime_adapter
+                    └─► generators/runtime_adapter.py   ← 依赖注入适配层
+                            ├─► generators/novel_generator.py  ← 共享状态
                             │       （配置常量、LLM、RAG 集合初始化）
                             ├─► planning/   ← 纯函数，依赖由 facade 注入
                             ├─► writing/    ← 纯函数，依赖由 facade 注入
@@ -194,7 +194,7 @@ scripts/            ← 用户入口，不含业务逻辑
                             └─► core/       ← 基础设施，无业务逻辑
 ```
 
-**关键设计点**：`planning/`、`writing/`、`rag/runtime/`、`io/` 都是接受依赖注入的纯函数模块，不直接持有任何全局状态。`runtime_facade.py` 负责从 `novel_generator_v18.py` 取出共享状态（LLM 客户端、配置读取函数、RAG 集合等）并注入进去。这样新模块可独立测试，legacy 层可逐步替换。
+**关键设计点**：`planning/`、`writing/`、`rag/runtime/`、`io/` 都是接受依赖注入的纯函数模块，不直接持有任何全局状态。`runtime_adapter.py` 负责从 `novel_generator.py` 取出共享状态（LLM 客户端、配置读取函数、RAG 集合等）并注入进去。这样新模块可独立测试，legacy 层可逐步替换。
 
 ---
 
@@ -204,13 +204,13 @@ scripts/            ← 用户入口，不含业务逻辑
 
 | 想改的内容 | 配置文件 | 字段 |
 |------------|----------|------|
-| 生成字数范围 | `novel_config_v18.json` | `word_count.total_*` |
-| 模型/温度 | `novel_config_v18.json` | `llm_settings.*` |
-| 各步骤 Prompt | `novel_config_v18.json` | `prompt_blocks.*` |
-| RAG 召回权重 | `novel_config_v18.json` | `rag_settings.*` |
-| 质检触发阈值 | `novel_config_v18.json` | `text_quality_control.*` |
-| 段落格式规则 | `format_control_v18.json` | 各格式字段 |
-| 数据/输出路径 | `novel_config_v18.json` | `paths.*` |
+| 生成字数范围 | `novel_config.json` | `word_count.total_*` |
+| 模型/温度 | `novel_config.json` | `llm_settings.*` |
+| 各步骤 Prompt | `novel_config.json` | `prompt_blocks.*` |
+| RAG 召回权重 | `novel_config.json` | `rag_settings.*` |
+| 质检触发阈值 | `novel_config.json` | `text_quality_control.*` |
+| 段落格式规则 | `format_control.json` | 各格式字段 |
+| 数据/输出路径 | `novel_config.json` | `paths.*` |
 
 ---
 
@@ -233,6 +233,6 @@ python3.13 scripts/rebuild_rag.py
 
 - `config/model_api_keys.json` 只保留在本地，不进 Git。
 - `data/rag_db/`、`data/output/rag_exports/`、`data/output/chunk_label_cache/` 不作为源码维护。
-- 改风格 → 改 `config/`；改流程 → 改 `generators/pipeline.py`；改某步骤逻辑 → 改对应模块。
-- 新增能力优先放入对应模块目录（`planning/` / `writing/` / `rag/`），避免继续扩大 `novel_generator_v18.py`。
+- 改风格 → 改 `config/`；改流程 → 改 `generators/generation_pipeline.py`；改某步骤逻辑 → 改对应模块。
+- 新增能力优先放入对应模块目录（`planning/` / `writing/` / `rag/`），避免继续扩大 `novel_generator.py`。
 - `data/input/` 是与上游流程的交接目录，放当次待处理的梗概文件。

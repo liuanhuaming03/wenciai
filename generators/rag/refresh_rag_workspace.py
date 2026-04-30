@@ -51,12 +51,12 @@ def main() -> None:
         if not args.skip_outline:
             run_step(
                 "刷新梗概库",
-                [PYTHON, "generators/rag/build_outline_rag_v19.py"],
+                [PYTHON, "generators/rag/build_outline_rag.py"],
             )
         if not args.skip_chunks:
             cmd = [
                 PYTHON,
-                "generators/rag/build_chunk_rag_v19.py",
+                "generators/rag/build_chunk_rag.py",
                 "--model",
                 args.chunk_model,
                 "--split-mode",

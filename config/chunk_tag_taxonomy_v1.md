@@ -2,7 +2,7 @@
 
 适用范围：
 - 当前 scene 级 chunk 库
-- 适配 [build_chunk_rag_v19.py](../generators/rag/build_chunk_rag_v19.py) 的入库链路
+- 适配 [build_chunk_rag.py](../generators/rag/build_chunk_rag.py) 的入库链路
 - 服务目标：根据输入梗概，在写作时更精准地召回“同阶段、同功能、同写法”的参考片段
 
 ## 1. 设计目标
@@ -170,7 +170,7 @@
 
 ## 6. 与当前代码字段的衔接方案
 
-当前 [build_chunk_rag_v19.py](../generators/rag/build_chunk_rag_v19.py) 已有字段：
+当前 [build_chunk_rag.py](../generators/rag/build_chunk_rag.py) 已有字段：
 
 - 系统生成：
   - `chunk_id`
@@ -295,8 +295,8 @@
 按最稳妥顺序推进：
 
 1. 新增 `chunk_label_schema_v2`
-2. 改 `chunk_labeler_v1.py`，让 LLM 产出三层标签和 `scene_summary`
-3. 改 `build_chunk_rag_v19.py`，把新字段写入 metadata
+2. 改 `chunk_labeler.py`，让 LLM 产出三层标签和 `scene_summary`
+3. 改 `build_chunk_rag.py`，把新字段写入 metadata
 4. 先继续用原文做 embedding，验证标签召回收益
 5. 第二阶段再引入 `retrieval_text` embedding
 
