@@ -6,6 +6,8 @@ import generators.novel_generator_v18 as runtime
 from generators.core.budgeting import calc_budget as core_calc_budget
 from generators.core.budgeting import global_pad as core_global_pad
 from generators.core.budgeting import global_trim as core_global_trim
+from generators.format_control_v18 import clean_text_whitespace as format_clean_text_whitespace
+from generators.format_control_v18 import remove_ch_heading as format_remove_ch_heading
 from generators.io.output_writer import save_blueprint_bundle as io_save_blueprint_bundle
 from generators.io.output_writer import save_ckpt as io_save_ckpt
 from generators.io.output_writer import save_reference_files as io_save_reference_files
@@ -205,8 +207,8 @@ def postprocess_chapter_text(text: str) -> str:
         text,
         cfgv=runtime.cfgv,
         formatter=runtime.FMT,
-        clean_text_whitespace=runtime.clean_text_whitespace,
-        remove_ch_heading=runtime.remove_ch_heading,
+        clean_text_whitespace=format_clean_text_whitespace,
+        remove_ch_heading=format_remove_ch_heading,
         postprocess_text=lambda raw: runtime.postprocess_text(raw, runtime.cfgv),
         fix_language_precision_issues=lambda raw: writing_fix_language_precision_issues(raw, get_config=runtime.c),
     )

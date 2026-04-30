@@ -5,12 +5,14 @@ import os
 import shutil
 import subprocess
 import sys
+from collections import deque
 from pathlib import Path
 from typing import Callable
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 ENGINE_ROOT = PROJECT_ROOT / "novel-rewrite-engine"
 ENGINE_ENTRY = ENGINE_ROOT / "scripts" / "backend_generate.py"
+RAW_LOG_LIMIT = 40
 
 
 def count_chars(text: str) -> int:
@@ -34,6 +36,16 @@ def _build_env() -> dict[str, str]:
     env["VOLC_BASE_URL"] = env.get("VOLC_BASE_URL") or env.get("VOLCENGINE_BASE_URL", "")
     env["VOLC_MODEL_ID"] = env.get("VOLC_MODEL_ID") or env.get("VOLCENGINE_MODEL", "deepseek-v3-2-251201")
     return env
+
+
+def _format_engine_failure(error_message: str, code: int, raw_logs: deque[str]) -> str:
+    base = error_message.strip() or f"第三部分引擎执行失败，退出码: {code}"
+    if not raw_logs:
+        return base
+    log_block = "\n".join(raw_logs).strip()
+    if not log_block:
+        return base
+    return f"{base}\n--- 第三部分最后输出 ---\n{log_block}"
 
 
 def generate_novel(
@@ -81,6 +93,7 @@ def generate_novel(
 
     result_payload: dict = {}
     error_message = ""
+    raw_logs: deque[str] = deque(maxlen=RAW_LOG_LIMIT)
 
     assert proc.stdout is not None
     for line in proc.stdout:
@@ -90,6 +103,7 @@ def generate_novel(
         try:
             event = json.loads(text)
         except Exception:
+            raw_logs.append(text)
             continue
         event_type = str(event.get("type") or "").strip()
         data = event.get("payload") or {}
@@ -99,13 +113,13 @@ def generate_novel(
             result_payload = data if isinstance(data, dict) else {}
         elif event_type == "error":
             error_message = str((data or {}).get("message") or "第三部分引擎执行失败")
+            raw_logs.append(f"[error-event] {error_message}")
 
     code = proc.wait()
     if code != 0:
-        raise RuntimeError(error_message or f"第三部分引擎执行失败，退出码: {code}")
+        raise RuntimeError(_format_engine_failure(error_message, code, raw_logs))
 
     output_path = str(result_payload.get("output_path") or "").strip()
     if not output_path:
-        raise RuntimeError("第三部分引擎未返回输出路径")
+        raise RuntimeError(_format_engine_failure("第三部分引擎未返回输出路径", code, raw_logs))
     return output_path
-
