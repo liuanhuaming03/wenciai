@@ -1,0 +1,47 @@
+{
+  "project_name": "小说生成工作台",
+  "default_generator": "novel_generator_v18.py",
+  "default_scorer": "scorer/final_rule_scorer.py",
+  "models": {
+    "available_now": ["volc"],
+    "volc_backend": "火山引擎 ARK DeepSeek（deepseek-v3-2-251201）",
+    "planned": [],
+    "api_keys_file": "config/model_api_keys.json",
+    "api_keys_template": {
+      "_comment": "复制这一段为 config/model_api_keys.json，填写 volc.api_key。真实 key 文件只保留在本地，不进入 Git。",
+      "volc": {
+        "_comment": "火山引擎 ARK 平台 DeepSeek，使用 /responses 接口",
+        "api_key": "",
+        "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+        "model_id": "deepseek-v3-2-251201"
+      }
+    }
+  },
+  "paths": {
+    "outline_library": "data/outline",
+    "bestseller_library": "data/bestseller",
+    "reference_results": "outputs/generated_novels/result",
+    "generated_output": "outputs/generated_novels/result",
+    "score_report_output": "outputs/scorer_reports",
+    "comparison_output": "outputs/comparisons"
+  },
+  "generation": {
+    "target_chars": 8500,
+    "min_chars": 8000,
+    "max_chars": 12000,
+    "chapters": 10,
+    "enable_polish": true,
+    "dialogue_ratio_target": 0.60,
+    "dialogue_boost_threshold": 0.55
+  },
+  "scoring": {
+    "active_version": "v6",
+    "batch_sample_size": 50
+  },
+  "novel_filter": {
+    "script": "novel_filter.py",
+    "target_count": 60,
+    "ai_batch_size": 300,
+    "ai_confidence_threshold": 0.6
+  }
+}

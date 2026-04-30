@@ -1,0 +1,8 @@
+{
+  "thresholds": {
+    "anchor_overlap_threshold": 0.08,
+    "default_break_percentile": 0.78,
+    "default_min_len_ratio": 0.55,
+    "default_overlap_sentences": 0
+  }
+}
