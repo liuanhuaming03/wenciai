@@ -1,0 +1,160 @@
+OAuth 2.0 授权中心对接文档 (V1.0)
+1. 概览
+本系统采用标准的 OAuth 2.0 授权码模式。外部系统通过该流程可以安全地获取看板系统登录用户的身份信息。
+- 命名规范：所有参数名、字段名均遵循 camelCase（小驼峰） 命名法。
+- 交互协议：HTTPS/HTTP (JSON)。
+
+---
+2. 接口列表
+2.1 获取授权码 (Authorize)
+外部系统引导用户浏览器跳转至该地址。
+- URL: https://manager.tianzhi8888.com/oauth/authorize
+- 请求方式: GET
+- 请求参数:
+暂时无法在飞书文档外展示此内容
+- 返回说明: 若用户未登录看板，将跳转至登录页；登录成功后，看板将重定向回 redirectUri，并携带 code 参数。
+  - 示例: http://124.174.31.51/auth/callback?code=AUTH_CODE_123
+
+---
+2.2 换取访问令牌 (Token)
+外部系统后端拿到 code 后，发起服务器间的请求。
+- URL: https://manager.tianzhi8888.com/oauth/token
+- 请求方式: POST
+- 请求参数:
+暂时无法在飞书文档外展示此内容
+- 返回示例:
+json
+{
+    "msg": "操作成功",
+    "code": 0,
+    "data": {
+        "accessToken": "f78...90abc",
+        "expiresIn": 7200,
+        "tokenType": "Bearer"
+    }
+}
+
+---
+2.3 获取用户信息 (UserInfo)
+外部系统后端凭 accessToken 获取当前用户详细资料。
+- URL: /oauth/userinfo
+- 请求方式: GET
+- 请求参数:
+暂时无法在飞书文档外展示此内容
+- 返回示例:
+json
+{
+    "msg": "操作成功",
+    "code": 0,
+    "data": {
+        "userId": 1,
+        "loginName": "admin",
+        "userName": "看板管理员",
+        "email": "123123@qq.com",
+        "roles": ["admin", "common"]
+    }
+}
+
+---
+3. 错误码说明
+系统返回 code 字段遵循看板通用规范：
+- 0: 成功
+- 500: 业务逻辑错误（如：授权码无效、令牌过期、客户端校验失败）
+
+---
+4. 客户端配置建议
+- Access Token 有效期：7200 秒 (2 小时)。
+- 安全建议：
+  1. clientSecret 必须保存在后端，严禁暴露在前端代码中。
+  2. accessToken 建议存储在外部系统的 Redis 或加密 Session 中。
+  3. 当看板返回 401 或令牌失效错误时，外部系统应重新发起 authorize 流程。
+  4. 
+
+
+5. 示例代码
+import requests
+from flask import Flask, session, redirect, request, url_for, jsonify
+from datetime import timedelta
+
+app = Flask(__name__)
+
+# --- 1. 配置参数 (必须与看板端的配置一致) ---
+app.secret_key = 'SOMETHING_VERY_SECRET'  # 用于加密 Session Cookie 的密钥
+app.permanent_session_lifetime = timedelta(minutes=30)  # Session 有效期 30 分钟
+
+RUOYI_BASE_URL = "https://manager.tianzhi8888.com"  # 看板系统的访问地址
+CLIENT_ID = "wenci"
+CLIENT_SECRET = "AE9B82B813A98862200998638D98524C"
+REDIRECT_URI = "http://124.174.31.51/auth/callback" # 本系统的回调地址
+
+# --- 2. 全局拦截器 (保安) ---
+@app.before_request
+def check_login():
+    # 白名单：不需要拦截的路径 (回调接口、静态资源等)
+    white_list = ['/auth/callback', '/static']
+    if request.path in white_list:
+        return
+
+    # 检查 Session 中是否有用户信息
+    if 'user' not in session:
+        # 如果没登录，重定向到看板授权中心 (静默登录流程开始)
+        authorize_url = (
+            f"{RUOYI_BASE_URL}/oauth/authorize"
+            f"?clientId={CLIENT_ID}"
+            f"&redirectUri={REDIRECT_URI}"
+        )
+        return redirect(authorize_url)
+
+# --- 3. 核心接口：OAuth 回调处理 ---
+@app.route('/auth/callback')
+def auth_callback():
+    # 1. 从 URL 中获取授权码
+    code = request.args.get('code')
+    if not code:
+        return "授权失败：未获得 code", 400
+
+    try:
+        # 2. 后端请求看板：用 code 换取 accessToken
+        token_resp = requests.post(f"{RUOYI_BASE_URL}/oauth/token", data={
+            "clientId": CLIENT_ID,
+            "clientSecret": CLIENT_SECRET,
+            "code": code
+        }).json()
+
+        if token_resp.get('code') != 0:
+            return f"令牌换取失败: {token_resp.get('msg')}", 500
+        
+        access_token = token_resp['data']['accessToken']
+
+        # 3. 后端请求看板：凭 accessToken 获取详细用户信息
+        user_resp = requests.get(
+            f"{RUOYI_BASE_URL}/oauth/userinfo", 
+            params={"accessToken": access_token}
+        ).json()
+
+        if user_resp.get('code') != 0:
+            return f"获取用户信息失败: {user_resp.get('msg')}", 500
+
+        user_info = user_resp['data']
+
+        # 4. 【关键】在 Flask Session 中存储身份，建立本地会话
+        session.permanent = True  # 启用持久化 Session
+        session['user'] = user_info
+        
+        # 5. 登录成功，重定向回首页
+        return redirect('/')
+
+    except Exception as e:
+        return f"系统对接异常: {str(e)}", 500
+
+# --- 4. 业务接口示例 ---
+@app.route('/')
+def index():
+    # 此时拦截器已确认用户已登录，直接拿 session 里的数据
+    user = session['user']
+    return f"<h1>欢迎回来, {user['userName']}!</h1><p>你的角色是: {user['roles']}</p>"
+
+if __name__ == '__main__':
+    # 启动 Python 服务 (假设运行在 51 的 80 端口)
+    app.run(host='0.0.0.0', port=80)
+

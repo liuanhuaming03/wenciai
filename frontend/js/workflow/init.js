@@ -26,4 +26,15 @@ document.addEventListener("DOMContentLoaded", () => {
     loadHistoricalReferenceDates({ preserveSelection: false, silent: true });
     hideRelationshipResult();
     switchToStep(1);
+
+    // OAuth 登录状态检查
+    checkAuthStatus().then((status) => {
+        if (status.logged_in) {
+            console.log('[OAuth] 已登录:', status.user?.userName);
+        } else if (status.oauth_enabled) {
+            console.log('[OAuth] 未登录，OAuth 已启用，API 调用时将自动跳转登录');
+        } else {
+            console.log('[OAuth] OAuth 未启用（开发模式）');
+        }
+    });
 });
