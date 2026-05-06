@@ -15,8 +15,10 @@ import threading
 import time
 import uuid
 from copy import deepcopy
+from datetime import timedelta
 from pathlib import Path
 
+import requests as http_requests
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -29,14 +31,28 @@ for env_path in [BASE_DIR.parent / ".env", BASE_DIR / ".env"]:
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, redirect, request, session
 from flask_cors import CORS
 
 from routes.history_reference import init_history_reference_routes
 from services.adapter.llm_extractor import LLMExtractor
 
 app = Flask(__name__, static_folder=None, template_folder=None)
-CORS(app, resources={r"/api/*": {"origins": "*"}})
+CORS(app, resources={r"/api/*": {"origins": "*"}, r"/auth/*": {"origins": "*"}}, supports_credentials=True)
+
+# ========================================
+# OAuth 2.0 看板单点登录配置
+# ========================================
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "wenciai-dev-secret-key-change-in-production")
+app.permanent_session_lifetime = timedelta(minutes=120)
+
+KANBAN_BASE_URL = os.getenv("KANBAN_BASE_URL", "https://manager.tianzhi8888.com")
+KANBAN_CLIENT_ID = os.getenv("KANBAN_CLIENT_ID", "wenci")
+KANBAN_CLIENT_SECRET = os.getenv("KANBAN_CLIENT_SECRET", "AE9B82B813A98862200998638D98524C")
+KANBAN_REDIRECT_URI = os.getenv("KANBAN_REDIRECT_URI", "http://124.174.31.51/auth/callback")
+
+# 是否启用看板 OAuth 登录（开发环境可设为 false 跳过）
+OAUTH_ENABLED = os.getenv("OAUTH_ENABLED", "true").lower() in ("true", "1", "yes")
 
 # 火山引擎 ARK API 配置（默认）
 VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "65b936d0-321e-4e2c-ae07-56bf76586734")
@@ -65,6 +81,148 @@ WRITE_JOBS = {}
 WRITE_JOBS_LOCK = threading.Lock()
 
 init_history_reference_routes(app, runs_dir=HISTORY_REFERENCE_RUNS_DIR)
+
+
+# ========================================
+# OAuth 2.0 登录拦截 & 回调路由
+# ========================================
+
+@app.before_request
+def check_login():
+    """全局登录拦截器：OAuth 未启用时放行所有请求"""
+    if not OAUTH_ENABLED:
+        return  # OAuth 关闭时不拦截任何请求
+
+    # CORS 预检请求（OPTIONS）必须放行，否则浏览器跨域请求会失败
+    if request.method == 'OPTIONS':
+        return
+
+    # 白名单路径（OAuth 回调、健康检查等不需要登录）
+    white_list = ['/auth/callback', '/auth/mock_login', '/auth/status', '/favicon.ico']
+    for path in white_list:
+        if request.path.startswith(path):
+            return
+
+    # 公开接口白名单（不需要登录即可访问的 API）
+    public_api_list = ['/api/workflow/metadata', '/api/demo_text']
+    for path in public_api_list:
+        if request.path == path:
+            return
+
+    # 对 /api/ 请求：未登录返回 401 JSON
+    if request.path.startswith('/api/'):
+        if 'user' not in session:
+            return jsonify({
+                "error": "未登录，请先通过看板授权登录",
+                "login_required": True,
+                "authorize_url": (
+                    f"{KANBAN_BASE_URL}/oauth/authorize"
+                    f"?clientId={KANBAN_CLIENT_ID}"
+                    f"&redirectUri={KANBAN_REDIRECT_URI}"
+                ),
+            }), 401
+
+
+@app.route('/auth/callback')
+def auth_callback():
+    """OAuth 回调：用 code 换取 accessToken，再获取用户信息，存入 Session"""
+    code = request.args.get('code')
+    if not code:
+        return jsonify({"error": "授权失败：未获得 code"}), 400
+
+    try:
+        # 1. 用 code 换取 accessToken
+        print(f"[OAuth] 正在用 code 换取 accessToken...", flush=True)
+        token_resp = http_requests.post(
+            f"{KANBAN_BASE_URL}/oauth/token",
+            data={
+                "clientId": KANBAN_CLIENT_ID,
+                "clientSecret": KANBAN_CLIENT_SECRET,
+                "code": code,
+            },
+            timeout=15,
+        ).json()
+
+        if token_resp.get('code') != 0:
+            print(f"[OAuth] 令牌换取失败: {token_resp.get('msg')}", flush=True)
+            return jsonify({"error": f"令牌换取失败: {token_resp.get('msg')}"}), 500
+
+        access_token = token_resp['data']['accessToken']
+        print(f"[OAuth] accessToken 获取成功, expiresIn={token_resp['data'].get('expiresIn')}", flush=True)
+
+        # 2. 用 accessToken 获取用户信息
+        user_resp = http_requests.get(
+            f"{KANBAN_BASE_URL}/oauth/userinfo",
+            params={"accessToken": access_token},
+            timeout=15,
+        ).json()
+
+        if user_resp.get('code') != 0:
+            print(f"[OAuth] 获取用户信息失败: {user_resp.get('msg')}", flush=True)
+            return jsonify({"error": f"获取用户信息失败: {user_resp.get('msg')}"}), 500
+
+        user_info = user_resp['data']
+        print(f"[OAuth] 登录成功: userId={user_info.get('userId')}, userName={user_info.get('userName')}", flush=True)
+
+        # 3. 存入 Flask Session
+        session.permanent = True
+        session['user'] = user_info
+
+        # 4. 跳转回前端首页
+        return redirect('/')
+
+    except http_requests.exceptions.Timeout:
+        print("[OAuth] 请求看板超时", flush=True)
+        return jsonify({"error": "请求看板系统超时，请稍后重试"}), 504
+    except Exception as e:
+        print(f"[OAuth] 系统对接异常: {e}", flush=True)
+        return jsonify({"error": f"系统对接异常: {str(e)}"}), 500
+
+
+@app.route('/auth/status')
+def auth_status():
+    """检查当前登录状态（前端可用来判断是否已登录）"""
+    user = session.get('user')
+    if user:
+        return jsonify({"logged_in": True, "user": user, "oauth_enabled": OAUTH_ENABLED})
+    return jsonify({"logged_in": False, "oauth_enabled": OAUTH_ENABLED})
+
+
+@app.route('/api/user/info', methods=['GET'])
+def get_current_user():
+    """前端获取当前登录用户信息"""
+    user = session.get('user')
+    if not user:
+        if not OAUTH_ENABLED:
+            return jsonify({"user": {"userId": 0, "userName": "开发模式", "loginName": "dev", "roles": ["admin"]}})
+        return jsonify({"error": "未登录"}), 401
+    return jsonify({"user": user})
+
+
+@app.route('/api/user/logout', methods=['POST'])
+def logout():
+    """退出登录，清除 Session"""
+    session.clear()
+    return jsonify({"msg": "已退出登录"})
+
+
+# 开发环境模拟登录（仅在 OAUTH_ENABLED=false 或 FLASK_ENV=development 时可用）
+@app.route('/auth/mock_login')
+def mock_login():
+    """开发环境模拟登录，跳过 OAuth 流程"""
+    if OAUTH_ENABLED and os.getenv('FLASK_ENV') != 'development':
+        return jsonify({"error": "生产环境不允许模拟登录"}), 403
+
+    session.permanent = True
+    session['user'] = {
+        "userId": 999,
+        "loginName": "dev_test",
+        "userName": "开发测试用户",
+        "email": "dev@test.com",
+        "roles": ["admin", "common"],
+    }
+    print("[OAuth] 模拟登录成功: dev_test", flush=True)
+    return redirect('/')
 
 
 def get_splitter_module():

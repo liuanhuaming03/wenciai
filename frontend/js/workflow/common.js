@@ -4,8 +4,8 @@
 // 文辞AI - 前端主逻辑（合并改编设定页版本）
 // ========================================
 
-// API 基地址：生产环境为空（同域 Nginx 代理），开发环境改为 'http://localhost:5002'
-const API_BASE = 'http://localhost:5002';
+// API 基地址：部署环境为空（同域 Nginx 代理），本地开发改为 'http://localhost:5002'
+const API_BASE = '';
 
 let graphChart = null;
 let originalGraphChart = null;
@@ -144,9 +144,101 @@ function hidePageLoading() {
     setTimeout(() => { getEl("page-loading").style.display = "none"; }, 250);
 }
 
+// ========================================
+// OAuth 登录状态管理
+// ========================================
+const OAUTH_CONFIG = {
+    authorizeUrl: '',       // 从后端获取，或手动构造
+    checkInterval: null,
+    currentUser: null,
+};
+
+async function checkAuthStatus() {
+    try {
+        const res = await fetch(API_BASE + '/auth/status', { credentials: 'include' });
+        const data = await res.json();
+        OAUTH_CONFIG.currentUser = data.logged_in ? data.user : null;
+        if (data.logged_in) {
+            renderUserInfo(data.user);
+        }
+        return data;
+    } catch {
+        return { logged_in: false, oauth_enabled: false };
+    }
+}
+
+function renderUserInfo(user) {
+    const container = document.getElementById('user-info-bar');
+    if (!container) return;
+    if (!user) {
+        container.style.display = 'none';
+        return;
+    }
+    container.style.display = 'flex';
+    const nameEl = document.getElementById('user-display-name');
+    if (nameEl) nameEl.textContent = user.userName || user.loginName || '用户';
+    const roleEl = document.getElementById('user-display-role');
+    if (roleEl) roleEl.textContent = (user.roles || []).join(', ') || '';
+}
+
+function redirectToOAuthLogin(authorizeUrl) {
+    if (authorizeUrl) {
+        window.location.href = authorizeUrl;
+    } else {
+        // 回退：构造默认授权 URL
+        const kanbanBase = 'https://manager.tianzhi8888.com';
+        const clientId = 'wenci';
+        const redirectUri = encodeURIComponent(window.location.origin + '/auth/callback');
+        window.location.href = `${kanbanBase}/oauth/authorize?clientId=${clientId}&redirectUri=${redirectUri}`;
+    }
+}
+
+async function handleLogout() {
+    try {
+        await fetch(API_BASE + '/api/user/logout', { method: 'POST', credentials: 'include' });
+    } catch { /* ignore */ }
+    OAUTH_CONFIG.currentUser = null;
+    renderUserInfo(null);
+    showSuccess('已退出登录');
+    // 1秒后刷新页面触发重新登录
+    setTimeout(() => window.location.reload(), 1000);
+}
+
 async function postJSON(url, payload) {
-    const res = await fetch(API_BASE + url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    const data = await res.json(); if (!res.ok || data.error) throw new Error(data.error || "请求失败"); return data;
+    const res = await fetch(API_BASE + url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(payload),
+    });
+    // 处理 401 未登录
+    if (res.status === 401) {
+        const data = await res.json().catch(() => ({}));
+        if (data.login_required && data.authorize_url) {
+            showError('登录已过期，正在跳转到看板登录...');
+            setTimeout(() => redirectToOAuthLogin(data.authorize_url), 1500);
+            throw new Error('需要登录');
+        }
+        throw new Error(data.error || '未登录');
+    }
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || "请求失败");
+    return data;
+}
+
+// 包装 fetch GET 请求，也处理 401
+async function apiGet(url) {
+    const res = await fetch(API_BASE + url, { credentials: "include" });
+    if (res.status === 401) {
+        const data = await res.json().catch(() => ({}));
+        if (data.login_required && data.authorize_url) {
+            showError('登录已过期，正在跳转到看板登录...');
+            setTimeout(() => redirectToOAuthLogin(data.authorize_url), 1500);
+            throw new Error('需要登录');
+        }
+        throw new Error(data.error || '未登录');
+    }
+    return res;
 }
 
 function copyTextFromTextarea(id) {
