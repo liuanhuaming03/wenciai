@@ -1,5 +1,5 @@
 # 最外层部署依赖（宝塔服务器在项目根目录执行）
 # 不改动业务项目内部依赖定义，仅做部署聚合
 
--r novel-adaptation-workflow/requirements.txt
+-r backend/requirements.txt
 gunicorn==22.0.0

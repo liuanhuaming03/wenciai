@@ -2,8 +2,8 @@
 // 文辞AI - 前端主逻辑（合并改编设定页版本）
 // ========================================
 
-// API 基地址：生产环境为空（同域 Nginx 代理），开发环境改为 'http://localhost:5002'
-const API_BASE = 'http://localhost:5002';
+// API 基地址：自动检测环境，本地开发用 localhost，生产环境为空（同域 Nginx 代理）
+const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:5002' : '';
 
 let graphChart = null;
 let originalGraphChart = null;

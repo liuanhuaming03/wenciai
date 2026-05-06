@@ -53,8 +53,8 @@ app.permanent_session_lifetime = timedelta(minutes=120)
 
 KANBAN_BASE_URL = os.getenv("KANBAN_BASE_URL", "https://manager.tianzhi8888.com")
 KANBAN_CLIENT_ID = os.getenv("KANBAN_CLIENT_ID", "wenci")
-KANBAN_CLIENT_SECRET = os.getenv("KANBAN_CLIENT_SECRET", "AE9B82B813A98862200998638D98524C")
-KANBAN_REDIRECT_URI = os.getenv("KANBAN_REDIRECT_URI", "http://124.174.31.51/auth/callback")
+KANBAN_CLIENT_SECRET = os.getenv("KANBAN_CLIENT_SECRET", "")
+KANBAN_REDIRECT_URI = os.getenv("KANBAN_REDIRECT_URI", "")
 
 # 是否启用看板 OAuth 登录（开发环境可设为 false 跳过）
 OAUTH_ENABLED = os.getenv("OAUTH_ENABLED", "true").lower() in ("true", "1", "yes")
@@ -63,7 +63,7 @@ OAUTH_ENABLED = os.getenv("OAUTH_ENABLED", "true").lower() in ("true", "1", "yes
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5002")
 
 # 火山引擎 ARK API 配置（默认）
-VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "65b936d0-321e-4e2c-ae07-56bf76586734")
+VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "")
 VOLCENGINE_BASE_URL = os.getenv("VOLCENGINE_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
 
 PROJECT_ROOT = BASE_DIR.parent

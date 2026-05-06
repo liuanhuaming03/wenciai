@@ -26,7 +26,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from utils.llm_extractor import LLMExtractor
 
 SNAPSHOT_DIR = Path(__file__).resolve().parent / "snapshots"
-API_KEY = os.getenv("DEEPSEEK_API_KEY", "sk-8e7e4dc397124f259a6d42578da7dde3")
+API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
 
 

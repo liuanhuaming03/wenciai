@@ -1,5 +1,5 @@
-# 项目目录（指向 backend，确保 import 路径正确）
-chdir = '/www/wwwroot/wenciai/backend'
+# 项目根目录（从根目录启动，wsgi.py 自动添加 backend/ 到 sys.path）
+chdir = '/www/wwwroot/wenciai'
 
 # 指定进程数
 workers = 1
