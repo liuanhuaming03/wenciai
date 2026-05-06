@@ -22,20 +22,23 @@ import requests as http_requests
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE_DIR.parent
 
 # 加载根目录 .env 文件（兼容 backend/ 和 wenciai/ 两种启动方式）
-for env_path in [BASE_DIR.parent / ".env", BASE_DIR / ".env"]:
+for env_path in [PROJECT_ROOT / ".env", BASE_DIR / ".env"]:
     if env_path.exists():
         load_dotenv(env_path, override=True)
         break
-if str(BASE_DIR) not in sys.path:
-    sys.path.insert(0, str(BASE_DIR))
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
-from flask import Flask, jsonify, redirect, request, session
+from flask import Flask, current_app, has_app_context, jsonify, redirect, request, session
 from flask_cors import CORS
 
 from routes.history_reference import init_history_reference_routes
 from services.adapter.llm_extractor import LLMExtractor
+from services.auth_bridge import oauth_callback_login, resolve_current_user
+from services.workflow_state import FileWorkflowStateRepository, Step1DraftService, Step2DraftService, TaskService
 
 # 本地开发时，Flask 同时提供前端静态文件服务
 FRONTEND_DIR = BASE_DIR.parent / "frontend"
@@ -66,11 +69,11 @@ FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5002")
 VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "")
 VOLCENGINE_BASE_URL = os.getenv("VOLCENGINE_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
 
-PROJECT_ROOT = BASE_DIR.parent
 ANALYSIS_FILE = BASE_DIR / "output" / "novel_environment_output" / "novel_analysis_merged.json"
 WORLDVIEW_OPTIONS = ["现代", "年代", "古代", "未来", "玄幻"]
 HISTORY_REFERENCE_RUNS_DIR = PROJECT_ROOT / "novel-splitter" / "runs"
 REWRITE_ENGINE_DIR = PROJECT_ROOT / "novel-rewrite-engine"
+WORKFLOW_STATE_DATA_DIR = BASE_DIR / "output" / "workflow_state"
 
 # 模块路径（合并后使用本地包）
 SPLITTER_HOOK_TAGS_PATH = BASE_DIR / "services" / "splitter" / "hook_tags.json"
@@ -377,12 +380,212 @@ def load_analysis_metadata() -> dict:
 ANALYSIS_METADATA = load_analysis_metadata()
 
 
-def create_write_job_record(job_id: str, title: str, model: str, enable_polish: bool) -> dict:
+def get_workflow_state_repository():
+    backend_type = str(
+        current_app.config.get("WORKFLOW_STATE_BACKEND")
+        or os.getenv("WORKFLOW_STATE_BACKEND")
+        or "file"
+    ).strip().lower()
+
+    if backend_type == "mysql":
+        try:
+            from services.workflow_state.mysql_repository import MysqlWorkflowStateRepository
+        except ModuleNotFoundError as exc:
+            raise RuntimeError(
+                "MySQL 工作流状态后端初始化失败，请先安装 sqlalchemy 依赖。"
+            ) from exc
+        return MysqlWorkflowStateRepository()
+
+    base_dir = current_app.config.get("WORKFLOW_STATE_DATA_DIR", WORKFLOW_STATE_DATA_DIR)
+    return FileWorkflowStateRepository(base_dir)
+
+
+def get_task_service() -> TaskService:
+    return TaskService(get_workflow_state_repository())
+
+
+def get_step1_draft_service() -> Step1DraftService:
+    return Step1DraftService(get_workflow_state_repository())
+
+
+def get_step2_draft_service() -> Step2DraftService:
+    return Step2DraftService(get_workflow_state_repository())
+
+
+def get_current_user_payload() -> dict:
+    return resolve_current_user()
+
+
+def is_mysql_workflow_backend() -> bool:
+    backend_value = os.getenv("WORKFLOW_STATE_BACKEND")
+    if has_app_context():
+        backend_value = current_app.config.get("WORKFLOW_STATE_BACKEND") or backend_value
+
+    backend_type = str(backend_value or "file").strip().lower()
+    return backend_type == "mysql"
+
+
+def _map_job_status(status: str) -> str:
+    mapping = {
+        "queued": "init",
+        "running": "processing",
+        "completed": "completed",
+        "error": "failed",
+    }
+    return mapping.get(str(status or "").strip(), "processing")
+
+
+def _map_chapter_status(status: str) -> str:
+    mapping = {
+        "pending": "init",
+        "generating": "processing",
+        "completed": "completed",
+        "edited": "completed",
+    }
+    return mapping.get(str(status or "").strip(), "processing")
+
+
+def persist_write_job_snapshot(job: dict) -> None:
+    if not is_mysql_workflow_backend():
+        return
+
+    from backend.db.session import SessionLocal
+    from backend.models.step3_task_chapter import Step3TaskChapter
+    from backend.repositories.step3_task_chapter_repository import Step3TaskChapterRepository
+    from backend.repositories.step3_task_chapter_version_repository import Step3TaskChapterVersionRepository
+    from backend.repositories.step3_task_write_job_repository import Step3TaskWriteJobRepository
+    from backend.repositories.task_repository import TaskRepository
+    from backend.repositories.user_account_repository import UserAccountRepository
+
+    external_task_id = str(job.get("task_id") or "").strip()
+    public_user_id = str(job.get("user_id") or "").strip()
+    if not external_task_id or not public_user_id:
+        return
+
+    with SessionLocal() as db:
+        user_repo = UserAccountRepository(db)
+        task_repo = TaskRepository(db)
+        write_job_repo = Step3TaskWriteJobRepository(db)
+        chapter_repo = Step3TaskChapterRepository(db)
+        version_repo = Step3TaskChapterVersionRepository(db)
+
+        user = user_repo.get_or_create(
+            user_id=public_user_id,
+            nickname=str(job.get("nickname") or public_user_id),
+        )
+        task = task_repo.get_by_task_no(external_task_id)
+        if not task:
+            task = task_repo.create(
+                task_no=external_task_id,
+                user_id=user.id,
+                title=str(job.get("title") or "未命名任务").strip() or "未命名任务",
+                task_status="init",
+            )
+
+        write_job = write_job_repo.get_by_id(str(job["job_id"]))
+        if not write_job:
+            write_job = write_job_repo.create(
+                id=str(job["job_id"]),
+                task_id=task.id,
+                user_id=user.id,
+                title=str(job.get("title") or task.title or "未命名任务").strip() or "未命名任务",
+                model_name=str(job.get("model") or ""),
+                enable_polish=1 if job.get("enable_polish") else 0,
+                status=_map_job_status(str(job.get("status") or "")),
+                current_stage=str(job.get("current_stage") or ""),
+                current_chapter=job.get("current_chapter"),
+                chapter_count=int(job.get("chapter_count") or 0),
+                completed_chapters=int(job.get("completed_chapters") or 0),
+                output_path=str(job.get("output_path") or ""),
+                novel_text=str(job.get("novel_text") or ""),
+                word_count=int(job.get("word_count") or 0),
+                error_message=str(job.get("error") or ""),
+            )
+        else:
+            write_job.task_id = task.id
+            write_job.user_id = user.id
+            write_job.title = str(job.get("title") or write_job.title or "未命名任务").strip() or "未命名任务"
+            write_job.model_name = str(job.get("model") or write_job.model_name or "")
+            write_job.enable_polish = 1 if job.get("enable_polish") else 0
+            write_job.status = _map_job_status(str(job.get("status") or ""))
+            write_job.current_stage = str(job.get("current_stage") or "")
+            write_job.current_chapter = job.get("current_chapter")
+            write_job.chapter_count = int(job.get("chapter_count") or 0)
+            write_job.completed_chapters = int(job.get("completed_chapters") or 0)
+            write_job.output_path = str(job.get("output_path") or "")
+            write_job.novel_text = str(job.get("novel_text") or "")
+            write_job.word_count = int(job.get("word_count") or 0)
+            write_job.error_message = str(job.get("error") or "")
+            write_job_repo.save(write_job)
+
+        task.current_step = "step3"
+        task.current_step_status = _map_job_status(str(job.get("status") or ""))
+        task.step3_status = _map_job_status(str(job.get("status") or ""))
+        task.task_status = _map_job_status(str(job.get("status") or "")) if write_job.status in {"completed", "failed"} else "processing"
+        task.title = write_job.title or task.title
+        task.last_summary = str(job.get("current_stage") or "")[:500] or task.last_summary
+        task_repo.save(task)
+
+        chapters = job.get("chapters") or []
+        for chapter_data in chapters:
+            chapter_no = int(chapter_data.get("chapter", 0) or 0)
+            if chapter_no <= 0:
+                continue
+            chapter = chapter_repo.get_by_task_and_no(task.id, chapter_no)
+            if not chapter:
+                chapter = chapter_repo.create(
+                    task_id=task.id,
+                    step3_task_write_job_id=write_job.id,
+                    chapter_no=chapter_no,
+                    chapter_title=None,
+                    plot=str(chapter_data.get("plot") or ""),
+                    emotion=str(chapter_data.get("emotion") or ""),
+                    hook=str(chapter_data.get("hook") or ""),
+                    status=_map_chapter_status(str(chapter_data.get("status") or "")),
+                    budget=int(chapter_data.get("budget") or 0),
+                    ai_draft_text=str(chapter_data.get("text") or ""),
+                    user_final_text=None,
+                    summary_json=chapter_data.get("summary") or {},
+                    scene_card_json=None,
+                    word_count_ai=int(chapter_data.get("word_count") or 0),
+                    word_count_final=None,
+                )
+            else:
+                chapter.step3_task_write_job_id = write_job.id
+                chapter.plot = str(chapter_data.get("plot") or "")
+                chapter.emotion = str(chapter_data.get("emotion") or "")
+                chapter.hook = str(chapter_data.get("hook") or "")
+                chapter.status = _map_chapter_status(str(chapter_data.get("status") or ""))
+                chapter.budget = int(chapter_data.get("budget") or 0)
+                chapter.ai_draft_text = str(chapter_data.get("text") or "")
+                chapter.summary_json = chapter_data.get("summary") or {}
+                chapter.word_count_ai = int(chapter_data.get("word_count") or 0)
+                chapter_repo.save(chapter)
+
+            text = str(chapter_data.get("text") or "")
+            if text:
+                existing_versions = version_repo.list_by_chapter_id(chapter.id)
+                latest_ai_draft = next((v for v in existing_versions if v.version_type == "ai_draft"), None)
+                if not latest_ai_draft or latest_ai_draft.content != text:
+                    version_repo.create(
+                        step3_task_chapter_id=chapter.id,
+                        version_type="ai_draft",
+                        content=text,
+                        operator_user_id=user.id,
+                    )
+
+        db.commit()
+
+
+def create_write_job_record(job_id: str, title: str, model: str, enable_polish: bool, task_id: str = "", user_id: str = "", nickname: str = "") -> dict:
     now = time.time()
     job_dir = WRITE_JOB_OUTPUT_DIR / job_id
     job_dir.mkdir(parents=True, exist_ok=True)
     return {
         "job_id": job_id,
+        "task_id": task_id,
+        "user_id": user_id,
+        "nickname": nickname,
         "status": "queued",
         "title": title,
         "model": model,
@@ -473,6 +676,7 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
         final_title = title or infer_title_from_framework(framework_text)
 
         def on_progress(event: dict):
+            snapshot = None
             with WRITE_JOBS_LOCK:
                 job = WRITE_JOBS.get(job_id)
                 if not job:
@@ -487,18 +691,16 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     job["title"] = event.get("title", final_title) or final_title
                     job["framework_text"] = framework_text
                     persist_write_job_state(job)
-                    return
-
-                if event_name == "blueprint_ready":
+                    snapshot = deepcopy(job)
+                elif event_name == "blueprint_ready":
                     job["current_stage"] = "蓝图完成，正在构建章节规划"
                     job["blueprint"] = event.get("blueprint") or {}
                     job["outline_sources"] = event.get("outline_sources") or []
                     job["fewshot_sources"] = event.get("fewshot_sources") or []
                     job["fewshot_examples"] = event.get("fewshot_examples") or []
                     persist_write_job_state(job)
-                    return
-
-                if event_name == "plan_ready":
+                    snapshot = deepcopy(job)
+                elif event_name == "plan_ready":
                     plan = event.get("plan") or []
                     job["chapter_count"] = int(event.get("chapter_count") or len(plan) or 10)
                     job["chapter_plan"] = plan
@@ -510,17 +712,15 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                         chapter["hook"] = str(item.get("hook", "")).strip()
                     job["current_stage"] = "章节规划完成，开始逐章写作"
                     persist_write_job_state(job)
-                    return
-
-                if event_name == "chapter_reference_ready":
+                    snapshot = deepcopy(job)
+                elif event_name == "chapter_reference_ready":
                     chapter_no = int(event.get("chapter", 0) or 0)
                     chapter = upsert_job_chapter(job, chapter_no)
                     chapter["scene_card"] = event.get("scene_card") or {}
                     chapter["reference"] = event.get("reference") or {}
                     persist_write_job_state(job)
-                    return
-
-                if event_name == "chapter_started":
+                    snapshot = deepcopy(job)
+                elif event_name == "chapter_started":
                     chapter_no = int(event.get("chapter", 0) or 0)
                     chapter = upsert_job_chapter(job, chapter_no)
                     chapter["status"] = "generating"
@@ -531,9 +731,8 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     job["current_chapter"] = chapter_no
                     job["current_stage"] = f"正在生成第 {chapter_no} 章"
                     persist_write_job_state(job)
-                    return
-
-                if event_name == "chapter_completed":
+                    snapshot = deepcopy(job)
+                elif event_name == "chapter_completed":
                     chapter_no = int(event.get("chapter", 0) or 0)
                     chapter = upsert_job_chapter(job, chapter_no)
                     chapter["status"] = "completed"
@@ -552,9 +751,8 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     job["current_chapter"] = chapter_no
                     job["current_stage"] = f"已完成第 {chapter_no} 章"
                     persist_write_job_state(job)
-                    return
-
-                if event_name == "completed":
+                    snapshot = deepcopy(job)
+                elif event_name == "completed":
                     job["status"] = "completed"
                     job["current_stage"] = "整本正文生成完成"
                     job["current_chapter"] = None
@@ -577,7 +775,13 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                         chapter["reference"] = item.get("reference") or chapter.get("reference") or {}
                     job["completed_chapters"] = len([item for item in job["chapters"] if item.get("status") == "completed"])
                     persist_write_job_state(job)
-
+                    snapshot = deepcopy(job)
+            if snapshot:
+                try:
+                    persist_write_job_snapshot(snapshot)
+                except Exception as persist_err:
+                    print(f"[Warn] 持久化写作任务快照失败: {persist_err}", flush=True)
+        
         output_path = writer_mod.generate_novel(
             outline=framework_text,
             title=final_title,
@@ -600,6 +804,15 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                 job["word_count"] = word_count
                 job["completed_chapters"] = len([item for item in job.get("chapters", []) if item.get("status") == "completed"])
                 persist_write_job_state(job)
+                final_snapshot = deepcopy(job)
+            else:
+                final_snapshot = None
+
+        if final_snapshot:
+            try:
+                persist_write_job_snapshot(final_snapshot)
+            except Exception as persist_err:
+                print(f"[Warn] 持久化写作任务完成快照失败: {persist_err}", flush=True)
 
         save_snapshot("step9_written_novel", {"job_id": job_id, "title": final_title, "model": model})
         print(f"========== [Pipeline Step 8] 小说正文任务完成: {job_id} ==========\n", flush=True)
@@ -612,6 +825,14 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                 job["current_stage"] = "生成失败"
                 job["updated_at"] = time.time()
                 persist_write_job_state(job)
+                error_snapshot = deepcopy(job)
+            else:
+                error_snapshot = None
+        if error_snapshot:
+            try:
+                persist_write_job_snapshot(error_snapshot)
+            except Exception as persist_err:
+                print(f"[Warn] 持久化写作任务失败快照失败: {persist_err}", flush=True)
         print(f"[Error] 小说正文任务失败 {job_id}: {e}", flush=True)
 
 
@@ -840,6 +1061,85 @@ def merge_outline_analysis_with_fallback(text: str, result: dict) -> dict:
 # ========================================
 # 新线性工作流接口
 # ========================================
+
+
+@app.route("/api/me", methods=["GET"])
+def current_user():
+    return jsonify(get_current_user_payload())
+
+
+@app.route("/callback", methods=["GET"])
+def oauth_callback():
+    code = str(request.args.get("code") or "").strip()
+    if not code:
+        return bad_request("请提供 oauth code")
+    try:
+        oauth_callback_login(code)
+    except ValueError as e:
+        return bad_request(str(e))
+    except Exception as e:
+        return jsonify({"error": f"oauth 回调登录失败: {str(e)}"}), 500
+    target = current_app.config.get("OAUTH_SUCCESS_REDIRECT") or "/"
+    return redirect(target)
+
+
+@app.route("/api/tasks", methods=["GET"])
+def task_list():
+    user = get_current_user_payload()
+    items = get_task_service().list_tasks(user["user_id"])
+    return jsonify({"items": items})
+
+
+@app.route("/api/workflow/step1/save", methods=["POST"])
+def workflow_step1_save():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供第一页保存数据")
+    user = get_current_user_payload()
+    try:
+        result = get_step1_draft_service().save(user["user_id"], data)
+    except ValueError as e:
+        return bad_request(str(e))
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step1/load", methods=["GET"])
+def workflow_step1_load():
+    task_id = str(request.args.get("task_id") or "").strip()
+    if not task_id:
+        return bad_request("请提供 task_id")
+    user = get_current_user_payload()
+    try:
+        result = get_step1_draft_service().load(user["user_id"], task_id)
+    except FileNotFoundError as e:
+        return jsonify({"error": str(e)}), 404
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step2/save", methods=["POST"])
+def workflow_step2_save():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供第二阶段保存数据")
+    user = get_current_user_payload()
+    try:
+        result = get_step2_draft_service().save(user["user_id"], data)
+    except ValueError as e:
+        return bad_request(str(e))
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step2/load", methods=["GET"])
+def workflow_step2_load():
+    task_id = str(request.args.get("task_id") or "").strip()
+    if not task_id:
+        return bad_request("请提供 task_id")
+    user = get_current_user_payload()
+    try:
+        result = get_step2_draft_service().load(user["user_id"], task_id)
+    except FileNotFoundError as e:
+        return jsonify({"error": str(e)}), 404
+    return jsonify(result)
 
 
 @app.route("/api/workflow/metadata", methods=["GET"])
@@ -1317,8 +1617,10 @@ def pipeline_write_start():
 
     framework_text = (data.get("framework_text") or "").strip()
     title = (data.get("title") or "").strip()
+    task_id = str(data.get("task_id") or "").strip()
     model = "volc" if REWRITE_ENGINE_DIR.exists() else "volcengine"
     enable_polish = bool(data.get("enable_polish", True))
+    user = get_current_user_payload()
 
     if not framework_text:
         return bad_request("缺少最终框架文本")
@@ -1329,10 +1631,25 @@ def pipeline_write_start():
     job_id = uuid.uuid4().hex
     record = create_write_job_record(job_id, final_title, model, enable_polish)
     record["framework_text"] = framework_text
+    record = create_write_job_record(
+        job_id,
+        final_title,
+        model,
+        enable_polish,
+        task_id=task_id,
+        user_id=str(user.get("user_id") or ""),
+        nickname=str(user.get("nickname") or ""),
+    )
+    record["framework_text"] = framework_text
 
     with WRITE_JOBS_LOCK:
         WRITE_JOBS[job_id] = record
         persist_write_job_state(record)
+
+    try:
+        persist_write_job_snapshot(record)
+    except Exception as persist_err:
+        print(f"[Warn] 持久化写作任务初始快照失败: {persist_err}", flush=True)
 
     worker = threading.Thread(
         target=run_write_job,
@@ -1343,6 +1660,7 @@ def pipeline_write_start():
 
     return jsonify({
         "job_id": job_id,
+        "task_id": task_id,
         "status": "queued",
         "title": final_title,
         "model": model,
@@ -1523,13 +1841,41 @@ def generate_characters():
 @app.route("/api/demo_text", methods=["GET"])
 def get_demo_text():
     """返回示例文本"""
-    demo_path = BASE_DIR / "data" / "demo_text.txt"
+    demo_path = BASE_DIR / "data" / "demo" / "demo_text.txt"
     try:
         with open(demo_path, "r", encoding="utf-8") as f:
             text = f.read()
         return jsonify({"text": text})
     except FileNotFoundError:
         return jsonify({"error": "示例文本文件不存在"}), 404
+
+
+@app.route("/api/demo_split_result", methods=["GET"])
+def get_demo_split_result():
+    """返回示例文本对应的预置拆解结果"""
+    demo_dir = BASE_DIR / "data" / "demo"
+    result_path = demo_dir / "demo_text_拆解结果.txt"
+    relationship_path = demo_dir / "demo_text_拆解结果.txt.relationship.json"
+
+    try:
+        with open(result_path, "r", encoding="utf-8") as f:
+            split_result = f.read()
+    except FileNotFoundError:
+        return jsonify({"error": "示例拆解结果文件不存在"}), 404
+
+    relationship_data = {}
+    if relationship_path.exists():
+        with open(relationship_path, "r", encoding="utf-8") as f:
+            relationship_data = json.load(f)
+
+    return jsonify(
+        {
+            "split_result": split_result,
+            "relationship_data": relationship_data.get("relationship_data") or {},
+            "target_audience": relationship_data.get("target_audience") or "",
+            "genre": relationship_data.get("genre") or "",
+        }
+    )
 
 
 @app.route("/api/analyze", methods=["POST"])

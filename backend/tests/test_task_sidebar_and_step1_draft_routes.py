@@ -1,0 +1,190 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+import app as backend_app
+
+
+@pytest.fixture()
+def client(tmp_path: Path):
+    backend_app.app.config["TESTING"] = True
+    backend_app.app.config["WORKFLOW_STATE_DATA_DIR"] = tmp_path / "workflow_state"
+    backend_app.app.config["MOCK_USER_ID"] = "demo_user"
+    backend_app.app.config["MOCK_USER_NICKNAME"] = "演示用户"
+    return backend_app.app.test_client()
+
+
+def test_me_returns_mock_user(client):
+    response = client.get("/api/me")
+
+    assert response.status_code == 200
+    assert response.get_json()["user_id"] == "demo_user"
+    assert response.get_json()["nickname"] == "演示用户"
+
+
+def test_me_prefers_header_user_over_mock(client):
+    response = client.get(
+        "/api/me",
+        headers={
+            "X-User-Id": "board_user_1",
+            "X-User-Nickname": "看板用户",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.get_json()["user_id"] == "board_user_1"
+    assert response.get_json()["nickname"] == "看板用户"
+    assert response.get_json()["source"] == "header"
+
+
+def test_me_supports_query_user_when_iframe_passes_params(client):
+    response = client.get("/api/me", query_string={"user_id": "query_user_1", "nickname": "参数用户"})
+
+    assert response.status_code == 200
+    assert response.get_json()["user_id"] == "query_user_1"
+    assert response.get_json()["nickname"] == "参数用户"
+    assert response.get_json()["source"] == "query"
+
+
+def test_demo_text_reads_from_demo_directory(client):
+    response = client.get("/api/demo_text")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert "结婚五年" in payload["text"]
+    assert "妈妈！" in payload["text"]
+
+
+def test_demo_split_result_returns_prebuilt_payload(client):
+    response = client.get("/api/demo_split_result")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert "【一、世界观】" in payload["split_result"]
+    assert payload["target_audience"] == "女频"
+    assert payload["genre"] == "豪门恩怨"
+    assert "relationship_summary" in payload["relationship_data"]
+
+
+def test_oauth_callback_creates_session_user(client, monkeypatch: pytest.MonkeyPatch):
+    backend_app.app.config["OAUTH_TOKEN_URL"] = "https://oauth.example.com/token"
+    backend_app.app.config["OAUTH_USERINFO_URL"] = "https://oauth.example.com/userinfo"
+    backend_app.app.config["OAUTH_CLIENT_ID"] = "cid"
+    backend_app.app.config["OAUTH_CLIENT_SECRET"] = "secret"
+    backend_app.app.config["OAUTH_REDIRECT_URI"] = "http://127.0.0.1:5002/callback"
+
+    class _MockResponse:
+        def __init__(self, payload: dict):
+            self._payload = payload
+
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return self._payload
+
+    def fake_post(url, data=None, timeout=None):
+        assert url == "https://oauth.example.com/token"
+        assert data["code"] == "oauth_code_123"
+        return _MockResponse({"access_token": "token_abc"})
+
+    def fake_get(url, headers=None, timeout=None):
+        assert url == "https://oauth.example.com/userinfo"
+        assert headers["Authorization"] == "Bearer token_abc"
+        return _MockResponse({"user_id": "oauth_user_1", "nickname": "OAuth用户"})
+
+    monkeypatch.setattr("services.auth_bridge.requests.post", fake_post)
+    monkeypatch.setattr("services.auth_bridge.requests.get", fake_get)
+
+    callback_response = client.get("/callback", query_string={"code": "oauth_code_123"})
+    assert callback_response.status_code == 302
+
+    me_response = client.get("/api/me")
+    assert me_response.status_code == 200
+    assert me_response.get_json()["user_id"] == "oauth_user_1"
+    assert me_response.get_json()["nickname"] == "OAuth用户"
+    assert me_response.get_json()["source"] == "oauth_session"
+
+
+def test_step1_save_then_load_roundtrip(client):
+    payload = {
+        "task_id": "task_demo_1",
+        "title": "测试任务",
+        "current_step": "step1_parse_done",
+        "input_mode": "raw_text",
+        "raw_source_text": "原文",
+        "outline_source_text": "拆解稿",
+        "split_result_text": "拆解结果",
+        "parsed_outline_json": {"title": "结构化"},
+        "relationship_data_json": {"characters": []},
+        "outline_analysis_json": {"original_worldview": "现代"},
+        "reference_date": "2026-04-29",
+        "reference_book_id": "1001",
+        "reference_title": "测试书A",
+        "reference_meta_json": {"source": "history"},
+    }
+
+    save_response = client.post("/api/workflow/step1/save", json=payload)
+    assert save_response.status_code == 200
+    assert save_response.get_json()["task_id"] == "task_demo_1"
+
+    load_response = client.get("/api/workflow/step1/load", query_string={"task_id": "task_demo_1"})
+    assert load_response.status_code == 200
+    loaded = load_response.get_json()
+    assert loaded["title"] == "测试任务"
+    assert loaded["raw_source_text"] == "原文"
+    assert loaded["outline_analysis_json"]["original_worldview"] == "现代"
+    assert loaded["reference_title"] == "测试书A"
+
+
+def test_tasks_returns_saved_task_summary(client):
+    response = client.post(
+        "/api/workflow/step1/save",
+        json={
+            "task_id": "task_demo_2",
+            "title": "摘要任务",
+            "current_step": "step1_split_done",
+            "outline_source_text": "已有拆解稿",
+        },
+    )
+    assert response.status_code == 200
+
+    task_response = client.get("/api/tasks")
+
+    assert task_response.status_code == 200
+    item = task_response.get_json()["items"][0]
+    assert item["task_id"] == "task_demo_2"
+    assert item["title"] == "摘要任务"
+    assert item["current_step"] == "step1_split_done"
+    assert item["last_summary"] == "已完成拆解，待解析"
+
+
+def test_step1_load_preserves_reference_and_parse_payload(client):
+    save_response = client.post(
+        "/api/workflow/step1/save",
+        json={
+            "task_id": "task_demo_5",
+            "title": "完整第一页任务",
+            "current_step": "step1_parse_done",
+            "reference_title": "历史爆款",
+            "parsed_outline_json": {"genre": "恋爱婚姻"},
+            "relationship_data_json": {"characters": [{"name": "韩桃"}]},
+        },
+    )
+    assert save_response.status_code == 200
+
+    load_response = client.get("/api/workflow/step1/load", query_string={"task_id": "task_demo_5"})
+
+    assert load_response.status_code == 200
+    payload = load_response.get_json()
+    assert payload["reference_title"] == "历史爆款"
+    assert payload["parsed_outline_json"]["genre"] == "恋爱婚姻"
+    assert payload["relationship_data_json"]["characters"][0]["name"] == "韩桃"

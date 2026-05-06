@@ -18,14 +18,15 @@ function initChapterEditorEvents() {
 // ========================================
 // DOMContentLoaded
 // ========================================
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     initParticles();
     initFileUpload();
+    initTaskSidebarInteractions();
     initChapterEditorEvents();
-    loadWorkflowMetadata();
+    await loadWorkflowMetadata();
     renderHistoryReferencePanel();
     renderHistoryReferenceStatus();
-    loadHistoricalReferenceDates({ preserveSelection: false, silent: true });
+    await loadHistoricalReferenceDates({ preserveSelection: false, silent: true });
     hideRelationshipResult();
     switchToStep(1);
 
@@ -39,4 +40,13 @@ document.addEventListener("DOMContentLoaded", () => {
             console.log('[OAuth] OAuth 未启用（开发模式）');
         }
     });
+    try {
+        await loadCurrentUser();
+        await loadTaskSidebarList({ autoSelectLatest: true });
+        if (!workflowState.currentTaskId) startNewTaskDraft();
+    } catch (err) {
+        renderTaskSidebar();
+        showError(err.message || "初始化任务导航失败");
+        startNewTaskDraft();
+    }
 });

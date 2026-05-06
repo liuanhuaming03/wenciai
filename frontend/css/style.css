@@ -67,6 +67,286 @@ body {
     gap: 24px;
 }
 
+.workflow-shell {
+    --sidebar-width: 320px;
+    --sidebar-divider-width: 18px;
+    display: grid;
+    grid-template-columns: var(--sidebar-width) var(--sidebar-divider-width) minmax(0, 1fr);
+    gap: 0;
+    align-items: start;
+    position: relative;
+}
+
+.workflow-main {
+    grid-column: 3;
+    min-width: 0;
+    width: 100%;
+    padding-left: 20px;
+}
+
+.workflow-stage {
+    width: 100%;
+}
+
+.task-sidebar {
+    grid-column: 1;
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    background: rgba(8, 12, 21, 0.86);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-glow);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.task-sidebar__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.task-sidebar__eyebrow {
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.task-sidebar__title {
+    margin-top: 4px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.task-sidebar__user {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(0, 212, 255, 0.08);
+    border: 1px solid rgba(0, 212, 255, 0.18);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.task-sidebar__meta {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.task-sidebar__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.task-sidebar__empty {
+    padding: 14px 12px;
+    border-radius: 14px;
+    border: 1px dashed rgba(0, 212, 255, 0.18);
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.task-sidebar-card {
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 212, 255, 0.14);
+    background: rgba(255, 255, 255, 0.02);
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-sidebar-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(0, 212, 255, 0.28);
+    box-shadow: 0 10px 24px rgba(0, 212, 255, 0.08);
+}
+
+.task-sidebar-card.is-active {
+    border-color: rgba(0, 245, 212, 0.42);
+    background: rgba(0, 245, 212, 0.08);
+    box-shadow: 0 0 0 1px rgba(0, 245, 212, 0.14), 0 12px 24px rgba(0, 245, 212, 0.08);
+}
+
+.task-sidebar-card__title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.task-sidebar-card__status {
+    margin-top: 8px;
+    color: var(--text-accent);
+    font-size: 0.76rem;
+    line-height: 1.4;
+}
+
+.task-sidebar-card__time,
+.task-sidebar-card__summary {
+    margin-top: 8px;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+.btn-secondary--small {
+    padding: 8px 12px;
+    min-height: auto;
+}
+
+.stage-header-toggle--save {
+    border-color: rgba(0, 245, 212, 0.26);
+}
+
+.task-sidebar-divider {
+    grid-column: 2;
+    position: sticky;
+    top: 24px;
+    height: calc(100vh - 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: col-resize;
+    user-select: none;
+}
+
+.task-sidebar-divider::before {
+    content: "";
+    width: 2px;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(0, 212, 255, 0.08), rgba(0, 245, 212, 0.3), rgba(0, 212, 255, 0.08));
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-sidebar-divider:hover::before,
+.workflow-shell.is-sidebar-dragging .task-sidebar-divider::before {
+    background: linear-gradient(180deg, rgba(0, 212, 255, 0.24), rgba(0, 245, 212, 0.55), rgba(0, 212, 255, 0.24));
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.22);
+}
+
+.task-sidebar-divider__handle {
+    position: absolute;
+    width: 28px;
+    height: 92px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(18, 24, 39, 0.96);
+    border: 1px solid rgba(0, 212, 255, 0.14);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    transition: all 0.2s ease;
+}
+
+.task-sidebar-divider__handle:hover {
+    color: var(--text-primary);
+    border-color: rgba(0, 245, 212, 0.28);
+    background: rgba(12, 18, 31, 0.98);
+}
+
+.task-sidebar-divider__chevron {
+    font-size: 1.8rem;
+    line-height: 1;
+    transform: translateX(-1px);
+}
+
+.workflow-shell.is-sidebar-collapsed {
+    --sidebar-width: 0px;
+    --sidebar-divider-width: 0px;
+}
+
+.workflow-shell.is-sidebar-collapsed .task-sidebar {
+    padding: 0;
+    border-color: transparent;
+    box-shadow: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.workflow-shell.is-sidebar-collapsed .workflow-main {
+    padding-left: 0;
+}
+
+.workflow-shell.is-sidebar-collapsed .task-sidebar-divider {
+    position: absolute;
+    left: 0;
+    top: 24px;
+    width: 28px;
+    height: calc(100vh - 48px);
+    justify-content: flex-start;
+    z-index: 3;
+}
+
+.workflow-shell.is-sidebar-collapsed .task-sidebar-divider::before {
+    display: none;
+}
+
+.workflow-shell.is-sidebar-collapsed .task-sidebar-divider__handle {
+    transform: translateX(-2px);
+}
+
+.workflow-shell.is-sidebar-collapsed .task-sidebar-divider__chevron {
+    transform: rotate(180deg) translateX(1px);
+}
+
+.workflow-shell.is-sidebar-dragging,
+.workflow-shell.is-sidebar-dragging * {
+    cursor: col-resize !important;
+    user-select: none !important;
+}
+
+@media (max-width: 1024px) {
+    .workflow-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .task-sidebar {
+        position: static;
+    }
+
+    .task-sidebar__list {
+        max-height: none;
+    }
+
+    .workflow-main {
+        padding-left: 0;
+    }
+
+    .task-sidebar-divider {
+        display: none;
+    }
+
+    .workflow-shell.is-sidebar-collapsed {
+        --sidebar-width: 0px;
+    }
+
+    .workflow-shell.is-sidebar-collapsed .task-sidebar {
+        display: none;
+    }
+}
+
 .header {
     text-align: center;
     padding: 28px 0 12px;

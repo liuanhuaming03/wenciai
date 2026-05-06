@@ -8,6 +8,11 @@
 // API 基地址：本地 OAuth 测试时设为空（Flask 同时提供前端静态文件，同域访问）
 // 如需前后端分离开发（不测OAuth），改为 'http://localhost:5002'
 const API_BASE = '';
+const SIDEBAR_WIDTH_STORAGE_KEY = "wenciai_task_sidebar_width";
+const SIDEBAR_COLLAPSED_STORAGE_KEY = "wenciai_task_sidebar_collapsed";
+const SIDEBAR_MIN_WIDTH = 260;
+const SIDEBAR_MAX_WIDTH = 520;
+const SIDEBAR_DEFAULT_WIDTH = 320;
 
 let graphChart = null;
 let originalGraphChart = null;
@@ -27,6 +32,12 @@ const WORLDVIEW_OPTIONS_MAP = {
 };
 
 const workflowState = {
+    currentUser: null,
+    tasks: [],
+    currentTaskId: "",
+    sidebarWidth: SIDEBAR_DEFAULT_WIDTH,
+    sidebarCollapsed: false,
+    sidebarDragging: false,
     rawNovelText: "",
     splitterResultText: "",
     originalOutlineText: "",
@@ -70,6 +81,7 @@ const workflowState = {
     historicalReferenceDetail: null,
     selectedHistoricalDate: "",
     selectedHistoricalBookId: "",
+    currentInputMode: "raw_text",
 };
 
 // ========================================
@@ -114,6 +126,13 @@ function initParticles() {
 // 通用工具
 // ========================================
 function getEl(id) { return document.getElementById(id); }
+
+async function fetchJSON(url) {
+    const res = await fetch(API_BASE + url);
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || "请求失败");
+    return data;
+}
 
 function showToast(msg, isSuccess = false) {
     const toast = getEl("error-toast"); const msgEl = getEl("error-msg");
@@ -249,6 +268,247 @@ function copyTextFromTextarea(id) {
 }
 
 function escapeHTML(str) { const div = document.createElement("div"); div.textContent = String(str || ""); return div.innerHTML; }
+
+function createClientTaskId() {
+    return `task_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function clampSidebarWidth(value) {
+    return Math.max(SIDEBAR_MIN_WIDTH, Math.min(SIDEBAR_MAX_WIDTH, Number(value) || SIDEBAR_DEFAULT_WIDTH));
+}
+
+function loadSidebarPreference() {
+    try {
+        const savedWidth = Number(localStorage.getItem(SIDEBAR_WIDTH_STORAGE_KEY));
+        const savedCollapsed = localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY);
+        workflowState.sidebarWidth = clampSidebarWidth(savedWidth || SIDEBAR_DEFAULT_WIDTH);
+        workflowState.sidebarCollapsed = savedCollapsed === "1";
+    } catch {
+        workflowState.sidebarWidth = SIDEBAR_DEFAULT_WIDTH;
+        workflowState.sidebarCollapsed = false;
+    }
+}
+
+function persistSidebarPreference() {
+    try {
+        localStorage.setItem(SIDEBAR_WIDTH_STORAGE_KEY, String(workflowState.sidebarWidth));
+        localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, workflowState.sidebarCollapsed ? "1" : "0");
+    } catch {
+        // ignore storage failures
+    }
+}
+
+function applySidebarLayout() {
+    const shell = document.querySelector(".workflow-shell");
+    const icon = getEl("task-sidebar-toggle-icon");
+    if (!shell) return;
+    const effectiveSidebarWidth = workflowState.sidebarCollapsed ? 0 : clampSidebarWidth(workflowState.sidebarWidth);
+    const effectiveDividerWidth = workflowState.sidebarCollapsed ? 0 : 18;
+    shell.style.setProperty("--sidebar-width", `${effectiveSidebarWidth}px`);
+    shell.style.setProperty("--sidebar-divider-width", `${effectiveDividerWidth}px`);
+    shell.classList.toggle("is-sidebar-collapsed", !!workflowState.sidebarCollapsed);
+    shell.classList.toggle("is-sidebar-dragging", !!workflowState.sidebarDragging);
+    if (icon) icon.textContent = workflowState.sidebarCollapsed ? "›" : "‹";
+}
+
+function setSidebarWidth(nextWidth) {
+    workflowState.sidebarWidth = clampSidebarWidth(nextWidth);
+    applySidebarLayout();
+    persistSidebarPreference();
+}
+
+function toggleTaskSidebarCollapse() {
+    workflowState.sidebarCollapsed = !workflowState.sidebarCollapsed;
+    workflowState.sidebarDragging = false;
+    applySidebarLayout();
+    persistSidebarPreference();
+}
+
+function initTaskSidebarInteractions() {
+    loadSidebarPreference();
+    applySidebarLayout();
+    const divider = getEl("task-sidebar-divider");
+    const handle = getEl("task-sidebar-toggle");
+    if (!divider || !handle || window.innerWidth <= 1024) return;
+
+    const onPointerMove = (event) => {
+        if (!workflowState.sidebarDragging) return;
+        const shell = document.querySelector(".workflow-shell");
+        if (!shell) return;
+        const shellRect = shell.getBoundingClientRect();
+        const nextWidth = event.clientX - shellRect.left;
+        workflowState.sidebarCollapsed = false;
+        workflowState.sidebarWidth = clampSidebarWidth(nextWidth);
+        applySidebarLayout();
+    };
+
+    const stopDragging = () => {
+        if (!workflowState.sidebarDragging) return;
+        workflowState.sidebarDragging = false;
+        applySidebarLayout();
+        persistSidebarPreference();
+        window.removeEventListener("pointermove", onPointerMove);
+        window.removeEventListener("pointerup", stopDragging);
+    };
+
+    divider.addEventListener("pointerdown", (event) => {
+        if (event.target === handle || handle.contains(event.target)) return;
+        workflowState.sidebarDragging = true;
+        workflowState.sidebarCollapsed = false;
+        applySidebarLayout();
+        window.addEventListener("pointermove", onPointerMove);
+        window.addEventListener("pointerup", stopDragging);
+    });
+}
+
+function inferStep1TaskTitle() {
+    const rawText = (getEl("raw-novel-text")?.value || "").trim();
+    const outlineText = (getEl("input-outline-text")?.value || "").trim();
+    const referenceTitle = workflowState.historicalReferenceDetail?.title || workflowState.selectedHistoricalBookId || "";
+    const source = rawText || outlineText || referenceTitle || "未命名任务";
+    const firstLine = source.split(/\n+/).find((line) => line.trim()) || source;
+    return firstLine.trim().slice(0, 24) || "未命名任务";
+}
+
+function inferStep1CurrentStep() {
+    const rawText = (getEl("raw-novel-text")?.value || "").trim();
+    const outlineText = (getEl("input-outline-text")?.value || "").trim();
+    if (workflowState.outlineAnalysis || workflowState.relationshipData) return "step1_parse_done";
+    if (workflowState.splitterResultText || outlineText) return "step1_split_done";
+    if (rawText) return "step1_raw_input";
+    return "step1_init";
+}
+
+function inferStep1InputMode() {
+    if (workflowState.historicalReferenceDetail?.split_result) return "history_reference";
+    if ((getEl("raw-novel-text")?.value || "").trim()) return "raw_text";
+    if ((getEl("input-outline-text")?.value || "").trim()) return "outline_text";
+    return "raw_text";
+}
+
+function getStageStepForStep1State(currentStep) {
+    if (currentStep === "step1_raw_input" || currentStep === "step1_init") return 1;
+    return 2;
+}
+
+function resetStep1Workspace() {
+    workflowState.rawNovelText = "";
+    workflowState.splitterResultText = "";
+    workflowState.originalOutlineText = "";
+    workflowState.parsedOutline = null;
+    workflowState.relationshipData = null;
+    workflowState.outlineAnalysis = null;
+    workflowState.currentInputMode = "raw_text";
+    workflowState.selectedHistoricalDate = "";
+    workflowState.selectedHistoricalBookId = "";
+    workflowState.historicalReferenceDetail = null;
+    if (getEl("raw-novel-text")) getEl("raw-novel-text").value = "";
+    if (getEl("input-outline-text")) getEl("input-outline-text").value = "";
+    renderHistoryReferenceDates();
+    renderHistoryReferenceBooks();
+    renderHistoryReferenceDetail();
+    renderHistoryReferenceStatus();
+    hideRelationshipResult();
+}
+
+function renderTaskSidebar() {
+    const userEl = getEl("task-sidebar-user");
+    const metaEl = getEl("task-sidebar-meta");
+    const listEl = getEl("task-sidebar-list");
+    if (!userEl || !metaEl || !listEl) return;
+    userEl.textContent = workflowState.currentUser
+        ? `${workflowState.currentUser.nickname} · ${workflowState.currentUser.user_id}`
+        : "未识别当前用户";
+    metaEl.textContent = workflowState.currentTaskId
+        ? `当前任务 ID：${workflowState.currentTaskId}`
+        : "点击“新建任务”开始新的第一页处理。";
+    if (!workflowState.tasks.length) {
+        listEl.innerHTML = '<div class="task-sidebar__empty">当前用户还没有已保存的历史任务。先处理第一页内容，再点击“保存当前进度”。</div>';
+        return;
+    }
+    listEl.innerHTML = workflowState.tasks.map((item) => `
+        <button
+            type="button"
+            class="task-sidebar-card ${String(item.task_id) === String(workflowState.currentTaskId) ? "is-active" : ""}"
+            onclick="selectTaskFromSidebar('${escapeHTML(String(item.task_id))}')"
+        >
+            <div class="task-sidebar-card__title">${escapeHTML(item.title || "未命名任务")}</div>
+            <div class="task-sidebar-card__status">${escapeHTML(item.current_step || "step1_init")} · ${escapeHTML(item.current_step_status || "init")}</div>
+            <div class="task-sidebar-card__time">${escapeHTML(item.gmt_modified || "未保存")}</div>
+            <div class="task-sidebar-card__summary">${escapeHTML(item.last_summary || "暂无摘要")}</div>
+        </button>
+    `).join("");
+}
+
+async function loadCurrentUser() {
+    workflowState.currentUser = await fetchJSON("/api/me");
+    renderTaskSidebar();
+}
+
+async function loadTaskSidebarList(options = {}) {
+    const { autoSelectLatest = false } = options;
+    const data = await fetchJSON("/api/tasks");
+    workflowState.tasks = data.items || [];
+    renderTaskSidebar();
+    if (autoSelectLatest && workflowState.tasks.length) {
+        await selectTaskFromSidebar(String(workflowState.tasks[0].task_id), { silent: true });
+    }
+}
+
+function startNewTaskDraft() {
+    workflowState.currentTaskId = createClientTaskId();
+    resetStep1Workspace();
+    switchToStep(1);
+    renderTaskSidebar();
+    showSuccess("已创建新任务草稿，请开始填写第一页内容");
+}
+
+function applyStep1DraftPayload(payload) {
+    workflowState.currentTaskId = String(payload.task_id || workflowState.currentTaskId || "");
+    workflowState.currentInputMode = payload.input_mode || "raw_text";
+    workflowState.rawNovelText = payload.raw_source_text || "";
+    workflowState.splitterResultText = payload.split_result_text || "";
+    workflowState.originalOutlineText = payload.outline_source_text || "";
+    workflowState.parsedOutline = payload.parsed_outline_json || null;
+    workflowState.relationshipData = payload.relationship_data_json || null;
+    workflowState.outlineAnalysis = payload.outline_analysis_json || null;
+    workflowState.selectedHistoricalDate = payload.reference_date || "";
+    workflowState.selectedHistoricalBookId = payload.reference_book_id || "";
+    workflowState.historicalReferenceDetail = payload.reference_title
+        ? {
+            title: payload.reference_title || "",
+            split_result: payload.outline_source_text || payload.split_result_text || "",
+            ...(payload.reference_meta_json || {}),
+        }
+        : null;
+    if (getEl("raw-novel-text")) getEl("raw-novel-text").value = workflowState.rawNovelText;
+    if (getEl("input-outline-text")) getEl("input-outline-text").value = workflowState.originalOutlineText || workflowState.splitterResultText;
+    if (workflowState.relationshipData?.characters?.length) renderRelationshipResult(workflowState.relationshipData);
+    else hideRelationshipResult();
+    renderHistoryReferenceDates();
+    renderHistoryReferenceBooks();
+    renderHistoryReferenceStatus();
+    renderHistoryReferenceDetail();
+    renderTaskSidebar();
+    switchToStep(getStageStepForStep1State(payload.current_step));
+}
+
+async function loadStep1Draft(taskId, options = {}) {
+    const { silent = false } = options;
+    try {
+        const payload = await fetchJSON(`/api/workflow/step1/load?task_id=${encodeURIComponent(taskId)}`);
+        applyStep1DraftPayload(payload);
+        if (!silent) showSuccess(`已载入任务：${payload.title || taskId}`);
+    } catch (err) {
+        if (!silent) showError(err.message || "加载第一页保存记录失败");
+    }
+}
+
+async function selectTaskFromSidebar(taskId, options = {}) {
+    workflowState.currentTaskId = String(taskId || "");
+    renderTaskSidebar();
+    await loadStep1Draft(workflowState.currentTaskId, options);
+}
 
 function resetDownstreamFromWorldview() {
     workflowState.availableGenres = []; workflowState.selectedGenres = []; workflowState.targetAudience = "";

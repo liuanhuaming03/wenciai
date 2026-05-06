@@ -53,7 +53,42 @@
             </div>
         </section>
 
-        <div id="stages-container">
+        <div class="workflow-shell">
+            <aside class="task-sidebar" id="task-sidebar">
+                <div class="task-sidebar__header">
+                    <div>
+                        <div class="task-sidebar__eyebrow">Task Console</div>
+                        <div class="task-sidebar__title">我的任务</div>
+                    </div>
+                    <button class="btn btn-secondary btn-secondary--small" type="button" onclick="startNewTaskDraft()">
+                        <span class="btn-icon">＋</span>
+                        <span class="btn-text">新建任务</span>
+                    </button>
+                </div>
+                <div class="task-sidebar__user" id="task-sidebar-user">正在识别当前用户...</div>
+                <div class="task-sidebar__meta" id="task-sidebar-meta">载入后可查看该用户的历史任务记录。</div>
+                <div class="task-sidebar__list" id="task-sidebar-list"></div>
+            </aside>
+
+            <div
+                class="task-sidebar-divider"
+                id="task-sidebar-divider"
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="调整任务导航宽度"
+            >
+                <button
+                    type="button"
+                    class="task-sidebar-divider__handle"
+                    id="task-sidebar-toggle"
+                    aria-label="收起或展开任务导航"
+                    onclick="toggleTaskSidebarCollapse()"
+                >
+                    <span class="task-sidebar-divider__chevron" id="task-sidebar-toggle-icon">‹</span>
+                </button>
+            </div>
+
+            <div class="workflow-main" id="stages-container">
             <!-- ====== Stage 1: AI拆解 ====== -->
             <section class="workflow-stage" id="stage-1">
                 <div class="stage-header">
@@ -62,6 +97,15 @@
                         <p class="stage-desc">先把原始小说正文送入 novel-splitter，自动生成标准化拆解框架。你也可以跳过这一步，直接使用已有拆解稿。</p>
                     </div>
                     <div class="stage-header-actions">
+                        <button
+                            type="button"
+                            id="step1-save-btn"
+                            class="stage-header-toggle stage-header-toggle--save"
+                            onclick="saveCurrentStep1Draft()"
+                        >
+                            <span class="stage-header-toggle__text">保存当前进度</span>
+                            <span class="stage-header-toggle__icon">💾</span>
+                        </button>
                         <button
                             type="button"
                             id="history-reference-toggle"
@@ -668,6 +712,7 @@
                     </div>
                 </div>
             </section>
+            </div>
         </div>
     </div>
 
