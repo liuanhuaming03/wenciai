@@ -37,7 +37,12 @@ from flask_cors import CORS
 from routes.history_reference import init_history_reference_routes
 from services.adapter.llm_extractor import LLMExtractor
 
-app = Flask(__name__, static_folder=None, template_folder=None)
+# 本地开发时，Flask 同时提供前端静态文件服务
+FRONTEND_DIR = BASE_DIR.parent / "frontend"
+app = Flask(__name__,
+            static_folder=str(FRONTEND_DIR) if FRONTEND_DIR.exists() else None,
+            static_url_path='',
+            template_folder=None)
 CORS(app, resources={r"/api/*": {"origins": "*"}, r"/auth/*": {"origins": "*"}}, supports_credentials=True)
 
 # ========================================
@@ -53,6 +58,9 @@ KANBAN_REDIRECT_URI = os.getenv("KANBAN_REDIRECT_URI", "http://124.174.31.51/aut
 
 # 是否启用看板 OAuth 登录（开发环境可设为 false 跳过）
 OAUTH_ENABLED = os.getenv("OAUTH_ENABLED", "true").lower() in ("true", "1", "yes")
+
+# 前端地址（OAuth 回调后跳转用；本地开发时 Flask 同时提供前端服务，设为 http://localhost:5002）
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5002")
 
 # 火山引擎 ARK API 配置（默认）
 VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "65b936d0-321e-4e2c-ae07-56bf76586734")
@@ -82,6 +90,18 @@ init_history_reference_routes(app, runs_dir=HISTORY_REFERENCE_RUNS_DIR)
 
 
 # ========================================
+# 前端页面路由（本地开发：Flask 同时提供前端静态文件）
+# ========================================
+
+@app.route('/')
+def serve_index():
+    """提供前端 index.html"""
+    if FRONTEND_DIR.exists():
+        return app.send_static_file('index.html')
+    return "Frontend not found", 404
+
+
+# ========================================
 # OAuth 2.0 登录拦截 & 回调路由
 # ========================================
 
@@ -95,14 +115,21 @@ def check_login():
     if request.method == 'OPTIONS':
         return
 
-    # 白名单路径（OAuth 回调、健康检查等不需要登录）
-    white_list = ['/auth/callback', '/auth/mock_login', '/auth/status', '/favicon.ico']
-    for path in white_list:
+    # 精确匹配白名单（不需要登录的页面路径）
+    exact_white_list = ['/', '/index.html', '/favicon.ico']
+    if request.path in exact_white_list:
+        return
+
+    # 前缀匹配白名单（OAuth 回调、静态资源等）
+    prefix_white_list = ['/auth/callback', '/auth/mock_login', '/auth/status',
+                         '/mock/client/callback',
+                         '/css/', '/js/', '/assets/']
+    for path in prefix_white_list:
         if request.path.startswith(path):
             return
 
     # 公开接口白名单（不需要登录即可访问的 API）
-    public_api_list = ['/api/workflow/metadata', '/api/demo_text']
+    public_api_list = ['/api/workflow/metadata', '/api/demo_text', '/api/user/logout']
     for path in public_api_list:
         if request.path == path:
             return
@@ -121,9 +148,8 @@ def check_login():
             }), 401
 
 
-@app.route('/auth/callback')
-def auth_callback():
-    """OAuth 回调：用 code 换取 accessToken，再获取用户信息，存入 Session"""
+def _handle_oauth_callback():
+    """OAuth 回调核心逻辑：用 code 换取 accessToken，再获取用户信息，存入 Session"""
     code = request.args.get('code')
     if not code:
         return jsonify({"error": "授权失败：未获得 code"}), 400
@@ -167,7 +193,7 @@ def auth_callback():
         session['user'] = user_info
 
         # 4. 跳转回前端首页
-        return redirect('/')
+        return redirect(FRONTEND_URL)
 
     except http_requests.exceptions.Timeout:
         print("[OAuth] 请求看板超时", flush=True)
@@ -175,6 +201,18 @@ def auth_callback():
     except Exception as e:
         print(f"[OAuth] 系统对接异常: {e}", flush=True)
         return jsonify({"error": f"系统对接异常: {str(e)}"}), 500
+
+
+@app.route('/auth/callback')
+def auth_callback():
+    """OAuth 回调路由（标准路径）"""
+    return _handle_oauth_callback()
+
+
+@app.route('/mock/client/callback')
+def mock_client_callback():
+    """OAuth 回调路由（看板注册的回调路径，兼容本地测试）"""
+    return _handle_oauth_callback()
 
 
 @app.route('/auth/status')
@@ -220,7 +258,7 @@ def mock_login():
         "roles": ["admin", "common"],
     }
     print("[OAuth] 模拟登录成功: dev_test", flush=True)
-    return redirect('/')
+    return redirect(FRONTEND_URL)
 
 
 def get_splitter_module():
@@ -1488,4 +1526,4 @@ def workflow_match_hooks():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5002)
+    app.run(debug=True, host="0.0.0.0", port=8080)

@@ -5,6 +5,8 @@
 // ========================================
 
 // API 基地址：部署环境为空（同域 Nginx 代理），本地开发改为 'http://localhost:5002'
+// API 基地址：本地 OAuth 测试时设为空（Flask 同时提供前端静态文件，同域访问）
+// 如需前后端分离开发（不测OAuth），改为 'http://localhost:5002'
 const API_BASE = '';
 
 let graphChart = null;
