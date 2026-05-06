@@ -54,6 +54,8 @@ SPLITTER_HOOK_TAGS_PATH = BASE_DIR / "services" / "splitter" / "hook_tags.json"
 # 快照保存目录
 SNAPSHOT_DIR = BASE_DIR / "tests" / "snapshots"
 SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+WRITE_JOB_OUTPUT_DIR = BASE_DIR / "output" / "write_jobs"
+WRITE_JOB_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 初始化 LLM 提取器（默认使用火山引擎 ARK）
 extractor = LLMExtractor()
@@ -181,6 +183,8 @@ ANALYSIS_METADATA = load_analysis_metadata()
 
 def create_write_job_record(job_id: str, title: str, model: str, enable_polish: bool) -> dict:
     now = time.time()
+    job_dir = WRITE_JOB_OUTPUT_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
     return {
         "job_id": job_id,
         "status": "queued",
@@ -193,6 +197,16 @@ def create_write_job_record(job_id: str, title: str, model: str, enable_polish: 
         "current_chapter": None,
         "chapter_count": 10,
         "completed_chapters": 0,
+        "framework_text": "",
+        "blueprint": {},
+        "chapter_plan": [],
+        "outline_sources": [],
+        "fewshot_sources": [],
+        "fewshot_examples": [],
+        "blueprint_path": "",
+        "reference_json_path": "",
+        "reference_md_path": "",
+        "job_dir": str(job_dir),
         "chapters": [],
         "output_path": "",
         "novel_text": "",
@@ -215,13 +229,46 @@ def upsert_job_chapter(job: dict, chapter_no: int) -> dict:
         "hook": "",
         "budget": 0,
         "text": "",
+        "generated_text": "",
         "word_count": 0,
         "checkpoint_path": "",
         "summary": {},
+        "scene_card": {},
+        "reference": {},
+        "edited": False,
+        "saved_text_path": "",
+        "saved_at": None,
+        "regenerate_count": 0,
     }
     chapters.append(chapter)
     chapters.sort(key=lambda item: int(item.get("chapter", 0)))
     return chapter
+
+
+def get_write_job_dir(job: dict) -> Path:
+    raw_dir = str(job.get("job_dir") or "").strip()
+    target = Path(raw_dir) if raw_dir else WRITE_JOB_OUTPUT_DIR / str(job.get("job_id") or "unknown")
+    target.mkdir(parents=True, exist_ok=True)
+    return target
+
+
+def persist_write_job_state(job: dict) -> None:
+    target = get_write_job_dir(job) / "job_state.json"
+    payload = deepcopy(job)
+    try:
+        target.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception as exc:
+        print(f"[Warn] 写入 job_state 失败 {job.get('job_id')}: {exc}", flush=True)
+
+
+def persist_chapter_edit(job: dict, chapter: dict) -> str:
+    chapter_no = int(chapter.get("chapter", 0) or 0)
+    target = get_write_job_dir(job) / f"chapter_{chapter_no:02d}_edited.txt"
+    target.write_text(str(chapter.get("text", "") or ""), encoding="utf-8")
+    chapter["saved_text_path"] = str(target)
+    chapter["saved_at"] = time.time()
+    persist_write_job_state(job)
+    return str(target)
 
 
 def run_write_job(job_id: str, framework_text: str, title: str, model: str, enable_polish: bool):
@@ -242,15 +289,23 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     job["status"] = "running"
                     job["current_stage"] = "正在准备蓝图与章节规划"
                     job["title"] = event.get("title", final_title) or final_title
+                    job["framework_text"] = framework_text
+                    persist_write_job_state(job)
                     return
 
                 if event_name == "blueprint_ready":
                     job["current_stage"] = "蓝图完成，正在构建章节规划"
+                    job["blueprint"] = event.get("blueprint") or {}
+                    job["outline_sources"] = event.get("outline_sources") or []
+                    job["fewshot_sources"] = event.get("fewshot_sources") or []
+                    job["fewshot_examples"] = event.get("fewshot_examples") or []
+                    persist_write_job_state(job)
                     return
 
                 if event_name == "plan_ready":
                     plan = event.get("plan") or []
                     job["chapter_count"] = int(event.get("chapter_count") or len(plan) or 10)
+                    job["chapter_plan"] = plan
                     job["chapters"] = []
                     for index, item in enumerate(plan, start=1):
                         chapter = upsert_job_chapter(job, int(item.get("chapter", 0) or index))
@@ -258,6 +313,15 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                         chapter["emotion"] = str(item.get("emotion", "")).strip()
                         chapter["hook"] = str(item.get("hook", "")).strip()
                     job["current_stage"] = "章节规划完成，开始逐章写作"
+                    persist_write_job_state(job)
+                    return
+
+                if event_name == "chapter_reference_ready":
+                    chapter_no = int(event.get("chapter", 0) or 0)
+                    chapter = upsert_job_chapter(job, chapter_no)
+                    chapter["scene_card"] = event.get("scene_card") or {}
+                    chapter["reference"] = event.get("reference") or {}
+                    persist_write_job_state(job)
                     return
 
                 if event_name == "chapter_started":
@@ -270,6 +334,7 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     chapter["budget"] = int(event.get("budget", 0) or 0)
                     job["current_chapter"] = chapter_no
                     job["current_stage"] = f"正在生成第 {chapter_no} 章"
+                    persist_write_job_state(job)
                     return
 
                 if event_name == "chapter_completed":
@@ -279,13 +344,18 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     chapter["plot"] = str(event.get("plot", "")).strip()
                     chapter["emotion"] = str(event.get("emotion", "")).strip()
                     chapter["hook"] = str(event.get("hook", "")).strip()
-                    chapter["text"] = str(event.get("text", "") or "")
+                    chapter["generated_text"] = str(event.get("text", "") or "")
+                    if not chapter.get("edited"):
+                        chapter["text"] = chapter["generated_text"]
                     chapter["word_count"] = int(event.get("word_count", 0) or 0)
                     chapter["checkpoint_path"] = str(event.get("checkpoint_path", "") or "")
                     chapter["summary"] = event.get("summary") or {}
+                    chapter["scene_card"] = event.get("scene_card") or chapter.get("scene_card") or {}
+                    chapter["reference"] = event.get("reference") or chapter.get("reference") or {}
                     job["completed_chapters"] = len([item for item in job["chapters"] if item.get("status") == "completed"])
                     job["current_chapter"] = chapter_no
                     job["current_stage"] = f"已完成第 {chapter_no} 章"
+                    persist_write_job_state(job)
                     return
 
                 if event_name == "completed":
@@ -295,13 +365,22 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     job["output_path"] = str(event.get("output_path", "") or "")
                     job["novel_text"] = str(event.get("novel_text", "") or "")
                     job["word_count"] = int(event.get("word_count", 0) or 0)
+                    job["blueprint"] = event.get("blueprint") or job.get("blueprint") or {}
+                    job["chapter_plan"] = event.get("plan") or job.get("chapter_plan") or []
+                    job["blueprint_path"] = str(event.get("blueprint_path", "") or "")
+                    job["reference_json_path"] = str(event.get("reference_json_path", "") or "")
+                    job["reference_md_path"] = str(event.get("reference_md_path", "") or "")
                     chapters = event.get("chapters") or []
                     for item in chapters:
                         chapter = upsert_job_chapter(job, int(item.get("chapter", 0) or 0))
                         chapter["status"] = "completed"
-                        chapter["text"] = str(item.get("text", "") or "")
+                        chapter["generated_text"] = str(item.get("text", "") or "")
+                        if not chapter.get("edited"):
+                            chapter["text"] = chapter["generated_text"]
                         chapter["word_count"] = int(item.get("word_count", 0) or 0)
+                        chapter["reference"] = item.get("reference") or chapter.get("reference") or {}
                     job["completed_chapters"] = len([item for item in job["chapters"] if item.get("status") == "completed"])
+                    persist_write_job_state(job)
 
         output_path = writer_mod.generate_novel(
             outline=framework_text,
@@ -324,6 +403,7 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                 job["novel_text"] = novel_text
                 job["word_count"] = word_count
                 job["completed_chapters"] = len([item for item in job.get("chapters", []) if item.get("status") == "completed"])
+                persist_write_job_state(job)
 
         save_snapshot("step9_written_novel", {"job_id": job_id, "title": final_title, "model": model})
         print(f"========== [Pipeline Step 8] 小说正文任务完成: {job_id} ==========\n", flush=True)
@@ -335,7 +415,142 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                 job["error"] = f"小说正文生成失败: {str(e)}"
                 job["current_stage"] = "生成失败"
                 job["updated_at"] = time.time()
+                persist_write_job_state(job)
         print(f"[Error] 小说正文任务失败 {job_id}: {e}", flush=True)
+
+
+def run_regenerate_chapter_job(job_id: str, chapter_no: int):
+    try:
+        writer_mod = get_writer_module()
+        with WRITE_JOBS_LOCK:
+            job = WRITE_JOBS.get(job_id)
+            if not job:
+                raise RuntimeError("未找到对应的正文生成任务")
+            framework_text = str(job.get("framework_text") or "").strip()
+            if not framework_text:
+                raise RuntimeError("缺少任务框架文本，无法单章重生成")
+            blueprint = deepcopy(job.get("blueprint") or {})
+            plan = deepcopy(job.get("chapter_plan") or [])
+            if not blueprint or not plan:
+                raise RuntimeError("缺少蓝图或章节规划，无法单章重生成")
+            existing_prefix = []
+            for prefix_no in range(1, chapter_no):
+                prefix_chapter = upsert_job_chapter(job, prefix_no)
+                existing_prefix.append(str(prefix_chapter.get("generated_text") or prefix_chapter.get("text") or ""))
+            previous_summary = {}
+            if chapter_no > 1:
+                prev = upsert_job_chapter(job, chapter_no - 1)
+                previous_summary = deepcopy(prev.get("summary") or {})
+
+            target = upsert_job_chapter(job, chapter_no)
+            target["status"] = "generating"
+            target["edited"] = False
+            target["saved_text_path"] = ""
+            target["saved_at"] = None
+            target["text"] = ""
+            target["generated_text"] = ""
+            for later_no in range(chapter_no + 1, len(plan) + 1):
+                later = upsert_job_chapter(job, later_no)
+                later["status"] = "pending"
+                later["text"] = ""
+                later["generated_text"] = ""
+                later["word_count"] = 0
+                later["checkpoint_path"] = ""
+                later["summary"] = {}
+                later["scene_card"] = {}
+                later["reference"] = {}
+                later["edited"] = False
+                later["saved_text_path"] = ""
+                later["saved_at"] = None
+            job["status"] = "running"
+            job["current_chapter"] = chapter_no
+            job["current_stage"] = f"正在重生成第 {chapter_no} 章"
+            job["completed_chapters"] = len([item for item in job["chapters"] if int(item.get("chapter", 0) or 0) < chapter_no and item.get("status") == "completed"])
+            persist_write_job_state(job)
+
+        def on_progress(event: dict):
+            with WRITE_JOBS_LOCK:
+                job = WRITE_JOBS.get(job_id)
+                if not job:
+                    return
+                job["updated_at"] = time.time()
+                event_name = str(event.get("event", "")).strip()
+                chapter = upsert_job_chapter(job, chapter_no)
+                if event_name == "chapter_reference_ready":
+                    chapter["scene_card"] = event.get("scene_card") or {}
+                    chapter["reference"] = event.get("reference") or {}
+                    persist_write_job_state(job)
+                    return
+                if event_name == "chapter_started":
+                    chapter["status"] = "generating"
+                    chapter["plot"] = str(event.get("plot", "")).strip()
+                    chapter["emotion"] = str(event.get("emotion", "")).strip()
+                    chapter["hook"] = str(event.get("hook", "")).strip()
+                    chapter["budget"] = int(event.get("budget", 0) or 0)
+                    job["current_stage"] = f"正在重生成第 {chapter_no} 章"
+                    persist_write_job_state(job)
+                    return
+                if event_name == "chapter_completed":
+                    chapter["status"] = "completed"
+                    chapter["plot"] = str(event.get("plot", "")).strip()
+                    chapter["emotion"] = str(event.get("emotion", "")).strip()
+                    chapter["hook"] = str(event.get("hook", "")).strip()
+                    chapter["text"] = str(event.get("text", "") or "")
+                    chapter["generated_text"] = chapter["text"]
+                    chapter["word_count"] = int(event.get("word_count", 0) or 0)
+                    chapter["checkpoint_path"] = str(event.get("checkpoint_path", "") or "")
+                    chapter["summary"] = event.get("summary") or {}
+                    chapter["scene_card"] = event.get("scene_card") or chapter.get("scene_card") or {}
+                    chapter["reference"] = event.get("reference") or chapter.get("reference") or {}
+                    chapter["edited"] = False
+                    chapter["regenerate_count"] = int(chapter.get("regenerate_count", 0) or 0) + 1
+                    chapter["saved_text_path"] = ""
+                    chapter["saved_at"] = None
+                    job["current_stage"] = f"第 {chapter_no} 章已重生成"
+                    job["completed_chapters"] = len([item for item in job["chapters"] if item.get("status") == "completed"])
+                    persist_write_job_state(job)
+
+        result = writer_mod.regenerate_chapter(
+            outline=framework_text,
+            title=str(job.get("title") or infer_title_from_framework(framework_text)),
+            blueprint=blueprint,
+            plan=plan,
+            chapter_no=chapter_no,
+            previous_summary=previous_summary,
+            existing_chapters=existing_prefix,
+            model=str(job.get("model") or "volc"),
+            enable_polish=bool(job.get("enable_polish", True)),
+            progress_callback=on_progress,
+        )
+
+        with WRITE_JOBS_LOCK:
+            job = WRITE_JOBS.get(job_id)
+            if job:
+                chapter = upsert_job_chapter(job, chapter_no)
+                chapter["status"] = "completed"
+                chapter["text"] = str(result.get("text", "") or "")
+                chapter["generated_text"] = chapter["text"]
+                chapter["word_count"] = int(result.get("word_count", 0) or 0)
+                chapter["checkpoint_path"] = str(result.get("checkpoint_path", "") or "")
+                chapter["summary"] = result.get("summary") or {}
+                chapter["scene_card"] = result.get("scene_card") or {}
+                chapter["reference"] = result.get("reference") or {}
+                chapter["edited"] = False
+                job["current_chapter"] = chapter_no
+                job["current_stage"] = f"第 {chapter_no} 章已重生成"
+                job["status"] = "running"
+                job["completed_chapters"] = len([item for item in job["chapters"] if item.get("status") == "completed"])
+                persist_write_job_state(job)
+    except Exception as e:
+        with WRITE_JOBS_LOCK:
+            job = WRITE_JOBS.get(job_id)
+            if job:
+                job["status"] = "error"
+                job["error"] = f"章节重生成失败: {str(e)}"
+                job["current_stage"] = "章节重生成失败"
+                job["updated_at"] = time.time()
+                persist_write_job_state(job)
+        print(f"[Error] 单章重生成失败 {job_id} / 第{chapter_no}章: {e}", flush=True)
 
 
 def bad_request(message: str):
@@ -917,9 +1132,11 @@ def pipeline_write_start():
     final_title = title or infer_title_from_framework(framework_text)
     job_id = uuid.uuid4().hex
     record = create_write_job_record(job_id, final_title, model, enable_polish)
+    record["framework_text"] = framework_text
 
     with WRITE_JOBS_LOCK:
         WRITE_JOBS[job_id] = record
+        persist_write_job_state(record)
 
     worker = threading.Thread(
         target=run_write_job,
@@ -934,6 +1151,7 @@ def pipeline_write_start():
         "title": final_title,
         "model": model,
         "enable_polish": enable_polish,
+        "chapter_count": record["chapter_count"],
     })
 
 
@@ -944,7 +1162,76 @@ def pipeline_write_status(job_id: str):
         job = WRITE_JOBS.get(job_id)
         if not job:
             return jsonify({"error": "未找到对应的正文生成任务"}), 404
-        return jsonify(deepcopy(job))
+        payload = deepcopy(job)
+        payload.pop("framework_text", None)
+        payload.pop("fewshot_examples", None)
+        return jsonify(payload)
+
+
+@app.route("/api/pipeline/write/chapter/save", methods=["POST"])
+def pipeline_write_chapter_save():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    job_id = str(data.get("job_id") or "").strip()
+    chapter_no = int(data.get("chapter") or 0)
+    text = str(data.get("text") or "")
+
+    if not job_id:
+        return bad_request("缺少 job_id")
+    if chapter_no <= 0:
+        return bad_request("缺少有效章节号")
+
+    with WRITE_JOBS_LOCK:
+        job = WRITE_JOBS.get(job_id)
+        if not job:
+            return jsonify({"error": "未找到对应的正文生成任务"}), 404
+        chapter = upsert_job_chapter(job, chapter_no)
+        chapter["text"] = text
+        chapter["edited"] = True
+        chapter["word_count"] = len("".join(text.split()))
+        path = persist_chapter_edit(job, chapter)
+        job["updated_at"] = time.time()
+
+        return jsonify(
+            {
+                "job_id": job_id,
+                "chapter": chapter_no,
+                "saved_text_path": path,
+                "saved_at": chapter["saved_at"],
+                "word_count": chapter["word_count"],
+            }
+        )
+
+
+@app.route("/api/pipeline/write/chapter/regenerate", methods=["POST"])
+def pipeline_write_chapter_regenerate():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    job_id = str(data.get("job_id") or "").strip()
+    chapter_no = int(data.get("chapter") or 0)
+    if not job_id:
+        return bad_request("缺少 job_id")
+    if chapter_no <= 0:
+        return bad_request("缺少有效章节号")
+
+    with WRITE_JOBS_LOCK:
+        job = WRITE_JOBS.get(job_id)
+        if not job:
+            return jsonify({"error": "未找到对应的正文生成任务"}), 404
+        if chapter_no > int(job.get("chapter_count") or len(job.get("chapters") or []) or 0):
+            return bad_request("章节号超出当前生成范围")
+
+    worker = threading.Thread(
+        target=run_regenerate_chapter_job,
+        args=(job_id, chapter_no),
+        daemon=True,
+    )
+    worker.start()
+    return jsonify({"job_id": job_id, "chapter": chapter_no, "status": "running"})
 
 
 # ========================================

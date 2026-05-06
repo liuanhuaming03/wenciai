@@ -54,6 +54,7 @@ def _load_json(path: Path) -> dict:
 
 RAG_BUILD_CONFIG = _load_json(RAG_BUILD_CONFIG_PATH)
 VECTOR_STORE_CFG = RAG_BUILD_CONFIG.get("vector_store", {}) if isinstance(RAG_BUILD_CONFIG, dict) else {}
+INPUT_CFG = RAG_BUILD_CONFIG.get("input", {}) if isinstance(RAG_BUILD_CONFIG, dict) else {}
 CHUNKING_CFG = RAG_BUILD_CONFIG.get("chunking", {}) if isinstance(RAG_BUILD_CONFIG, dict) else {}
 PAYWALL_CFG = RAG_BUILD_CONFIG.get("paywall", {}) if isinstance(RAG_BUILD_CONFIG, dict) else {}
 SEMANTIC_TAGGING_CFG = RAG_BUILD_CONFIG.get("semantic_tagging", {}) if isinstance(RAG_BUILD_CONFIG, dict) else {}
@@ -66,6 +67,8 @@ DB_DIR = Path(
         str(_PROJECT_ROOT / "data" / "rag_db" / "qdrant_db"),
     )
 ).expanduser()
+QDRANT_URL = str(os.getenv("QDRANT_URL", "") or VECTOR_STORE_CFG.get("url", "") or "").strip()
+QDRANT_API_KEY = str(os.getenv("QDRANT_API_KEY", "") or VECTOR_STORE_CFG.get("api_key", "") or "").strip()
 COLLECTION_NAME = str(VECTOR_STORE_CFG.get("collection_name", "tomato_novels") or "tomato_novels")
 RESET_COLLECTION = bool(VECTOR_STORE_CFG.get("reset_collection", True))
 EMBED_MODEL = os.getenv(
@@ -95,7 +98,13 @@ PAYWALL_TAIL_CHUNKS = int(PAYWALL_CFG.get("tail_chunks", 2) or 2)
 INPUT_DIR = Path(
     os.getenv(
         "CHUNK_INPUT_DIR",
-        str(_PROJECT_ROOT / "data" / "bestseller"),
+        str(_PROJECT_ROOT / str(INPUT_CFG.get("bestseller_dir", "data/corpus/bestseller") or "data/corpus/bestseller")),
+    )
+).expanduser()
+OUTLINE_INPUT_DIR = Path(
+    os.getenv(
+        "CHUNK_OUTLINE_DIR",
+        str(_PROJECT_ROOT / str(INPUT_CFG.get("outline_dir", "data/corpus/outline") or "data/corpus/outline")),
     )
 ).expanduser()
 DEFAULT_LABEL_MODEL = os.getenv(
@@ -1179,7 +1188,7 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
     try:
         DB_DIR.mkdir(parents=True, exist_ok=True)
         print(f"嵌入模型：{EMBED_MODEL}")
-        print("向量后端：qdrant")
+        print(f"向量后端：qdrant server ({QDRANT_URL})" if QDRANT_URL else "向量后端：qdrant local")
         print(f"标签模型：{model_name}")
         print(f"切块模式：{CHUNK_SPLIT_MODE}")
         print("首次运行可能需要下载模型，请耐心等待…")
@@ -1189,6 +1198,8 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
             model_name=EMBED_MODEL,
             local_files_only=True,
             reset=RESET_COLLECTION,
+            url=QDRANT_URL,
+            api_key=QDRANT_API_KEY,
         )
         embed_fn = collection.embedder
         _ = embed_fn(["warmup"])
@@ -1238,7 +1249,7 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
         book_id = source_name_to_book_id(filename)
         sections = _split_novel_sections(text)
         chapter_occurrence_counts: dict[str, int] = {}
-        outline_path = _PROJECT_ROOT / "data" / "outline" / f"{Path(filename).stem}_拆解结果.txt"
+        outline_path = OUTLINE_INPUT_DIR / f"{Path(filename).stem}_拆解结果.txt"
         outline_book = parse_outline_book(
             outline_path.read_text(encoding="utf-8", errors="ignore"),
             outline_path.name,

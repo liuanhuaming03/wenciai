@@ -2,9 +2,12 @@
   "vector_store": {
     "collection_name": "splitter_outlines",
     "reset_collection": true,
-    "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "url": "",
+    "api_key": ""
   },
   "input": {
+    "outline_dir": "data/corpus/outline",
     "file_suffix": "_拆解结果.txt"
   }
 }

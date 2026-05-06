@@ -26,11 +26,11 @@ CONFIG_DIR = PROJECT_ROOT / "config"
 MODEL_KEYS_PATH = CONFIG_DIR / "model_api_keys.json"
 SCHEMA_PATH = CONFIG_DIR / "chunk_label_schema_v2.json"
 PROMPT_PATH = CONFIG_DIR / "chunk_label_prompt_v2.md"
+RAG_BUILD_CONFIG_PATH = CONFIG_DIR / "rag_chunk_build.json"
 if not SCHEMA_PATH.exists():
     raise FileNotFoundError(f"缺少 chunk 标注 schema：{SCHEMA_PATH}")
 if not PROMPT_PATH.exists():
     raise FileNotFoundError(f"缺少 chunk 标注 prompt：{PROMPT_PATH}")
-OUTLINE_DIR = PROJECT_ROOT / "data" / "outline"
 CACHE_DIR = PROJECT_ROOT / "outputs" / "chunk_label_cache"
 LABELER_CONFIG_PATH = CONFIG_DIR / "chunk_labeler.json"
 
@@ -50,6 +50,14 @@ def _load_json(path: Path) -> dict:
 
 MODEL_CFG = _load_json(MODEL_KEYS_PATH)
 LABELER_CFG = _load_json(LABELER_CONFIG_PATH)
+RAG_BUILD_CFG = _load_json(RAG_BUILD_CONFIG_PATH)
+RAG_INPUT_CFG = RAG_BUILD_CFG.get("input", {}) if isinstance(RAG_BUILD_CFG, dict) else {}
+OUTLINE_DIR = Path(
+    os.getenv(
+        "CHUNK_OUTLINE_DIR",
+        str(PROJECT_ROOT / str(RAG_INPUT_CFG.get("outline_dir", "data/corpus/outline") or "data/corpus/outline")),
+    )
+).expanduser()
 RUNTIME_CFG = LABELER_CFG.get("runtime", {}) if isinstance(LABELER_CFG, dict) else {}
 OUTLINE_MAPPING_CFG = LABELER_CFG.get("outline_mapping", {}) if isinstance(LABELER_CFG, dict) else {}
 TAG_SETS_CFG = LABELER_CFG.get("tag_sets", {}) if isinstance(LABELER_CFG, dict) else {}

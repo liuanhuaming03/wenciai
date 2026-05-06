@@ -3,7 +3,13 @@
     "collection_name": "tomato_novels",
     "reset_collection": true,
     "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-    "default_label_model": "volc"
+    "default_label_model": "volc",
+    "url": "",
+    "api_key": ""
+  },
+  "input": {
+    "bestseller_dir": "data/corpus/bestseller",
+    "outline_dir": "data/corpus/outline"
   },
   "chunking": {
     "l1_chunk_min": 320,

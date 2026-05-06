@@ -11,7 +11,221 @@ from typing import Callable
 from generators import runtime_adapter as runtime
 from generators.writing.postprocess import fallback_summary_from_text
 
-__all__ = ["generate_novel"]
+__all__ = ["generate_novel", "regenerate_chapter"]
+
+
+def _emit_progress(progress_callback: Callable[[dict], None] | None, payload: dict) -> None:
+    if progress_callback:
+        progress_callback(payload)
+
+
+def _normalize_plan_item(ch: dict) -> dict:
+    return {
+        "chapter": ch.get("chapter", 0),
+        "plot": ch.get("plot", ""),
+        "emotion": ch.get("emotion", ""),
+        "hook": ch.get("hook", ""),
+        "chapter_function": ch.get("chapter_function", "") or ch.get("function", ""),
+        "emotion_arc": ch.get("emotion_arc", ""),
+        "beat_count": ch.get("beat_count", 0),
+    }
+
+
+def _generate_single_chapter(
+    *,
+    title: str,
+    outline: str,
+    blueprint: dict,
+    plan: list[dict],
+    index: int,
+    prev_summary: dict,
+    model: str,
+    enable_polish: bool,
+    outline_sources: list,
+    fewshot_examples: str,
+    fewshot_items: list[dict] | None,
+    extra_requirement: str,
+    humanized: bool,
+    completed_texts: list[str],
+    progress_callback: Callable[[dict], None] | None = None,
+) -> dict:
+    ch = plan[index]
+    num = int(ch["chapter"])
+    done_chars = sum(runtime.count_chars(text) for text in completed_texts)
+    budget = runtime.calc_budget(index, done_chars, runtime.total_chapters() - index)
+
+    _emit_progress(
+        progress_callback,
+        {
+            "event": "chapter_started",
+            "chapter": num,
+            "plot": ch.get("plot", ""),
+            "emotion": ch.get("emotion", ""),
+            "hook": ch.get("hook", ""),
+            "budget": budget,
+        },
+    )
+
+    print(f"【第{num}章】{ch['plot'][:28]}")
+    print("  场景卡...", end=" ", flush=True)
+    try:
+        sc = runtime.build_scene_card(
+            outline,
+            blueprint,
+            ch,
+            prev_summary,
+            model,
+            fewshot_examples=fewshot_examples,
+            extra_requirement=extra_requirement,
+            humanized=humanized,
+        )
+        print("完成")
+    except Exception as exc:
+        sc = {"opening": ch["plot"][:20], "beats": [], "chapter_end_hook": ch.get("hook", "")}
+        print(f"兜底({exc})")
+
+    reference_sent = False
+
+    def on_reference_ready(payload: dict) -> None:
+        nonlocal reference_sent
+        rag_payload = (payload or {}).get("rag_payload") or {}
+        reference = runtime.chapter_reference_payload(ch, sc, rag_payload)
+        _emit_progress(
+            progress_callback,
+            {
+                "event": "chapter_reference_ready",
+                "chapter": num,
+                "scene_card": sc,
+                "reference": reference,
+                "rag_context": str((payload or {}).get("rag_context") or ""),
+            },
+        )
+        reference_sent = True
+
+    print(f"  写作({budget}字)...", end=" ", flush=True)
+    try:
+        raw = runtime.generate_chapter(
+            outline,
+            blueprint,
+            ch,
+            sc,
+            prev_summary,
+            budget,
+            model,
+            outline_sources=outline_sources,
+            is_ch4=(num == 4),
+            fewshot_examples=fewshot_examples,
+            extra_requirement=extra_requirement,
+            humanized=humanized,
+            reference_callback=on_reference_ready,
+        )
+        rag_payload = runtime.last_rag_trace()
+        reference = runtime.chapter_reference_payload(ch, sc, rag_payload)
+    except Exception as exc:
+        print(f"\n  【错误】{exc}")
+        raw = f"（第{num}章生成失败）"
+        reference = runtime.chapter_reference_payload(ch, sc, {})
+
+    if not reference_sent:
+        _emit_progress(
+            progress_callback,
+            {
+                "event": "chapter_reference_ready",
+                "chapter": num,
+                "scene_card": sc,
+                "reference": reference,
+                "rag_context": "",
+            },
+        )
+
+    if runtime.count_chars(raw) > int(budget * 1.35):
+        raw = runtime.hard_trim(raw, int(budget * 1.35))
+
+    raw = runtime.postprocess_chapter_text(raw)
+
+    if runtime.has_low_signal_block(raw):
+        print("  去空转...", end=" ", flush=True)
+        try:
+            tightened = runtime.polish_low_signal(raw, model)
+            tightened = runtime.postprocess_chapter_text(tightened)
+            tightened_delta = abs(runtime.count_chars(tightened) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
+            if tightened and tightened_delta <= 0.25:
+                raw = tightened
+                print("完成", end=" ", flush=True)
+            else:
+                print("跳过", end=" ", flush=True)
+        except Exception as exc:
+            print(f"失败({exc})", end=" ", flush=True)
+
+    if enable_polish:
+        print("  润色...", end=" ", flush=True)
+        try:
+            polished = runtime.polish(raw, model)
+            polished = runtime.postprocess_chapter_text(polished)
+            delta_ratio = abs(runtime.count_chars(polished) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
+            if delta_ratio <= 0.25:
+                raw = polished
+                print("完成", end=" ", flush=True)
+            else:
+                light = runtime.polish_light(raw, model)
+                light = runtime.postprocess_chapter_text(light)
+                light_delta = abs(runtime.count_chars(light) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
+                if light and light_delta <= 0.25:
+                    raw = light
+                    print("轻量完成", end=" ", flush=True)
+                else:
+                    print("跳过(偏移)", end=" ", flush=True)
+        except Exception as exc:
+            print(f"失败({exc})", end=" ", flush=True)
+
+    quality_issues = runtime.collect_text_quality_issues(raw)
+    quality_threshold = runtime.text_quality_threshold()
+    if len(quality_issues) >= max(1, quality_threshold):
+        print("  文本质检...", end=" ", flush=True)
+        try:
+            repaired = runtime.polish_text_quality(raw, model, quality_issues)
+            repaired = runtime.postprocess_chapter_text(repaired)
+            max_delta = runtime.text_quality_max_delta()
+            repaired_delta = abs(runtime.count_chars(repaired) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
+            if repaired and repaired_delta <= max_delta:
+                raw = repaired
+                print("完成", end=" ", flush=True)
+            else:
+                print("跳过(偏移)", end=" ", flush=True)
+        except Exception as exc:
+            print(f"失败({exc})", end=" ", flush=True)
+
+    cc = runtime.count_chars(raw)
+    cumulative = done_chars + cc
+    print(f"→ {cc}字（累计{cumulative}字）")
+
+    next_summary = {}
+    if index < len(plan) - 1:
+        print("  摘要...", end=" ", flush=True)
+        try:
+            next_summary = runtime.gen_summary(raw, model)
+            print(f"✓  钩={next_summary.get('hook','')[:20]}")
+        except Exception as exc:
+            next_summary = fallback_summary_from_text(raw)
+            print(f"降级({exc})")
+
+    checkpoint_path = runtime.save_ckpt(title, completed_texts + [raw])
+    print(f"  断点: {checkpoint_path}")
+
+    payload = {
+        "chapter": num,
+        "plot": ch.get("plot", ""),
+        "emotion": ch.get("emotion", ""),
+        "hook": ch.get("hook", ""),
+        "text": raw,
+        "word_count": cc,
+        "checkpoint_path": checkpoint_path,
+        "summary": next_summary if index < len(plan) - 1 else {},
+        "scene_card": sc,
+        "reference": reference,
+    }
+    _emit_progress(progress_callback, {"event": "chapter_completed", **payload})
+    return payload
 
 
 def generate_novel(
@@ -25,10 +239,6 @@ def generate_novel(
     humanized: bool = False,
     save_blueprint: bool = False,
 ) -> str:
-    def emit_progress(payload: dict) -> None:
-        if progress_callback:
-            progress_callback(payload)
-
     w_min, w_max = runtime.target_word_range()
     print(f"\n{'='*55}")
     print(f"【小说】{title}")
@@ -39,7 +249,7 @@ def generate_novel(
         print(f"【额外要求】{extra_requirement[:80]}")
     print(f"【配置】{runtime.config_path()}")
     print(f"{'='*55}\n")
-    emit_progress({"event": "started", "title": title})
+    _emit_progress(progress_callback, {"event": "started", "title": title})
 
     print("【1/3】提炼故事蓝图...")
     blueprint = runtime.extract_blueprint(
@@ -70,26 +280,28 @@ def generate_novel(
         print(f"  【导语 Few-Shot】来源: {', '.join(fewshot_sources)}")
     else:
         print("  【导语 Few-Shot】未命中导语示例")
-    emit_progress({"event": "blueprint_ready"})
+    _emit_progress(
+        progress_callback,
+        {
+            "event": "blueprint_ready",
+            "blueprint": blueprint,
+            "outline_sources": outline_sources,
+            "fewshot_sources": fewshot_sources,
+            "fewshot_examples": fewshot_items,
+        },
+    )
 
     print("\n【2/3】构建10章节奏表...")
     plan = runtime.plan_chapters(outline, blueprint, model)
     for ch in plan:
         print(f"  第{ch['chapter']}章 [{ch['emotion']}] {ch['plot'][:28]}")
-    emit_progress(
+    _emit_progress(
+        progress_callback,
         {
             "event": "plan_ready",
             "chapter_count": len(plan),
-            "plan": [
-                {
-                    "chapter": ch["chapter"],
-                    "plot": ch.get("plot", ""),
-                    "emotion": ch.get("emotion", ""),
-                    "hook": ch.get("hook", ""),
-                }
-                for ch in plan
-            ],
-        }
+            "plan": [_normalize_plan_item(ch) for ch in plan],
+        },
     )
 
     chapters_text: list[str] = []
@@ -99,147 +311,28 @@ def generate_novel(
 
     print("\n【3/3】逐章写作...\n")
 
-    for i, ch in enumerate(plan):
-        num = ch["chapter"]
-        budget = runtime.calc_budget(i, total_done, runtime.total_chapters() - i)
-        print(f"【第{num}章】{ch['plot'][:28]}")
-        emit_progress(
-            {
-                "event": "chapter_started",
-                "chapter": num,
-                "plot": ch.get("plot", ""),
-                "emotion": ch.get("emotion", ""),
-                "hook": ch.get("hook", ""),
-                "budget": budget,
-            }
+    for i in range(len(plan)):
+        chapter_result = _generate_single_chapter(
+            title=title,
+            outline=outline,
+            blueprint=blueprint,
+            plan=plan,
+            index=i,
+            prev_summary=prev_summary,
+            model=model,
+            enable_polish=enable_polish,
+            outline_sources=outline_sources,
+            fewshot_examples=fewshot_examples,
+            fewshot_items=fewshot_items,
+            extra_requirement=extra_requirement,
+            humanized=humanized,
+            completed_texts=chapters_text,
+            progress_callback=progress_callback,
         )
-
-        print("  场景卡...", end=" ", flush=True)
-        try:
-            sc = runtime.build_scene_card(
-                outline,
-                blueprint,
-                ch,
-                prev_summary,
-                model,
-                fewshot_examples=fewshot_examples,
-                extra_requirement=extra_requirement,
-                humanized=humanized,
-            )
-            print("完成")
-        except Exception as exc:
-            sc = {"opening": ch["plot"][:20], "beats": [], "chapter_end_hook": ch.get("hook", "")}
-            print(f"兜底({exc})")
-
-        print(f"  写作({budget}字)...", end=" ", flush=True)
-        try:
-            raw = runtime.generate_chapter(
-                outline,
-                blueprint,
-                ch,
-                sc,
-                prev_summary,
-                budget,
-                model,
-                outline_sources=outline_sources,
-                is_ch4=(num == 4),
-                fewshot_examples=fewshot_examples,
-                extra_requirement=extra_requirement,
-                humanized=humanized,
-            )
-            chapter_refs.append(runtime.chapter_reference_payload(ch, sc, runtime.last_rag_trace()))
-        except Exception as exc:
-            print(f"\n  【错误】{exc}")
-            raw = f"（第{num}章生成失败）"
-            chapter_refs.append(runtime.chapter_reference_payload(ch, sc, {}))
-
-        if runtime.count_chars(raw) > int(budget * 1.35):
-            raw = runtime.hard_trim(raw, int(budget * 1.35))
-
-        raw = runtime.postprocess_chapter_text(raw)
-
-        if runtime.has_low_signal_block(raw):
-            print("  去空转...", end=" ", flush=True)
-            try:
-                tightened = runtime.polish_low_signal(raw, model)
-                tightened = runtime.postprocess_chapter_text(tightened)
-                tightened_delta = abs(runtime.count_chars(tightened) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
-                if tightened and tightened_delta <= 0.25:
-                    raw = tightened
-                    print("完成", end=" ", flush=True)
-                else:
-                    print("跳过", end=" ", flush=True)
-            except Exception as exc:
-                print(f"失败({exc})", end=" ", flush=True)
-
-        if enable_polish:
-            print("  润色...", end=" ", flush=True)
-            try:
-                polished = runtime.polish(raw, model)
-                polished = runtime.postprocess_chapter_text(polished)
-                delta_ratio = abs(runtime.count_chars(polished) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
-                if delta_ratio <= 0.25:
-                    raw = polished
-                    print("完成", end=" ", flush=True)
-                else:
-                    light = runtime.polish_light(raw, model)
-                    light = runtime.postprocess_chapter_text(light)
-                    light_delta = abs(runtime.count_chars(light) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
-                    if light and light_delta <= 0.25:
-                        raw = light
-                        print("轻量完成", end=" ", flush=True)
-                    else:
-                        print("跳过(偏移)", end=" ", flush=True)
-            except Exception as exc:
-                print(f"失败({exc})", end=" ", flush=True)
-
-        quality_issues = runtime.collect_text_quality_issues(raw)
-        quality_threshold = runtime.text_quality_threshold()
-        if len(quality_issues) >= max(1, quality_threshold):
-            print("  文本质检...", end=" ", flush=True)
-            try:
-                repaired = runtime.polish_text_quality(raw, model, quality_issues)
-                repaired = runtime.postprocess_chapter_text(repaired)
-                max_delta = runtime.text_quality_max_delta()
-                repaired_delta = abs(runtime.count_chars(repaired) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
-                if repaired and repaired_delta <= max_delta:
-                    raw = repaired
-                    print("完成", end=" ", flush=True)
-                else:
-                    print("跳过(偏移)", end=" ", flush=True)
-            except Exception as exc:
-                print(f"失败({exc})", end=" ", flush=True)
-
-        cc = runtime.count_chars(raw)
-        total_done += cc
-        print(f"→ {cc}字（累计{total_done}字）")
-
-        chapters_text.append(raw)
-
-        if i < len(plan) - 1:
-            print("  摘要...", end=" ", flush=True)
-            try:
-                prev_summary = runtime.gen_summary(raw, model)
-                print(f"✓  钩={prev_summary.get('hook','')[:20]}")
-            except Exception as exc:
-                prev_summary = fallback_summary_from_text(raw)
-                print(f"降级({exc})")
-
-        cp = runtime.save_ckpt(title, chapters_text)
-        print(f"  断点: {cp}")
-        emit_progress(
-            {
-                "event": "chapter_completed",
-                "chapter": num,
-                "plot": ch.get("plot", ""),
-                "emotion": ch.get("emotion", ""),
-                "hook": ch.get("hook", ""),
-                "text": raw,
-                "word_count": cc,
-                "checkpoint_path": cp,
-                "summary": prev_summary if i < len(plan) - 1 else {},
-            }
-        )
+        total_done += int(chapter_result["word_count"])
+        chapters_text.append(chapter_result["text"])
+        chapter_refs.append(chapter_result["reference"])
+        prev_summary = chapter_result["summary"] or {}
         time.sleep(1)
 
     total = sum(runtime.count_chars(t) for t in chapters_text)
@@ -286,20 +379,83 @@ def generate_novel(
     print(f"【参考Markdown】{ref_md}")
     print(f"【字数】{final}字（目标{w_min}~{w_max}）")
     print(f"{'='*55}\n")
-    emit_progress(
+    _emit_progress(
+        progress_callback,
         {
             "event": "completed",
             "output_path": str(out),
             "novel_text": novel,
             "word_count": final,
+            "blueprint": blueprint,
+            "plan": [_normalize_plan_item(ch) for ch in plan],
+            "blueprint_path": blueprint_path,
+            "reference_json_path": ref_json,
+            "reference_md_path": ref_md,
             "chapters": [
                 {
                     "chapter": idx + 1,
                     "text": chapters_text[idx],
                     "word_count": runtime.count_chars(chapters_text[idx]),
+                    "reference": chapter_refs[idx] if idx < len(chapter_refs) else {},
                 }
                 for idx in range(len(chapters_text))
             ],
         }
     )
     return str(out)
+
+
+def regenerate_chapter(
+    *,
+    outline: str,
+    title: str,
+    model: str,
+    blueprint: dict,
+    plan: list[dict],
+    chapter_no: int,
+    previous_summary: dict | None = None,
+    existing_chapters: list[str] | None = None,
+    enable_polish: bool = True,
+    progress_callback: Callable[[dict], None] | None = None,
+    extra_requirement: str = "",
+    humanized: bool = False,
+) -> dict:
+    if not plan:
+        raise ValueError("缺少章节规划，无法单章重生成")
+
+    chapter_index = max(0, int(chapter_no) - 1)
+    if chapter_index >= len(plan):
+        raise ValueError(f"章节 {chapter_no} 不存在")
+
+    outline_sources = runtime.get_top_sources_from_outline(outline, blueprint)
+    fewshot_examples, fewshot_items = runtime.build_bestseller_fewshot_examples(outline_sources)
+    completed_texts = list(existing_chapters or [])[:chapter_index]
+    result = _generate_single_chapter(
+        title=title,
+        outline=outline,
+        blueprint=blueprint,
+        plan=plan,
+        index=chapter_index,
+        prev_summary=previous_summary or {},
+        model=model,
+        enable_polish=enable_polish,
+        outline_sources=outline_sources,
+        fewshot_examples=fewshot_examples,
+        fewshot_items=fewshot_items,
+        extra_requirement=extra_requirement,
+        humanized=humanized,
+        completed_texts=completed_texts,
+        progress_callback=progress_callback,
+    )
+    return {
+        "chapter": result["chapter"],
+        "plot": result["plot"],
+        "emotion": result["emotion"],
+        "hook": result["hook"],
+        "text": result["text"],
+        "word_count": result["word_count"],
+        "checkpoint_path": result["checkpoint_path"],
+        "summary": result["summary"],
+        "scene_card": result["scene_card"],
+        "reference": result["reference"],
+    }

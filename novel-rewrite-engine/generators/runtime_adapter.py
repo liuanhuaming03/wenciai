@@ -170,7 +170,15 @@ def generate_chapter(
     fewshot_examples: str,
     extra_requirement: str,
     humanized: bool,
+    reference_callback=None,
 ) -> str:
+    def on_reference(payload: dict) -> None:
+        if not reference_callback:
+            return
+        enriched = dict(payload or {})
+        enriched["rag_payload"] = runtime._LAST_RAG_TRACE
+        reference_callback(enriched)
+
     return writing_generate_chapter(
         outline,
         blueprint,
@@ -193,6 +201,7 @@ def generate_chapter(
         fewshot_examples=fewshot_examples,
         extra_requirement=extra_requirement,
         humanized=humanized,
+        reference_callback=on_reference if reference_callback else None,
     )
 
 

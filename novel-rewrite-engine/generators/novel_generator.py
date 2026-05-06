@@ -243,14 +243,27 @@ def _outline_query_section_keys() -> list[str]:
 
 
 @lru_cache(maxsize=1)
+def _get_rag_collection_cached(db_dir: str, collection_name: str, embed_model: str):
+    return create_vector_store(
+        db_dir=Path(db_dir),
+        collection_name=collection_name,
+        model_name=embed_model,
+        local_files_only=True,
+        reset=False,
+        url=str(os.getenv("QDRANT_URL", "") or RAG_CFG.get("url", "") or "").strip(),
+        api_key=str(os.getenv("QDRANT_API_KEY", "") or RAG_CFG.get("api_key", "") or "").strip(),
+    )
+
+
 def _get_rag_collection():
     if not _rag_enabled():
         return None
+    qdrant_url = str(os.getenv("QDRANT_URL", "") or RAG_CFG.get("url", "") or "").strip()
     # 支持相对路径（相对于项目根目录）和绝对路径
     db_dir = Path(RAG_CFG.get("db_dir", ""))
     if not db_dir.is_absolute():
         db_dir = _resolve_project_path(str(db_dir))
-    if not db_dir.exists():
+    if not qdrant_url and not db_dir.exists():
         print(f"【RAG】数据库路径不存在：{db_dir}")
         return None
     try:
@@ -258,27 +271,35 @@ def _get_rag_collection():
             "RAG_EMBED_MODEL",
             str(RAG_CFG.get("embed_model", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"))
         )
-        name = RAG_CFG.get("collection_name", "tomato_novels")
-        return create_vector_store(
-            db_dir=db_dir,
-            collection_name=name,
-            model_name=_embed_model,
-            local_files_only=True,
-            reset=False,
-        )
+        name = str(RAG_CFG.get("collection_name", "tomato_novels") or "tomato_novels")
+        return _get_rag_collection_cached(str(db_dir), name, _embed_model)
     except Exception as e:
         print(f"【RAG】向量库初始化失败：{e}")
+        _get_rag_collection_cached.cache_clear()
         return None
 
 
 @lru_cache(maxsize=1)
+def _get_outline_collection_cached(db_dir: str, collection_name: str, embed_model: str):
+    return create_vector_store(
+        db_dir=Path(db_dir),
+        collection_name=collection_name,
+        model_name=embed_model,
+        local_files_only=True,
+        reset=False,
+        url=str(os.getenv("QDRANT_URL", "") or OUTLINE_RAG.get("url", "") or "").strip(),
+        api_key=str(os.getenv("QDRANT_API_KEY", "") or OUTLINE_RAG.get("api_key", "") or "").strip(),
+    )
+
+
 def _get_outline_collection():
     if not _outline_rag_enabled():
         return None
+    qdrant_url = str(os.getenv("QDRANT_URL", "") or OUTLINE_RAG.get("url", "") or "").strip()
     db_dir = Path(OUTLINE_RAG.get("db_dir", "")).expanduser()
     if not db_dir.is_absolute():
         db_dir = _resolve_project_path(str(db_dir))
-    if not db_dir.exists():
+    if not qdrant_url and not db_dir.exists():
         print(f"【梗概RAG】数据库路径不存在：{db_dir}")
         return None
     try:
@@ -286,16 +307,11 @@ def _get_outline_collection():
             "RAG_EMBED_MODEL",
             str(OUTLINE_RAG.get("embed_model", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"))
         )
-        name = OUTLINE_RAG.get("collection_name", "splitter_outlines")
-        return create_vector_store(
-            db_dir=db_dir,
-            collection_name=name,
-            model_name=_embed_model,
-            local_files_only=True,
-            reset=False,
-        )
+        name = str(OUTLINE_RAG.get("collection_name", "splitter_outlines") or "splitter_outlines")
+        return _get_outline_collection_cached(str(db_dir), name, _embed_model)
     except Exception as e:
         print(f"【梗概RAG】向量库初始化失败：{e}")
+        _get_outline_collection_cached.cache_clear()
         return None
 
 

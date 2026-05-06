@@ -75,6 +75,7 @@ def generate_chapter(
     fewshot_examples: str = "",
     extra_requirement: str = "",
     humanized: bool = False,
+    reference_callback: Callable[[dict], None] | None = None,
 ) -> str:
     last_lines = prev_summary.get("last_lines", "")
     last_block = f"（必须自然衔接这两句后继续）：{last_lines}" if last_lines else "（第一章，直接从开头写起）"
@@ -104,6 +105,8 @@ def generate_chapter(
     )
     if not rag_context:
         rag_context = "（无）"
+    if reference_callback:
+        reference_callback({"rag_context": rag_context})
     scene_card_payload = compact_scene_card_for_generation(scene_card, ch)
     prompt = (
         template.replace("{outline}", outline[:1200])

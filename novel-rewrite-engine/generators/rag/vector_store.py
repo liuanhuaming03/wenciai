@@ -121,6 +121,8 @@ class QdrantCollectionAdapter:
         model_name: str,
         local_files_only: bool = False,
         reset: bool = False,
+        url: str = "",
+        api_key: str = "",
     ) -> None:
         from qdrant_client import QdrantClient
         from qdrant_client.http import models as qmodels
@@ -128,11 +130,19 @@ class QdrantCollectionAdapter:
         self.backend = "qdrant"
         self.db_dir = Path(db_dir)
         self.collection_name = collection_name
-        self.db_dir.mkdir(parents=True, exist_ok=True)
-        cache_key = str(self.db_dir.resolve())
+        self.url = str(url or os.getenv("QDRANT_URL", "") or "").strip()
+        self.api_key = str(api_key or os.getenv("QDRANT_API_KEY", "") or "").strip()
+        if self.url:
+            cache_key = f"server:{self.url}"
+        else:
+            self.db_dir.mkdir(parents=True, exist_ok=True)
+            cache_key = f"local:{self.db_dir.resolve()}"
         self.client = _QDRANT_CLIENT_CACHE.get(cache_key)
         if self.client is None:
-            self.client = QdrantClient(path=str(self.db_dir))
+            if self.url:
+                self.client = QdrantClient(url=self.url, api_key=self.api_key or None)
+            else:
+                self.client = QdrantClient(path=str(self.db_dir))
             _QDRANT_CLIENT_CACHE[cache_key] = self.client
         self.embedder = build_sentence_embedder(model_name, local_files_only=local_files_only)
         warmup = self.embedder(["warmup"])
@@ -302,6 +312,8 @@ def create_vector_store(
     model_name: str,
     local_files_only: bool = False,
     reset: bool = False,
+    url: str = "",
+    api_key: str = "",
 ):
     return QdrantCollectionAdapter(
         db_dir=Path(db_dir).expanduser(),
@@ -309,4 +321,6 @@ def create_vector_store(
         model_name=model_name,
         local_files_only=local_files_only,
         reset=reset,
+        url=url,
+        api_key=api_key,
     )

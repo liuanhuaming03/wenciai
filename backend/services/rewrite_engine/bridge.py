@@ -123,3 +123,82 @@ def generate_novel(
     if not output_path:
         raise RuntimeError(_format_engine_failure("第三部分引擎未返回输出路径", code, raw_logs))
     return output_path
+
+
+def regenerate_chapter(
+    *,
+    outline: str,
+    title: str,
+    blueprint: dict,
+    plan: list[dict],
+    chapter_no: int,
+    previous_summary: dict | None = None,
+    existing_chapters: list[str] | None = None,
+    model: str = "volc",
+    enable_polish: bool = True,
+    progress_callback: Callable[[dict], None] | None = None,
+    extra_requirement: str = "",
+    humanized: bool = False,
+) -> dict:
+    payload = {
+        "mode": "regenerate_chapter",
+        "outline": outline,
+        "title": title,
+        "model": model or "volc",
+        "enable_polish": bool(enable_polish),
+        "extra_requirement": extra_requirement,
+        "humanized": bool(humanized),
+        "blueprint": blueprint or {},
+        "plan": plan or [],
+        "chapter_no": int(chapter_no),
+        "previous_summary": previous_summary or {},
+        "existing_chapters": existing_chapters or [],
+    }
+
+    proc = subprocess.Popen(
+        [_pick_python(), str(ENGINE_ENTRY)],
+        cwd=str(ENGINE_ROOT),
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=_build_env(),
+        bufsize=1,
+    )
+
+    assert proc.stdin is not None
+    proc.stdin.write(json.dumps(payload, ensure_ascii=False))
+    proc.stdin.close()
+
+    result_payload: dict = {}
+    error_message = ""
+    raw_logs: deque[str] = deque(maxlen=RAW_LOG_LIMIT)
+
+    assert proc.stdout is not None
+    for line in proc.stdout:
+        text = line.strip()
+        if not text:
+            continue
+        try:
+            event = json.loads(text)
+        except Exception:
+            raw_logs.append(text)
+            continue
+        event_type = str(event.get("type") or "").strip()
+        data = event.get("payload") or {}
+        if event_type == "progress" and progress_callback:
+            progress_callback(data)
+        elif event_type == "result":
+            result_payload = data if isinstance(data, dict) else {}
+        elif event_type == "error":
+            error_message = str((data or {}).get("message") or "第三部分章节重生成失败")
+            raw_logs.append(f"[error-event] {error_message}")
+
+    code = proc.wait()
+    if code != 0:
+        raise RuntimeError(_format_engine_failure(error_message, code, raw_logs))
+    if not result_payload:
+        raise RuntimeError(_format_engine_failure("第三部分章节重生成未返回结果", code, raw_logs))
+    return result_payload

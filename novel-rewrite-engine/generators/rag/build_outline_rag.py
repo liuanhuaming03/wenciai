@@ -50,6 +50,8 @@ DB_DIR = Path(
         str(_PROJECT_ROOT / "data" / "rag_db" / "qdrant_db"),
     )
 ).expanduser()
+QDRANT_URL = str(os.getenv("QDRANT_URL", "") or VECTOR_STORE_CFG.get("url", "") or "").strip()
+QDRANT_API_KEY = str(os.getenv("QDRANT_API_KEY", "") or VECTOR_STORE_CFG.get("api_key", "") or "").strip()
 COLLECTION_NAME = str(VECTOR_STORE_CFG.get("collection_name", "splitter_outlines") or "splitter_outlines")
 RESET_COLLECTION = bool(VECTOR_STORE_CFG.get("reset_collection", True))
 EMBED_MODEL = os.getenv(
@@ -59,7 +61,7 @@ EMBED_MODEL = os.getenv(
 INPUT_DIR = Path(
     os.getenv(
         "OUTLINE_INPUT_DIR",
-        str(_PROJECT_ROOT / "data" / "outline"),
+        str(_PROJECT_ROOT / str(INPUT_CFG.get("outline_dir", "data/corpus/outline") or "data/corpus/outline")),
     )
 ).expanduser()
 INPUT_FILE_SUFFIX = str(INPUT_CFG.get("file_suffix", "_拆解结果.txt") or "_拆解结果.txt")
@@ -94,7 +96,7 @@ def build_outline_db() -> None:
     try:
         DB_DIR.mkdir(parents=True, exist_ok=True)
         print(f"嵌入模型：{EMBED_MODEL}")
-        print("向量后端：qdrant")
+        print(f"向量后端：qdrant server ({QDRANT_URL})" if QDRANT_URL else "向量后端：qdrant local")
         print("首次运行可能需要下载模型，请耐心等待…")
         collection = create_vector_store(
             db_dir=DB_DIR,
@@ -102,6 +104,8 @@ def build_outline_db() -> None:
             model_name=EMBED_MODEL,
             local_files_only=True,
             reset=RESET_COLLECTION,
+            url=QDRANT_URL,
+            api_key=QDRANT_API_KEY,
         )
         _ = collection.embedder(["warmup"])
     except Exception as exc:
