@@ -8,16 +8,17 @@ import re
 import sys
 from pathlib import Path
 
-import generators.novel_generator_v18 as runtime
-from generators.pipeline import generate_novel
+import generators.novel_generator as runtime
+from generators.generation_pipeline import generate_novel
 
 __all__ = ["main"]
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="番茄热榜短篇小说生成器 v18")
+    parser = argparse.ArgumentParser(description="番茄热榜短篇小说生成器")
     parser.add_argument("input", nargs="?", default="", help="梗概文件路径")
     parser.add_argument("--title", "-t", default="", help="小说标题")
+    parser.add_argument("--model", default="", help="模型别名：deepseek / doubao / kimi")
     parser.add_argument("--target", type=int, default=runtime.W_TARGET)
     parser.add_argument("--no-polish", action="store_true")
     parser.add_argument("--config", "-c", default="", help="配置文件路径")
@@ -27,7 +28,7 @@ def main() -> int:
     parser.add_argument("--extra-requirement", default="", help="追加本次写作要求")
     parser.add_argument("--save-blueprint", action="store_true", help="额外导出本次蓝图与10章规划")
     args = parser.parse_args()
-    args.model = runtime.DEF_MOD
+    args.model = str(args.model or runtime.DEF_MOD).strip() or runtime.DEF_MOD
 
     if args.config and os.path.isfile(args.config):
         runtime.CFG_PATH = Path(args.config)
@@ -49,8 +50,8 @@ def main() -> int:
         outline_dir = p if p.is_dir() else None
 
     try:
-        content, filepath, detected_model = runtime.get_input(args.input, outline_dir)
-        if detected_model:
+        content, filepath, detected_model = runtime.get_input(args.input, outline_dir, default_model=args.model)
+        if detected_model and not str(args.model or "").strip():
             args.model = detected_model
     except Exception as exc:
         print(f"【错误】{exc}")

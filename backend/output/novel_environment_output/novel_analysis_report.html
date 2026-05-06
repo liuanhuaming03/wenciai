@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>爆款小说三层分析报告</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #081120 0%, #0d1b2a 55%, #101d33 100%);
+      color: #eef4ff;
+    }
+    .container { max-width: 1500px; margin: 0 auto; padding: 32px 24px 60px; }
+    .hero {
+      padding: 28px 32px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+    .hero h1 { margin: 0 0 12px; font-size: 32px; }
+    .hero p { margin: 8px 0; color: #bfd3ff; line-height: 1.7; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .stat-card {
+      background: rgba(16, 34, 61, 0.88);
+      border: 1px solid rgba(136, 181, 255, 0.18);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .stat-card .label { font-size: 13px; color: #94b7ff; margin-bottom: 8px; }
+    .stat-card .value { font-size: 26px; font-weight: 700; color: #fff; }
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .panel {
+      margin-top: 22px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.25);
+    }
+    .chart-box { height: 420px; }
+    .chart-box-tall { height: 520px; }
+    .chart-box-wide { height: 480px; }
+    .section-title { margin: 8px 8px 16px; font-size: 20px; color: #fff; }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .category-card {
+      background: rgba(11, 24, 46, 0.88);
+      border: 1px solid rgba(130, 176, 255, 0.16);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .category-head {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 12px; margin-bottom: 10px;
+    }
+    .category-head h3 { margin: 0; font-size: 18px; color: #fff; }
+    .category-head span { color: #8fdcff; font-weight: 700; }
+    .tag-area { margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      display: inline-block; padding: 3px 10px; border-radius: 20px;
+      background: rgba(0,212,255,0.15); color: #7cd4ff; font-size: 12px;
+      border: 1px solid rgba(0,212,255,0.3);
+    }
+    .novel-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .novel-list li { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); }
+    .novel-name { font-size: 13px; color: #fff; display: block; margin-bottom: 3px; word-break: break-all; }
+    .novel-meta { font-size: 11px; color: #9bb8e8; }
+    .more-hint { font-size: 12px; color: #6a8cc0; font-style: italic; padding: 4px 10px !important; }
+    .mapping-table {
+      width: 100%; border-collapse: collapse; margin-top: 10px;
+    }
+    .mapping-table th, .mapping-table td {
+      padding: 12px 14px; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .mapping-table th { color: #94b7ff; font-size: 13px; font-weight: 600; }
+    .mapping-table td { font-size: 13px; }
+    .wv-cell { font-weight: 700; color: #8fdcff; min-width: 60px; }
+    .footer-note { margin-top: 20px; color: #97aedf; font-size: 13px; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>📚 爆款小说三层分析报告</h1>
+      <p>基于每篇小说前1/3文本抽样，由 DeepSeek 自动分析世界观、题材和场景三个维度。</p>
+      <p>报告生成时间：2026-03-27 13:24:18 &nbsp;|&nbsp; 模型：deepseek-chat</p>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="label">小说总数</div>
+          <div class="value">1000</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">世界观类别</div>
+          <div class="value">5</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">题材类别</div>
+          <div class="value">20</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">场景种类</div>
+          <div class="value">460</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 图表区域 -->
+    <section class="charts">
+      <div class="panel">
+        <h2 class="section-title">🌍 世界观分布</h2>
+        <div id="wvPieChart" class="chart-box"></div>
+      </div>
+      <div class="panel">
+        <h2 class="section-title">📊 题材分布（聚类后）</h2>
+        <div id="genreBarChart" class="chart-box"></div>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="panel">
+        <h2 class="section-title">🏠 场景库 TOP30</h2>
+        <div id="sceneBarChart" class="chart-box"></div>
+      </div>
+      <div class="panel">
+        <h2 class="section-title">🔗 世界观 → 题材 桑基图</h2>
+        <div id="sankeyChart" class="chart-box-tall"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">🗺️ 世界观 × 题材 热力图</h2>
+      <div id="heatmapChart" class="chart-box-wide"></div>
+    </section>
+
+    <!-- 世界观→题材映射表 -->
+    <section class="panel">
+      <h2 class="section-title">📋 世界观 → 可用题材映射表</h2>
+      
+        <table class="mapping-table">
+            <thead><tr><th>世界观</th><th>可用题材</th></tr></thead>
+            <tbody><tr><td class="wv-cell">现代</td><td><span class="tag">恋爱婚姻</span><span class="tag">职场奋斗</span><span class="tag">悬疑推理</span><span class="tag">豪门恩怨</span><span class="tag">女性成长</span><span class="tag">都市爽文</span><span class="tag">校园生活</span><span class="tag">复仇翻案</span><span class="tag">仙侠玄幻</span><span class="tag">穿越重生</span><span class="tag">市井生活</span><span class="tag">赘婿逆袭</span><span class="tag">娱乐圈</span><span class="tag">军旅热血</span><span class="tag">竞技体育</span><span class="tag">养生励志</span></td></tr><tr><td class="wv-cell">年代</td><td><span class="tag">恋爱婚姻</span><span class="tag">悬疑推理</span><span class="tag">女性成长</span><span class="tag">年代故事</span><span class="tag">豪门恩怨</span><span class="tag">市井生活</span><span class="tag">穿越重生</span><span class="tag">复仇翻案</span><span class="tag">职场奋斗</span><span class="tag">校园生活</span><span class="tag">军旅热血</span><span class="tag">都市爽文</span></td></tr><tr><td class="wv-cell">古代</td><td><span class="tag">历史权谋</span><span class="tag">穿越重生</span><span class="tag">复仇翻案</span><span class="tag">恋爱婚姻</span><span class="tag">悬疑推理</span><span class="tag">豪门恩怨</span><span class="tag">市井生活</span><span class="tag">职场奋斗</span><span class="tag">军旅热血</span><span class="tag">赘婿逆袭</span><span class="tag">女性成长</span><span class="tag">仙侠玄幻</span></td></tr><tr><td class="wv-cell">未来</td><td><span class="tag">悬疑推理</span><span class="tag">末世末日</span><span class="tag">复仇翻案</span><span class="tag">仙侠玄幻</span></td></tr><tr><td class="wv-cell">玄幻</td><td><span class="tag">仙侠玄幻</span><span class="tag">悬疑推理</span><span class="tag">穿越重生</span><span class="tag">职场奋斗</span><span class="tag">都市爽文</span><span class="tag">恋爱婚姻</span><span class="tag">养成游戏</span><span class="tag">竞技体育</span></td></tr></tbody>
+        </table>
+        
+      <div class="footer-note">此映射表基于实际小说数据统计，可直接用于前端「世界观→题材」联动过滤。</div>
+    </section>
+
+    <!-- 世界观详情卡片 -->
+    <section class="panel">
+      <h2 class="section-title">🌐 世界观分类详情</h2>
+      <div class="category-grid">
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>现代</h3>
+                    <span>714 篇</span>
+                </div>
+                <div class="tag-area"><span class="tag">恋爱婚姻</span><span class="tag">职场奋斗</span><span class="tag">悬疑推理</span><span class="tag">豪门恩怨</span><span class="tag">女性成长</span><span class="tag">都市爽文</span><span class="tag">校园生活</span><span class="tag">复仇翻案</span><span class="tag">仙侠玄幻</span><span class="tag">穿越重生</span></div>
+                <ul class="novel-list"><li><span class="novel-name">00后为起号恶意抹黑公司，我反手送她上热搜.txt</span><span class="novel-meta">职场奋斗 · 战情室, 办公室, 会议室</span></li><li><span class="novel-name">16岁中国少年杀穿英超.txt</span><span class="novel-meta">竞技体育 · 更衣室, 球场</span></li><li><span class="novel-name">1穿成虐文女主的狗后，我踹了渣男.txt</span><span class="novel-meta">穿越重生 · 别墅, 公司</span></li><li><span class="novel-name">24小时我送首富女婿吃牢饭.txt</span><span class="novel-meta">职场奋斗 · 公司, 办公室</span></li><li><span class="novel-name">25岁，我必须让你爱上我.txt</span><span class="novel-meta">悬疑推理 · 吊脚楼, 清水寨, 深山</span></li><li><span class="novel-name">27万拍C位摊位、5天回本近半、宣传家乡美食.txt</span><span class="novel-meta">职场奋斗 · 庙会, 摊位, 竞拍场</span></li><li><span class="novel-name">28的真相.txt</span><span class="novel-meta">悬疑推理 · 图书馆, 旧书屋</span></li><li><span class="novel-name">35年后母亲想道歉，我用了3秒钟决定不去.txt</span><span class="novel-meta">女性成长 · 医院, 殡仪馆, 小镇</span></li><li><span class="novel-name">404号地铁.txt</span><span class="novel-meta">悬疑推理 · 隧道, 车厢</span></li><li><span class="novel-name">40岁北漂求生录：求职连踩六道黑坑.txt</span><span class="novel-meta">职场奋斗 · 银行, 网红村, 公司</span></li><li><span class="novel-name">40岁后盲目运动险丧命，我靠科学健身逆袭成养生达人.txt</span><span class="novel-meta">养生励志 · 医院, 球场</span></li><li><span class="novel-name">40岁被裁那天，我把自己分成三份.txt</span><span class="novel-meta">职场奋斗 · 会议室, 家中, 地铁</span></li><li><span class="novel-name">59秒，是妈妈一生的牵挂.txt</span><span class="novel-meta">女性成长 · 办公室, 医院, 家中</span></li><li><span class="novel-name">602.txt</span><span class="novel-meta">悬疑推理 · 家中, 楼道</span></li><li><span class="novel-name">60岁老太告我顶替上大学？我反手掀了她20年的烂账.txt</span><span class="novel-meta">复仇翻案 · 法庭, 办公室, 家中</span></li><li class="more-hint">...共 714 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>年代</h3>
+                    <span>62 篇</span>
+                </div>
+                <div class="tag-area"><span class="tag">恋爱婚姻</span><span class="tag">悬疑推理</span><span class="tag">女性成长</span><span class="tag">年代故事</span><span class="tag">豪门恩怨</span><span class="tag">市井生活</span><span class="tag">穿越重生</span><span class="tag">复仇翻案</span><span class="tag">职场奋斗</span><span class="tag">校园生活</span></div>
+                <ul class="novel-list"><li><span class="novel-name">《槐花落尽时_批斗的年代》.txt</span><span class="novel-meta">复仇翻案 · 旧家属区, 仓库</span></li><li><span class="novel-name">【铁血戍山河】.txt</span><span class="novel-meta">军旅热血 · 军营, 战场</span></li><li><span class="novel-name">一块砖头砸在我妈头上，两年后，大伯家只剩一个人.txt</span><span class="novel-meta">女性成长 · 家中, 旧家属区</span></li><li><span class="novel-name">一梦晚清烟雨长.txt</span><span class="novel-meta">恋爱婚姻 · 旧书坊, 女学, 家中</span></li><li><span class="novel-name">七零军婚：做完系统任务我踹了渣夫.txt</span><span class="novel-meta">恋爱婚姻 · 军区大院, 家中, 医院</span></li><li><span class="novel-name">七零年代，我靠给祖坟看风水躺赢.txt</span><span class="novel-meta">悬疑推理 · 家中, 深山</span></li><li><span class="novel-name">七零随军，孕吐后我抽醒了铁血老公.txt</span><span class="novel-meta">恋爱婚姻 · 家中, 医院</span></li><li><span class="novel-name">下乡后，我错把军官大佬当成了冤大头.txt</span><span class="novel-meta">恋爱婚姻 · 农村, 知青点, 玉米地</span></li><li><span class="novel-name">不再阻止奶奶捡福寿螺，她害死全家.txt</span><span class="novel-meta">女性成长 · 家中, 池塘</span></li><li><span class="novel-name">东北黄仙传.txt</span><span class="novel-meta">悬疑推理 · 深山, 家中</span></li><li><span class="novel-name">乌蒙驿语.txt</span><span class="novel-meta">悬疑推理 · 公司, 老街, 档案馆</span></li><li><span class="novel-name">乌镇锦鳞泪，一生等未归.txt</span><span class="novel-meta">恋爱婚姻 · 小镇, 码头, 绣坊</span></li><li><span class="novel-name">争地.txt</span><span class="novel-meta">市井生活 · 晒谷场, 田地, 村口</span></li><li><span class="novel-name">井底白瞳.txt</span><span class="novel-meta">悬疑推理 · 深山, 旧家属区</span></li><li><span class="novel-name">人生的归宿.txt</span><span class="novel-meta">女性成长 · 家中, 小村庄</span></li><li class="more-hint">...共 62 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>古代</h3>
+                    <span>104 篇</span>
+                </div>
+                <div class="tag-area"><span class="tag">历史权谋</span><span class="tag">穿越重生</span><span class="tag">复仇翻案</span><span class="tag">恋爱婚姻</span><span class="tag">悬疑推理</span><span class="tag">豪门恩怨</span><span class="tag">市井生活</span><span class="tag">职场奋斗</span><span class="tag">军旅热血</span><span class="tag">赘婿逆袭</span></div>
+                <ul class="novel-list"><li><span class="novel-name">《冷宫皇子他谋反了》.txt</span><span class="novel-meta">历史权谋 · 冷宫, 皇宫</span></li><li><span class="novel-name">《王爷的医女妻》.txt</span><span class="novel-meta">恋爱婚姻 · 竹林, 竹屋</span></li><li><span class="novel-name">《退婚后，太子跪求我复合》.txt</span><span class="novel-meta">复仇翻案 · 皇宫, 王府, 侯府</span></li><li><span class="novel-name">《重生归来：她把江山翻了个底朝天》.txt</span><span class="novel-meta">复仇翻案 · 房间, 皇宫</span></li><li><span class="novel-name">《错位时空：我在大雍当掌柜》.txt</span><span class="novel-meta">穿越重生 · 杂货铺, 街道</span></li><li><span class="novel-name">《骨牌发烫：我撕穿假太子的犬纹骨相》.txt</span><span class="novel-meta">悬疑推理 · 皇宫, 藏真阁, 太医院</span></li><li><span class="novel-name">【将门定山河】.txt</span><span class="novel-meta">复仇翻案 · 偏院, 侯府</span></li><li><span class="novel-name">【戍边破狼烟】.txt</span><span class="novel-meta">军旅热血 · 城头, 军营</span></li><li><span class="novel-name">【故梦】.txt</span><span class="novel-meta">复仇翻案 · 皇宫, 酒楼</span></li><li><span class="novel-name">【朱墙谋心计】.txt</span><span class="novel-meta">历史权谋 · 皇宫, 碎玉轩</span></li><li><span class="novel-name">【深宫夺嫡谋】.txt</span><span class="novel-meta">历史权谋 · 皇宫, 东宫, 冷宫</span></li><li><span class="novel-name">【破阵惊寒】.txt</span><span class="novel-meta">军旅热血 · 皇宫, 战场</span></li><li><span class="novel-name">【锦堂春雪暖】.txt</span><span class="novel-meta">豪门恩怨 · 苏府, 将军府</span></li><li><span class="novel-name">一匣相思.txt</span><span class="novel-meta">恋爱婚姻 · 教坊司, 乐房</span></li><li><span class="novel-name">一担炊火，半袖风月.txt</span><span class="novel-meta">市井生活 · 街道, 县衙</span></li><li class="more-hint">...共 104 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>未来</h3>
+                    <span>21 篇</span>
+                </div>
+                <div class="tag-area"><span class="tag">悬疑推理</span><span class="tag">末世末日</span><span class="tag">复仇翻案</span><span class="tag">仙侠玄幻</span></div>
+                <ul class="novel-list"><li><span class="novel-name">AI纪元：人类最后的温度.txt</span><span class="novel-meta">悬疑推理 · 家中, 楼道</span></li><li><span class="novel-name">丧尸末世，我的男友体内有抗体.txt</span><span class="novel-meta">悬疑推理 · 家中, 街道, 仓库</span></li><li><span class="novel-name">为救白月光，他把我推进丧尸潮，却不知我怀了他的崽.txt</span><span class="novel-meta">复仇翻案 · 废墟, 车厢, 仓库</span></li><li><span class="novel-name">五十年末日后，重生不救白眼狼.txt</span><span class="novel-meta">复仇翻案 · 家中, 废墟</span></li><li><span class="novel-name">从未来穿回来的男人.txt</span><span class="novel-meta">悬疑推理 · Live, 小剧场</span></li><li><span class="novel-name">从解锁可控核聚变开始拯救世界.txt</span><span class="novel-meta">悬疑推理 · 实验室, 办公室, 校园</span></li><li><span class="novel-name">他们说我是废柴，直到情绪成了核武器.txt</span><span class="novel-meta">仙侠玄幻 · 校园, 联军总部, 异变区</span></li><li><span class="novel-name">你的谎言价值连城.txt</span><span class="novel-meta">悬疑推理 · 银行, 金库, 办公室</span></li><li><span class="novel-name">信息永生，唯你不朽.txt</span><span class="novel-meta">悬疑推理 · 实验室, 办公室</span></li><li><span class="novel-name">借月光种一封信.txt</span><span class="novel-meta">悬疑推理 · 实验楼, 温室, 教堂</span></li><li><span class="novel-name">克苏鲁探案：千万年之后.txt</span><span class="novel-meta">悬疑推理 · 办公室, 家中, 街道</span></li><li><span class="novel-name">全家以为名额分完了，没人知道避难所密码在我手里.txt</span><span class="novel-meta">末世末日 · 家中, 地下车库</span></li><li><span class="novel-name">全球冰封：我的空间通末世.txt</span><span class="novel-meta">末世末日 · 家中, 仓库</span></li><li><span class="novel-name">出租人生后我是谁.txt</span><span class="novel-meta">悬疑推理 · 公司, 家中, 小区</span></li><li><span class="novel-name">别人逃亡时，我守老楼成末日霸主.txt</span><span class="novel-meta">末世末日 · 老楼, 楼道, 天台</span></li><li class="more-hint">...共 21 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>玄幻</h3>
+                    <span>99 篇</span>
+                </div>
+                <div class="tag-area"><span class="tag">仙侠玄幻</span><span class="tag">悬疑推理</span><span class="tag">穿越重生</span><span class="tag">职场奋斗</span><span class="tag">都市爽文</span><span class="tag">恋爱婚姻</span><span class="tag">养成游戏</span><span class="tag">竞技体育</span></div>
+                <ul class="novel-list"><li><span class="novel-name">《天机录：山海劫》.txt</span><span class="novel-meta">仙侠玄幻 · 深山, 废墟, 秘境</span></li><li><span class="novel-name">《废柴逆袭：从被逐弃子到三界尊主》.txt</span><span class="novel-meta">仙侠玄幻 · 宗门, 坊市, 山洞</span></li><li><span class="novel-name">《开局觉醒神级变身系统，我乃镇国武神》.txt</span><span class="novel-meta">都市爽文 · 校园, 街道</span></li><li><span class="novel-name">《赶尸人》.txt</span><span class="novel-meta">悬疑推理 · 深山, 亡魂谷</span></li><li><span class="novel-name">《逆命灯》.txt</span><span class="novel-meta">仙侠玄幻 · 黑市, 葬神渊, 无咎馆</span></li><li><span class="novel-name">《青云观的扫地杂役》.txt</span><span class="novel-meta">仙侠玄幻 · 宗门, 藏经阁</span></li><li><span class="novel-name">《龙语者》.txt</span><span class="novel-meta">仙侠玄幻 · 森林, 宗门, 校园</span></li><li><span class="novel-name">万古第一圣体第一卷第157～159章.txt</span><span class="novel-meta">仙侠玄幻 · 宗门, 山门</span></li><li><span class="novel-name">万古第一圣体第一卷第160～162章.txt</span><span class="novel-meta">仙侠玄幻 · 宗门, 秘境</span></li><li><span class="novel-name">万古第一圣体第一卷第（163～164章）.txt</span><span class="novel-meta">仙侠玄幻 · 秘境, 宗门</span></li><li><span class="novel-name">万古第一圣体第一卷第（165～166）章.txt</span><span class="novel-meta">仙侠玄幻 · 秘境, 宗门</span></li><li><span class="novel-name">万古第一圣体第一卷第（167～169）章.txt</span><span class="novel-meta">仙侠玄幻 · 宗门, 秘境, 山洞</span></li><li><span class="novel-name">万古第一圣体第一卷第（170～173章）.txt</span><span class="novel-meta">仙侠玄幻 · 宗门, 秘境, 山洞</span></li><li><span class="novel-name">万古第一萌：老祖他在襁褓中修仙.txt</span><span class="novel-meta">仙侠玄幻 · 宗门, 皇宫</span></li><li><span class="novel-name">万界仙帝重生归.txt</span><span class="novel-meta">仙侠玄幻 · 宗门, 房间</span></li><li class="more-hint">...共 99 篇</li></ul>
+            </section>
+            </div>
+    </section>
+
+    <!-- 题材详情卡片 -->
+    <section class="panel">
+      <h2 class="section-title">🎭 题材分类详情</h2>
+      <div class="category-grid">
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>恋爱婚姻</h3>
+                    <span>208 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">[追妻]：我想通了我是爱你的.txt</span><span class="novel-meta">现代 · 海边, 房间</span></li><li><span class="novel-name">“你真的爱我吗？”.txt</span><span class="novel-meta">现代 · 家中, 房间</span></li><li><span class="novel-name">《刚和冰山总裁离婚，我车祸她急疯了》.txt</span><span class="novel-meta">现代 · 医院, 公司</span></li><li><span class="novel-name">《她忘了我，本能却还爱着》.txt</span><span class="novel-meta">现代 · 花店, 医院, 家中</span></li><li><span class="novel-name">《弃妇摊煎饼，前夫跪求我复婚》.txt</span><span class="novel-meta">现代 · 宴会厅, 摊位</span></li><li><span class="novel-name">《王爷的医女妻》.txt</span><span class="novel-meta">古代 · 竹林, 竹屋</span></li><li><span class="novel-name">《盛夏芬德拉》婚后番外·岁岁皆甜4.txt</span><span class="novel-meta">现代 · 别墅, 家中, 幼儿园</span></li><li><span class="novel-name">一匣相思.txt</span><span class="novel-meta">古代 · 教坊司, 乐房</span></li><li><span class="novel-name">一梦晚清烟雨长.txt</span><span class="novel-meta">年代 · 旧书坊, 女学, 家中</span></li><li><span class="novel-name">一次飞机失事让我收获一生挚爱.txt</span><span class="novel-meta">现代 · 深山, 溪边</span></li><li class="more-hint">...共 208 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>悬疑推理</h3>
+                    <span>130 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">25岁，我必须让你爱上我.txt</span><span class="novel-meta">现代 · 吊脚楼, 清水寨, 深山</span></li><li><span class="novel-name">28的真相.txt</span><span class="novel-meta">现代 · 图书馆, 旧书屋</span></li><li><span class="novel-name">404号地铁.txt</span><span class="novel-meta">现代 · 隧道, 车厢</span></li><li><span class="novel-name">602.txt</span><span class="novel-meta">现代 · 家中, 楼道</span></li><li><span class="novel-name">AI纪元：人类最后的温度.txt</span><span class="novel-meta">未来 · 家中, 楼道</span></li><li><span class="novel-name">《情绪典当行》.txt</span><span class="novel-meta">现代 · 典当行, 街道, 家中</span></li><li><span class="novel-name">《赶尸人》.txt</span><span class="novel-meta">玄幻 · 深山, 亡魂谷</span></li><li><span class="novel-name">《骨牌发烫：我撕穿假太子的犬纹骨相》.txt</span><span class="novel-meta">古代 · 皇宫, 藏真阁, 太医院</span></li><li><span class="novel-name">一个人在深圳打工之门锁有问题.txt</span><span class="novel-meta">现代 · 房间, 楼道</span></li><li><span class="novel-name">七零年代，我靠给祖坟看风水躺赢.txt</span><span class="novel-meta">年代 · 家中, 深山</span></li><li class="more-hint">...共 130 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>职场奋斗</h3>
+                    <span>99 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">00后为起号恶意抹黑公司，我反手送她上热搜.txt</span><span class="novel-meta">现代 · 战情室, 办公室, 会议室</span></li><li><span class="novel-name">24小时我送首富女婿吃牢饭.txt</span><span class="novel-meta">现代 · 公司, 办公室</span></li><li><span class="novel-name">27万拍C位摊位、5天回本近半、宣传家乡美食.txt</span><span class="novel-meta">现代 · 庙会, 摊位, 竞拍场</span></li><li><span class="novel-name">40岁北漂求生录：求职连踩六道黑坑.txt</span><span class="novel-meta">现代 · 银行, 网红村, 公司</span></li><li><span class="novel-name">40岁被裁那天，我把自己分成三份.txt</span><span class="novel-meta">现代 · 会议室, 家中, 地铁</span></li><li><span class="novel-name">6G项目遇刺头，我反被带飞成副总裁.txt</span><span class="novel-meta">现代 · 公司, 网红村</span></li><li><span class="novel-name">96小时.txt</span><span class="novel-meta">现代 · 银行, 会议室, 医院</span></li><li><span class="novel-name">98年父亲下岗，26年我的AI危机.txt</span><span class="novel-meta">现代 · 办公室, 家中, 摊位</span></li><li><span class="novel-name">AI短剧霸场后，我靠真人演技封神.txt</span><span class="novel-meta">现代 · 家中, 楼道</span></li><li><span class="novel-name">《家事法庭》.txt</span><span class="novel-meta">现代 · 法庭, 办公室</span></li><li class="more-hint">...共 99 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>豪门恩怨</h3>
+                    <span>92 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">lo二楼惊魂·以背承伤.txt</span><span class="novel-meta">现代 · 别墅, 医院</span></li><li><span class="novel-name">《原来我不是金丝雀》.txt</span><span class="novel-meta">现代 · 公司, 家中, 医院</span></li><li><span class="novel-name">《我赠你肾脏，你赠我死亡》.txt</span><span class="novel-meta">现代 · 民政局, 别墅, 医院</span></li><li><span class="novel-name">《豪门管家：我靠收纳掀翻百年古堡，掌权登顶》.txt</span><span class="novel-meta">现代 · 古堡, 库房</span></li><li><span class="novel-name">《重生后我掀翻豪门：渣男贱女给我陪葬》.txt</span><span class="novel-meta">现代 · 医院, 公司</span></li><li><span class="novel-name">【锦堂春雪暖】.txt</span><span class="novel-meta">古代 · 苏府, 将军府</span></li><li><span class="novel-name">一万隐忍值清零后，我送豪门全家下地狱.txt</span><span class="novel-meta">现代 · 别墅, 酒店, 公司</span></li><li><span class="novel-name">一年一千万，学霸后妈在豪门杀疯了.txt</span><span class="novel-meta">现代 · 别墅, 宴会厅</span></li><li><span class="novel-name">三年囚宠：前夫的悔恨.txt</span><span class="novel-meta">现代 · 别墅, 房间</span></li><li><span class="novel-name">丑小鸭不装了，财阀大佬争着宠.txt</span><span class="novel-meta">现代 · 别墅, 宴会厅</span></li><li class="more-hint">...共 92 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>仙侠玄幻</h3>
+                    <span>87 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">《天机录：山海劫》.txt</span><span class="novel-meta">玄幻 · 深山, 废墟, 秘境</span></li><li><span class="novel-name">《废柴逆袭：从被逐弃子到三界尊主》.txt</span><span class="novel-meta">玄幻 · 宗门, 坊市, 山洞</span></li><li><span class="novel-name">《逆命灯》.txt</span><span class="novel-meta">玄幻 · 黑市, 葬神渊, 无咎馆</span></li><li><span class="novel-name">《青云观的扫地杂役》.txt</span><span class="novel-meta">玄幻 · 宗门, 藏经阁</span></li><li><span class="novel-name">《龙语者》.txt</span><span class="novel-meta">玄幻 · 森林, 宗门, 校园</span></li><li><span class="novel-name">万古第一圣体第一卷第157～159章.txt</span><span class="novel-meta">玄幻 · 宗门, 山门</span></li><li><span class="novel-name">万古第一圣体第一卷第160～162章.txt</span><span class="novel-meta">玄幻 · 宗门, 秘境</span></li><li><span class="novel-name">万古第一圣体第一卷第（163～164章）.txt</span><span class="novel-meta">玄幻 · 秘境, 宗门</span></li><li><span class="novel-name">万古第一圣体第一卷第（165～166）章.txt</span><span class="novel-meta">玄幻 · 秘境, 宗门</span></li><li><span class="novel-name">万古第一圣体第一卷第（167～169）章.txt</span><span class="novel-meta">玄幻 · 宗门, 秘境, 山洞</span></li><li class="more-hint">...共 87 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>女性成长</h3>
+                    <span>73 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">35年后母亲想道歉，我用了3秒钟决定不去.txt</span><span class="novel-meta">现代 · 医院, 殡仪馆, 小镇</span></li><li><span class="novel-name">59秒，是妈妈一生的牵挂.txt</span><span class="novel-meta">现代 · 办公室, 医院, 家中</span></li><li><span class="novel-name">《怎么我做什么都是错的》.txt</span><span class="novel-meta">现代 · 家中, 公司</span></li><li><span class="novel-name">《替你去春天》.txt</span><span class="novel-meta">现代 · 家中, 旧家属区, 公司</span></li><li><span class="novel-name">一个资助名额两个孩子，妈妈想都没想就选了弟弟.txt</span><span class="novel-meta">现代 · 办公室, 家中, 工厂</span></li><li><span class="novel-name">一块砖头砸在我妈头上，两年后，大伯家只剩一个人.txt</span><span class="novel-meta">年代 · 家中, 旧家属区</span></li><li><span class="novel-name">一家人合起来骗我，我不哭后，全家跪了.txt</span><span class="novel-meta">现代 · 家中, 办公室</span></li><li><span class="novel-name">一棵会发芽的树.txt</span><span class="novel-meta">现代 · 公司, 家中</span></li><li><span class="novel-name">不再阻止奶奶捡福寿螺，她害死全家.txt</span><span class="novel-meta">年代 · 家中, 池塘</span></li><li><span class="novel-name">不算太孤独.txt</span><span class="novel-meta">现代 · 家中, 老年大学</span></li><li class="more-hint">...共 73 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>都市爽文</h3>
+                    <span>62 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">《开局觉醒神级变身系统，我乃镇国武神》.txt</span><span class="novel-meta">玄幻 · 校园, 街道</span></li><li><span class="novel-name">一诺千金系统：我靠兑现承诺，赚了八个亿.txt</span><span class="novel-meta">现代 · 建材市场, 老家属院</span></li><li><span class="novel-name">七年供养，不如他回国一张机票.txt</span><span class="novel-meta">现代 · KTV, 公司, 奢侈品店</span></li><li><span class="novel-name">万亿房东：我的租客全是顶级美女.txt</span><span class="novel-meta">现代 · 公寓, 公司, 家中</span></li><li><span class="novel-name">万家灯火等一人.txt</span><span class="novel-meta">现代 · 写字楼, 便利店, 街道</span></li><li><span class="novel-name">万界代偿系统.txt</span><span class="novel-meta">现代 · 房间, 校园, 街道</span></li><li><span class="novel-name">上班的路上，意外救下一对母子.txt</span><span class="novel-meta">现代 · 地铁, 街道, 公司</span></li><li><span class="novel-name">为了游戏机，我假装绝症骗哭冰山总裁.txt</span><span class="novel-meta">现代 · 家中, 公司</span></li><li><span class="novel-name">亲妈带养女抢我救命骨髓，我直接签字放弃治疗.txt</span><span class="novel-meta">现代 · 医院, 病房</span></li><li><span class="novel-name">代驾的奇遇.txt</span><span class="novel-meta">现代 · 酒店, 车厢</span></li><li class="more-hint">...共 62 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>复仇翻案</h3>
+                    <span>58 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">60岁老太告我顶替上大学？我反手掀了她20年的烂账.txt</span><span class="novel-meta">现代 · 法庭, 办公室, 家中</span></li><li><span class="novel-name">Polymarket的血筹.txt</span><span class="novel-meta">现代 · 办公室, 码头</span></li><li><span class="novel-name">《槐花落尽时_批斗的年代》.txt</span><span class="novel-meta">年代 · 旧家属区, 仓库</span></li><li><span class="novel-name">《退婚后，太子跪求我复合》.txt</span><span class="novel-meta">古代 · 皇宫, 王府, 侯府</span></li><li><span class="novel-name">《重生后我不装了：渣男贱女，监狱见！》.txt</span><span class="novel-meta">现代 · 宴会厅, 公司</span></li><li><span class="novel-name">《重生归来：她把江山翻了个底朝天》.txt</span><span class="novel-meta">古代 · 房间, 皇宫</span></li><li><span class="novel-name">【头七重生：我把杀父弑母的渣男贱女送进地狱】.txt</span><span class="novel-meta">现代 · 家中, 公司</span></li><li><span class="novel-name">【将门定山河】.txt</span><span class="novel-meta">古代 · 偏院, 侯府</span></li><li><span class="novel-name">【故梦】.txt</span><span class="novel-meta">古代 · 皇宫, 酒楼</span></li><li><span class="novel-name">不齐而俞——七逃.txt</span><span class="novel-meta">古代 · 溢香楼, 皇宫</span></li><li class="more-hint">...共 58 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>穿越重生</h3>
+                    <span>50 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">1穿成虐文女主的狗后，我踹了渣男.txt</span><span class="novel-meta">现代 · 别墅, 公司</span></li><li><span class="novel-name">《错位时空：我在大雍当掌柜》.txt</span><span class="novel-meta">古代 · 杂货铺, 街道</span></li><li><span class="novel-name">万界商人之三国篇.txt</span><span class="novel-meta">玄幻 · 直播间, 皇宫, 水寨</span></li><li><span class="novel-name">三两碎银买下流放首辅，我靠他称霸餐饮界.txt</span><span class="novel-meta">古代 · 包子铺, 街道</span></li><li><span class="novel-name">三国一梦：我抢了曹老板的邹夫人.txt</span><span class="novel-meta">古代 · 宛城, 小院, 街道</span></li><li><span class="novel-name">不是说好的今州恶女吗？怎么他们都喜欢我！.txt</span><span class="novel-meta">古代 · 家中, 街道, 皇宫</span></li><li><span class="novel-name">两界晨昏.txt</span><span class="novel-meta">玄幻 · 公司, 古战场</span></li><li><span class="novel-name">为了大燕朝那个等待的人.txt</span><span class="novel-meta">玄幻 · 渡口, 茅屋, 县衙</span></li><li><span class="novel-name">主角跪求我回去当反派.txt</span><span class="novel-meta">玄幻 · 宗门, 茶馆</span></li><li><span class="novel-name">云梦近处是燕郎.txt</span><span class="novel-meta">古代 · 家中, 皇宫</span></li><li class="more-hint">...共 50 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>校园生活</h3>
+                    <span>44 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">《技校保送：我靠水印手撕白莲花闺蜜》.txt</span><span class="novel-meta">现代 · 校园, 操场, 实训区</span></li><li><span class="novel-name">《草莓味的初见》.txt</span><span class="novel-meta">现代 · 校园, 图书馆, 操场</span></li><li><span class="novel-name">与校花美女的恋爱故事.txt</span><span class="novel-meta">现代 · 校园, 拉面馆</span></li><li><span class="novel-name">为抢我女友，舍友在我视频时秀腹肌.txt</span><span class="novel-meta">现代 · 校园, 房间</span></li><li><span class="novel-name">九月的清风.txt</span><span class="novel-meta">现代 · 校园, 教室, 家中</span></li><li><span class="novel-name">予心动.txt</span><span class="novel-meta">现代 · 校园, 教室, 考场</span></li><li><span class="novel-name">交白卷后，假学霸她装不下去了.txt</span><span class="novel-meta">现代 · 校园, 办公室</span></li><li><span class="novel-name">交白卷后，我被顶尖学府抢疯了.txt</span><span class="novel-meta">现代 · 校园, 教室, 考场</span></li><li><span class="novel-name">他们打赌追我，而我只想起号.txt</span><span class="novel-meta">现代 · 校园, 操场, 图书馆</span></li><li><span class="novel-name">他的爱，是我的光.txt</span><span class="novel-meta">现代 · 校园, 图书馆, 宿舍</span></li><li class="more-hint">...共 44 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>历史权谋</h3>
+                    <span>34 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">《冷宫皇子他谋反了》.txt</span><span class="novel-meta">古代 · 冷宫, 皇宫</span></li><li><span class="novel-name">【朱墙谋心计】.txt</span><span class="novel-meta">古代 · 皇宫, 碎玉轩</span></li><li><span class="novel-name">【深宫夺嫡谋】.txt</span><span class="novel-meta">古代 · 皇宫, 东宫, 冷宫</span></li><li><span class="novel-name">你要我命，我就换你皇位.txt</span><span class="novel-meta">古代 · 皇宫, 校场, 王府</span></li><li><span class="novel-name">冷宫嫡后，凤起搅动九重城.txt</span><span class="novel-meta">古代 · 冷宫, 皇宫</span></li><li><span class="novel-name">冷眼与热肠——关羽眼中的刘备与张飞.txt</span><span class="novel-meta">古代 · 城墙, 桃园</span></li><li><span class="novel-name">凤印与虎符：东宫第一权妃.txt</span><span class="novel-meta">古代 · 东宫, 皇宫</span></li><li><span class="novel-name">凤阙执圭.txt</span><span class="novel-meta">古代 · 冷宫, 皇宫</span></li><li><span class="novel-name">别苟了司马老贼，丞相他徒手拆高达啦！.txt</span><span class="novel-meta">古代 · 军营, 中军大帐, 校场</span></li><li><span class="novel-name">北宋边城驿卒：我在西北捡了个媳妇.txt</span><span class="novel-meta">古代 · 驿站, 边城, 家中</span></li><li class="more-hint">...共 34 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>市井生活</h3>
+                    <span>20 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">9元淘废品平衡车，我娃成小区最靓的仔.txt</span><span class="novel-meta">现代 · 废品站, 家中, 小区广场</span></li><li><span class="novel-name">一头猪的绝地求生.txt</span><span class="novel-meta">现代 · 猪圈, 家中</span></li><li><span class="novel-name">一担炊火，半袖风月.txt</span><span class="novel-meta">古代 · 街道, 县衙</span></li><li><span class="novel-name">一身反骨：我在古代开药铺，把系统逼疯了.txt</span><span class="novel-meta">古代 · 药铺, 家中</span></li><li><span class="novel-name">一饭之恩十五年：库里南驶进老巷的温暖.txt</span><span class="novel-meta">现代 · 家中, 街道</span></li><li><span class="novel-name">三十二号还钱.txt</span><span class="novel-meta">现代 · 家中, 公司, 街道</span></li><li><span class="novel-name">争地.txt</span><span class="novel-meta">年代 · 晒谷场, 田地, 村口</span></li><li><span class="novel-name">他们按车价排座位，今年聚餐改在我的店里办了.txt</span><span class="novel-meta">现代 · 家中, 仓库</span></li><li><span class="novel-name">伥犬.txt</span><span class="novel-meta">古代 · 布庄, 茶楼, 别业</span></li><li><span class="novel-name">全村人都笑我做保洁，直到搬家公司来了.txt</span><span class="novel-meta">现代 · 家中, 村庄</span></li><li class="more-hint">...共 20 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>赘婿逆袭</h3>
+                    <span>11 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">《上错婚车：错娶绝色千金后我成了人生赢家》.txt</span><span class="novel-meta">现代 · 别墅, 竞拍场, 公司</span></li><li><span class="novel-name">三年窝囊废，一朝帝王归.txt</span><span class="novel-meta">现代 · 家中, 公司, 医院</span></li><li><span class="novel-name">低调赘婿，丈母娘逼我滚，我爸是首富.txt</span><span class="novel-meta">现代 · 家中, 街道</span></li><li><span class="novel-name">入赘七年始终是外人.txt</span><span class="novel-meta">现代 · 公司, 别墅, 会议室</span></li><li><span class="novel-name">入赘三年被弃，五年战神归来，她跪求复合.txt</span><span class="novel-meta">现代 · 庄园, 别墅, 公司</span></li><li><span class="novel-name">入赘三年，今天我终于不装了.txt</span><span class="novel-meta">现代 · 别墅, 公司, 家中</span></li><li><span class="novel-name">入赘五年，我不想忍了.txt</span><span class="novel-meta">现代 · 家中, 公司, 宴会厅</span></li><li><span class="novel-name">入赘五年，离婚震惊千亿帝国.txt</span><span class="novel-meta">现代 · 别墅, 公司, 家中</span></li><li><span class="novel-name">全能王赘婿.txt</span><span class="novel-meta">现代 · 别墅, 公司, 宴会厅</span></li><li><span class="novel-name">冒牌书生入赘将军府，新娘要杀夫.txt</span><span class="novel-meta">古代 · 将军府, 野店</span></li><li class="more-hint">...共 11 篇</li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>娱乐圈</h3>
+                    <span>8 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">关于我炒CP炒成喜剧人这件事.txt</span><span class="novel-meta">现代 · 公司, 综艺录制, 录音棚</span></li><li><span class="novel-name">分手那天，我亲手终结了她的顶流人生.txt</span><span class="novel-meta">现代 · 医院, 公寓, 直播间</span></li><li><span class="novel-name">协议夫妻上恋综，全网坐等我俩离婚.txt</span><span class="novel-meta">现代 · 别墅, 直播间, 房间</span></li><li><span class="novel-name">协议老公上恋综，全网坐等我俩离.txt</span><span class="novel-meta">现代 · 别墅, 直播间, 公司</span></li><li><span class="novel-name">吃瓜吃到正主，顶流竟是我竹马.txt</span><span class="novel-meta">现代 · 校园, 房间</span></li><li><span class="novel-name">听到营销号声音后，我发现全世界都以为我喜欢我死对头.txt</span><span class="novel-meta">现代 · 颁奖典礼, 品牌发布, 时尚晚宴</span></li><li><span class="novel-name">在恋综里当对照组了我把霸总虐成恋爱脑.txt</span><span class="novel-meta">现代 · 别墅, 直播间</span></li><li><span class="novel-name">她减掉一百斤，拿走了影后.txt</span><span class="novel-meta">现代 · 片场, 出租屋, 公司</span></li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>年代故事</h3>
+                    <span>7 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">功在千秋.txt</span><span class="novel-meta">年代 · 车间, 校园, 实验室</span></li><li><span class="novel-name">土坯与霓虹.txt</span><span class="novel-meta">年代 · 深山, 校园</span></li><li><span class="novel-name">土坯房里的暖阳.txt</span><span class="novel-meta">年代 · 家中, 旧家属区</span></li><li><span class="novel-name">在炉火旁边的她.txt</span><span class="novel-meta">年代 · 铁匠铺, 家中</span></li><li><span class="novel-name">地主家的孩子.txt</span><span class="novel-meta">年代 · 家中, 大场院, 山路</span></li><li><span class="novel-name">城南老码头.txt</span><span class="novel-meta">年代 · 码头, 船, 茶馆</span></li><li><span class="novel-name">守灯的人.txt</span><span class="novel-meta">年代 · 灯塔, 码头</span></li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>军旅热血</h3>
+                    <span>6 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">【刀锋守山河】.txt</span><span class="novel-meta">现代 · 训练场, 戈壁</span></li><li><span class="novel-name">【戍边破狼烟】.txt</span><span class="novel-meta">古代 · 城头, 军营</span></li><li><span class="novel-name">【破阵惊寒】.txt</span><span class="novel-meta">古代 · 皇宫, 战场</span></li><li><span class="novel-name">【铁血戍山河】.txt</span><span class="novel-meta">年代 · 军营, 战场</span></li><li><span class="novel-name">【雪域砺刀锋】.txt</span><span class="novel-meta">现代 · 雪山, 训练室</span></li><li><span class="novel-name">假如配角变成主角（士兵突击：伍六一）.txt</span><span class="novel-meta">现代 · 城中村, 劳务市场, 仓库</span></li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>末世末日</h3>
+                    <span>5 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">全家以为名额分完了，没人知道避难所密码在我手里.txt</span><span class="novel-meta">未来 · 家中, 地下车库</span></li><li><span class="novel-name">全球冰封：我的空间通末世.txt</span><span class="novel-meta">未来 · 家中, 仓库</span></li><li><span class="novel-name">别人逃亡时，我守老楼成末日霸主.txt</span><span class="novel-meta">未来 · 老楼, 楼道, 天台</span></li><li><span class="novel-name">功德换你来爱我.txt</span><span class="novel-meta">未来 · 废弃加油, 便利店, 街道</span></li><li><span class="novel-name">太阳之子.txt</span><span class="novel-meta">未来 · 矿道, 深坑城</span></li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>竞技体育</h3>
+                    <span>3 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">16岁中国少年杀穿英超.txt</span><span class="novel-meta">现代 · 更衣室, 球场</span></li><li><span class="novel-name">S赛：重生后我成了大魔王.txt</span><span class="novel-meta">现代 · 训练室, 办公室, 球场</span></li><li><span class="novel-name">国运战场：我靠奇葩雕刻横扫诸天.txt</span><span class="novel-meta">玄幻 · 国运战场, 秘境</span></li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>养生励志</h3>
+                    <span>2 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">40岁后盲目运动险丧命，我靠科学健身逆袭成养生达人.txt</span><span class="novel-meta">现代 · 医院, 球场</span></li><li><span class="novel-name">夜班护心守则.txt</span><span class="novel-meta">现代 · 医院, 家中</span></li></ul>
+            </section>
+            
+            <section class="category-card">
+                <div class="category-head">
+                    <h3>养成游戏</h3>
+                    <span>1 篇</span>
+                </div>
+                <ul class="novel-list"><li><span class="novel-name">养成游戏里消失的我.txt</span><span class="novel-meta">玄幻 · 家中, 街道, 校园</span></li></ul>
+            </section>
+            </div>
+    </section>
+  </div>
+
+  <script>
+    const wvPieData = [{"name": "现代", "value": 714}, {"name": "古代", "value": 104}, {"name": "玄幻", "value": 99}, {"name": "年代", "value": 62}, {"name": "未来", "value": 21}];
+    const genreBarCats = ["恋爱婚姻", "悬疑推理", "职场奋斗", "豪门恩怨", "仙侠玄幻", "女性成长", "都市爽文", "复仇翻案", "穿越重生", "校园生活", "历史权谋", "市井生活", "赘婿逆袭", "娱乐圈", "年代故事", "军旅热血", "末世末日", "竞技体育", "养生励志", "养成游戏"];
+    const genreBarVals = [208, 130, 99, 92, 87, 73, 62, 58, 50, 44, 34, 20, 11, 8, 7, 6, 5, 3, 2, 1];
+    const sceneBarCats = ["家中", "公司", "办公室", "医院", "别墅", "校园", "街道", "房间", "宴会厅", "会议室", "皇宫", "宗门", "酒店", "民政局", "楼道", "深山", "直播间", "秘境", "图书馆", "车厢", "便利店", "侯府", "教室", "银行", "殡仪馆", "小镇", "旧家属区", "仓库", "实验室", "书房"];
+    const sceneBarVals = [411, 255, 142, 115, 95, 86, 77, 75, 62, 42, 40, 36, 35, 34, 26, 25, 19, 16, 14, 14, 14, 13, 13, 12, 11, 11, 11, 11, 11, 11];
+    const sankeyNodes = [{"name": "现代"}, {"name": "年代"}, {"name": "古代"}, {"name": "未来"}, {"name": "玄幻"}, {"name": "恋爱婚姻"}, {"name": "职场奋斗"}, {"name": "悬疑推理"}, {"name": "豪门恩怨"}, {"name": "女性成长"}, {"name": "都市爽文"}, {"name": "校园生活"}, {"name": "复仇翻案"}, {"name": "仙侠玄幻"}, {"name": "穿越重生"}, {"name": "市井生活"}, {"name": "赘婿逆袭"}, {"name": "娱乐圈"}, {"name": "军旅热血"}, {"name": "竞技体育"}, {"name": "养生励志"}, {"name": "末世末日"}, {"name": "历史权谋"}, {"name": "养成游戏"}, {"name": "年代故事"}];
+    const sankeyLinks = [{"source": "现代", "target": "恋爱婚姻", "value": 183}, {"source": "现代", "target": "职场奋斗", "value": 90}, {"source": "现代", "target": "悬疑推理", "value": 84}, {"source": "现代", "target": "豪门恩怨", "value": 81}, {"source": "现代", "target": "女性成长", "value": 63}, {"source": "现代", "target": "都市爽文", "value": 59}, {"source": "现代", "target": "校园生活", "value": 42}, {"source": "现代", "target": "复仇翻案", "value": 38}, {"source": "现代", "target": "仙侠玄幻", "value": 20}, {"source": "现代", "target": "穿越重生", "value": 17}, {"source": "现代", "target": "市井生活", "value": 12}, {"source": "现代", "target": "赘婿逆袭", "value": 10}, {"source": "现代", "target": "娱乐圈", "value": 8}, {"source": "现代", "target": "军旅热血", "value": 3}, {"source": "现代", "target": "竞技体育", "value": 2}, {"source": "现代", "target": "养生励志", "value": 2}, {"source": "未来", "target": "悬疑推理", "value": 13}, {"source": "未来", "target": "末世末日", "value": 5}, {"source": "未来", "target": "复仇翻案", "value": 2}, {"source": "未来", "target": "仙侠玄幻", "value": 1}, {"source": "古代", "target": "历史权谋", "value": 34}, {"source": "古代", "target": "穿越重生", "value": 19}, {"source": "古代", "target": "复仇翻案", "value": 16}, {"source": "古代", "target": "恋爱婚姻", "value": 11}, {"source": "古代", "target": "悬疑推理", "value": 7}, {"source": "古代", "target": "豪门恩怨", "value": 5}, {"source": "古代", "target": "市井生活", "value": 4}, {"source": "古代", "target": "职场奋斗", "value": 3}, {"source": "古代", "target": "军旅热血", "value": 2}, {"source": "古代", "target": "赘婿逆袭", "value": 1}, {"source": "古代", "target": "女性成长", "value": 1}, {"source": "古代", "target": "仙侠玄幻", "value": 1}, {"source": "玄幻", "target": "仙侠玄幻", "value": 65}, {"source": "玄幻", "target": "悬疑推理", "value": 14}, {"source": "玄幻", "target": "穿越重生", "value": 11}, {"source": "玄幻", "target": "职场奋斗", "value": 4}, {"source": "玄幻", "target": "都市爽文", "value": 2}, {"source": "玄幻", "target": "恋爱婚姻", "value": 1}, {"source": "玄幻", "target": "养成游戏", "value": 1}, {"source": "玄幻", "target": "竞技体育", "value": 1}, {"source": "年代", "target": "恋爱婚姻", "value": 13}, {"source": "年代", "target": "悬疑推理", "value": 12}, {"source": "年代", "target": "女性成长", "value": 9}, {"source": "年代", "target": "年代故事", "value": 7}, {"source": "年代", "target": "豪门恩怨", "value": 6}, {"source": "年代", "target": "市井生活", "value": 4}, {"source": "年代", "target": "穿越重生", "value": 3}, {"source": "年代", "target": "复仇翻案", "value": 2}, {"source": "年代", "target": "职场奋斗", "value": 2}, {"source": "年代", "target": "校园生活", "value": 2}, {"source": "年代", "target": "军旅热血", "value": 1}, {"source": "年代", "target": "都市爽文", "value": 1}];
+    const heatmapData = [[0, 0, 183], [1, 0, 13], [2, 0, 11], [4, 0, 1], [0, 1, 84], [1, 1, 12], [2, 1, 7], [3, 1, 13], [4, 1, 14], [0, 2, 90], [1, 2, 2], [2, 2, 3], [4, 2, 4], [0, 3, 81], [1, 3, 6], [2, 3, 5], [0, 4, 20], [2, 4, 1], [3, 4, 1], [4, 4, 65], [0, 5, 63], [1, 5, 9], [2, 5, 1], [0, 6, 59], [1, 6, 1], [4, 6, 2], [0, 7, 38], [1, 7, 2], [2, 7, 16], [3, 7, 2], [0, 8, 17], [1, 8, 3], [2, 8, 19], [4, 8, 11], [0, 9, 42], [1, 9, 2], [2, 10, 34], [0, 11, 12], [1, 11, 4], [2, 11, 4], [0, 12, 10], [2, 12, 1], [0, 13, 8], [1, 14, 7], [0, 15, 3], [1, 15, 1], [2, 15, 2], [3, 16, 5], [0, 17, 2], [4, 17, 1], [0, 18, 2], [4, 19, 1]];
+    const worldviewOptions = ["现代", "年代", "古代", "未来", "玄幻"];
+    const allGenresSorted = ["恋爱婚姻", "悬疑推理", "职场奋斗", "豪门恩怨", "仙侠玄幻", "女性成长", "都市爽文", "复仇翻案", "穿越重生", "校园生活", "历史权谋", "市井生活", "赘婿逆袭", "娱乐圈", "年代故事", "军旅热血", "末世末日", "竞技体育", "养生励志", "养成游戏"];
+
+    // 世界观饼图
+    const wvPie = echarts.init(document.getElementById('wvPieChart'));
+    wvPie.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'item' },
+      legend: { bottom: 0, textStyle: { color: '#dbe7ff' } },
+      series: [{
+        name: '世界观', type: 'pie', radius: ['42%', '70%'], center: ['50%', '45%'],
+        label: { color: '#fff', formatter: '{b}\n{d}%' },
+        labelLine: { lineStyle: { color: 'rgba(255,255,255,0.45)' } },
+        data: wvPieData
+      }]
+    });
+
+    // 题材柱状图
+    const genreBar = echarts.init(document.getElementById('genreBarChart'));
+    genreBar.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      grid: { left: 100, right: 30, top: 20, bottom: 30 },
+      xAxis: { type: 'value', axisLabel: { color: '#dbe7ff' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+      yAxis: { type: 'category', data: genreBarCats.slice().reverse(), axisLabel: { color: '#dbe7ff', fontSize: 11 } },
+      series: [{
+        type: 'bar', data: genreBarVals.slice().reverse(), barWidth: 18,
+        itemStyle: { borderRadius: [0,6,6,0], color: new echarts.graphic.LinearGradient(1,0,0,0,[{offset:0,color:'#7c5cff'},{offset:1,color:'#37c8ff'}]) },
+        label: { show: true, position: 'right', color: '#fff', fontSize: 11 }
+      }]
+    });
+
+    // 场景柱状图
+    const sceneBar = echarts.init(document.getElementById('sceneBarChart'));
+    sceneBar.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      grid: { left: 80, right: 30, top: 20, bottom: 30 },
+      xAxis: { type: 'value', axisLabel: { color: '#dbe7ff' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+      yAxis: { type: 'category', data: sceneBarCats.slice().reverse(), axisLabel: { color: '#dbe7ff', fontSize: 11 } },
+      series: [{
+        type: 'bar', data: sceneBarVals.slice().reverse(), barWidth: 16,
+        itemStyle: { borderRadius: [0,6,6,0], color: new echarts.graphic.LinearGradient(1,0,0,0,[{offset:0,color:'#ff6e7f'},{offset:1,color:'#bfe9ff'}]) },
+        label: { show: true, position: 'right', color: '#fff', fontSize: 11 }
+      }]
+    });
+
+    // 桑基图
+    const sankey = echarts.init(document.getElementById('sankeyChart'));
+    sankey.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'item' },
+      series: [{
+        type: 'sankey', layout: 'none', emphasis: { focus: 'adjacency' },
+        nodeAlign: 'left', nodeGap: 14, nodeWidth: 20,
+        data: sankeyNodes, links: sankeyLinks,
+        label: { color: '#fff', fontSize: 12 },
+        lineStyle: { color: 'gradient', opacity: 0.35, curveness: 0.5 },
+        itemStyle: { borderWidth: 1, borderColor: '#333' }
+      }]
+    });
+
+    // 热力图
+    const heatmap = echarts.init(document.getElementById('heatmapChart'));
+    const hmMax = Math.max(...heatmapData.map(d => d[2]), 1);
+    heatmap.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { position: 'top', formatter: p => worldviewOptions[p.data[0]] + ' × ' + allGenresSorted[p.data[1]] + ': ' + p.data[2] + '篇' },
+      grid: { left: 100, right: 40, top: 20, bottom: 60 },
+      xAxis: { type: 'category', data: worldviewOptions, axisLabel: { color: '#dbe7ff' }, splitArea: { show: true, areaStyle: { color: ['rgba(255,255,255,0.02)','rgba(255,255,255,0.04)'] } } },
+      yAxis: { type: 'category', data: allGenresSorted, axisLabel: { color: '#dbe7ff', fontSize: 11 }, splitArea: { show: true } },
+      visualMap: { min: 0, max: hmMax, calculable: true, orient: 'horizontal', left: 'center', bottom: 0, textStyle: { color: '#dbe7ff' }, inRange: { color: ['#0d1b2a','#1a4a7a','#37c8ff','#7c5cff','#ff006e'] } },
+      series: [{
+        type: 'heatmap', data: heatmapData,
+        label: { show: true, color: '#fff', fontSize: 11 },
+        itemStyle: { borderColor: '#0d1b2a', borderWidth: 2 }
+      }]
+    });
+
+    window.addEventListener('resize', () => {
+      wvPie.resize(); genreBar.resize(); sceneBar.resize(); sankey.resize(); heatmap.resize();
+    });
+  </script>
+</body>
+</html>

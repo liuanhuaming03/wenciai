@@ -1,29 +1,41 @@
 {
   "project_name": "小说生成工作台",
-  "default_generator": "novel_generator_v18.py",
+  "default_generator": "novel_generator.py",
   "default_scorer": "scorer/final_rule_scorer.py",
   "models": {
-    "available_now": ["volc"],
-    "volc_backend": "火山引擎 ARK DeepSeek（deepseek-v3-2-251201）",
+    "available_now": ["deepseek", "doubao", "kimi"],
+    "ark_backend": "火山引擎 ARK（通过不同 model_id 切换模型）",
     "planned": [],
     "api_keys_file": "config/model_api_keys.json",
     "api_keys_template": {
-      "_comment": "复制这一段为 config/model_api_keys.json，填写 volc.api_key。真实 key 文件只保留在本地，不进入 Git。",
-      "volc": {
-        "_comment": "火山引擎 ARK 平台 DeepSeek，使用 /responses 接口",
+      "_comment": "复制这一段为 config/model_api_keys.json，填写各模型的 api_key/base_url/model_id。真实 key 文件只保留在本地，不进入 Git。",
+      "deepseek": {
+        "_comment": "火山引擎 ARK 上的 DeepSeek。若沿用旧配置，也可只填这一项。",
         "api_key": "",
         "base_url": "https://ark.cn-beijing.volces.com/api/v3",
         "model_id": "deepseek-v3-2-251201"
+      },
+      "doubao": {
+        "_comment": "请改成你在火山方舟控制台里实际开通的 Doubao 接入点 model_id。",
+        "api_key": "",
+        "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+        "model_id": ""
+      },
+      "kimi": {
+        "_comment": "请改成你在火山方舟控制台里实际开通的 Kimi 接入点 model_id。",
+        "api_key": "",
+        "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+        "model_id": ""
       }
     }
   },
   "paths": {
-    "outline_library": "data/outline",
-    "bestseller_library": "data/bestseller",
-    "reference_results": "outputs/generated_novels/result",
-    "generated_output": "outputs/generated_novels/result",
-    "score_report_output": "outputs/scorer_reports",
-    "comparison_output": "outputs/comparisons"
+    "outline_library": "data/corpus/outline",
+    "bestseller_library": "data/corpus/bestseller",
+    "reference_results": "data/output/generated_novels/result",
+    "generated_output": "data/output/generated_novels/result",
+    "score_report_output": "data/output/scorer_reports",
+    "comparison_output": "data/output/comparisons"
   },
   "generation": {
     "target_chars": 8500,

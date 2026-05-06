@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 CONFIG_FILES = [
-    ROOT / "config" / "novel_config_v18.json",
-    ROOT / "config" / "format_control_v18.json",
+    ROOT / "config" / "novel_config.json",
+    ROOT / "config" / "format_control.json",
     ROOT / "config" / "chunk_label_schema_v2.json",
     ROOT / "config" / "system_config.template.json",
 ]
@@ -48,7 +48,7 @@ def main() -> int:
             print(f"[错误] {exc}")
             ok = False
             continue
-        if path.name == "novel_config_v18.json":
+        if path.name == "novel_config.json":
             for key in REQUIRED_NOVEL_KEYS:
                 if key not in data:
                     print(f"[缺字段] {path.relative_to(ROOT)} -> {key}")

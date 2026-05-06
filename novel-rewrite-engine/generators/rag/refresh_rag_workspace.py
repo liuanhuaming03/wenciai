@@ -10,7 +10,7 @@ RAG 工作台一键刷新脚本
 用法：
   python3 generators/rag/refresh_rag_workspace.py
   python3 generators/rag/refresh_rag_workspace.py --skip-build
-  python3 generators/rag/refresh_rag_workspace.py --chunk-model volc
+  python3 generators/rag/refresh_rag_workspace.py --chunk-model deepseek
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ def main() -> None:
     parser.add_argument("--skip-build", action="store_true", help="跳过建库，只重新导出工作台 bundle")
     parser.add_argument("--skip-outline", action="store_true", help="跳过梗概库重建")
     parser.add_argument("--skip-chunks", action="store_true", help="跳过正文库重建")
-    parser.add_argument("--chunk-model", default="volc", help="正文库标注模型，当前仅支持 volc")
+    parser.add_argument("--chunk-model", default="deepseek", help="正文库标注模型：deepseek / doubao / kimi")
     parser.add_argument("--split-mode", choices=["semantic", "rule"], default="semantic", help="正文切块模式")
     parser.add_argument("--limit", type=int, default=0, help="正文库仅处理前 N 篇小说，0 为全部")
     args = parser.parse_args()
@@ -51,12 +51,12 @@ def main() -> None:
         if not args.skip_outline:
             run_step(
                 "刷新梗概库",
-                [PYTHON, "generators/rag/build_outline_rag_v19.py"],
+                [PYTHON, "generators/rag/build_outline_rag.py"],
             )
         if not args.skip_chunks:
             cmd = [
                 PYTHON,
-                "generators/rag/build_chunk_rag_v19.py",
+                "generators/rag/build_chunk_rag.py",
                 "--model",
                 args.chunk_model,
                 "--split-mode",

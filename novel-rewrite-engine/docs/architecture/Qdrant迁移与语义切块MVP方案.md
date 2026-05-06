@@ -8,19 +8,19 @@
 
 ## 已接入的文件
 
-- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/vector_store_adapter.py`
-- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/semantic_chunker_v1.py`
-- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/build_chunk_rag_v19.py`
-- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/build_outline_rag_v19.py`
+- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/vector_store.py`
+- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/semantic_chunker.py`
+- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/build_chunk_rag.py`
+- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/build_outline_rag.py`
 - `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/export_rag_db.py`
-- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/novel_generator_v18.py`
+- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/novel_generator.py`
 
 ## 现在的结构
 
 ### 向量库层
 
 - 统一使用 `Qdrant` 本地持久化
-- 通过 `vector_store_adapter.py` 暴露相同接口：
+- 通过 `vector_store.py` 暴露相同接口：
   - `add(...)`
   - `query(...)`
   - `get(...)`
@@ -44,13 +44,13 @@
 正文库：
 
 ```bash
-python3 generators/rag/build_chunk_rag_v19.py --model fallback --split-mode semantic
+python3 generators/rag/build_chunk_rag.py --model fallback --split-mode semantic
 ```
 
 梗概库：
 
 ```bash
-python3 generators/rag/build_outline_rag_v19.py
+python3 generators/rag/build_outline_rag.py
 ```
 
 生成器会直接读取同一路径下的 Qdrant 本地库，不再需要切换后端参数。

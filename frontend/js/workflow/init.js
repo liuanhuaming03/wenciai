@@ -8,8 +8,10 @@ function initChapterEditorEvents() {
     editor.addEventListener("input", () => {
         const draft = getChapterDraft(workflowState.selectedDraftChapter); if (!draft) return;
         draft.text = editor.value; draft.edited = true;
+        draft.savedAt = null;
         if (getEl("chapter-editor-word-count")) getEl("chapter-editor-word-count").value = `${countDraftChars(draft.text)} 字`;
-        renderChapterDraftList(); updateMergedNovelPreview();
+        renderChapterDraftList(); updateMergedNovelPreview(); renderChapterEditor();
+        if (typeof scheduleCurrentChapterAutosave === "function") scheduleCurrentChapterAutosave();
     });
 }
 

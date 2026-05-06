@@ -2,11 +2,7 @@
 
 from __future__ import annotations
 
-import json
-
-
-def _copy_jsonable(value):
-    return json.loads(json.dumps(value, ensure_ascii=False))
+from generators.core.json_utils import copy_jsonable as _copy_jsonable
 
 
 def chapter_reference_payload(ch: dict, scene_card: dict, rag_payload: dict) -> dict:

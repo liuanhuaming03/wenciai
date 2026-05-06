@@ -46,6 +46,11 @@ def fix_unescaped_quotes(text: str) -> str:
     return "".join(result)
 
 
+def copy_jsonable(value: Any) -> Any:
+    """Deep-copy a value through JSON serialization to strip non-serializable types."""
+    return json.loads(json.dumps(value, ensure_ascii=False))
+
+
 def parse_json_block(raw: str, default: Any) -> Any:
     text = str(raw or "").strip()
     if text.startswith("```"):

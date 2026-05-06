@@ -2,13 +2,10 @@
 
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 
-
-def _copy_jsonable(value):
-    return json.loads(json.dumps(value, ensure_ascii=False))
+from generators.core.json_utils import copy_jsonable as _copy_jsonable
 
 
 def save_ckpt(title: str, chapters: list[str], *, out_dir: Path) -> str:
