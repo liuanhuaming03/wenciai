@@ -1,5 +1,5 @@
 # 项目根目录（从根目录启动，wsgi.py 自动添加 backend/ 到 sys.path）
-chdir = '/www/wwwroot/wenciai'
+chdir = '/www/wwwroot/wenciai_v2'
 
 # 指定进程数
 workers = 1
@@ -17,7 +17,7 @@ worker_class = 'sync'
 bind = '0.0.0.0:5002'
 
 # 设置进程文件目录（用于停止服务和重启服务，请勿删除）
-pidfile = '/www/wwwroot/wenciai/gunicorn.pid'
+pidfile = '/www/wwwroot/wenciai_v2/gunicorn.pid'
 
 # 设置访问日志和错误信息日志路径
 accesslog = '/www/wwwlogs/python/wenciai/gunicorn_acess.log'
@@ -27,4 +27,4 @@ errorlog = '/www/wwwlogs/python/wenciai/gunicorn_error.log'
 loglevel = 'info'
 
 # WSGI 入口（从项目根目录的 wsgi.py 加载）
-# 启动命令：cd /www/wwwroot/wenciai && gunicorn -c gunicorn_conf.py wsgi:app
+# 启动命令：cd /www/wwwroot/wenciai_v2 && gunicorn -c gunicorn_conf.py wsgi:app
