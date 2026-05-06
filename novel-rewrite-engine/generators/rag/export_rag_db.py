@@ -19,7 +19,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.append(str(_ROOT / "generators" / "rag"))
-from vector_store_adapter import create_vector_store
+from vector_store import create_vector_store
 
 CONFIGS = {
     "outlines": {
@@ -207,9 +207,13 @@ def _build_workspace_bundle(output_dir: Path) -> None:
 
 
 def export_collection(db_dir: Path, collection_name: str, output_path: Path):
-    if not db_dir.exists():
+    qdrant_url = str(os.getenv("QDRANT_URL", "") or "").strip()
+    qdrant_api_key = str(os.getenv("QDRANT_API_KEY", "") or "").strip()
+    if not qdrant_url and not db_dir.exists():
         print(f"  ⚠ 数据库目录不存在: {db_dir}")
         return False
+    if qdrant_url:
+        print(f"  使用 Qdrant Server: {qdrant_url}")
 
     try:
         col = create_vector_store(
@@ -218,6 +222,8 @@ def export_collection(db_dir: Path, collection_name: str, output_path: Path):
             model_name=os.getenv("RAG_EMBED_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"),
             local_files_only=True,
             reset=False,
+            url=qdrant_url,
+            api_key=qdrant_api_key,
         )
     except Exception as e:
         print(f"  ⚠ 无法打开集合 {collection_name}: {e}")

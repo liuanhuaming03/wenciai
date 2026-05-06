@@ -499,7 +499,7 @@
                 <div class="stage-header">
                     <div>
                         <h2 class="stage-title">第三步 · AI重写</h2>
-                        <p class="stage-desc">最后一步会调用 novel-writing，根据上一步确认后的新框架扩写出完整小说正文，并支持复制与导出。</p>
+                        <p class="stage-desc">最后一步会调用 novel-rewrite-engine，根据上一步确认后的新框架扩写出完整小说正文，并支持复制与导出。</p>
                     </div>
                     <div class="stage-badge">当前步骤</div>
                 </div>
@@ -563,37 +563,75 @@
                         </div>
                     </div>
                     <div class="chapter-draft-grid" id="chapter-draft-list"></div>
-                    <div class="chapter-editor-card">
-                        <div class="chapter-editor-card__header">
-                            <div>
-                                <div class="field-label" style="margin-bottom:6px;">章节编辑窗口</div>
-                                <div class="chapter-editor-card__meta" id="chapter-editor-meta">生成后可在这里实时查看并修改每章正文</div>
+                    <div class="chapter-workspace">
+                        <div class="chapter-editor-card chapter-editor-card--main">
+                            <div class="chapter-editor-card__header">
+                                <div>
+                                    <div class="field-label" style="margin-bottom:6px;">章节编辑窗口</div>
+                                    <div class="chapter-editor-card__meta" id="chapter-editor-meta">生成后可在这里实时查看并修改每章正文</div>
+                                </div>
+                                <div class="chapter-toolstrip" aria-label="章节操作">
+                                    <button class="chapter-toolbtn" id="chapter-follow-toggle-btn" onclick="toggleChapterAutoFollow()" title="自动跟随生成">
+                                        <span class="btn-icon">◎</span>
+                                        <span class="btn-text">跟随</span>
+                                    </button>
+                                    <button class="chapter-toolbtn" onclick="copyCurrentChapterDraft()" title="复制当前章">
+                                        <span class="btn-icon">⧉</span>
+                                        <span class="btn-text">复制</span>
+                                    </button>
+                                    <button class="chapter-toolbtn chapter-toolbtn--primary" onclick="saveCurrentChapterDraft(true)" title="保存当前章">
+                                        <span class="btn-icon">▣</span>
+                                        <span class="btn-text">保存</span>
+                                    </button>
+                                    <button class="chapter-toolbtn chapter-toolbtn--warn" onclick="regenerateCurrentChapter()" title="重生成当前章">
+                                        <span class="btn-icon">↻</span>
+                                        <span class="btn-text">重生成</span>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="button-group button-group--left">
-                                <button class="btn btn-secondary" id="chapter-follow-toggle-btn" onclick="toggleChapterAutoFollow()">
-                                    <span class="btn-icon">🧭</span>
-                                    <span class="btn-text">自动跟随生成</span>
-                                </button>
-                                <button class="btn btn-secondary" onclick="copyCurrentChapterDraft()">
-                                    <span class="btn-icon">📋</span>
-                                    <span class="btn-text">复制当前章</span>
-                                </button>
+                            <div class="structured-grid structured-grid--result">
+                                <div class="structured-field">
+                                    <label class="field-label" for="chapter-editor-title">当前章节</label>
+                                    <input id="chapter-editor-title" class="workflow-input" type="text" readonly value="未选择">
+                                </div>
+                                <div class="structured-field">
+                                    <label class="field-label" for="chapter-editor-word-count">当前章字数</label>
+                                    <input id="chapter-editor-word-count" class="workflow-input" type="text" readonly value="0 字">
+                                </div>
+                                <div class="structured-field">
+                                    <label class="field-label" for="chapter-editor-save-status">保存状态</label>
+                                    <input id="chapter-editor-save-status" class="workflow-input" type="text" readonly value="未保存">
+                                </div>
+                                <div class="structured-field structured-field--full">
+                                    <label class="field-label" for="chapter-editor-text">章节正文（可随时修改）</label>
+                                    <textarea id="chapter-editor-text" class="workflow-textarea workflow-textarea--xl" spellcheck="false" placeholder="生成开始后，这里会显示当前章节正文；你可以直接修改。"></textarea>
+                                </div>
                             </div>
                         </div>
-                        <div class="structured-grid structured-grid--result">
-                            <div class="structured-field">
-                                <label class="field-label" for="chapter-editor-title">当前章节</label>
-                                <input id="chapter-editor-title" class="workflow-input" type="text" readonly value="未选择">
+
+                        <aside class="chapter-context-panel">
+                            <div class="chapter-context-tabs" role="tablist" aria-label="写作资料">
+                                <button class="chapter-context-tab is-active" type="button" data-context-tab="reference" onclick="setGenerationInfoTab('reference')">参考</button>
+                                <button class="chapter-context-tab" type="button" data-context-tab="blueprint" onclick="setGenerationInfoTab('blueprint')">蓝图</button>
                             </div>
-                            <div class="structured-field">
-                                <label class="field-label" for="chapter-editor-word-count">当前章字数</label>
-                                <input id="chapter-editor-word-count" class="workflow-input" type="text" readonly value="0 字">
+                            <div class="chapter-context-pane is-active" data-context-pane="reference">
+                                <div class="chapter-context-title">当前章参考爆款片段</div>
+                                <div class="chapter-editor-card__meta" id="chapter-reference-meta">生成当前章时检索到的参考片段会显示在这里。</div>
+                                <div class="context-section-heading">场景卡</div>
+                                <div id="chapter-scene-card-view" class="scene-card-view">
+                                    <div class="context-empty">场景卡生成后会显示在这里。</div>
+                                </div>
+                                <div class="context-section-heading">参考片段</div>
+                                <div id="chapter-reference-view" class="reference-card-list">
+                                    <div class="context-empty">当前章参考到的爆款小说片段会显示在这里。</div>
+                                </div>
                             </div>
-                            <div class="structured-field structured-field--full">
-                                <label class="field-label" for="chapter-editor-text">章节正文（可随时修改）</label>
-                                <textarea id="chapter-editor-text" class="workflow-textarea workflow-textarea--xl" spellcheck="false" placeholder="生成开始后，这里会显示当前章节正文；你可以直接修改。"></textarea>
+                            <div class="chapter-context-pane" data-context-pane="blueprint">
+                                <div class="chapter-context-title">生成蓝图</div>
+                                <div class="chapter-editor-card__meta">故事蓝图会跟随生成任务自动更新。</div>
+                                <div id="novel-blueprint-view" class="blueprint-summary-view"></div>
                             </div>
-                        </div>
+                        </aside>
                     </div>
                 </div>
 
@@ -661,10 +699,10 @@
         </div>
     </div>
 
-    <script src="js/workflow/common.js"></script>
-    <script src="js/workflow/task1-split.js"></script>
-    <script src="js/workflow/task2-adapt.js"></script>
-    <script src="js/workflow/task3-write.js"></script>
-    <script src="js/workflow/init.js"></script>
+    <script src="js/workflow/common.js?v=20260430-context-cards"></script>
+    <script src="js/workflow/task1-split.js?v=20260430-context-cards"></script>
+    <script src="js/workflow/task2-adapt.js?v=20260430-context-cards"></script>
+    <script src="js/workflow/task3-write.js?v=20260430-context-cards"></script>
+    <script src="js/workflow/init.js?v=20260430-context-cards"></script>
 </body>
 </html>

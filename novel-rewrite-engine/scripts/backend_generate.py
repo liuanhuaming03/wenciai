@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from generators.core.text_utils import count_chars
-from generators.novel_generator_v18 import generate_novel
+from generators.generation_pipeline import generate_novel, regenerate_chapter
 
 
 def emit(event_type: str, payload: dict) -> None:
@@ -44,6 +44,7 @@ def main() -> int:
     extra_requirement = str(payload.get("extra_requirement") or "").strip()
     humanized = bool(payload.get("humanized", False))
     save_blueprint = bool(payload.get("save_blueprint", True))
+    mode = str(payload.get("mode") or "generate_novel").strip() or "generate_novel"
 
     if not outline:
         emit("error", {"message": "缺少 outline"})
@@ -53,6 +54,24 @@ def main() -> int:
         emit("progress", event or {})
 
     try:
+        if mode == "regenerate_chapter":
+            result = regenerate_chapter(
+                outline=outline,
+                title=title,
+                model=model,
+                blueprint=payload.get("blueprint") or {},
+                plan=payload.get("plan") or [],
+                chapter_no=int(payload.get("chapter_no") or 0),
+                previous_summary=payload.get("previous_summary") or {},
+                existing_chapters=payload.get("existing_chapters") or [],
+                enable_polish=enable_polish,
+                extra_requirement=extra_requirement,
+                humanized=humanized,
+                progress_callback=on_progress,
+            )
+            emit("result", result)
+            return 0
+
         output_path = generate_novel(
             outline=outline,
             title=title,

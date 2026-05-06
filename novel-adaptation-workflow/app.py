@@ -30,7 +30,7 @@ ANALYSIS_FILE = BASE_DIR / "output" / "novel_environment_output" / "novel_analys
 WORLDVIEW_OPTIONS = ["现代", "年代", "古代", "未来", "玄幻"]
 SPLITTER_MODULE_PATH = PROJECT_ROOT / "novel-splitter" / "novel_splitter1.0(2).py"
 SPLITTER_HOOK_TAGS_PATH = PROJECT_ROOT / "novel-splitter" / "hook_tags.json"
-WRITER_MODULE_PATH = PROJECT_ROOT / "novel-writing" / "generators" / "novel_generator_v18.py"
+WRITER_MODULE_PATH = PROJECT_ROOT / "novel-rewrite-engine" / "generators" / "novel_generator.py"
 
 # 快照保存目录
 SNAPSHOT_DIR = BASE_DIR / "tests" / "snapshots"

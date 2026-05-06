@@ -43,9 +43,12 @@ const workflowState = {
     storylineResult: null,
     finalFramework: null,
     generatedNovel: null,
+    blueprint: {},
+    chapterPlan: [],
     chapterDrafts: [],
     selectedDraftChapter: 1,
     autoFollowDraftChapter: true,
+    chapterAutosaveTimer: null,
     writeJobId: "",
     writeJobStatus: "idle",
     writePollBusy: false,
@@ -308,7 +311,7 @@ function getPreferredFollowChapter() {
 function updateChapterFollowButton() {
     const btn = getEl("chapter-follow-toggle-btn"); if (!btn) return;
     const textEl = btn.querySelector(".btn-text"); if (!textEl) return;
-    textEl.textContent = workflowState.autoFollowDraftChapter ? "自动跟随生成中" : "恢复跟随生成";
+    textEl.textContent = workflowState.autoFollowDraftChapter ? "跟随中" : "跟随";
 }
 function toggleChapterAutoFollow() {
     workflowState.autoFollowDraftChapter = !workflowState.autoFollowDraftChapter;
@@ -324,7 +327,24 @@ function ensureChapterDrafts(count = 10) {
     if (workflowState.chapterDrafts.length === total) return;
     workflowState.chapterDrafts = Array.from({ length: total }, (_, idx) => {
         const existing = workflowState.chapterDrafts[idx];
-        return existing || { chapter: idx + 1, status: "pending", plot: "", emotion: "", hook: "", text: "", generatedText: "", wordCount: 0, edited: false };
+        return existing || {
+            chapter: idx + 1,
+            status: "pending",
+            plot: "",
+            emotion: "",
+            hook: "",
+            text: "",
+            generatedText: "",
+            wordCount: 0,
+            edited: false,
+            checkpointPath: "",
+            summary: {},
+            sceneCard: {},
+            reference: {},
+            savedAt: null,
+            savedTextPath: "",
+            regenerateCount: 0,
+        };
     });
 }
 function getChapterDraft(chapterNo) { return workflowState.chapterDrafts.find((item) => Number(item.chapter) === Number(chapterNo)) || null; }
@@ -358,11 +378,214 @@ function renderChapterEditor() {
     const draft = getChapterDraft(workflowState.selectedDraftChapter) || workflowState.chapterDrafts[0]; if (!draft) return;
     if (getEl("chapter-editor-title")) getEl("chapter-editor-title").value = `第${draft.chapter}章`;
     if (getEl("chapter-editor-word-count")) getEl("chapter-editor-word-count").value = `${countDraftChars(draft.text || "")} 字`;
+    if (getEl("chapter-editor-save-status")) {
+        if (draft.savedAt) getEl("chapter-editor-save-status").value = `已保存 · ${new Date(draft.savedAt * 1000).toLocaleTimeString()}`;
+        else if (draft.edited) getEl("chapter-editor-save-status").value = "待保存";
+        else getEl("chapter-editor-save-status").value = "未保存";
+    }
     if (getEl("chapter-editor-text") && getEl("chapter-editor-text") !== document.activeElement) getEl("chapter-editor-text").value = draft.text || "";
     const metaParts = [];
     if (draft.plot) metaParts.push(`剧情：${draft.plot}`); if (draft.emotion) metaParts.push(`情绪：${draft.emotion}`);
     if (draft.hook) metaParts.push(`钩子：${draft.hook}`); if (draft.edited) metaParts.push("当前章节已手动修改");
     if (getEl("chapter-editor-meta")) getEl("chapter-editor-meta").textContent = metaParts.join(" · ") || "生成后可在这里实时查看并修改每章正文";
+    renderBlueprintPreview();
+    renderChapterReferencePreview();
+}
+
+function renderBlueprintPreview() {
+    const blueprintView = getEl("novel-blueprint-view");
+    const blueprint = workflowState.generatedNovel?.blueprint || workflowState.blueprint || {};
+    if (blueprintView) blueprintView.innerHTML = formatBlueprintSummary(blueprint);
+}
+
+function pickBlueprintValue(blueprint, keys) {
+    for (const key of keys) {
+        const value = blueprint && blueprint[key];
+        if (Array.isArray(value) && value.length) return value.join("、");
+        if (value && typeof value === "object") return JSON.stringify(value, null, 2);
+        if (String(value || "").trim()) return String(value).trim();
+    }
+    return "";
+}
+
+function formatBlueprintSummary(blueprint) {
+    if (!blueprint || typeof blueprint !== "object" || !Object.keys(blueprint).length) {
+        return '<div class="context-empty">蓝图生成后会显示核心冲突、反转和人物动力。</div>';
+    }
+    const items = [
+        ["类型", ["genre", "story_type", "category"]],
+        ["主角", ["protagonist", "heroine", "hero"]],
+        ["反派", ["antagonist", "villain"]],
+        ["核心冲突", ["core_conflict", "conflict"]],
+        ["核心反转", ["core_reversal", "reversal"]],
+        ["情绪引擎", ["emotional_engine", "emotion_engine"]],
+        ["爽点承诺", ["payoff_promise", "reader_payoff", "payoff"]],
+        ["章线功能", ["chapter_functions"]],
+    ];
+    const cards = items.map(([label, keys]) => {
+        const value = pickBlueprintValue(blueprint, keys);
+        if (!value) return "";
+        return `<div class="blueprint-summary-item"><span>${escapeHTML(label)}</span><p>${escapeHTML(value)}</p></div>`;
+    }).filter(Boolean);
+    return cards.length ? cards.join("") : '<div class="context-empty">当前蓝图暂时没有可摘要展示的字段。</div>';
+}
+
+function formatReferencePayload(reference) {
+    if (!reference || typeof reference !== "object" || !Object.keys(reference).length) return "";
+    const parts = [];
+    const perSource = reference.per_source && typeof reference.per_source === "object" ? reference.per_source : {};
+    const groupItems = reference.group_items && typeof reference.group_items === "object" ? reference.group_items : {};
+    const labels = Array.isArray(reference.query_labels) ? reference.query_labels : [];
+    if (labels.length) parts.push(`检索标签：${labels.join(" / ")}`);
+    if (reference.groups && typeof reference.groups === "object" && Object.keys(reference.groups).length) {
+        parts.push(`检索分组：${Object.keys(reference.groups).join("、")}`);
+    }
+    const sourceEntries = Object.entries(perSource).sort((a, b) => Number(b[1] || 0) - Number(a[1] || 0));
+    if (sourceEntries.length) {
+        parts.push("参考来源：");
+        sourceEntries.slice(0, 8).forEach(([source, count], idx) => {
+            parts.push(`${idx + 1}. ${source}（${count} 条）`);
+        });
+    }
+    const snippets = [];
+    Object.entries(groupItems).forEach(([label, items]) => {
+        (Array.isArray(items) ? items : []).forEach((item) => {
+            if (!item || typeof item !== "object") return;
+            snippets.push({
+                label,
+                source: item.source || item.title || item.book || "",
+                text: item.text || item.excerpt || item.chunk_text || item.action_view_text || "",
+            });
+        });
+    });
+    if (snippets.length) {
+        parts.push("参考片段：");
+        snippets.slice(0, 10).forEach((item, idx) => {
+            parts.push(`${idx + 1}. ${item.label}${item.source ? `｜${item.source}` : ""}`);
+            if (item.text) parts.push(item.text);
+        });
+    }
+    if (!sourceEntries.length && !snippets.length) {
+        parts.push("当前章已完成检索，但没有命中可展示的爆款片段。可以检查 RAG 数据库是否已构建，或当前章标签是否过窄。");
+    }
+    return parts.join("\n\n");
+}
+
+function normalizeSceneBeats(sceneCard) {
+    const beats = sceneCard?.beats;
+    if (!Array.isArray(beats)) return [];
+    return beats.map((beat, idx) => {
+        if (typeof beat === "string") return { title: `拍点 ${idx + 1}`, text: beat };
+        if (!beat || typeof beat !== "object") return { title: `拍点 ${idx + 1}`, text: "" };
+        return {
+            title: beat.beat_function || beat.beat_type || beat.function || `拍点 ${idx + 1}`,
+            text: beat.beat || beat.plot || beat.action || beat.summary || "",
+            dialogue: beat.dialogue_trigger || "",
+            hook: beat.hook || beat.payoff || beat.consequence || "",
+            budget: beat.beat_budget || beat.budget || "",
+        };
+    });
+}
+
+function formatSceneCardView(sceneCard) {
+    if (!sceneCard || typeof sceneCard !== "object" || !Object.keys(sceneCard).length) {
+        return '<div class="context-empty">场景卡生成后会显示开场、关键拍点和章尾钩子。</div>';
+    }
+    const opening = sceneCard.opening || sceneCard.scene_opening || sceneCard.start || "";
+    const endHook = sceneCard.chapter_end_hook || sceneCard.end_hook || sceneCard.hook || "";
+    const beats = normalizeSceneBeats(sceneCard);
+    const cards = [];
+    if (opening) {
+        cards.push(`<div class="scene-card-block scene-card-block--opening"><span>开场切入</span><p>${escapeHTML(opening)}</p></div>`);
+    }
+    if (beats.length) {
+        cards.push(`<div class="scene-beat-list">${beats.map((beat, idx) => `
+            <div class="scene-beat-item">
+                <div class="scene-beat-index">${idx + 1}</div>
+                <div class="scene-beat-body">
+                    <strong>${escapeHTML(beat.title || `拍点 ${idx + 1}`)}</strong>
+                    ${beat.text ? `<p>${escapeHTML(beat.text)}</p>` : ""}
+                    ${beat.dialogue ? `<em>对白触发：${escapeHTML(beat.dialogue)}</em>` : ""}
+                    ${beat.hook ? `<em>结果/钩子：${escapeHTML(beat.hook)}</em>` : ""}
+                    ${beat.budget ? `<small>${escapeHTML(String(beat.budget))} 字左右</small>` : ""}
+                </div>
+            </div>
+        `).join("")}</div>`);
+    }
+    if (endHook) {
+        cards.push(`<div class="scene-card-block scene-card-block--hook"><span>章尾钩子</span><p>${escapeHTML(endHook)}</p></div>`);
+    }
+    if (!cards.length) {
+        cards.push(`<details class="context-raw-json"><summary>查看原始场景卡</summary><pre>${escapeHTML(JSON.stringify(sceneCard, null, 2))}</pre></details>`);
+    }
+    return cards.join("");
+}
+
+function formatReferenceCards(reference) {
+    if (!reference || typeof reference !== "object" || !Object.keys(reference).length) {
+        return '<div class="context-empty">参考片段会按“对话 / 动作 / 情绪 / 环境 / 钩子”等类型整理显示。</div>';
+    }
+    const groupItems = reference.group_items && typeof reference.group_items === "object" ? reference.group_items : {};
+    const labels = Array.isArray(reference.query_labels) && reference.query_labels.length ? reference.query_labels : Object.keys(groupItems);
+    const sections = labels.map((label) => {
+        const items = Array.isArray(groupItems[label]) ? groupItems[label] : [];
+        if (!items.length) return "";
+        const topItems = items.slice(0, 4).map((item, idx) => {
+            const text = item?.text || item?.excerpt || item?.chunk_text || item?.action_view_text || "";
+            const source = item?.source || item?.title || item?.book || "";
+            const meta = [source, item?.semantic_tag || item?.style_tag || "", item?.content_role || ""].filter(Boolean).join(" · ");
+            return `
+                <article class="reference-card">
+                    <div class="reference-card__head">
+                        <span>${idx + 1}</span>
+                        <strong>${escapeHTML(label)}</strong>
+                    </div>
+                    ${meta ? `<div class="reference-card__meta">${escapeHTML(meta)}</div>` : ""}
+                    <p>${escapeHTML(text || "该条参考暂未返回正文片段。")}</p>
+                </article>
+            `;
+        }).join("");
+        return `
+            <details class="reference-group" open>
+                <summary>${escapeHTML(label)} <span>${items.length} 条</span></summary>
+                <div class="reference-group__items">${topItems}</div>
+            </details>
+        `;
+    }).filter(Boolean);
+    if (!sections.length) {
+        return '<div class="context-empty">当前章已完成检索，但没有命中可展示的爆款片段。可以检查 RAG 数据库是否已构建，或当前章标签是否过窄。</div>';
+    }
+    return sections.join("");
+}
+
+function renderChapterReferencePreview() {
+    const draft = getChapterDraft(workflowState.selectedDraftChapter);
+    const sceneCardView = getEl("chapter-scene-card-view");
+    const referenceView = getEl("chapter-reference-view");
+    const meta = getEl("chapter-reference-meta");
+    if (!draft) {
+        if (sceneCardView) sceneCardView.innerHTML = '<div class="context-empty">场景卡生成后会显示在这里。</div>';
+        if (referenceView) referenceView.innerHTML = '<div class="context-empty">当前章参考到的爆款小说片段会显示在这里。</div>';
+        if (meta) meta.textContent = "生成当前章时检索到的参考片段会显示在这里。";
+        return;
+    }
+    if (sceneCardView) sceneCardView.innerHTML = formatSceneCardView(draft.sceneCard);
+    if (referenceView) referenceView.innerHTML = formatReferenceCards(draft.reference);
+    if (meta) {
+        const groupItems = draft.reference?.group_items && typeof draft.reference.group_items === "object" ? draft.reference.group_items : {};
+        const refCount = Object.values(groupItems).reduce((sum, items) => sum + (Array.isArray(items) ? items.length : 0), 0);
+        meta.textContent = refCount ? `当前章已载入 ${refCount} 条参考片段，可边看边修改正文。` : "当前章暂未命中可展示的参考片段。";
+    }
+}
+
+function setGenerationInfoTab(tabName) {
+    const target = String(tabName || "reference");
+    document.querySelectorAll(".chapter-context-tab").forEach((node) => {
+        node.classList.toggle("is-active", node.dataset.contextTab === target);
+    });
+    document.querySelectorAll(".chapter-context-pane").forEach((node) => {
+        node.classList.toggle("is-active", node.dataset.contextPane === target);
+    });
 }
 function copyCurrentChapterDraft() {
     const draft = getChapterDraft(workflowState.selectedDraftChapter);
@@ -371,6 +594,8 @@ function copyCurrentChapterDraft() {
 }
 function applyWriteJobStatus(job) {
     workflowState.writeJobStatus = job.status || "running"; workflowState.generatedNovel = job;
+    workflowState.blueprint = job.blueprint || workflowState.blueprint || {};
+    workflowState.chapterPlan = job.chapter_plan || workflowState.chapterPlan || [];
     ensureChapterDrafts(job.chapter_count || (job.chapters || []).length || 10);
     (job.chapters || []).forEach((chapterData) => {
         const chapter = getChapterDraft(chapterData.chapter); if (!chapter) return;
@@ -379,8 +604,19 @@ function applyWriteJobStatus(job) {
         chapter.wordCount = Number(chapterData.word_count || chapter.wordCount || 0);
         chapter.checkpointPath = chapterData.checkpoint_path || chapter.checkpointPath || "";
         chapter.summary = chapterData.summary || chapter.summary || {};
+        chapter.sceneCard = chapterData.scene_card || chapter.sceneCard || {};
+        chapter.reference = chapterData.reference || chapter.reference || {};
+        chapter.savedAt = chapterData.saved_at || chapter.savedAt || null;
+        chapter.savedTextPath = chapterData.saved_text_path || chapter.savedTextPath || "";
+        chapter.regenerateCount = Number(chapterData.regenerate_count || chapter.regenerateCount || 0);
+        chapter.edited = Boolean(chapterData.edited || chapter.edited);
         const incomingText = String(chapterData.text || "");
-        if (incomingText) { chapter.generatedText = incomingText; if (!chapter.edited || !String(chapter.text || "").trim()) chapter.text = incomingText; }
+        const generatedText = String(chapterData.generated_text || chapterData.text || "");
+        if (generatedText) chapter.generatedText = generatedText;
+        if (incomingText) {
+            if (!chapter.edited || !String(chapter.text || "").trim()) chapter.text = incomingText;
+            else if (chapter.savedTextPath && incomingText === chapter.generatedText) chapter.text = chapter.text;
+        }
     });
     if (workflowState.autoFollowDraftChapter) workflowState.selectedDraftChapter = getPreferredFollowChapter();
     else if (!getChapterDraft(workflowState.selectedDraftChapter)?.text) {

@@ -901,6 +901,22 @@ textarea:focus + .textarea-border {
     background: rgba(0, 0, 0, 0.18);
 }
 
+.chapter-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.42fr);
+    align-items: start;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.chapter-workspace .chapter-editor-card {
+    margin-top: 0;
+}
+
+.chapter-editor-card--main {
+    min-width: 0;
+}
+
 .chapter-editor-card__header {
     display: flex;
     align-items: flex-start;
@@ -913,6 +929,339 @@ textarea:focus + .textarea-border {
     color: var(--text-secondary);
     font-size: 0.88rem;
     line-height: 1.8;
+}
+
+.chapter-toolstrip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 270px;
+}
+
+.chapter-toolbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 212, 255, 0.16);
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-family: var(--font-main);
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.chapter-toolbtn:hover {
+    color: var(--text-primary);
+    border-color: rgba(0, 212, 255, 0.38);
+    background: rgba(0, 212, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.chapter-toolbtn--primary {
+    color: var(--neon-cyan);
+    border-color: rgba(0, 245, 212, 0.22);
+    background: rgba(0, 245, 212, 0.07);
+}
+
+.chapter-toolbtn--warn {
+    color: #ffd166;
+    border-color: rgba(255, 209, 102, 0.2);
+    background: rgba(255, 209, 102, 0.065);
+}
+
+.chapter-context-panel {
+    position: sticky;
+    top: 18px;
+    max-height: calc(100vh - 36px);
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.chapter-context-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 4px;
+    border: 1px solid rgba(0, 212, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.chapter-context-tab {
+    min-height: 34px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-main);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.chapter-context-tab:hover,
+.chapter-context-tab.is-active {
+    color: #06131c;
+    background: linear-gradient(135deg, rgba(0, 245, 212, 0.96), rgba(0, 212, 255, 0.9));
+}
+
+.chapter-context-pane {
+    display: none;
+    max-height: calc(100vh - 130px);
+    overflow: auto;
+    padding-right: 2px;
+}
+
+.chapter-context-pane.is-active {
+    display: block;
+}
+
+.chapter-context-title {
+    color: var(--text-accent);
+    font-size: 0.96rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.context-section-heading {
+    margin: 14px 0 8px;
+    color: var(--neon-cyan);
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.chapter-context-textarea {
+    margin: 8px 0 14px;
+    min-height: 150px;
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+.chapter-context-pane .workflow-textarea--xl {
+    min-height: 520px;
+}
+
+.scene-card-view,
+.reference-card-list {
+    display: grid;
+    gap: 10px;
+}
+
+.scene-card-block,
+.scene-beat-item,
+.reference-group,
+.reference-card {
+    border: 1px solid rgba(0, 212, 255, 0.12);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.scene-card-block {
+    padding: 12px;
+}
+
+.scene-card-block span,
+.scene-beat-body strong,
+.reference-card__head strong {
+    color: var(--text-accent);
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.scene-card-block p,
+.scene-beat-body p,
+.reference-card p {
+    margin: 6px 0 0;
+    color: var(--text-primary);
+    font-size: 0.84rem;
+    line-height: 1.75;
+}
+
+.scene-card-block--opening {
+    background: linear-gradient(135deg, rgba(0, 245, 212, 0.08), rgba(0, 212, 255, 0.02));
+}
+
+.scene-card-block--hook {
+    border-color: rgba(255, 209, 102, 0.22);
+    background: rgba(255, 209, 102, 0.055);
+}
+
+.scene-card-block--hook span {
+    color: #ffd166;
+}
+
+.scene-beat-list {
+    display: grid;
+    gap: 8px;
+}
+
+.scene-beat-item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    padding: 10px;
+}
+
+.scene-beat-index {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #06131c;
+    font-size: 0.78rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, rgba(0, 245, 212, 0.96), rgba(0, 212, 255, 0.9));
+}
+
+.scene-beat-body {
+    min-width: 0;
+}
+
+.scene-beat-body em,
+.scene-beat-body small,
+.reference-card__meta {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    font-style: normal;
+    line-height: 1.55;
+}
+
+.reference-group {
+    overflow: hidden;
+}
+
+.reference-group summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 12px;
+    color: var(--text-accent);
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    list-style: none;
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.reference-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.reference-group summary span {
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.reference-group__items {
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+}
+
+.reference-card {
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.reference-card__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reference-card__head span {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border-radius: 7px;
+    color: var(--neon-cyan);
+    font-size: 0.72rem;
+    font-weight: 900;
+    background: rgba(0, 245, 212, 0.08);
+    border: 1px solid rgba(0, 245, 212, 0.18);
+}
+
+.context-raw-json {
+    padding: 12px;
+    border: 1px solid rgba(0, 212, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.026);
+}
+
+.context-raw-json summary {
+    color: var(--text-accent);
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.context-raw-json pre {
+    margin: 10px 0 0;
+    white-space: pre-wrap;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+.blueprint-summary-view,
+.chapter-plan-detail {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.blueprint-summary-item,
+.chapter-plan-row,
+.context-empty {
+    padding: 12px;
+    border: 1px solid rgba(0, 212, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.026);
+}
+
+.blueprint-summary-item span,
+.chapter-plan-row span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.blueprint-summary-item p,
+.chapter-plan-row p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    line-height: 1.75;
+    white-space: pre-wrap;
+}
+
+.context-empty {
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+    line-height: 1.7;
 }
 
 /* ========================================
@@ -1424,6 +1773,19 @@ textarea:focus + .textarea-border {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    .chapter-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-context-panel {
+        position: static;
+        max-height: none;
+    }
+
+    .chapter-context-pane {
+        max-height: none;
+    }
+
     .workflow-progress {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         row-gap: 18px;
@@ -1482,6 +1844,16 @@ textarea:focus + .textarea-border {
 
     .chapter-editor-card__header {
         flex-direction: column;
+    }
+
+    .chapter-toolstrip {
+        justify-content: flex-start;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .chapter-toolbtn {
+        flex: 1 1 calc(50% - 8px);
     }
 
     .stage-card {

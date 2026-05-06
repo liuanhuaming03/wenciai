@@ -1,0 +1,37 @@
+# macOS / editor
+.DS_Store
+*.swp
+*.swo
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+config/model_api_keys.json
+config/*secret*.json
+config/*secrets*.json
+
+# Local vector databases and generated RAG exports
+data/rag_db/
+outputs/rag_exports/
+outputs/chunk_label_cache/
+
+# Generated novels and run artifacts are preserved locally, not versioned by default.
+outputs/generated_novels/
+outputs/chapter_blueprints/
+outputs/scorer_reports/
+outputs/score_reports/
+outputs/final_versions/
+
+# Local launch helpers
+*.command
