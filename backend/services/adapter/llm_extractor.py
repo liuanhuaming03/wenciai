@@ -224,7 +224,10 @@ class LLMExtractor:
         try:
             self.hook_matcher = HookMatcher()
         except Exception as e:
-            print(f"  [HookMatcher] 初始化失败，核心梗匹配功能不可用: {e}", flush=True)
+            try:
+                print(f"  [HookMatcher] 初始化失败，核心梗匹配功能不可用: {e}", flush=True)
+            except OSError:
+                pass
             self.hook_matcher = None
 
     # ==============================
