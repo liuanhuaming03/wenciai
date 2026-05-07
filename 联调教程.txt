@@ -1,0 +1,96 @@
+
+文辞AI 本地 HTTPS 联调环境配置手册
+本手册旨在指导开发人员在 Mac 本地搭建与生产环境域名一致的 HTTPS 调试环境，支持看板 OAuth 授权的全流程闭环。
+
+---
+核心原理
+1. hosts 映射：将线上域名 wenci.tianzhi8888.com 指向本地 127.0.0.1。
+2. Nginx 代理：接收 443 端口请求，处理 HTTPS 卸载，并转发至本地 Python 服务 (5002)。
+3. mkcert 证书：生成本地浏览器受信任的 SSL 证书。
+
+---
+一、 环境准备
+确保已安装 Homebrew，如果未安装请执行：
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+---
+二、 证书准备 (mkcert)
+1. 安装 mkcert：
+brew install mkcert nss
+2. 初始化本地 CA（仅需一次）：
+mkcert -install
+3. 生成域名证书：
+建议在专门的目录下执行（例如 ~/work/mkcert）：
+mkdir -p ~/work/mkcert && cd ~/work/mkcert
+mkcert wenci.tianzhi8888.com
+
+---
+三、 Nginx 安装与配置
+1. 安装 Nginx：
+brew install nginx
+2. 创建配置目录：
+sudo mkdir -p /opt/homebrew/etc/nginx/servers
+3. 创建站点配置：
+执行以下命令（注意： 请将第 7、8 行的路径替换为您在第二步中生成证书的真实绝对路径）：
+sudo cat <<EOF > /opt/homebrew/etc/nginx/servers/wenci.conf
+server {
+    listen 443 ssl;
+    server_name wenci.tianzhi8888.com;
+    # 【关键】请修改为实际生成的证书绝对路径
+    ssl_certificate      /Users/YOUR_NAME/work/mkcert/wenci.tianzhi8888.com.pem;
+    ssl_certificate_key  /Users/YOUR_NAME/work/mkcert/wenci.tianzhi8888.com-key.pem;
+    ssl_session_timeout  5m;
+    ssl_protocols  TLSv1.2 TLSv1.3;
+    ssl_ciphers  HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers  on;
+    location / {
+        proxy_pass http://127.0.0.1:5002;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+}
+EOF
+4. 修改 Nginx 主配置：
+编辑 /opt/homebrew/etc/nginx/nginx.conf，在 http { ... } 块末尾（最后一个 } 之前）添加：
+include servers/*;
+5. 管理 Nginx 命令：
+# 检查语法
+sudo nginx -t
+# 启动
+sudo nginx
+# 重载配置（修改 conf 后执行）
+sudo nginx -s reload
+# 停止
+sudo nginx -s stop
+
+---
+四、 本地解析映射
+修改系统 hosts 文件，让浏览器识别域名：
+echo "127.0.0.1 wenci.tianzhi8888.com" | sudo tee -a /etc/hosts
+
+---
+五、 项目配置 (.env)
+确保 backend/.env 如下设置，以匹配 HTTPS 环境：
+# 开启 OAuth 登录
+OAUTH_ENABLED=true
+# 必须使用虚拟域名和 HTTPS 协议
+KANBAN_REDIRECT_URI=https://wenci.tianzhi8888.com/auth/callback
+FRONTEND_URL=https://wenci.tianzhi8888.com
+
+---
+六、 常见问题排查 (Q&A)
+1. 为什么还是提示“连接不安全”？
+- 确保执行过 mkcert -install。
+- 部分浏览器（如 Chrome）需要彻底重启才能加载新的根证书。
+2. 为什么 ping 是 127.0.0.1，但访问的还是线上页面？
+- 代理软件拦截：如果您开启了 Clash / Surge 等代理工具，它们会接管 DNS。请在代理软件中将 wenci.tianzhi8888.com 加入 “跳过代理/直连” 列表，或者调试时关闭代理。
+- 浏览器安全 DNS：关闭 Chrome 设置中的“使用安全 DNS”功能。
+3. 访问报 502 Bad Gateway？
+- 说明 Nginx 正常工作，但找不到本地 5002 端口的服务。请检查 Python app.py 是否已启动。
+4. 登录跳转地址不对？
+- 检查 .env 中的 KANBAN_REDIRECT_URI 是否包含 https://。如果后端发现请求不是通过 HTTPS 进来的，可能会生成错误的跳转链接，确保 Nginx 转发了 X-Forwarded-Proto $scheme。

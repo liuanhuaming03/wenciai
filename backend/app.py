@@ -157,7 +157,8 @@ def check_login():
 
     # 对 /api/ 请求：未登录返回 401 JSON
     if request.path.startswith('/api/'):
-        if 'user' not in session:
+        user = resolve_current_user()
+        if not user:
             return jsonify({
                 "error": "未登录，请先通过看板授权登录",
                 "login_required": True,
@@ -209,9 +210,10 @@ def _handle_oauth_callback():
         user_info = user_resp['data']
         print(f"[OAuth] 登录成功: userId={user_info.get('userId')}, userName={user_info.get('userName')}", flush=True)
 
-        # 3. 存入 Flask Session
+        # 3. 存入 Flask Session（同时保存 access_token 用于后续验证）
         session.permanent = True
         session['user'] = user_info
+        session['access_token'] = access_token
 
         # 4. 跳转回前端首页
         return redirect(FRONTEND_URL)
@@ -222,6 +224,32 @@ def _handle_oauth_callback():
     except Exception as e:
         print(f"[OAuth] 系统对接异常: {e}", flush=True)
         return jsonify({"error": f"系统对接异常: {str(e)}"}), 500
+
+
+def validate_kanban_session() -> bool:
+    """用保存的 access_token 向看板验证会话是否仍然有效。无效时清除本地 session。"""
+    access_token = session.get('access_token')
+    if not access_token:
+        print("[OAuth] validate: 无 access_token，跳过验证", flush=True)
+        return True  # 没有 token 时跳过验证（兼容旧 session）
+    try:
+        resp = http_requests.get(
+            f"{KANBAN_BASE_URL}/oauth/userinfo",
+            params={"accessToken": access_token},
+            timeout=10,
+        ).json()
+        print(f"[OAuth] validate: 看板返回 {resp}", flush=True)
+        if resp.get('code') == 0 and resp.get('data'):
+            print("[OAuth] validate: token 仍有效", flush=True)
+            return True
+        # 看板返回 token 无效或用户不存在
+        print("[OAuth] validate: 看板报告 token 失效，清除本地 session", flush=True)
+        session.clear()
+        return False
+    except Exception as e:
+        # 网络异常时保守处理：保留本地 session，避免频繁断线导致反复登录
+        print(f"[OAuth] validate: 异常 {e}", flush=True)
+        return True
 
 
 @app.route('/auth/callback')
@@ -239,7 +267,11 @@ def mock_client_callback():
 @app.route('/auth/status')
 def auth_status():
     """检查当前登录状态（前端可用来判断是否已登录）"""
-    user = session.get('user')
+    user = resolve_current_user()
+    if user and user.get("source") == "session":
+        # 独立 OAuth 模式下，额外向看板验证 access_token 是否仍然有效
+        if not validate_kanban_session():
+            return jsonify({"logged_in": False, "oauth_enabled": OAUTH_ENABLED})
     if user:
         return jsonify({"logged_in": True, "user": user, "oauth_enabled": OAUTH_ENABLED})
     return jsonify({"logged_in": False, "oauth_enabled": OAUTH_ENABLED})
@@ -432,9 +464,44 @@ def get_step3_draft_service() -> Step3DraftService:
     return Step3DraftService(get_workflow_state_repository())
 
 
+def resolve_current_user() -> dict | None:
+    """多源用户解析：iframe query param > header > OAuth session > mock"""
+    # 1. iframe query param 模式（最高优先级）
+    user_id = request.args.get("user_id")
+    nickname = request.args.get("nickname")
+    if user_id:
+        return {"user_id": str(user_id), "nickname": nickname or str(user_id), "source": "query"}
+
+    # 2. header 模式
+    user_id = request.headers.get("X-User-Id")
+    nickname = request.headers.get("X-User-Nickname")
+    if user_id:
+        return {"user_id": str(user_id), "nickname": nickname or str(user_id), "source": "header"}
+
+    # 3. OAuth session 模式
+    user = session.get("user")
+    if user:
+        return {
+            "user_id": str(user.get("userId") or user.get("user_id") or ""),
+            "nickname": user.get("userName") or user.get("nickname") or user.get("loginName") or "用户",
+            "source": "session",
+        }
+
+    # 4. Mock / 开发模式
+    if not OAUTH_ENABLED or current_app.config.get("TESTING"):
+        mock_id = str(current_app.config.get("MOCK_USER_ID") or "999")
+        mock_name = str(current_app.config.get("MOCK_USER_NICKNAME") or "LocalDev")
+        return {"user_id": mock_id, "nickname": mock_name, "source": "mock"}
+
+    return None
+
+
 def get_current_user_payload() -> dict:
-    # return resolve_current_user()
-    return {"userId": 999, "userName": "LocalDev", "loginName": "admin"}
+    user = resolve_current_user()
+    if user:
+        return user
+    # 兜底：开发模式返回默认 mock
+    return {"user_id": "999", "nickname": "LocalDev", "source": "mock"}
 
 
 def is_mysql_workflow_backend() -> bool:

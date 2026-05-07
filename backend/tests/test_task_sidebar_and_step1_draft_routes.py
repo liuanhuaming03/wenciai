@@ -112,7 +112,7 @@ def test_oauth_callback_creates_session_user(client, monkeypatch: pytest.MonkeyP
     assert me_response.status_code == 200
     assert me_response.get_json()["user_id"] == "oauth_user_1"
     assert me_response.get_json()["nickname"] == "OAuth用户"
-    assert me_response.get_json()["source"] == "oauth_session"
+    assert me_response.get_json()["source"] == "session"
 
 
 def test_step1_save_then_load_roundtrip(client):
