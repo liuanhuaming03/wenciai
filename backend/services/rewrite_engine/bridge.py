@@ -32,6 +32,22 @@ def _build_env() -> dict[str, str]:
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
+    # 统一由当前项目配置驱动第三环节，避免宿主机全局 DEEPSEEK_* 环境变量覆盖本地引擎配置。
+    for key in (
+        "DEEPSEEK_API_KEY",
+        "DEEPSEEK_BASE_URL",
+        "DEEPSEEK_MODEL_ID",
+        "DOUBAO_API_KEY",
+        "DOUBAO_BASE_URL",
+        "DOUBAO_MODEL_ID",
+        "KIMI_API_KEY",
+        "KIMI_BASE_URL",
+        "KIMI_MODEL_ID",
+        "ARK_API_KEY",
+        "ARK_BASE_URL",
+        "ARK_MODEL_ID",
+    ):
+        env.pop(key, None)
     env["VOLC_API_KEY"] = env.get("VOLC_API_KEY") or env.get("VOLCENGINE_API_KEY", "")
     env["VOLC_BASE_URL"] = env.get("VOLC_BASE_URL") or env.get("VOLCENGINE_BASE_URL", "")
     env["VOLC_MODEL_ID"] = env.get("VOLC_MODEL_ID") or env.get("VOLCENGINE_MODEL", "deepseek-v3-2-251201")

@@ -16,6 +16,7 @@ import app as backend_app
 @pytest.fixture()
 def client(tmp_path: Path):
     backend_app.app.config["TESTING"] = True
+    backend_app.app.config["WORKFLOW_STATE_BACKEND"] = "file"
     backend_app.app.config["WORKFLOW_STATE_DATA_DIR"] = tmp_path / "workflow_state"
     backend_app.app.config["MOCK_USER_ID"] = "demo_user"
     backend_app.app.config["MOCK_USER_NICKNAME"] = "演示用户"
@@ -188,3 +189,84 @@ def test_step1_load_preserves_reference_and_parse_payload(client):
     assert payload["reference_title"] == "历史爆款"
     assert payload["parsed_outline_json"]["genre"] == "恋爱婚姻"
     assert payload["relationship_data_json"]["characters"][0]["name"] == "韩桃"
+
+
+def test_step2_save_then_load_roundtrip(client):
+    payload = {
+        "task_id": "task_demo_step2",
+        "title": "第二阶段任务",
+        "current_step": "step2_characters",
+        "selected_worldview": "现代",
+        "selected_genre": "豪门恩怨",
+        "selected_core_scene": "总裁办公室",
+        "target_audience": "女频",
+        "kept_original_worldview": False,
+        "kept_original_genre": True,
+        "kept_original_scene": False,
+        "kept_original_characters": True,
+        "input_outline_text": "拆解输入文本",
+        "parsed_outline_json": {"title": "原书标题"},
+        "relationship_data_json": {"characters": [{"name": "韩桃"}]},
+        "outline_analysis_json": {"original_worldview": "现代"},
+        "matched_scenes_json": {"items": ["总裁办公室"]},
+        "original_characters_text": "原始人物",
+        "ai_generated_characters_text": "候选人物",
+        "new_outline_draft_text": "新大纲草稿",
+        "output_outline_text": "",
+    }
+
+    save_response = client.post("/api/workflow/step2/save", json=payload)
+    assert save_response.status_code == 200
+    assert save_response.get_json()["task_id"] == "task_demo_step2"
+
+    load_response = client.get("/api/workflow/step2/load", query_string={"task_id": "task_demo_step2"})
+    assert load_response.status_code == 200
+    loaded = load_response.get_json()
+    assert loaded["title"] == "第二阶段任务"
+    assert loaded["selected_worldview"] == "现代"
+    assert loaded["selected_genre"] == "豪门恩怨"
+    assert loaded["selected_core_scene"] == "总裁办公室"
+    assert loaded["target_audience"] == "女频"
+    assert loaded["ai_generated_characters_text"] == "候选人物"
+
+
+def test_step3_save_then_load_roundtrip(client):
+    payload = {
+        "task_id": "task_demo_step3",
+        "title": "第三阶段任务",
+        "current_step": "step3_writing",
+        "framework_text": "最终框架内容",
+        "novel_title": "改编新小说",
+        "enable_polish": True,
+        "write_job_id": "job_demo_1",
+        "write_job_status": "running",
+        "current_stage": "正在生成第 2 章",
+        "current_chapter": 2,
+        "chapter_count": 10,
+        "completed_chapters": 1,
+        "selected_draft_chapter": 2,
+        "auto_follow_draft_chapter": False,
+        "chapter_plan": [{"chapter": 1, "plot": "开场"}],
+        "blueprint": {"summary": "蓝图摘要"},
+        "generated_novel": {"title": "改编新小说"},
+        "chapter_drafts": [
+            {"chapter": 1, "text": "第一章正文", "generated_text": "第一章正文", "status": "completed", "word_count": 1000},
+            {"chapter": 2, "text": "第二章草稿", "generated_text": "", "status": "editing", "word_count": 800},
+        ],
+        "novel_text": "合并后的正文",
+        "output_path": "/tmp/demo.txt",
+    }
+
+    save_response = client.post("/api/workflow/step3/save", json=payload)
+    assert save_response.status_code == 200
+    assert save_response.get_json()["task_id"] == "task_demo_step3"
+
+    load_response = client.get("/api/workflow/step3/load", query_string={"task_id": "task_demo_step3"})
+    assert load_response.status_code == 200
+    loaded = load_response.get_json()
+    assert loaded["title"] == "第三阶段任务"
+    assert loaded["write_job_id"] == "job_demo_1"
+    assert loaded["current_chapter"] == 2
+    assert loaded["selected_draft_chapter"] == 2
+    assert loaded["auto_follow_draft_chapter"] is False
+    assert loaded["chapter_drafts"][1]["text"] == "第二章草稿"

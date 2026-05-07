@@ -8,6 +8,7 @@ from .repository import WorkflowStateRepository
 DEFAULT_CURRENT_STEP = "step1_init"
 DEFAULT_STATUS = "init"
 DEFAULT_STEP2_CURRENT_STEP = "input_outline"
+DEFAULT_STEP3_CURRENT_STEP = "step3_writing"
 
 
 class TaskService:
@@ -177,3 +178,93 @@ class Step2DraftService:
         if draft_record.get("selected_worldview") and draft_record.get("selected_genre"):
             return "已完成改编设定，待确认人物方案"
         return "尚未开始第二阶段处理"
+
+
+class Step3DraftService:
+    def __init__(self, repository: WorkflowStateRepository):
+        self.repository = repository
+
+    def save(self, user_id: str, payload: dict) -> dict:
+        task_id = str(payload.get("task_id") or "").strip()
+        if not task_id:
+            raise ValueError("task_id 不能为空")
+
+        now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        current_step = str(payload.get("current_step") or DEFAULT_STEP3_CURRENT_STEP).strip() or DEFAULT_STEP3_CURRENT_STEP
+        step3_status = self._infer_step3_status(payload)
+
+        draft_record = {
+            "step3_id": f"step3_{task_id}",
+            "task_id": task_id,
+            "title": str(payload.get("title") or "").strip() or "未命名任务",
+            "current_step": current_step,
+            "framework_text": str(payload.get("framework_text") or ""),
+            "novel_title": str(payload.get("novel_title") or "").strip(),
+            "enable_polish": bool(payload.get("enable_polish", True)),
+            "write_job_id": str(payload.get("write_job_id") or "").strip(),
+            "write_job_status": str(payload.get("write_job_status") or "").strip(),
+            "current_stage": str(payload.get("current_stage") or "").strip(),
+            "current_chapter": payload.get("current_chapter"),
+            "chapter_count": payload.get("chapter_count"),
+            "completed_chapters": payload.get("completed_chapters"),
+            "selected_draft_chapter": payload.get("selected_draft_chapter"),
+            "auto_follow_draft_chapter": bool(payload.get("auto_follow_draft_chapter", True)),
+            "chapter_plan": payload.get("chapter_plan") or [],
+            "blueprint": payload.get("blueprint") or {},
+            "generated_novel": payload.get("generated_novel") or {},
+            "chapter_drafts": payload.get("chapter_drafts") or [],
+            "novel_text": str(payload.get("novel_text") or ""),
+            "output_path": str(payload.get("output_path") or ""),
+            "gmt_modified": now,
+        }
+        self.repository.save_step3_draft(user_id, task_id, draft_record)
+
+        task_record = {
+            "task_id": task_id,
+            "task_no": str(payload.get("task_no") or task_id),
+            "title": draft_record["title"],
+            "current_step": "step3",
+            "current_step_status": step3_status,
+            "step1_status": str(payload.get("step1_status") or "completed"),
+            "step2_status": str(payload.get("step2_status") or "completed"),
+            "step3_status": step3_status,
+            "last_summary": self._build_summary(draft_record),
+            "gmt_modified": now,
+        }
+        self.repository.save_task(user_id, task_record)
+
+        return {
+            "success": True,
+            "task_id": task_id,
+            "step3_id": draft_record["step3_id"],
+            "gmt_modified": now,
+        }
+
+    def load(self, user_id: str, task_id: str) -> dict:
+        record = self.repository.load_step3_draft(user_id, task_id)
+        if not record:
+            raise FileNotFoundError(f"未找到 task_id={task_id} 的第三阶段保存记录")
+        return record
+
+    def _infer_step3_status(self, payload: dict) -> str:
+        write_status = str(payload.get("write_job_status") or "").strip().lower()
+        if write_status in {"completed", "done", "success"}:
+            return "completed"
+        if write_status in {"failed", "error"}:
+            return "failed"
+        if str(payload.get("novel_text") or "").strip():
+            return "completed"
+        if str(payload.get("write_job_id") or "").strip():
+            return "processing"
+        return "init"
+
+    def _build_summary(self, draft_record: dict) -> str:
+        completed = int(draft_record.get("completed_chapters") or 0)
+        total = int(draft_record.get("chapter_count") or 0)
+        if draft_record.get("novel_text"):
+            return "已生成完整正文，可继续校对和导出"
+        if draft_record.get("write_job_id") and total > 0:
+            return f"正在生成正文，已完成 {completed} / {total} 章"
+        if draft_record.get("framework_text"):
+            return "已准备最终框架，待开始正文生成"
+        return "尚未开始第三阶段处理"

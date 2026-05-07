@@ -54,6 +54,20 @@ class FileWorkflowStateRepository:
         with path.open("r", encoding="utf-8") as f:
             return json.load(f)
 
+    def save_step3_draft(self, user_id: str, task_id: str, draft_data: dict) -> dict:
+        path = self._step3_path(user_id, task_id)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8") as f:
+            json.dump(draft_data, f, ensure_ascii=False, indent=2)
+        return draft_data
+
+    def load_step3_draft(self, user_id: str, task_id: str) -> dict | None:
+        path = self._step3_path(user_id, task_id)
+        if not path.exists():
+            return None
+        with path.open("r", encoding="utf-8") as f:
+            return json.load(f)
+
     def _user_dir(self, user_id: str) -> Path:
         return self.base_dir / user_id
 
@@ -66,6 +80,9 @@ class FileWorkflowStateRepository:
     def _step2_dir(self, user_id: str) -> Path:
         return self._user_dir(user_id) / "step2"
 
+    def _step3_dir(self, user_id: str) -> Path:
+        return self._user_dir(user_id) / "step3"
+
     def _task_path(self, user_id: str, task_id: str) -> Path:
         return self._task_dir(user_id) / f"{task_id}.json"
 
@@ -74,3 +91,6 @@ class FileWorkflowStateRepository:
 
     def _step2_path(self, user_id: str, task_id: str) -> Path:
         return self._step2_dir(user_id) / f"{task_id}.json"
+
+    def _step3_path(self, user_id: str, task_id: str) -> Path:
+        return self._step3_dir(user_id) / f"{task_id}.json"

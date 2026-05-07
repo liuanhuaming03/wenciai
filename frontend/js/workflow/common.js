@@ -455,6 +455,13 @@ async function loadTaskSidebarList(options = {}) {
     }
 }
 
+function getTaskModuleFromItem(item) {
+    const currentStep = String(item?.current_step || "").trim().toLowerCase();
+    if (currentStep === "step3" || currentStep.startsWith("step3")) return "step3";
+    if (currentStep === "step2" || currentStep.startsWith("step2")) return "step2";
+    return "step1";
+}
+
 function startNewTaskDraft() {
     workflowState.currentTaskId = createClientTaskId();
     resetStep1Workspace();
@@ -507,6 +514,16 @@ async function loadStep1Draft(taskId, options = {}) {
 async function selectTaskFromSidebar(taskId, options = {}) {
     workflowState.currentTaskId = String(taskId || "");
     renderTaskSidebar();
+    const taskItem = workflowState.tasks.find((item) => String(item.task_id) === workflowState.currentTaskId);
+    const taskModule = getTaskModuleFromItem(taskItem);
+    if (taskModule === "step3" && typeof loadStep3Draft === "function") {
+        await loadStep3Draft(workflowState.currentTaskId, options);
+        return;
+    }
+    if (taskModule === "step2" && typeof loadStep2Draft === "function") {
+        await loadStep2Draft(workflowState.currentTaskId, options);
+        return;
+    }
     await loadStep1Draft(workflowState.currentTaskId, options);
 }
 

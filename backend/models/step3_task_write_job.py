@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import BigInteger, DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy import BigInteger, DateTime, ForeignKey, Integer, JSON, String, Text, func
 from sqlalchemy.dialects.mysql import LONGTEXT
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -23,6 +23,12 @@ class Step3TaskWriteJob(Base):
     current_chapter: Mapped[int | None] = mapped_column(Integer, nullable=True)
     chapter_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
     completed_chapters: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    selected_draft_chapter: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    auto_follow_draft_chapter: Mapped[int] = mapped_column(nullable=False, default=1)
+    framework_text: Mapped[str | None] = mapped_column(LONGTEXT, nullable=True)
+    blueprint_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    chapter_plan_json: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    generated_novel_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     output_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     novel_text: Mapped[str | None] = mapped_column(LONGTEXT, nullable=True)
     word_count: Mapped[int | None] = mapped_column(Integer, nullable=True)

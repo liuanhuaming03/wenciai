@@ -21,3 +21,9 @@ class WorkflowStateRepository(Protocol):
 
     def load_step2_draft(self, user_id: str, task_id: str) -> dict | None:
         ...
+
+    def save_step3_draft(self, user_id: str, task_id: str, draft_data: dict) -> dict:
+        ...
+
+    def load_step3_draft(self, user_id: str, task_id: str) -> dict | None:
+        ...

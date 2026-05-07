@@ -5,9 +5,12 @@ from sqlalchemy.orm import Session
 from backend.db import SessionLocal
 from backend.models.step1_task_split import Step1TaskSplit
 from backend.models.step2_task_adapt import Step2TaskAdapt
+from backend.models.step3_task_chapter import Step3TaskChapter
 from backend.models.task import Task
 from backend.repositories.step1_task_split_repository import Step1TaskSplitRepository
 from backend.repositories.step2_task_adapt_repository import Step2TaskAdaptRepository
+from backend.repositories.step3_task_chapter_repository import Step3TaskChapterRepository
+from backend.repositories.step3_task_write_job_repository import Step3TaskWriteJobRepository
 from backend.repositories.task_repository import TaskRepository
 from backend.repositories.user_account_repository import UserAccountRepository
 
@@ -218,6 +221,108 @@ class MysqlWorkflowStateRepository:
 
             return self._step2_to_dict(step2, task)
 
+    def save_step3_draft(self, user_id: str, task_id: str, draft_data: dict) -> dict:
+        with self.session_factory() as db:
+            user_repo = UserAccountRepository(db)
+            task_repo = TaskRepository(db)
+            write_job_repo = Step3TaskWriteJobRepository(db)
+            chapter_repo = Step3TaskChapterRepository(db)
+
+            user = user_repo.get_or_create(
+                user_id=user_id,
+                nickname=str(draft_data.get("nickname") or user_id),
+            )
+
+            task = task_repo.get_by_task_no(task_id)
+            if not task:
+                task = task_repo.create(
+                    task_no=task_id,
+                    user_id=user.id,
+                    title=str(draft_data.get("title") or "未命名任务").strip() or "未命名任务",
+                    task_status="init",
+                )
+
+            write_job_id = str(draft_data.get("write_job_id") or f"job_{task_id}").strip()
+            write_job = write_job_repo.get_by_id(write_job_id)
+            if not write_job:
+                write_job = write_job_repo.create(
+                    id=write_job_id,
+                    task_id=task.id,
+                    user_id=user.id,
+                    title=str(draft_data.get("novel_title") or draft_data.get("title") or "未命名小说").strip() or "未命名小说",
+                    status="init",
+                )
+
+            write_job.task_id = task.id
+            write_job.user_id = user.id
+            write_job.title = str(draft_data.get("novel_title") or draft_data.get("title") or write_job.title).strip() or write_job.title
+            write_job.enable_polish = 1 if draft_data.get("enable_polish", True) else 0
+            write_job.status = str(draft_data.get("write_job_status") or write_job.status or "init")
+            write_job.current_stage = self._nullable_str(draft_data.get("current_stage"))
+            write_job.current_chapter = self._nullable_int(draft_data.get("current_chapter"))
+            write_job.chapter_count = self._nullable_int(draft_data.get("chapter_count"))
+            write_job.completed_chapters = int(draft_data.get("completed_chapters") or 0)
+            write_job.selected_draft_chapter = self._nullable_int(draft_data.get("selected_draft_chapter"))
+            write_job.auto_follow_draft_chapter = 1 if draft_data.get("auto_follow_draft_chapter", True) else 0
+            write_job.framework_text = self._nullable_str(draft_data.get("framework_text"))
+            write_job.blueprint_json = draft_data.get("blueprint") or {}
+            write_job.chapter_plan_json = draft_data.get("chapter_plan") or []
+            write_job.generated_novel_json = draft_data.get("generated_novel") or {}
+            write_job.output_path = self._nullable_str(draft_data.get("output_path"))
+            write_job.novel_text = self._nullable_str(draft_data.get("novel_text"))
+            db.add(write_job)
+
+            for chapter_data in draft_data.get("chapter_drafts") or []:
+                chapter_no = int(chapter_data.get("chapter") or 0)
+                if chapter_no <= 0:
+                    continue
+                chapter = chapter_repo.get_by_task_and_no(task.id, chapter_no)
+                if not chapter:
+                    chapter = Step3TaskChapter(
+                        task_id=task.id,
+                        step3_task_write_job_id=write_job.id,
+                        chapter_no=chapter_no,
+                        status="init",
+                    )
+                chapter.task_id = task.id
+                chapter.step3_task_write_job_id = write_job.id
+                chapter.chapter_title = self._nullable_str(chapter_data.get("title"))
+                chapter.plot = self._nullable_str(chapter_data.get("plot"))
+                chapter.emotion = self._nullable_str(chapter_data.get("emotion"))
+                chapter.hook = self._nullable_str(chapter_data.get("hook"))
+                chapter.status = str(chapter_data.get("status") or chapter.status or "init")
+                chapter.ai_draft_text = self._nullable_str(chapter_data.get("generated_text"))
+                chapter.user_final_text = self._nullable_str(chapter_data.get("text"))
+                chapter.summary_json = chapter_data.get("summary") or {}
+                chapter.scene_card_json = chapter_data.get("sceneCard") or chapter_data.get("scene_card") or {}
+                chapter.word_count_ai = self._nullable_int(chapter_data.get("generated_word_count"))
+                chapter.word_count_final = self._nullable_int(chapter_data.get("word_count"))
+                db.add(chapter)
+
+            db.commit()
+            db.refresh(write_job)
+            return self._step3_to_dict(db, write_job, task, draft_data)
+
+    def load_step3_draft(self, user_id: str, task_id: str) -> dict | None:
+        with self.session_factory() as db:
+            user_repo = UserAccountRepository(db)
+            task_repo = TaskRepository(db)
+            write_job_repo = Step3TaskWriteJobRepository(db)
+
+            user = user_repo.get_by_user_id(user_id)
+            if not user:
+                return None
+
+            task = task_repo.get_by_task_no(task_id)
+            if not task or task.user_id != user.id:
+                return None
+
+            jobs = write_job_repo.list_by_task_id(task.id)
+            if not jobs:
+                return None
+
+            return self._step3_to_dict(db, jobs[0], task)
+
     def _task_to_dict(self, task: Task) -> dict:
         return {
             "task_id": task.task_no or str(task.id),
@@ -278,9 +383,84 @@ class MysqlWorkflowStateRepository:
             "gmt_modified": step2.gmt_modified.strftime("%Y-%m-%d %H:%M:%S") if step2.gmt_modified else "",
         }
 
+    def _step3_to_dict(self, db: Session, write_job, task: Task, draft_data: dict | None = None) -> dict:
+        chapter_repo = Step3TaskChapterRepository(db)
+        chapters = chapter_repo.list_by_task_id(task.id)
+        chapter_drafts = []
+        for chapter in chapters:
+            text = chapter.user_final_text or chapter.ai_draft_text or ""
+            chapter_drafts.append(
+                {
+                    "chapter": chapter.chapter_no,
+                    "title": chapter.chapter_title or "",
+                    "plot": chapter.plot or "",
+                    "emotion": chapter.emotion or "",
+                    "hook": chapter.hook or "",
+                    "text": text,
+                    "generated_text": chapter.ai_draft_text or "",
+                    "status": chapter.status or "init",
+                    "word_count": chapter.word_count_final or chapter.word_count_ai or 0,
+                    "summary": chapter.summary_json or {},
+                    "sceneCard": chapter.scene_card_json or {},
+                }
+            )
+
+        extra = draft_data or {}
+        chapter_plan = extra.get("chapter_plan")
+        if chapter_plan is None:
+            chapter_plan = write_job.chapter_plan_json or []
+        blueprint = extra.get("blueprint")
+        if blueprint is None:
+            blueprint = write_job.blueprint_json or {}
+        framework_text = extra.get("framework_text")
+        if framework_text is None:
+            framework_text = write_job.framework_text or ""
+        generated_novel = extra.get("generated_novel")
+        if generated_novel is None:
+            generated_novel = write_job.generated_novel_json or {}
+        selected_draft_chapter = extra.get("selected_draft_chapter")
+        if selected_draft_chapter is None:
+            selected_draft_chapter = write_job.selected_draft_chapter or write_job.current_chapter or 1
+        auto_follow_draft_chapter = extra.get("auto_follow_draft_chapter")
+        if auto_follow_draft_chapter is None:
+            auto_follow_draft_chapter = bool(write_job.auto_follow_draft_chapter)
+        return {
+            "step3_id": f"step3_{task.task_no or task.id}",
+            "task_id": task.task_no or str(task.id),
+            "title": task.title,
+            "current_step": "step3_writing",
+            "framework_text": str(framework_text or ""),
+            "novel_title": write_job.title or "",
+            "enable_polish": bool(write_job.enable_polish),
+            "write_job_id": write_job.id,
+            "write_job_status": write_job.status or "",
+            "current_stage": write_job.current_stage or "",
+            "current_chapter": write_job.current_chapter,
+            "chapter_count": write_job.chapter_count,
+            "completed_chapters": write_job.completed_chapters,
+            "selected_draft_chapter": selected_draft_chapter,
+            "auto_follow_draft_chapter": auto_follow_draft_chapter,
+            "chapter_plan": chapter_plan,
+            "blueprint": blueprint,
+            "generated_novel": generated_novel,
+            "chapter_drafts": chapter_drafts,
+            "novel_text": write_job.novel_text or "",
+            "output_path": write_job.output_path or "",
+            "gmt_modified": write_job.gmt_modified.strftime("%Y-%m-%d %H:%M:%S") if write_job.gmt_modified else "",
+        }
+
     @staticmethod
     def _nullable_str(value) -> str | None:
         if value is None:
             return None
         text = str(value).strip()
         return text or None
+
+    @staticmethod
+    def _nullable_int(value) -> int | None:
+        if value in (None, ""):
+            return None
+        try:
+            return int(value)
+        except (TypeError, ValueError):
+            return None

@@ -33,7 +33,10 @@ DATABASE_URL = _build_database_url()
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
+    pool_recycle=1800,
+    pool_timeout=30,
     future=True,
+    connect_args={"connect_timeout": 10},
 )
 
 SessionLocal = sessionmaker(
