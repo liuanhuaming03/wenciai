@@ -19,6 +19,13 @@ function initChapterEditorEvents() {
 // DOMContentLoaded
 // ========================================
 document.addEventListener("DOMContentLoaded", async () => {
+    // 第一步：先检查认证状态，未登录且 OAuth 启用时立即跳转
+    const status = await checkAuthStatus();
+    if (status.oauth_enabled && !status.logged_in) {
+        redirectToOAuthLogin();
+        return;
+    }
+
     initParticles();
     initFileUpload();
     initTaskSidebarInteractions();
@@ -30,16 +37,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     hideRelationshipResult();
     switchToStep(1);
 
-    // OAuth 登录状态检查
-    checkAuthStatus().then((status) => {
-        if (status.logged_in) {
-            console.log('[OAuth] 已登录:', status.user?.userName);
-        } else if (status.oauth_enabled) {
-            console.log('[OAuth] 未登录，OAuth 已启用，API 调用时将自动跳转登录');
-        } else {
-            console.log('[OAuth] OAuth 未启用（开发模式）');
-        }
-    });
     try {
         await loadCurrentUser();
         await loadTaskSidebarList({ autoSelectLatest: true });
@@ -49,4 +46,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         showError(err.message || "初始化任务导航失败");
         startNewTaskDraft();
     }
+
+    // 启动认证心跳轮询
+    startAuthHeartbeat();
 });

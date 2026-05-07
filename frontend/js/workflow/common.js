@@ -128,7 +128,7 @@ function initParticles() {
 function getEl(id) { return document.getElementById(id); }
 
 async function fetchJSON(url) {
-    const res = await fetch(API_BASE + url);
+    const res = await fetch(API_BASE + url, { credentials: 'include' });
     const data = await res.json();
     if (!res.ok || data.error) throw new Error(data.error || "请求失败");
     return data;
@@ -197,7 +197,7 @@ function renderUserInfo(user) {
     }
     container.style.display = 'flex';
     const nameEl = document.getElementById('user-display-name');
-    if (nameEl) nameEl.textContent = user.userName || user.loginName || '用户';
+    if (nameEl) nameEl.textContent = user.nickname || user.userName || user.loginName || user.user_id || '用户';
     const roleEl = document.getElementById('user-display-role');
     if (roleEl) roleEl.textContent = (user.roles || []).join(', ') || '';
 }
@@ -224,6 +224,26 @@ async function handleLogout() {
     // 1秒后刷新页面触发重新登录
     setTimeout(() => window.location.reload(), 1000);
 }
+
+function startAuthHeartbeat() {
+    setInterval(async () => {
+        try {
+            const status = await checkAuthStatus();
+            if (status.oauth_enabled && !status.logged_in) {
+                showError('登录已过期，正在跳转到看板登录...');
+                setTimeout(() => redirectToOAuthLogin(), 1500);
+            }
+        } catch (e) { /* 忽略网络错误 */ }
+    }, 30 * 1000);
+}
+
+// 监听看板 iframe postMessage 注销通知（若看板支持）
+window.addEventListener('message', (event) => {
+    if (event.origin !== 'https://manager.tianzhi8888.com') return;
+    if (event.data === 'logout') {
+        handleLogout();
+    }
+});
 
 async function postJSON(url, payload) {
     const res = await fetch(API_BASE + url, {
