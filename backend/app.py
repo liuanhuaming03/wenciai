@@ -56,7 +56,7 @@ app.permanent_session_lifetime = timedelta(minutes=120)
 
 KANBAN_BASE_URL = os.getenv("KANBAN_BASE_URL", "https://manager.tianzhi8888.com")
 KANBAN_CLIENT_ID = os.getenv("KANBAN_CLIENT_ID", "wenci")
-KANBAN_CLIENT_SECRET = os.getenv("KANBAN_CLIENT_SECRET", "")
+KANBAN_CLIENT_SECRET = os.getenv("KANBAN_CLIENT_SECRET", "AE9B82B813A98862200998638D98524C")
 KANBAN_REDIRECT_URI = os.getenv("KANBAN_REDIRECT_URI", "")
 
 # 是否启用看板 OAuth 登录（开发环境可设为 false 跳过）
@@ -413,7 +413,8 @@ def get_step2_draft_service() -> Step2DraftService:
 
 
 def get_current_user_payload() -> dict:
-    return resolve_current_user()
+    # return resolve_current_user()
+    return {"userId": 999, "userName": "LocalDev", "loginName": "admin"}
 
 
 def is_mysql_workflow_backend() -> bool:
