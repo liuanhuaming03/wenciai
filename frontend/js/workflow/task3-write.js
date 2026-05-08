@@ -11,7 +11,19 @@ function inferStep3TaskTitle() {
 function collectStep3DraftPayload() {
     const frameworkText = getEl("rewrite-framework-text")?.value || workflowState.finalFramework?.final_text || workflowState.newOutlineText || "";
     const novelTitle = (getEl("novel-title-input")?.value || inferNovelTitle() || "").trim();
-    const generatedText = getEl("generated-novel-text")?.value || workflowState.generatedNovel?.novel_text || workflowState.generatedNovel?.text || "";
+    const totalChapters = Number(workflowState.generatedNovel?.chapter_count || workflowState.chapterDrafts.length || 0);
+    const completedChapters = Number(
+        workflowState.generatedNovel?.completed_chapters
+        || workflowState.chapterDrafts.filter((item) => String(item.text || "").trim()).length
+        || 0
+    );
+    const isGenerationComplete = (
+        ["completed", "done", "success"].includes(String(workflowState.writeJobStatus || "").toLowerCase())
+        || (totalChapters > 0 && completedChapters >= totalChapters)
+    );
+    const generatedText = isGenerationComplete
+        ? (getEl("generated-novel-text")?.value || workflowState.generatedNovel?.novel_text || workflowState.generatedNovel?.text || "")
+        : "";
     return {
         task_id: workflowState.currentTaskId || createClientTaskId(),
         title: inferStep3TaskTitle(),
@@ -23,8 +35,8 @@ function collectStep3DraftPayload() {
         write_job_status: workflowState.writeJobStatus || "idle",
         current_stage: getEl("novel-job-status")?.textContent || workflowState.generatedNovel?.current_stage || "",
         current_chapter: workflowState.generatedNovel?.current_chapter || null,
-        chapter_count: workflowState.generatedNovel?.chapter_count || workflowState.chapterDrafts.length || null,
-        completed_chapters: workflowState.generatedNovel?.completed_chapters || workflowState.chapterDrafts.filter((item) => String(item.text || "").trim()).length || 0,
+        chapter_count: totalChapters || null,
+        completed_chapters: completedChapters,
         selected_draft_chapter: workflowState.selectedDraftChapter || 1,
         auto_follow_draft_chapter: workflowState.autoFollowDraftChapter,
         chapter_plan: workflowState.chapterPlan || [],

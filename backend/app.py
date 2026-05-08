@@ -2008,9 +2008,7 @@ def pipeline_write_start():
         return bad_request("最终框架内容过短，请先生成较完整的新框架")
 
     final_title = title or infer_title_from_framework(framework_text)
-    job_id = uuid.uuid4().hex
-    record = create_write_job_record(job_id, final_title, model, enable_polish)
-    record["framework_text"] = framework_text
+    job_id = f"job_{task_id}" if task_id else uuid.uuid4().hex
     record = create_write_job_record(
         job_id,
         final_title,

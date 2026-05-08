@@ -252,19 +252,33 @@ class Step3DraftService:
             return "completed"
         if write_status in {"failed", "error"}:
             return "failed"
-        if str(payload.get("novel_text") or "").strip():
+        if self._has_completed_full_novel(payload):
             return "completed"
-        if str(payload.get("write_job_id") or "").strip():
+        if write_status in {"queued", "running", "processing"}:
             return "processing"
         return "init"
 
     def _build_summary(self, draft_record: dict) -> str:
         completed = int(draft_record.get("completed_chapters") or 0)
         total = int(draft_record.get("chapter_count") or 0)
-        if draft_record.get("novel_text"):
+        write_status = str(draft_record.get("write_job_status") or "").strip().lower()
+        if self._has_completed_full_novel(draft_record):
             return "已生成完整正文，可继续校对和导出"
-        if draft_record.get("write_job_id") and total > 0:
+        if write_status in {"queued", "running", "processing"} and total > 0:
             return f"正在生成正文，已完成 {completed} / {total} 章"
         if draft_record.get("framework_text"):
             return "已准备最终框架，待开始正文生成"
         return "尚未开始第三阶段处理"
+
+    @staticmethod
+    def _has_completed_full_novel(payload: dict) -> bool:
+        novel_text = str(payload.get("novel_text") or "").strip()
+        if not novel_text:
+            return False
+
+        total = int(payload.get("chapter_count") or 0)
+        completed = int(payload.get("completed_chapters") or 0)
+        if total > 0:
+            return completed >= total
+
+        return not str(payload.get("write_job_id") or "").strip()

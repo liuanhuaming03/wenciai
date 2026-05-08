@@ -257,7 +257,7 @@ class MysqlWorkflowStateRepository:
             write_job.user_id = user.id
             write_job.title = str(draft_data.get("novel_title") or draft_data.get("title") or write_job.title).strip() or write_job.title
             write_job.enable_polish = 1 if draft_data.get("enable_polish", True) else 0
-            write_job.status = str(draft_data.get("write_job_status") or write_job.status or "init")
+            write_job.status = str(draft_data.get("write_job_status") or draft_data.get("status") or write_job.status or "init")
             write_job.current_stage = self._nullable_str(draft_data.get("current_stage"))
             write_job.current_chapter = self._nullable_int(draft_data.get("current_chapter"))
             write_job.chapter_count = self._nullable_int(draft_data.get("chapter_count"))

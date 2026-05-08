@@ -230,6 +230,38 @@ def test_step2_save_then_load_roundtrip(client):
     assert loaded["ai_generated_characters_text"] == "候选人物"
 
 
+def test_pipeline_write_start_reuses_canonical_job_id_for_task(client, monkeypatch: pytest.MonkeyPatch):
+    class _DummyThread:
+        def __init__(self, target=None, args=None, daemon=None):
+            self.target = target
+            self.args = args or ()
+            self.daemon = daemon
+
+        def start(self):
+            return None
+
+    monkeypatch.setattr(backend_app.threading, "Thread", _DummyThread)
+    monkeypatch.setattr(backend_app, "persist_write_job_state", lambda _record: None)
+    monkeypatch.setattr(backend_app, "persist_write_job_snapshot", lambda _record: None)
+    backend_app.WRITE_JOBS.clear()
+
+    response = client.post(
+        "/api/pipeline/write/start",
+        json={
+            "task_id": "task_demo_step3_start",
+            "title": "第三阶段启动任务",
+            "enable_polish": True,
+            "framework_text": ("这是一段足够长的最终框架文本。" * 12),
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["job_id"] == "job_task_demo_step3_start"
+    assert payload["task_id"] == "task_demo_step3_start"
+    assert "job_task_demo_step3_start" in backend_app.WRITE_JOBS
+
+
 def test_step3_save_then_load_roundtrip(client):
     payload = {
         "task_id": "task_demo_step3",

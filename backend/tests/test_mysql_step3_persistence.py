@@ -127,6 +127,48 @@ def test_mysql_step3_save_load_preserves_resume_state(mysql_repo):
     assert loaded["chapter_drafts"][0]["summary"]["summary"] == "第九章摘要"
 
 
+def test_mysql_step3_save_load_without_write_job_uses_canonical_write_job(mysql_repo):
+    repo, session_factory = mysql_repo
+    payload = {
+        "task_id": "task_step3_draft_only",
+        "title": "仅草稿任务",
+        "current_step": "step3_writing",
+        "framework_text": "这是还没启动正文生成的最终框架",
+        "novel_title": "还未开写的小说",
+        "enable_polish": True,
+        "write_job_id": "",
+        "write_job_status": "idle",
+        "current_stage": "",
+        "current_chapter": None,
+        "chapter_count": 12,
+        "completed_chapters": 0,
+        "selected_draft_chapter": 1,
+        "auto_follow_draft_chapter": True,
+        "chapter_plan": [
+            {"chapter": 1, "plot": "第一章剧情", "emotion": "平静", "hook": "开场"}
+        ],
+        "blueprint": {"genre": "都市"},
+        "generated_novel": {},
+        "chapter_drafts": [],
+        "novel_text": "",
+        "output_path": "",
+    }
+
+    repo.save_step3_draft("draft_only_user", "task_step3_draft_only", payload)
+    loaded = repo.load_step3_draft("draft_only_user", "task_step3_draft_only")
+
+    assert loaded is not None
+    assert loaded["task_id"] == "task_step3_draft_only"
+    assert loaded["write_job_id"] == "job_task_step3_draft_only"
+    assert loaded["write_job_status"] == "idle"
+    assert loaded["framework_text"] == "这是还没启动正文生成的最终框架"
+    assert loaded["chapter_plan"][0]["chapter"] == 1
+
+    with session_factory() as db:
+        count = db.query(Step3TaskWriteJob).count()
+        assert count == 1
+
+
 def test_restore_write_job_from_mysql_rehydrates_blueprint_and_plan(mysql_repo, monkeypatch: pytest.MonkeyPatch):
     repo, session_factory = mysql_repo
     repo.save_step3_draft(
