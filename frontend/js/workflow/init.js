@@ -5,13 +5,29 @@
 // ========================================
 function initChapterEditorEvents() {
     const editor = getEl("chapter-editor-text"); if (!editor) return;
-    editor.addEventListener("input", () => {
+    editor.addEventListener("input", (e) => {
+        if (e.isTrusted) {
+            _lastRewriteUndo = null;
+        }
         const draft = getChapterDraft(workflowState.selectedDraftChapter); if (!draft) return;
         draft.text = editor.value; draft.edited = true;
         draft.savedAt = null;
         if (getEl("chapter-editor-word-count")) getEl("chapter-editor-word-count").value = `${countDraftChars(draft.text)} 字`;
         renderChapterDraftList(); updateMergedNovelPreview(); renderChapterEditor();
         if (typeof scheduleCurrentChapterAutosave === "function") scheduleCurrentChapterAutosave();
+    });
+
+    editor.addEventListener("keydown", (e) => {
+        const isUndo = (e.ctrlKey || e.metaKey) && e.key === "z" && !e.shiftKey;
+        if (isUndo && _lastRewriteUndo) {
+            e.preventDefault();
+            const { oldValue, start, end } = _lastRewriteUndo;
+            editor.value = oldValue;
+            editor.dispatchEvent(new Event("input"));
+            editor.focus();
+            editor.setSelectionRange(start, end);
+            _lastRewriteUndo = null;
+        }
     });
 
     // AI 改写：选区检测与浮动按钮

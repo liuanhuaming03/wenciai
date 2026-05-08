@@ -249,6 +249,7 @@ function downloadGeneratedNovelAsTxt() {
 // AI 改写选中段落
 // ========================================
 let _rewriteSelectionRange = null;
+let _lastRewriteUndo = null;
 
 function openRewriteModal(selectedText) {
     const overlay = getEl("ai-rewrite-modal-overlay");
@@ -321,6 +322,13 @@ async function submitRewriteSelection() {
         });
         const rewritten = String(data.rewritten_text || "");
         if (!rewritten) throw new Error("返回结果为空");
+
+        // 保存撤销状态，以便 Ctrl+Z 回退到改写前版本
+        _lastRewriteUndo = {
+            oldValue: editor.value,
+            start: start,
+            end: end,
+        };
 
         const newValue = editor.value.substring(0, start) + rewritten + editor.value.substring(end);
         editor.value = newValue;
