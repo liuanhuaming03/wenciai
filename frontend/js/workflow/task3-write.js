@@ -254,6 +254,7 @@ function openRewriteModal(selectedText) {
     const overlay = getEl("ai-rewrite-modal-overlay");
     const preview = getEl("ai-rewrite-preview");
     const instruction = getEl("ai-rewrite-instruction");
+    const modal = overlay?.querySelector(".rewrite-modal");
     if (!overlay || !preview || !instruction) return;
     _rewriteSelectionRange = {
         start: getEl("chapter-editor-text").selectionStart,
@@ -262,6 +263,13 @@ function openRewriteModal(selectedText) {
     };
     preview.value = selectedText.length > 300 ? selectedText.slice(0, 300) + "…" : selectedText;
     instruction.value = "";
+    // 重置弹窗位置（恢复居中）
+    if (modal) {
+        modal.style.position = "";
+        modal.style.left = "";
+        modal.style.top = "";
+        modal.style.margin = "";
+    }
     overlay.classList.add("is-active");
     instruction.focus();
 }
@@ -270,6 +278,14 @@ function closeRewriteModal() {
     const overlay = getEl("ai-rewrite-modal-overlay");
     if (overlay) overlay.classList.remove("is-active");
     _rewriteSelectionRange = null;
+}
+
+function extractSentences(text, count, fromEnd = false) {
+    const matches = text.match(/[^\n。！？…]+[\n。！？…]*/g) || [];
+    if (fromEnd) {
+        return matches.slice(-count).join("").trim();
+    }
+    return matches.slice(0, count).join("").trim();
 }
 
 async function submitRewriteSelection() {
@@ -289,23 +305,38 @@ async function submitRewriteSelection() {
 
     try {
         const draft = getChapterDraft(workflowState.selectedDraftChapter);
+        const { start, end, text } = _rewriteSelectionRange;
+        const textBefore = editor.value.substring(0, start);
+        const textAfter = editor.value.substring(end);
+        const prevContext = extractSentences(textBefore, 10, true);
+        const nextContext = extractSentences(textAfter, 10, false);
+
         const data = await postJSON("/api/pipeline/write/chapter/rewrite_selection", {
             job_id: workflowState.writeJobId || "",
             chapter: draft?.chapter || workflowState.selectedDraftChapter,
-            selected_text: _rewriteSelectionRange.text,
+            selected_text: text,
             instruction,
+            prev_context: prevContext,
+            next_context: nextContext,
         });
         const rewritten = String(data.rewritten_text || "");
         if (!rewritten) throw new Error("返回结果为空");
 
-        const { start, end } = _rewriteSelectionRange;
         const newValue = editor.value.substring(0, start) + rewritten + editor.value.substring(end);
         editor.value = newValue;
         editor.dispatchEvent(new Event("input"));
-        editor.setSelectionRange(start, start + rewritten.length);
 
-        showSuccess("改写完成");
+        // 关闭弹窗、重新聚焦编辑器并高亮改写后的文字，让用户一眼看到修改位置
         closeRewriteModal();
+        editor.focus();
+        // 两步设置选区：先把光标放到改写段落起始处，避免浏览器直接跳到底部
+        editor.setSelectionRange(start, start);
+        editor.setSelectionRange(start, start + rewritten.length);
+        // 将改写段落滚动到编辑器可视区域中上部
+        const lineHeight = parseFloat(window.getComputedStyle(editor).lineHeight) || 24;
+        const linesBefore = editor.value.substring(0, start).split('\n').length;
+        const targetScroll = Math.max(0, (linesBefore - 1) * lineHeight - editor.clientHeight / 3);
+        editor.scrollTop = targetScroll;
     } catch (err) {
         showError(err.message || "AI 改写失败");
     } finally {
@@ -313,3 +344,49 @@ async function submitRewriteSelection() {
         submitBtn.textContent = "发送";
     }
 }
+
+// ========================================
+// AI 改写弹窗拖动
+// ========================================
+(function initRewriteModalDrag() {
+    const overlay = getEl("ai-rewrite-modal-overlay");
+    const modal = overlay?.querySelector(".rewrite-modal");
+    const header = modal?.querySelector(".rewrite-modal__header");
+    if (!overlay || !modal || !header) return;
+
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let initialLeft = 0;
+    let initialTop = 0;
+
+    header.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        const rect = modal.getBoundingClientRect();
+        initialLeft = rect.left;
+        initialTop = rect.top;
+        modal.style.position = "fixed";
+        modal.style.left = `${initialLeft}px`;
+        modal.style.top = `${initialTop}px`;
+        modal.style.margin = "0";
+        header.style.cursor = "grabbing";
+        e.preventDefault();
+    });
+
+    document.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        modal.style.left = `${initialLeft + dx}px`;
+        modal.style.top = `${initialTop + dy}px`;
+    });
+
+    document.addEventListener("mouseup", () => {
+        if (isDragging) {
+            isDragging = false;
+            header.style.cursor = "move";
+        }
+    });
+})();

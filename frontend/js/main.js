@@ -140,7 +140,7 @@ function hidePageLoading() {
 }
 
 async function postJSON(url, payload) {
-    const res = await fetch(API_BASE + url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const res = await fetch(API_BASE + appendUserQuery(url), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), credentials: "include" });
     const data = await res.json(); if (!res.ok || data.error) throw new Error(data.error || "请求失败"); return data;
 }
 
@@ -306,7 +306,7 @@ function applyWriteJobStatus(job) {
 async function pollWriteJobStatus(jobId) {
     if (!jobId || workflowState.writePollBusy) return; workflowState.writePollBusy = true;
     try {
-        const res = await fetch(`${API_BASE}/api/pipeline/write/status/${jobId}`); const data = await res.json();
+        const res = await fetch(API_BASE + appendUserQuery(`/api/pipeline/write/status/${jobId}`), { credentials: "include" }); const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || "获取正文生成状态失败");
         applyWriteJobStatus(data);
         if (data.status === "completed" || data.status === "error") stopWriteJobPolling();

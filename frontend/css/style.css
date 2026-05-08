@@ -3083,24 +3083,25 @@ textarea:focus + .textarea-border {
     position: fixed;
     z-index: 300;
     display: none;
+    left: 0;
+    top: 0;
     align-items: center;
     gap: 4px;
     padding: 6px 12px;
     border-radius: 8px;
-    border: 1px solid rgba(0, 212, 255, 0.45);
-    background: linear-gradient(135deg, rgba(0, 212, 255, 0.18), rgba(178, 75, 255, 0.18));
-    color: var(--neon-cyan);
+    border: 1px solid rgba(0, 212, 255, 0.65);
+    background: linear-gradient(135deg, rgba(0, 100, 120, 0.9), rgba(80, 40, 120, 0.9));
+    color: #fff;
     font-size: 0.8rem;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 0 16px rgba(0, 212, 255, 0.25);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.45);
     transition: all 0.2s ease;
-    backdrop-filter: blur(8px);
 }
 
 .ai-rewrite-float-btn:hover {
-    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(178, 75, 255, 0.3));
-    box-shadow: 0 0 24px rgba(0, 212, 255, 0.4);
+    background: linear-gradient(135deg, rgba(0, 140, 170, 0.95), rgba(100, 60, 160, 0.95));
+    box-shadow: 0 0 28px rgba(0, 212, 255, 0.6);
     transform: translateY(-1px);
 }
 
@@ -3114,8 +3115,8 @@ textarea:focus + .textarea-border {
     display: none;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.25);
+    pointer-events: none;
 }
 
 .rewrite-modal-overlay.is-active {
@@ -3128,19 +3129,23 @@ textarea:focus + .textarea-border {
     max-height: 86vh;
     overflow: auto;
     border-radius: 14px;
-    border: 1px solid rgba(0, 212, 255, 0.25);
+    border: 1px solid rgba(0, 212, 255, 0.45);
     background: var(--bg-card-strong);
     box-shadow: var(--shadow-glow-strong);
     padding: 22px 24px 24px;
     display: flex;
     flex-direction: column;
     gap: 14px;
+    pointer-events: auto;
+    position: relative;
 }
 
 .rewrite-modal__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    cursor: move;
+    user-select: none;
 }
 
 .rewrite-modal__title {

@@ -703,34 +703,6 @@
                             </div>
                         </div>
 
-                        <!-- AI 改写浮动按钮 -->
-                        <button id="ai-rewrite-float-btn" class="ai-rewrite-float-btn" type="button" title="AI 改写选中段落">
-                            <span>✨</span>
-                            <span>AI 改写</span>
-                        </button>
-
-                        <!-- AI 改写弹窗 -->
-                        <div id="ai-rewrite-modal-overlay" class="rewrite-modal-overlay">
-                            <div class="rewrite-modal">
-                                <div class="rewrite-modal__header">
-                                    <div class="rewrite-modal__title">AI 改写</div>
-                                    <button class="rewrite-modal__close" type="button" onclick="closeRewriteModal()">✕</button>
-                                </div>
-                                <div>
-                                    <div class="rewrite-modal__label">原文段落</div>
-                                    <textarea id="ai-rewrite-preview" class="rewrite-modal__preview" readonly></textarea>
-                                </div>
-                                <div>
-                                    <div class="rewrite-modal__label">修改意见</div>
-                                    <textarea id="ai-rewrite-instruction" class="rewrite-modal__input" placeholder="例如：让这段更紧张刺激，增加人物内心独白"></textarea>
-                                </div>
-                                <div class="rewrite-modal__actions">
-                                    <button class="rewrite-modal__btn rewrite-modal__btn--secondary" type="button" onclick="closeRewriteModal()">取消</button>
-                                    <button class="rewrite-modal__btn rewrite-modal__btn--primary" type="button" id="ai-rewrite-submit-btn" onclick="submitRewriteSelection()">发送</button>
-                                </div>
-                            </div>
-                        </div>
-
                         <aside class="chapter-context-panel">
                             <div class="chapter-context-tabs" role="tablist" aria-label="写作资料">
                                 <button class="chapter-context-tab is-active" type="button" data-context-tab="reference" onclick="setGenerationInfoTab('reference')">参考</button>
@@ -822,10 +794,38 @@
         </div>
     </div>
 
-    <script src="js/workflow/common.js?v=20260430-context-cards"></script>
-    <script src="js/workflow/task1-split.js?v=20260430-context-cards"></script>
-    <script src="js/workflow/task2-adapt.js?v=20260430-context-cards"></script>
-    <script src="js/workflow/task3-write.js?v=20260430-context-cards"></script>
-    <script src="js/workflow/init.js?v=20260430-context-cards"></script>
+    <!-- AI 改写浮动按钮（挂到 body 下，避免祖先包含块影响 position:fixed） -->
+    <button id="ai-rewrite-float-btn" class="ai-rewrite-float-btn" type="button" title="AI 改写选中段落">
+        <span>✨</span>
+        <span>AI 改写</span>
+    </button>
+
+    <!-- AI 改写弹窗 -->
+    <div id="ai-rewrite-modal-overlay" class="rewrite-modal-overlay">
+        <div class="rewrite-modal">
+            <div class="rewrite-modal__header">
+                <div class="rewrite-modal__title">AI 改写</div>
+                <button class="rewrite-modal__close" type="button" onclick="closeRewriteModal()">✕</button>
+            </div>
+            <div>
+                <div class="rewrite-modal__label">原文段落</div>
+                <textarea id="ai-rewrite-preview" class="rewrite-modal__preview" readonly></textarea>
+            </div>
+            <div>
+                <div class="rewrite-modal__label">修改意见</div>
+                <textarea id="ai-rewrite-instruction" class="rewrite-modal__input" placeholder="例如：让这段更紧张刺激，增加人物内心独白"></textarea>
+            </div>
+            <div class="rewrite-modal__actions">
+                <button class="rewrite-modal__btn rewrite-modal__btn--secondary" type="button" onclick="closeRewriteModal()">取消</button>
+                <button class="rewrite-modal__btn rewrite-modal__btn--primary" type="button" id="ai-rewrite-submit-btn" onclick="submitRewriteSelection()">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/workflow/common.js?v=20260508-fix"></script>
+    <script src="js/workflow/task1-split.js?v=20260508-fix"></script>
+    <script src="js/workflow/task2-adapt.js?v=20260508-fix"></script>
+    <script src="js/workflow/task3-write.js?v=20260508-fix"></script>
+    <script src="js/workflow/init.js?v=20260508-fix"></script>
 </body>
 </html>

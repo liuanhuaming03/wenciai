@@ -2168,6 +2168,9 @@ def pipeline_write_chapter_rewrite_selection():
     if not job:
         return jsonify({"error": "未找到对应的正文生成任务"}), 404
 
+    prev_context = str(data.get("prev_context") or "").strip()
+    next_context = str(data.get("next_context") or "").strip()
+
     try:
         from services.writer.novel_generator import llm
 
@@ -2176,13 +2179,20 @@ def pipeline_write_chapter_rewrite_selection():
             "只输出改写后的段落本身，不要解释、不要添加前缀。"
             "保持原有的写作风格、人物设定和情节连贯性。"
         )
-        user_prompt = (
-            f"【原文段落】\n{selected_text}\n\n"
-            f"【修改要求】\n{instruction}\n\n"
-            "请输出改写后的段落。"
+        user_prompt_parts = []
+        if prev_context:
+            user_prompt_parts.append(f"【前文】\n{prev_context}")
+        user_prompt_parts.append(f"【原文段落】\n{selected_text}")
+        if next_context:
+            user_prompt_parts.append(f"【后文】\n{next_context}")
+        user_prompt_parts.append(f"【修改要求】\n{instruction}")
+        user_prompt_parts.append(
+            "请仅改写【原文段落】，保持与前文和后文的情节连贯、风格一致。"
+            "只输出改写后的段落本身，不要解释、不要添加前缀。"
         )
+        user_prompt = "\n\n".join(user_prompt_parts)
         max_tokens = min(2800, max(200, int(len(selected_text) * 3)))
-        rewritten = llm(system_prompt, user_prompt, model="volc", max_tokens=max_tokens, temperature=0.85)
+        rewritten = llm(system_prompt, user_prompt, model="volcengine", max_tokens=max_tokens, temperature=0.85)
         return jsonify({"rewritten_text": rewritten})
     except Exception as e:
         return jsonify({"error": str(e) or "改写失败"}), 500
