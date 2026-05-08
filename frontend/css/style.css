@@ -3075,3 +3075,180 @@ textarea:focus + .textarea-border {
         margin-top: 8px;
     }
 }
+
+/* ========================================
+   AI 改写浮动按钮
+   ======================================== */
+.ai-rewrite-float-btn {
+    position: fixed;
+    z-index: 300;
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.18), rgba(178, 75, 255, 0.18));
+    color: var(--neon-cyan);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.25);
+    transition: all 0.2s ease;
+    backdrop-filter: blur(8px);
+}
+
+.ai-rewrite-float-btn:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(178, 75, 255, 0.3));
+    box-shadow: 0 0 24px rgba(0, 212, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   AI 改写弹窗
+   ======================================== */
+.rewrite-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.rewrite-modal-overlay.is-active {
+    display: flex;
+}
+
+.rewrite-modal {
+    width: 520px;
+    max-width: 92vw;
+    max-height: 86vh;
+    overflow: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    background: var(--bg-card-strong);
+    box-shadow: var(--shadow-glow-strong);
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rewrite-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rewrite-modal__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    letter-spacing: 0.5px;
+}
+
+.rewrite-modal__close {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 2px 6px;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+.rewrite-modal__close:hover {
+    color: #fff;
+}
+
+.rewrite-modal__label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.rewrite-modal__preview {
+    width: 100%;
+    min-height: 64px;
+    max-height: 140px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 212, 255, 0.12);
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    resize: vertical;
+    font-family: var(--font-main);
+}
+
+.rewrite-modal__input {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 212, 255, 0.22);
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    resize: vertical;
+    font-family: var(--font-main);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rewrite-modal__input:focus {
+    border-color: rgba(0, 212, 255, 0.55);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.12);
+}
+
+.rewrite-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.rewrite-modal__btn {
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    border: 1px solid transparent;
+    font-family: var(--font-main);
+}
+
+.rewrite-modal__btn--secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.rewrite-modal__btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.rewrite-modal__btn--primary {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 245, 212, 0.2));
+    color: var(--neon-cyan);
+    border-color: rgba(0, 212, 255, 0.35);
+}
+
+.rewrite-modal__btn--primary:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.35), rgba(0, 245, 212, 0.35));
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.2);
+}
+
+.rewrite-modal__btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

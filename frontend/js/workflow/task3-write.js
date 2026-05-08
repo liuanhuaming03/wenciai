@@ -244,3 +244,72 @@ function downloadGeneratedNovelAsTxt() {
     const title = getEl("generated-novel-title")?.textContent || inferNovelTitle() || "改编新小说";
     downloadTextAsTxt(text, `${title}.txt`); showSuccess("正文已导出为 .txt 文件");
 }
+
+// ========================================
+// AI 改写选中段落
+// ========================================
+let _rewriteSelectionRange = null;
+
+function openRewriteModal(selectedText) {
+    const overlay = getEl("ai-rewrite-modal-overlay");
+    const preview = getEl("ai-rewrite-preview");
+    const instruction = getEl("ai-rewrite-instruction");
+    if (!overlay || !preview || !instruction) return;
+    _rewriteSelectionRange = {
+        start: getEl("chapter-editor-text").selectionStart,
+        end: getEl("chapter-editor-text").selectionEnd,
+        text: selectedText,
+    };
+    preview.value = selectedText.length > 300 ? selectedText.slice(0, 300) + "…" : selectedText;
+    instruction.value = "";
+    overlay.classList.add("is-active");
+    instruction.focus();
+}
+
+function closeRewriteModal() {
+    const overlay = getEl("ai-rewrite-modal-overlay");
+    if (overlay) overlay.classList.remove("is-active");
+    _rewriteSelectionRange = null;
+}
+
+async function submitRewriteSelection() {
+    const editor = getEl("chapter-editor-text");
+    const instructionEl = getEl("ai-rewrite-instruction");
+    const submitBtn = getEl("ai-rewrite-submit-btn");
+    if (!editor || !_rewriteSelectionRange || !instructionEl || !submitBtn) return;
+
+    const instruction = instructionEl.value.trim();
+    if (!instruction) {
+        showError("请输入修改意见");
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "改写中…";
+
+    try {
+        const draft = getChapterDraft(workflowState.selectedDraftChapter);
+        const data = await postJSON("/api/pipeline/write/chapter/rewrite_selection", {
+            job_id: workflowState.writeJobId || "",
+            chapter: draft?.chapter || workflowState.selectedDraftChapter,
+            selected_text: _rewriteSelectionRange.text,
+            instruction,
+        });
+        const rewritten = String(data.rewritten_text || "");
+        if (!rewritten) throw new Error("返回结果为空");
+
+        const { start, end } = _rewriteSelectionRange;
+        const newValue = editor.value.substring(0, start) + rewritten + editor.value.substring(end);
+        editor.value = newValue;
+        editor.dispatchEvent(new Event("input"));
+        editor.setSelectionRange(start, start + rewritten.length);
+
+        showSuccess("改写完成");
+        closeRewriteModal();
+    } catch (err) {
+        showError(err.message || "AI 改写失败");
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "发送";
+    }
+}

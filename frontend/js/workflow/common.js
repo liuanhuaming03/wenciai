@@ -9,6 +9,16 @@
 // 如需前后端分离开发（不测OAuth），改为 'http://localhost:5002'
 const API_BASE = '';
 const SIDEBAR_WIDTH_STORAGE_KEY = "wenciai_task_sidebar_width";
+
+// 从当前页面 URL 提取看板注入的用户信息，确保后续 AJAX 请求都带上身份
+const _CURRENT_URL_PARAMS = new URLSearchParams(window.location.search);
+const _USER_ID = _CURRENT_URL_PARAMS.get("user_id");
+const _USER_NICKNAME = _CURRENT_URL_PARAMS.get("nickname");
+function appendUserQuery(url) {
+    if (!_USER_ID) return url;
+    const sep = url.includes("?") ? "&" : "?";
+    return `${url}${sep}user_id=${encodeURIComponent(_USER_ID)}&nickname=${encodeURIComponent(_USER_NICKNAME || "")}`;
+}
 const SIDEBAR_COLLAPSED_STORAGE_KEY = "wenciai_task_sidebar_collapsed";
 const SIDEBAR_MIN_WIDTH = 260;
 const SIDEBAR_MAX_WIDTH = 520;
@@ -128,7 +138,7 @@ function initParticles() {
 function getEl(id) { return document.getElementById(id); }
 
 async function fetchJSON(url) {
-    const res = await fetch(API_BASE + url, { credentials: 'include' });
+    const res = await fetch(API_BASE + appendUserQuery(url), { credentials: 'include' });
     const data = await res.json();
     if (!res.ok || data.error) throw new Error(data.error || "请求失败");
     return data;
@@ -176,7 +186,7 @@ const OAUTH_CONFIG = {
 
 async function checkAuthStatus() {
     try {
-        const res = await fetch(API_BASE + '/auth/status', { credentials: 'include' });
+        const res = await fetch(API_BASE + appendUserQuery('/auth/status'), { credentials: 'include' });
         const data = await res.json();
         OAUTH_CONFIG.currentUser = data.logged_in ? data.user : null;
         if (data.logged_in) {
@@ -216,7 +226,7 @@ function redirectToOAuthLogin(authorizeUrl) {
 
 async function handleLogout() {
     try {
-        await fetch(API_BASE + '/api/user/logout', { method: 'POST', credentials: 'include' });
+        await fetch(API_BASE + appendUserQuery('/api/user/logout'), { method: 'POST', credentials: 'include' });
     } catch { /* ignore */ }
     OAUTH_CONFIG.currentUser = null;
     renderUserInfo(null);
@@ -246,7 +256,7 @@ window.addEventListener('message', (event) => {
 });
 
 async function postJSON(url, payload) {
-    const res = await fetch(API_BASE + url, {
+    const res = await fetch(API_BASE + appendUserQuery(url), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -269,7 +279,7 @@ async function postJSON(url, payload) {
 
 // 包装 fetch GET 请求，也处理 401
 async function apiGet(url) {
-    const res = await fetch(API_BASE + url, { credentials: "include" });
+    const res = await fetch(API_BASE + appendUserQuery(url), { credentials: "include" });
     if (res.status === 401) {
         const data = await res.json().catch(() => ({}));
         if (data.login_required && data.authorize_url) {
@@ -935,7 +945,7 @@ function applyWriteJobStatus(job) {
 async function pollWriteJobStatus(jobId) {
     if (!jobId || workflowState.writePollBusy) return; workflowState.writePollBusy = true;
     try {
-        const res = await fetch(`${API_BASE}/api/pipeline/write/status/${jobId}`); const data = await res.json();
+        const res = await fetch(API_BASE + appendUserQuery(`/api/pipeline/write/status/${jobId}`)); const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || "获取正文生成状态失败");
         applyWriteJobStatus(data);
         if (data.status === "completed" || data.status === "error") stopWriteJobPolling();
@@ -1130,7 +1140,7 @@ async function loadHistoricalReferenceDates(options = {}) {
     const previousDate = preserveSelection ? workflowState.selectedHistoricalDate : "";
     const previousBookId = preserveSelection ? workflowState.selectedHistoricalBookId : "";
     try {
-        const res = await fetch(`${API_BASE}/api/history_reference/dates?max_days=7`);
+        const res = await fetch(API_BASE + appendUserQuery('/api/history_reference/dates?max_days=7'));
         const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || "加载日期失败");
         workflowState.historicalReferenceDates = data.dates || [];
@@ -1162,7 +1172,7 @@ async function selectHistoricalDate(dateText, options = {}) {
     renderHistoryReferenceBooks();
     renderHistoryReferenceDetail();
     try {
-        const res = await fetch(`${API_BASE}/api/history_reference/books?date=${encodeURIComponent(dateText)}`);
+        const res = await fetch(API_BASE + appendUserQuery(`/api/history_reference/books?date=${encodeURIComponent(dateText)}`));
         const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || "加载书单失败");
         workflowState.historicalReferenceBooks = data.books || [];
@@ -1186,7 +1196,7 @@ async function selectHistoricalBook(bookId, options = {}) {
     renderHistoryReferenceDetail();
     try {
         const dateText = workflowState.selectedHistoricalDate;
-        const res = await fetch(`${API_BASE}/api/history_reference/detail?date=${encodeURIComponent(dateText)}&book_id=${encodeURIComponent(bookId)}`);
+        const res = await fetch(API_BASE + appendUserQuery(`/api/history_reference/detail?date=${encodeURIComponent(dateText)}&book_id=${encodeURIComponent(bookId)}`));
         const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || "加载详情失败");
         workflowState.historicalReferenceDetail = data;
@@ -1239,7 +1249,7 @@ function renderRelationshipResult(data) {
 // 元数据
 // ========================================
 async function loadWorkflowMetadata() {
-    try { const res = await fetch(API_BASE + "/api/workflow/metadata"); workflowState.metadata = await res.json(); }
+    try { const res = await fetch(API_BASE + appendUserQuery("/api/workflow/metadata")); workflowState.metadata = await res.json(); }
     catch { workflowState.metadata = { loaded: false, worldviews: ["现代", "年代", "古代", "未来", "玄幻"], worldview_genre_mapping: {}, worldview_scene_mapping: {}, all_scenes: [], scene_library: [] }; }
 }
 

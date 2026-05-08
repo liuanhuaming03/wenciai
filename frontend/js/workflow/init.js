@@ -13,6 +13,62 @@ function initChapterEditorEvents() {
         renderChapterDraftList(); updateMergedNovelPreview(); renderChapterEditor();
         if (typeof scheduleCurrentChapterAutosave === "function") scheduleCurrentChapterAutosave();
     });
+
+    // AI 改写：选区检测与浮动按钮
+    const floatBtn = getEl("ai-rewrite-float-btn");
+    if (!floatBtn) return;
+
+    function hideFloatBtn() {
+        floatBtn.style.display = "none";
+    }
+
+    function showFloatBtnAt(x, y) {
+        floatBtn.style.display = "inline-flex";
+        const rect = floatBtn.getBoundingClientRect();
+        let left = x + 12;
+        let top = y - rect.height - 8;
+        if (left + rect.width > window.innerWidth - 12) left = window.innerWidth - rect.width - 12;
+        if (top < 8) top = y + 16;
+        floatBtn.style.left = `${left}px`;
+        floatBtn.style.top = `${top}px`;
+    }
+
+    function checkSelection(e) {
+        const start = editor.selectionStart;
+        const end = editor.selectionEnd;
+        const selected = String(editor.value || "").slice(start, end).trim();
+        if (selected.length > 0 && e && e.clientX != null && e.clientY != null) {
+            showFloatBtnAt(e.clientX, e.clientY);
+        } else {
+            hideFloatBtn();
+        }
+    }
+
+    editor.addEventListener("mouseup", (e) => {
+        // 延迟一小下让选区生效
+        setTimeout(() => checkSelection(e), 10);
+    });
+    editor.addEventListener("keyup", (e) => {
+        if (e.shiftKey || e.key === "Shift") return;
+        hideFloatBtn();
+    });
+    editor.addEventListener("scroll", hideFloatBtn);
+
+    floatBtn.addEventListener("click", () => {
+        const start = editor.selectionStart;
+        const end = editor.selectionEnd;
+        const selected = String(editor.value || "").slice(start, end);
+        if (!selected.trim()) return;
+        openRewriteModal(selected);
+        hideFloatBtn();
+    });
+
+    // 点击页面其他地方隐藏浮动按钮
+    document.addEventListener("mousedown", (e) => {
+        if (!floatBtn.contains(e.target) && e.target !== editor) {
+            hideFloatBtn();
+        }
+    });
 }
 
 // ========================================
@@ -33,7 +89,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     await loadWorkflowMetadata();
     renderHistoryReferencePanel();
     renderHistoryReferenceStatus();
-    await loadHistoricalReferenceDates({ preserveSelection: false, silent: true });
+    try {
+        await loadHistoricalReferenceDates({ preserveSelection: false, silent: true });
+    } catch {
+        // 历史参考加载失败不应阻塞主流程
+    }
     hideRelationshipResult();
     switchToStep(1);
 

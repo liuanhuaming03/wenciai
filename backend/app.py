@@ -215,8 +215,15 @@ def _handle_oauth_callback():
         session['user'] = user_info
         session['access_token'] = access_token
 
-        # 4. 跳转回前端首页
-        return redirect(FRONTEND_URL)
+        # 4. 跳转回前端首页，同时把用户信息带回 URL query param
+        #    确保 iframe 内后续 AJAX 请求都能通过 appendUserQuery 识别身份
+        user_id = str(user_info.get("userId") or user_info.get("user_id") or "").strip()
+        nickname = str(user_info.get("userName") or user_info.get("nickname") or "").strip()
+        redirect_url = FRONTEND_URL
+        if user_id:
+            sep = "?" if "?" not in redirect_url else "&"
+            redirect_url = f"{redirect_url}{sep}user_id={user_id}&nickname={nickname}"
+        return redirect(redirect_url)
 
     except http_requests.exceptions.Timeout:
         print("[OAuth] 请求看板超时", flush=True)
@@ -268,11 +275,14 @@ def mock_client_callback():
 def auth_status():
     """检查当前登录状态（前端可用来判断是否已登录）"""
     user = resolve_current_user()
-    if user and user.get("source") == "session":
+    # 仅当用户来源为真实渠道（query/header/session/mock）时才视为已登录
+    valid_sources = {"query", "header", "session", "mock", "oauth_session"}
+    is_logged_in = user and user.get("source") in valid_sources and user.get("user_id") != "anonymous"
+    if is_logged_in and user.get("source") == "session":
         # 独立 OAuth 模式下，额外向看板验证 access_token 是否仍然有效
         if not validate_kanban_session():
             return jsonify({"logged_in": False, "oauth_enabled": OAUTH_ENABLED})
-    if user:
+    if is_logged_in:
         return jsonify({"logged_in": True, "user": user, "oauth_enabled": OAUTH_ENABLED})
     return jsonify({"logged_in": False, "oauth_enabled": OAUTH_ENABLED})
 
@@ -464,8 +474,8 @@ def get_step3_draft_service() -> Step3DraftService:
     return Step3DraftService(get_workflow_state_repository())
 
 
-def resolve_current_user() -> dict | None:
-    """多源用户解析：iframe query param > header > OAuth session > mock"""
+def resolve_current_user() -> dict[str, str]:
+    """多源用户解析：iframe query param > header > OAuth session > mock > anonymous"""
     # 1. iframe query param 模式（最高优先级）
     user_id = request.args.get("user_id")
     nickname = request.args.get("nickname")
@@ -493,7 +503,8 @@ def resolve_current_user() -> dict | None:
         mock_name = str(current_app.config.get("MOCK_USER_NICKNAME") or "LocalDev")
         return {"user_id": mock_id, "nickname": mock_name, "source": "mock"}
 
-    return None
+    # 兜底：返回 anonymous，避免 before_request 误拦截导致前端初始化中断
+    return {"user_id": "anonymous", "nickname": "匿名用户", "source": "default"}
 
 
 def get_current_user_payload() -> dict:
@@ -1428,12 +1439,17 @@ def oauth_callback():
     if not code:
         return bad_request("请提供 oauth code")
     try:
-        oauth_callback_login(code)
+        user = oauth_callback_login(code)
     except ValueError as e:
         return bad_request(str(e))
     except Exception as e:
         return jsonify({"error": f"oauth 回调登录失败: {str(e)}"}), 500
     target = current_app.config.get("OAUTH_SUCCESS_REDIRECT") or "/"
+    user_id = str(user.get("user_id") or "").strip()
+    nickname = str(user.get("nickname") or "").strip()
+    if user_id:
+        sep = "?" if "?" not in target else "&"
+        target = f"{target}{sep}user_id={user_id}&nickname={nickname}"
     return redirect(target)
 
 
@@ -2127,6 +2143,49 @@ def pipeline_write_chapter_regenerate():
     )
     worker.start()
     return jsonify({"job_id": job_id, "chapter": chapter_no, "status": "running"})
+
+
+@app.route("/api/pipeline/write/chapter/rewrite_selection", methods=["POST"])
+def pipeline_write_chapter_rewrite_selection():
+    """AI 改写选中段落（同步调用）"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    job_id = str(data.get("job_id") or "").strip()
+    chapter_no = int(data.get("chapter") or 0)
+    selected_text = str(data.get("selected_text") or "").strip()
+    instruction = str(data.get("instruction") or "").strip()
+
+    if not job_id:
+        return bad_request("缺少 job_id")
+    if not selected_text:
+        return bad_request("缺少选中文本")
+    if not instruction:
+        return bad_request("缺少修改意见")
+
+    job = get_live_write_job(job_id)
+    if not job:
+        return jsonify({"error": "未找到对应的正文生成任务"}), 404
+
+    try:
+        from services.writer.novel_generator import llm
+
+        system_prompt = (
+            "你是一位专业的小说编辑。请严格根据作者的要求，改写下面的小说段落。"
+            "只输出改写后的段落本身，不要解释、不要添加前缀。"
+            "保持原有的写作风格、人物设定和情节连贯性。"
+        )
+        user_prompt = (
+            f"【原文段落】\n{selected_text}\n\n"
+            f"【修改要求】\n{instruction}\n\n"
+            "请输出改写后的段落。"
+        )
+        max_tokens = min(2800, max(200, int(len(selected_text) * 3)))
+        rewritten = llm(system_prompt, user_prompt, model="volc", max_tokens=max_tokens, temperature=0.85)
+        return jsonify({"rewritten_text": rewritten})
+    except Exception as e:
+        return jsonify({"error": str(e) or "改写失败"}), 500
 
 
 # ========================================
