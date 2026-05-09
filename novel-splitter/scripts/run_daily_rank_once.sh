@@ -5,12 +5,19 @@ if [[ -f "$HOME/.zshrc" ]]; then
   source "$HOME/.zshrc"
 fi
 
-PROJECT_DIR="/Users/anan/PycharmProjects/wenciai/novel-splitter"
-COOKIE_FILE="$PROJECT_DIR/scripts/changdu/cookies/changdu_cookie_final.json"
-PYTHON_BIN="${PYTHON_BIN:-python3}"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="${PROJECT_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
+DEFAULT_COOKIE_FILE="$PROJECT_DIR/scripts/changdu/cookies/changdu_cookie_final.json"
+COOKIE_FILE="${COOKIE_FILE:-$DEFAULT_COOKIE_FILE}"
+if [[ -x "$PROJECT_DIR/../backend/venv/bin/python" ]]; then
+  PYTHON_BIN="${PYTHON_BIN:-$PROJECT_DIR/../backend/venv/bin/python}"
+else
+  PYTHON_BIN="${PYTHON_BIN:-python3}"
+fi
 TARGET_DATE="${1:-}"
 RETAIN_DAYS="${RETAIN_DAYS:-7}"
 TOP_N="${TOP_N:-20}"
+RUNS_DIR="${RUNS_DIR:-$PROJECT_DIR/runs}"
 
 if [[ -n "${TARGET_DATE}" ]]; then
   TARGET_ARGS=(--target-date "${TARGET_DATE}")
@@ -24,4 +31,5 @@ cd "$PROJECT_DIR"
   "${TARGET_ARGS[@]}" \
   --top-n "$TOP_N" \
   --retain-days "$RETAIN_DAYS" \
+  --runs-dir "$RUNS_DIR" \
   --changdu-cookie-file "$COOKIE_FILE"
