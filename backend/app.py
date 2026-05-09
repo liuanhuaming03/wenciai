@@ -2177,7 +2177,8 @@ def pipeline_write_chapter_rewrite_selection():
         system_prompt = (
             "你是一位专业的小说编辑。请严格根据作者的要求，改写下面的小说段落。"
             "只输出改写后的段落本身，不要解释、不要添加前缀。"
-            "保持原有的写作风格、人物设定和情节连贯性。"
+            "你必须根据修改要求进行实质性改写，严禁原样返回原文。"
+            "严格保留原文的段落结构和换行位置，原文中的换行符在改写后必须保留，禁止将换行替换为空格。"
         )
         user_prompt_parts = []
         if prev_context:
@@ -2186,14 +2187,33 @@ def pipeline_write_chapter_rewrite_selection():
         if next_context:
             user_prompt_parts.append(f"【后文】\n{next_context}")
         user_prompt_parts.append(f"【修改要求】\n{instruction}")
+        # 针对精简/删减类指令追加量化约束，防止模型只做表面修改
+        instruction_lower = instruction.lower()
+        if any(k in instruction_lower for k in ["精简", "删减", "压缩", "减少", "去掉", "删除"]):
+            user_prompt_parts.append(
+                "【改写强度】这是删减精简类要求。请大胆删除冗余描写，"
+                f"改写后的总字数必须明显少于原文（目标为原文的 50%-70%，原文约 {len(selected_text)} 字）。"
+                "保留核心动作和关键信息即可，不要逐句保留原样。"
+            )
         user_prompt_parts.append(
-            "请仅改写【原文段落】，保持与前文和后文的情节连贯、风格一致。"
+            "请仅改写【原文段落】，保持与前文和后文的情节连贯。"
             "只输出改写后的段落本身，不要解释、不要添加前缀。"
+            "严禁原样返回原文；原文中的换行符必须保留，禁止将换行替换为空格。"
+            "禁止在段落之间添加多余的空行，输出中不允许出现连续的两个或更多换行。"
         )
         user_prompt = "\n\n".join(user_prompt_parts)
         max_tokens = min(2800, max(200, int(len(selected_text) * 3)))
-        rewritten = llm(system_prompt, user_prompt, model="volcengine", max_tokens=max_tokens, temperature=0.85)
-        return jsonify({"rewritten_text": rewritten})
+        rewritten = llm(system_prompt, user_prompt, model="volcengine", max_tokens=max_tokens, temperature=0.95)
+
+        # 防御：若模型未做任何修改，用更高 temperature 重试一次
+        if rewritten.strip() == selected_text.strip():
+            rewritten = llm(system_prompt, user_prompt, model="volcengine", max_tokens=max_tokens, temperature=1.0)
+
+        # 后处理：压缩连续换行，防止模型输出多余的空行
+        import re
+        rewritten = re.sub(r"\n{2,}", "\n", rewritten)
+
+        return jsonify({"rewritten_text": rewritten, "unchanged": rewritten.strip() == selected_text.strip()})
     except Exception as e:
         return jsonify({"error": str(e) or "改写失败"}), 500
 
