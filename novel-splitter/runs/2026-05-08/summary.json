@@ -1,0 +1,17 @@
+{
+  "business_day": "2026-05-08",
+  "total_top_rows": 20,
+  "rank_once_candidates": 12,
+  "searchable_count": 12,
+  "fetch_success": 12,
+  "fetch_not_found": 0,
+  "fetch_error": 0,
+  "split_done": 12,
+  "split_failed": 0,
+  "fetch_not_found_reasons": {},
+  "fetch_error_reasons": {},
+  "split_failed_reasons": {},
+  "human_summary": [
+    "Top20 榜单中，上榜次数=1 的目标书籍有 12 本；其中 12 本可在常读后台搜到并进入抓取流程，12 本已成功完成拆解。"
+  ]
+}

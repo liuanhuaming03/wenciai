@@ -1,0 +1,327 @@
+[2026-05-09 15:17:03] 开始执行每日 rank_count=1 自动拆解任务
+[2026-05-09 15:17:03] 业务日期=2026-05-05
+[2026-05-09 15:17:03] runs 目录保留策略已检查：保留最近 30 天
+[2026-05-09 15:17:04] Tianzhi 榜单抓取成功，Top20 中筛出 rank_count=1 的目标书籍数=7
+[2026-05-09 15:17:04] 业务日期=2026-05-05，目标书籍数=7
+[2026-05-09 15:17:04] 正文抓取阶段开始
+[2026-05-09 15:17:04] 开始抓取正文 book_id=7635569234805804057 title=女儿被逼吞药，四个儿子连夜订机票 rank=3
+[2026-05-09 15:17:06] book_id=7635569234805804057 正文抓取成功
+[2026-05-09 15:17:06] 开始抓取正文 book_id=7634877305696816153 title=全家高考前假死，我直接注销全家户口 rank=8
+[2026-05-09 15:17:10] book_id=7634877305696816153 正文抓取成功
+[2026-05-09 15:17:10] 开始抓取正文 book_id=7635874378802007102 title=他替白月光保住署名那天，我退出了十年项目组 rank=10
+[2026-05-09 15:17:13] book_id=7635874378802007102 正文抓取成功
+[2026-05-09 15:17:13] 开始抓取正文 book_id=7632250532010134590 title=婚礼上，嘴贱闺蜜对我疯狂造谣 rank=14
+[2026-05-09 15:17:16] book_id=7632250532010134590 正文抓取成功
+[2026-05-09 15:17:16] 开始抓取正文 book_id=7633285197529615384 title=加班少打一次卡被扣了三个月加班费，我不加班后厂里疯了 rank=15
+[2026-05-09 15:17:19] book_id=7633285197529615384 正文抓取成功
+[2026-05-09 15:17:19] 开始抓取正文 book_id=7632217297729375257 title=五一出游，他把邻座留给了实习生 rank=16
+[2026-05-09 15:17:21] book_id=7632217297729375257 正文抓取成功
+[2026-05-09 15:17:21] 开始抓取正文 book_id=7634688410191416345 title=听见心声后，我不当老好人了 rank=17
+[2026-05-09 15:17:24] book_id=7634688410191416345 正文抓取成功
+[2026-05-09 15:17:24] 正文抓取阶段完成：fetched=7
+[2026-05-09 15:17:24] 拆解阶段开始：待拆解书籍数=7
+[2026-05-09 15:17:24] 开始拆解 book_id=7635569234805804057 title=女儿被逼吞药，四个儿子连夜订机票 rank=3
+[2026-05-09 15:19:25] book_id=7635569234805804057 拆解失败：读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 1784810.21%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [02:00<?, ?%/s]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2383, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2379, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2344, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2211, in generate_split_result
+    result = call_openai_compatible_api(config, novel_text, retry_feedback=retry_feedback)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 694, in call_openai_compatible_api
+    return call_model_with_messages(config, messages, use_openai_lib=False, progress_desc="AI 分析中")
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 667, in call_model_with_messages
+    with urllib.request.urlopen(request, timeout=120, context=ssl_context) as response:
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1391, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1352, in do_open
+    r = h.getresponse()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 1374, in getresponse
+    response.begin()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 318, in begin
+    version, status, reason = self._read_status()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 279, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/Users/anan/anaconda3/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "/Users/anan/anaconda3/lib/python3.10/ssl.py", line 1274, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Users/anan/anaconda3/lib/python3.10/ssl.py", line 1130, in read
+    return self._sslobj.read(len, buffer)
+TimeoutError: The read operation timed out
+[2026-05-09 15:19:25] 开始拆解 book_id=7634877305696816153 title=全家高考前假死，我直接注销全家户口 rank=8
+[2026-05-09 15:22:36] book_id=7634877305696816153 处理成功
+[2026-05-09 15:22:36] 开始拆解 book_id=7635874378802007102 title=他替白月光保住署名那天，我退出了十年项目组 rank=10
+[2026-05-09 15:26:12] book_id=7635874378802007102 拆解失败：读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 3466366.94%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:35<01:35,  1.91s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:35<00:00,  1.05%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:50<01:50,  2.21s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:50<00:00,  1.11s/%]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2394, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2390, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2355, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2251, in generate_split_result
+    raise RuntimeError(
+RuntimeError: 大纲质量校验未通过，已停止保存结果。
+- 拆解第8章疑似跨章借用了相邻章节事件：片段“随后星桥项目在分论坛汇报”更像原文第9章（当前章 0.32，相邻章 0.50）
+- 拆解第9章疑似跨章借用了相邻章节事件：片段“许南乔起身离开去进行Aurora项目的签约”更像原文第8章（当前章 0.26，相邻章 0.37）；片段“贺景行在她身后说出“对不起””更像原文第8章（当前章 0.20，相邻章 0.42）
+- 拆解第3章剧情过长（约208字），超出建议长度
+- 拆解第4章剧情过长（约211字），超出建议长度
+- 拆解第5章剧情过长（约228字），超出建议长度
+- 拆解第6章剧情过长（约210字），超出建议长度
+- 拆解第7章剧情过长（约220字），超出建议长度
+- 拆解第8章剧情过长（约251字），超出建议长度
+- 拆解第9章剧情过长（约212字），超出建议长度
+- 拆解第10章剧情过长（约264字），超出建议长度
+[2026-05-09 15:26:12] 开始拆解 book_id=7632250532010134590 title=婚礼上，嘴贱闺蜜对我疯狂造谣 rank=14
+[2026-05-09 15:29:38] book_id=7632250532010134590 拆解失败：读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 1718977.05%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:36<01:36,  1.93s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:36<00:00,  1.04%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:49<01:49,  2.18s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:49<00:00,  1.09s/%]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2394, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2390, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2355, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2251, in generate_split_result
+    raise RuntimeError(
+RuntimeError: 大纲质量校验未通过，已停止保存结果。
+- 拆解第3章剧情过长（约203字），超出建议长度
+[2026-05-09 15:29:38] 开始拆解 book_id=7633285197529615384 title=加班少打一次卡被扣了三个月加班费，我不加班后厂里疯了 rank=15
+[2026-05-09 15:33:25] book_id=7633285197529615384 拆解失败：读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 3584875.21%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:46<01:46,  2.12s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:46<00:00,  1.06s/%]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [02:00<?, ?%/s]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2394, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2390, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2355, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2215, in generate_split_result
+    result = call_openai_compatible_api(config, novel_text, retry_feedback=retry_feedback)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 694, in call_openai_compatible_api
+    return call_model_with_messages(config, messages, use_openai_lib=False, progress_desc="AI 分析中")
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 667, in call_model_with_messages
+    with urllib.request.urlopen(request, timeout=120, context=ssl_context) as response:
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1391, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1352, in do_open
+    r = h.getresponse()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 1374, in getresponse
+    response.begin()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 318, in begin
+    version, status, reason = self._read_status()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 279, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/Users/anan/anaconda3/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "/Users/anan/anaconda3/lib/python3.10/ssl.py", line 1274, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Users/anan/anaconda3/lib/python3.10/ssl.py", line 1130, in read
+    return self._sslobj.read(len, buffer)
+TimeoutError: The read operation timed out
+[2026-05-09 15:33:25] 开始拆解 book_id=7632217297729375257 title=五一出游，他把邻座留给了实习生 rank=16
+[2026-05-09 15:36:43] book_id=7632217297729375257 处理成功
+[2026-05-09 15:36:43] 开始拆解 book_id=7634688410191416345 title=听见心声后，我不当老好人了 rank=17
+[2026-05-09 15:38:09] book_id=7634688410191416345 处理成功
+[2026-05-09 15:38:09] 拆解阶段完成：split_done=3, split_failed=4
+[2026-05-09 15:38:09] 结果汇总：Top20 榜单中，上榜次数=1 的目标书籍有 7 本；其中 7 本可在常读后台搜到并进入抓取流程，3 本已成功完成拆解。
+[2026-05-09 15:38:09] 结果汇总：异常/未完成明细：1 本因 读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 1718977.05%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:36<01:36,  1.93s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:36<00:00,  1.04%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:49<01:49,  2.18s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:49<00:00,  1.09s/%]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2394, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2390, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2355, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2251, in generate_split_result
+    raise RuntimeError(
+RuntimeError: 大纲质量校验未通过，已停止保存结果。
+- 拆解第3章剧情过长（约203字），超出建议长度；1 本因 读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 1784810.21%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [02:00<?, ?%/s]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2383, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2379, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2344, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2211, in generate_split_result
+    result = call_openai_compatible_api(config, novel_text, retry_feedback=retry_feedback)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 694, in call_openai_compatible_api
+    return call_model_with_messages(config, messages, use_openai_lib=False, progress_desc="AI 分析中")
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 667, in call_model_with_messages
+    with urllib.request.urlopen(request, timeout=120, context=ssl_context) as response:
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1391, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1352, in do_open
+    r = h.getresponse()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 1374, in getresponse
+    response.begin()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 318, in begin
+    version, status, reason = self._read_status()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 279, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/Users/anan/anaconda3/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "/Users/anan/anaconda3/lib/python3.10/ssl.py", line 1274, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Users/anan/anaconda3/lib/python3.10/ssl.py", line 1130, in read
+    return self._sslobj.read(len, buffer)
+TimeoutError: The read operation timed out；1 本因 读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 3466366.94%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:35<01:35,  1.91s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:35<00:00,  1.05%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:50<01:50,  2.21s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:50<00:00,  1.11s/%]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2394, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2390, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2355, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2251, in generate_split_result
+    raise RuntimeError(
+RuntimeError: 大纲质量校验未通过，已停止保存结果。
+- 拆解第8章疑似跨章借用了相邻章节事件：片段“随后星桥项目在分论坛汇报”更像原文第9章（当前章 0.32，相邻章 0.50）
+- 拆解第9章疑似跨章借用了相邻章节事件：片段“许南乔起身离开去进行Aurora项目的签约”更像原文第8章（当前章 0.26，相邻章 0.37）；片段“贺景行在她身后说出“对不起””更像原文第8章（当前章 0.20，相邻章 0.42）
+- 拆解第3章剧情过长（约208字），超出建议长度
+- 拆解第4章剧情过长（约211字），超出建议长度
+- 拆解第5章剧情过长（约228字），超出建议长度
+- 拆解第6章剧情过长（约210字），超出建议长度
+- 拆解第7章剧情过长（约220字），超出建议长度
+- 拆解第8章剧情过长（约251字），超出建议长度
+- 拆解第9章剧情过长（约212字），超出建议长度
+- 拆解第10章剧情过长（约264字），超出建议长度；1 本因 读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 3584875.21%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:46<01:46,  2.12s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:46<00:00,  1.06s/%]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [02:00<?, ?%/s]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2394, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2390, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2355, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2215, in generate_split_result
+    result = call_openai_compatible_api(config, novel_text, retry_feedback=retry_feedback)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 694, in call_openai_compatible_api
+    return call_model_with_messages(config, messages, use_openai_lib=False, progress_desc="AI 分析中")
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 667, in call_model_with_messages
+    with urllib.request.urlopen(request, timeout=120, context=ssl_context) as response:
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1391, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1352, in do_open
+    r = h.getresponse()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 1374, in getresponse
+    response.begin()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 318, in begin
+    version, status, reason = self._read_status()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 279, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/Users/anan/anaconda3/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "/Users/anan/anaconda3/lib/python3.10/ssl.py", line 1274, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Users/anan/anaconda3/lib/python3.10/ssl.py", line 1130, in read
+    return self._sslobj.read(len, buffer)
+TimeoutError: The read operation timed out。

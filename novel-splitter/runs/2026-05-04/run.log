@@ -1,0 +1,209 @@
+[2026-05-09 14:45:12] 开始执行每日 rank_count=1 自动拆解任务
+[2026-05-09 14:45:12] 业务日期=2026-05-04
+[2026-05-09 14:45:12] runs 目录保留策略已检查：保留最近 30 天
+[2026-05-09 14:45:13] Tianzhi 榜单抓取成功，Top20 中筛出 rank_count=1 的目标书籍数=9
+[2026-05-09 14:45:13] 业务日期=2026-05-04，目标书籍数=9
+[2026-05-09 14:45:13] 正文抓取阶段开始
+[2026-05-09 14:45:13] 开始抓取正文 book_id=7635139228719909913 title=五年归来，我成了母亲眼里的陌生人 rank=2
+[2026-05-09 14:45:14] book_id=7635139228719909913 正文抓取成功
+[2026-05-09 14:45:14] 开始抓取正文 book_id=7635149307544341566 title=未婚夫初恋说我推她下楼，我让她再摔一次 rank=3
+[2026-05-09 14:45:18] book_id=7635149307544341566 正文抓取成功
+[2026-05-09 14:45:18] 开始抓取正文 book_id=7635201472682003518 title=婚礼礼金入账，银行把伴娘的房贷扣在我名下 rank=4
+[2026-05-09 14:45:20] book_id=7635201472682003518 正文抓取成功
+[2026-05-09 14:45:20] 开始抓取正文 book_id=7635376551936134169 title=相亲时收到老婆在美容院消费的30万账单 rank=8
+[2026-05-09 14:45:22] book_id=7635376551936134169 正文抓取成功
+[2026-05-09 14:45:22] 开始抓取正文 book_id=7634389906340465726 title=退休前最后一周，我把空降经理整疯了 rank=9
+[2026-05-09 14:45:24] book_id=7634389906340465726 正文抓取成功
+[2026-05-09 14:45:24] 开始抓取正文 book_id=7632998218443263000 title=四室婚房住满婆家人，他说我是老婆不委屈 rank=10
+[2026-05-09 14:45:28] book_id=7632998218443263000 正文抓取成功
+[2026-05-09 14:45:28] 开始抓取正文 book_id=7635222358587886654 title=弹幕让我不要收养大伯哥的女儿 rank=11
+[2026-05-09 14:45:30] book_id=7635222358587886654 正文抓取成功
+[2026-05-09 14:45:30] 开始抓取正文 book_id=7635482074727582745 title=重生后，我任由班花给竹马塞作弊器 rank=12
+[2026-05-09 14:45:34] book_id=7635482074727582745 正文抓取成功
+[2026-05-09 14:45:34] 开始抓取正文 book_id=7633723658682256408 title=追影成空 rank=15
+[2026-05-09 14:45:37] book_id=7633723658682256408 正文抓取成功
+[2026-05-09 14:45:37] 正文抓取阶段完成：fetched=9
+[2026-05-09 14:45:37] 拆解阶段开始：待拆解书籍数=9
+[2026-05-09 14:45:37] 开始拆解 book_id=7635139228719909913 title=五年归来，我成了母亲眼里的陌生人 rank=2
+[2026-05-09 14:50:48] book_id=7635139228719909913 处理成功
+[2026-05-09 14:50:48] 开始拆解 book_id=7635149307544341566 title=未婚夫初恋说我推她下楼，我让她再摔一次 rank=3
+[2026-05-09 14:54:12] book_id=7635149307544341566 处理成功
+[2026-05-09 14:54:12] 开始拆解 book_id=7635201472682003518 title=婚礼礼金入账，银行把伴娘的房贷扣在我名下 rank=4
+[2026-05-09 14:57:28] book_id=7635201472682003518 处理成功
+[2026-05-09 14:57:28] 开始拆解 book_id=7635376551936134169 title=相亲时收到老婆在美容院消费的30万账单 rank=8
+[2026-05-09 14:59:10] book_id=7635376551936134169 处理成功
+[2026-05-09 14:59:10] 开始拆解 book_id=7634389906340465726 title=退休前最后一周，我把空降经理整疯了 rank=9
+[2026-05-09 15:01:38] book_id=7634389906340465726 拆解失败：读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 2173214.51%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:40<01:40,  2.01s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:40<00:00,  1.01s/%]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:46<?, ?%/s]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2383, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2379, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2344, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2211, in generate_split_result
+    result = call_openai_compatible_api(config, novel_text, retry_feedback=retry_feedback)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 694, in call_openai_compatible_api
+    return call_model_with_messages(config, messages, use_openai_lib=False, progress_desc="AI 分析中")
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 667, in call_model_with_messages
+    with urllib.request.urlopen(request, timeout=120, context=ssl_context) as response:
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1391, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1352, in do_open
+    r = h.getresponse()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 1374, in getresponse
+    response.begin()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 318, in begin
+    version, status, reason = self._read_status()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+[2026-05-09 15:01:38] 开始拆解 book_id=7632998218443263000 title=四室婚房住满婆家人，他说我是老婆不委屈 rank=10
+[2026-05-09 15:04:46] book_id=7632998218443263000 处理成功
+[2026-05-09 15:04:46] 开始拆解 book_id=7635222358587886654 title=弹幕让我不要收养大伯哥的女儿 rank=11
+[2026-05-09 15:13:37] book_id=7635222358587886654 拆解失败：读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 3017484.89%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:41<01:41,  2.03s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:41<00:00,  1.01s/%]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:48<01:48,  2.16s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:48<00:00,  1.08s/%]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:48<01:48,  2.17s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:48<00:00,  1.08s/%]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:36<01:36,  1.93s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:36<00:00,  1.04%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:55<01:55,  2.31s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:55<00:00,  1.15s/%]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2383, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2379, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2344, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2240, in generate_split_result
+    raise RuntimeError(
+RuntimeError: 大纲质量校验未通过，已停止保存结果。
+- 拆解第2章剧情过长（约210字），超出建议长度
+- 拆解第9章剧情过长（约206字），超出建议长度
+- 拆解第10章剧情过长（约334字），超出建议长度
+[2026-05-09 15:13:37] 开始拆解 book_id=7635482074727582745 title=重生后，我任由班花给竹马塞作弊器 rank=12
+[2026-05-09 15:15:13] book_id=7635482074727582745 处理成功
+[2026-05-09 15:15:13] 开始拆解 book_id=7633723658682256408 title=追影成空 rank=15
+[2026-05-09 15:17:00] book_id=7633723658682256408 处理成功
+[2026-05-09 15:17:00] 拆解阶段完成：split_done=7, split_failed=2
+[2026-05-09 15:17:00] 结果汇总：Top20 榜单中，上榜次数=1 的目标书籍有 9 本；其中 9 本可在常读后台搜到并进入抓取流程，7 本已成功完成拆解。
+[2026-05-09 15:17:00] 结果汇总：异常/未完成明细：1 本因 读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 2173214.51%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:40<01:40,  2.01s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:40<00:00,  1.01s/%]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:46<?, ?%/s]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2383, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2379, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2344, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2211, in generate_split_result
+    result = call_openai_compatible_api(config, novel_text, retry_feedback=retry_feedback)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 694, in call_openai_compatible_api
+    return call_model_with_messages(config, messages, use_openai_lib=False, progress_desc="AI 分析中")
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 667, in call_model_with_messages
+    with urllib.request.urlopen(request, timeout=120, context=ssl_context) as response:
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1391, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Users/anan/anaconda3/lib/python3.10/urllib/request.py", line 1352, in do_open
+    r = h.getresponse()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 1374, in getresponse
+    response.begin()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 318, in begin
+    version, status, reason = self._read_status()
+  File "/Users/anan/anaconda3/lib/python3.10/http/client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response；1 本因 读取文件:   0%|[36m          [0m| 0/100 [00:00<?, ?%/s]
+读取文件: 100%|[36m██████████[0m| 100/100 [00:00<00:00, 3017484.89%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:41<01:41,  2.03s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:41<00:00,  1.01s/%]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:48<01:48,  2.16s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:48<00:00,  1.08s/%]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:48<01:48,  2.17s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:48<00:00,  1.08s/%]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:36<01:36,  1.93s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:36<00:00,  1.04%/s]
+
+AI 分析中:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:   0%|[32m          [0m| 0/100 [00:00<?, ?%/s]
+调用 deepseek-v3-2-251201:  50%|[32m█████     [0m| 50/100 [01:55<01:55,  2.31s/%]
+调用 deepseek-v3-2-251201: 100%|[32m██████████[0m| 100/100 [01:55<00:00,  1.15s/%]
+Traceback (most recent call last):
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2383, in <module>
+    raise SystemExit(main())
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2379, in main
+    return run_cli(args)
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2344, in run_cli
+    result = generate_split_result(
+  File "/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py", line 2240, in generate_split_result
+    raise RuntimeError(
+RuntimeError: 大纲质量校验未通过，已停止保存结果。
+- 拆解第2章剧情过长（约210字），超出建议长度
+- 拆解第9章剧情过长（约206字），超出建议长度
+- 拆解第10章剧情过长（约334字），超出建议长度。
