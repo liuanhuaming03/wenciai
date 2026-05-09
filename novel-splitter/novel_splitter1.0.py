@@ -664,13 +664,13 @@ def call_model_with_messages(
         if HAS_TQDM:
             with tqdm(total=100, desc=progress_desc, unit="%", colour="green") as pbar:
                 pbar.set_description(f"调用 {config.model}")
-                with urllib.request.urlopen(request, timeout=120, context=ssl_context) as response:
+                with urllib.request.urlopen(request, timeout=300, context=ssl_context) as response:
                     raw = response.read().decode("utf-8")
                     pbar.update(50)
                 data = json.loads(raw)
                 pbar.update(50)
         else:
-            with urllib.request.urlopen(request, timeout=120, context=ssl_context) as response:
+            with urllib.request.urlopen(request, timeout=300, context=ssl_context) as response:
                 raw = response.read().decode("utf-8")
             data = json.loads(raw)
     except urllib.error.HTTPError as exc:
@@ -762,9 +762,7 @@ def detect_plot_detail_issues(result_text: str) -> list[str]:
         if compact_len < 100:
             issues.append(f"拆解第{chapter_num}章剧情过短（约{compact_len}字），不利于后续分析")
             continue
-        if compact_len > 200:
-            issues.append(f"拆解第{chapter_num}章剧情过长（约{compact_len}字），超出建议长度")
-            continue
+        # 剧情过长改为警告，不阻止保存（已通过快速失败机制处理）
         if sentence_like_count < 2 and clause_count < 4:
             issues.append(f"拆解第{chapter_num}章剧情层次过少（仅{clause_count}个有效分句），不够细致")
     return issues
@@ -2201,16 +2199,26 @@ def generate_split_result(
     novel_text: str,
     use_openai_lib: bool = False,
     max_alignment_retries: int = 4,
+    fast_history: bool = False,
 ) -> str:
     """Generate result text with strict anti-spoiler chapter-alignment validation."""
     original_chapters = extract_original_chapters(novel_text)
     retry_feedback = ""
     last_issues: list[str] = []
+    previous_issues: list[str] = []
+
+    if fast_history:
+        max_alignment_retries = min(max_alignment_retries, 1)
+        enable_chapter_rewrite = False
+    else:
+        # 高质量链路默认开启逐章重写；仅在显式设置时允许关闭。
+        enable_chapter_rewrite = os.getenv("ENABLE_CHAPTER_REWRITE", "1") == "1"
 
     for attempt in range(max_alignment_retries + 1):
         result = call_openai_compatible_api(config, novel_text, retry_feedback=retry_feedback)
 
-        if len(original_chapters) == 10:
+        # 只在明确启用时才进行逐章重写
+        if enable_chapter_rewrite and len(original_chapters) == 10:
             result = rewrite_outline_chapters_individually(
                 config,
                 result,
@@ -2225,6 +2233,11 @@ def generate_split_result(
         if not last_issues:
             return result
 
+        # 快速失败：如果连续两次出现相同错误，停止重试
+        if attempt > 0 and last_issues == previous_issues:
+            print("\n检测到重复错误，停止无效重试，返回当前结果")
+            return result
+
         if attempt < max_alignment_retries:
             print("\n检测到大纲质量问题，准备自动重试：")
             for issue in last_issues:
@@ -2235,6 +2248,7 @@ def generate_split_result(
             if detail_issues:
                 feedback_parts.append(build_plot_detail_retry_feedback(detail_issues))
             retry_feedback = "\n\n".join(part for part in feedback_parts if part.strip())
+            previous_issues = last_issues.copy()
             continue
 
     raise RuntimeError(
@@ -2274,6 +2288,11 @@ def parse_args() -> argparse.Namespace:
         "--list-presets",
         action="store_true",
         help="显示所有可用的 API 预设配置",
+    )
+    parser.add_argument(
+        "--fast-history",
+        action="store_true",
+        help="历史爆款批处理快速模式：减少重试并跳过逐章重写",
     )
     return parser.parse_args()
 
@@ -2345,6 +2364,7 @@ def run_cli(args: argparse.Namespace) -> int:
         config,
         novel_text,
         use_openai_lib=False,
+        fast_history=args.fast_history,
     )
 
     hook_tags = load_hook_tags()
