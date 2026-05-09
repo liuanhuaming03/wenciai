@@ -183,6 +183,8 @@ async function generateNovelFromFramework() {
         workflowState.chapterPlan = [];
         ensureChapterDrafts(data.chapter_count || 10); renderChapterDraftList(); renderChapterEditor();
         getEl("novel-generation-card").style.display = "block";
+        if (getEl("stop-generation-btn")) getEl("stop-generation-btn").style.display = "inline-flex";
+        autoCollapseStep3Config();
         startWriteJobPolling(jobId); showSuccess("正文生成任务已启动，章节将依次生成");
     } catch (err) { showError(err.message || "正文生成启动失败"); }
     finally { hidePageLoading(); }
@@ -390,3 +392,101 @@ async function submitRewriteSelection() {
         }
     });
 })();
+
+// ========================================
+// 输入配置区折叠 / 展开
+// ========================================
+let _step3ConfigCollapsed = false;
+
+function toggleStep3Config() {
+    const card = getEl("step3-config-card");
+    const arrow = getEl("step3-config-arrow");
+    if (!card) return;
+    _step3ConfigCollapsed = !_step3ConfigCollapsed;
+    if (_step3ConfigCollapsed) {
+        card.classList.add("is-collapsed");
+        if (arrow) arrow.textContent = "▶";
+    } else {
+        card.classList.remove("is-collapsed");
+        if (arrow) arrow.textContent = "▼";
+    }
+    updateStep3ConfigHint();
+}
+
+function updateStep3ConfigHint() {
+    const hint = getEl("step3-config-hint");
+    if (!hint) return;
+    if (_step3ConfigCollapsed) {
+        const title = (getEl("novel-title-input")?.value || inferNovelTitle() || "").trim();
+        const framework = (getEl("rewrite-framework-text")?.value || "").trim();
+        hint.textContent = title ? `标题：${title.slice(0, 20)}` : framework ? `框架：${framework.slice(0, 20)}…` : "";
+    } else {
+        hint.textContent = "";
+    }
+}
+
+// 生成开始后自动折叠输入配置
+function autoCollapseStep3Config() {
+    if (_step3ConfigCollapsed) return; // 用户已手动折叠，不覆盖
+    const card = getEl("step3-config-card");
+    const arrow = getEl("step3-config-arrow");
+    if (!card) return;
+    _step3ConfigCollapsed = true;
+    card.classList.add("is-collapsed");
+    if (arrow) arrow.textContent = "▶";
+    updateStep3ConfigHint();
+}
+
+// ========================================
+// 章节侧栏折叠
+// ========================================
+let _chapterSidebarCollapsed = false;
+
+function toggleChapterSidebar() {
+    const sidebar = getEl("chapter-sidebar");
+    if (!sidebar) return;
+    _chapterSidebarCollapsed = !_chapterSidebarCollapsed;
+    if (_chapterSidebarCollapsed) {
+        sidebar.classList.add("is-collapsed");
+    } else {
+        sidebar.classList.remove("is-collapsed");
+    }
+}
+
+// ========================================
+// 右侧参考 / 蓝图面板折叠
+// ========================================
+let _contextPanelCollapsed = false;
+
+function toggleContextPanel() {
+    const panel = getEl("chapter-context-panel");
+    const icon = document.querySelector(".chapter-context-panel__toggle-icon");
+    if (!panel) return;
+    _contextPanelCollapsed = !_contextPanelCollapsed;
+    if (_contextPanelCollapsed) {
+        panel.classList.add("is-collapsed");
+        if (icon) icon.textContent = "▶";
+    } else {
+        panel.classList.remove("is-collapsed");
+        if (icon) icon.textContent = "◀";
+    }
+}
+
+// ========================================
+// 中断生成
+// ========================================
+async function stopGeneration() {
+    const jobId = workflowState.writeJobId;
+    if (!jobId) return;
+    if (!confirm("确定要中断当前生成任务吗？已生成的章节内容会保留。")) return;
+    stopWriteJobPolling();
+    workflowState.writeJobStatus = "stopped";
+    if (getEl("novel-job-status")) getEl("novel-job-status").textContent = "已中断";
+    if (getEl("stop-generation-btn")) getEl("stop-generation-btn").style.display = "none";
+    showSuccess("生成已中断");
+    try {
+        await postJSON("/api/pipeline/write/cancel", { job_id: jobId });
+    } catch (e) {
+        // 取消请求失败不影响前端状态
+    }
+}

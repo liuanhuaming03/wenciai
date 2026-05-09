@@ -610,6 +610,7 @@ function countDraftChars(text) { return String(text || "").replace(/\s+/g, "").l
 function stopWriteJobPolling() {
     if (workflowState.writePollTimer) { clearInterval(workflowState.writePollTimer); workflowState.writePollTimer = null; }
     workflowState.writePollBusy = false;
+    if (getEl("stop-generation-btn")) getEl("stop-generation-btn").style.display = "none";
 }
 function getPreferredFollowChapter() {
     const running = workflowState.generatedNovel?.current_chapter;
@@ -678,7 +679,9 @@ function renderChapterDraftList() {
         if (Number(item.chapter) === Number(workflowState.selectedDraftChapter)) button.classList.add("is-active");
         const statusClass = item.edited ? "is-edited" : item.status === "completed" ? "is-completed" : item.status === "generating" ? "is-generating" : "";
         const statusText = item.edited ? "已修改" : item.status === "completed" ? "已完成" : item.status === "generating" ? "生成中" : "待生成";
-        button.innerHTML = `<div class="chapter-draft-item__title">第${item.chapter}章</div><div class="chapter-draft-item__meta">${escapeHTML((item.plot || "尚未开始生成").slice(0, 24))}</div><span class="chapter-draft-item__status ${statusClass}">${statusText}</span>`;
+        const plotText = (item.plot || "").trim() || "尚未开始生成";
+        const displayPlot = plotText.length > 60 ? plotText.slice(0, 60) + "…" : plotText;
+        button.innerHTML = `<div class="chapter-draft-item__title">第${item.chapter}章</div><div class="chapter-draft-item__meta">${escapeHTML(displayPlot)}</div><span class="chapter-draft-item__status ${statusClass}">${statusText}</span>`;
         button.addEventListener("click", () => { workflowState.autoFollowDraftChapter = false; workflowState.selectedDraftChapter = item.chapter; renderChapterDraftList(); renderChapterEditor(); updateChapterFollowButton(); });
         container.appendChild(button);
     });
@@ -696,7 +699,8 @@ function renderChapterEditor() {
     const metaParts = [];
     if (draft.plot) metaParts.push(`剧情：${draft.plot}`); if (draft.emotion) metaParts.push(`情绪：${draft.emotion}`);
     if (draft.hook) metaParts.push(`钩子：${draft.hook}`); if (draft.edited) metaParts.push("当前章节已手动修改");
-    if (getEl("chapter-editor-meta")) getEl("chapter-editor-meta").textContent = metaParts.join(" · ") || "生成后可在这里实时查看并修改每章正文";
+    if (getEl("chapter-editor-meta")) getEl("chapter-editor-meta").textContent = metaParts.join(" · ") || "";
+    if (getEl("write-toolbar-plot")) getEl("write-toolbar-plot").textContent = draft.plot || "";
     renderBlueprintPreview();
     renderChapterReferencePreview();
 }
@@ -939,6 +943,11 @@ function applyWriteJobStatus(job) {
     if (getEl("generated-novel-title")) getEl("generated-novel-title").textContent = job.title || inferNovelTitle();
     if (getEl("generated-novel-output-path")) getEl("generated-novel-output-path").textContent = job.output_path || "生成中";
     renderChapterDraftList(); renderChapterEditor(); updateChapterFollowButton(); updateMergedNovelPreview();
+    const stopBtn = getEl("stop-generation-btn");
+    if (stopBtn) {
+        const running = ["running", "queued", "processing"].includes(String(job.status || "").toLowerCase());
+        stopBtn.style.display = running ? "inline-flex" : "none";
+    }
     if (job.status === "completed" && workflowState.writeLastNotifiedStatus !== "completed") { workflowState.writeLastNotifiedStatus = "completed"; showSuccess("整本小说已逐章生成完成"); }
     else if (job.status === "error" && workflowState.writeLastNotifiedStatus !== "error") { workflowState.writeLastNotifiedStatus = "error"; showError(job.error || "正文生成失败"); }
 }
@@ -952,7 +961,7 @@ async function pollWriteJobStatus(jobId) {
     } catch (err) { stopWriteJobPolling(); showError(err.message || "获取正文生成状态失败"); }
     finally { workflowState.writePollBusy = false; }
 }
-function startWriteJobPolling(jobId) { stopWriteJobPolling(); workflowState.writeJobId = jobId; pollWriteJobStatus(jobId); workflowState.writePollTimer = setInterval(() => pollWriteJobStatus(jobId), 1800); }
+function startWriteJobPolling(jobId) { stopWriteJobPolling(); workflowState.writeJobId = jobId; pollWriteJobStatus(jobId); workflowState.writePollTimer = setInterval(() => pollWriteJobStatus(jobId), 1800); if (getEl("stop-generation-btn")) getEl("stop-generation-btn").style.display = "inline-flex"; }
 
 function syncRewriteFrameworkInput() {
     const rewriteInput = getEl("rewrite-framework-text"); if (!rewriteInput) return;
