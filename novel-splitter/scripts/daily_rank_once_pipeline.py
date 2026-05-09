@@ -353,9 +353,15 @@ def build_changdu_fetcher(cookie: str, use_browser: bool = True) -> Callable[[Ca
     return fetch_source
 
 
-def build_splitter_runner(splitter_script: Path, python_bin: str) -> Callable[[Path, Path], SplitResult]:
+def build_splitter_runner(
+    splitter_script: Path,
+    python_bin: str,
+    fast_history: bool = False,
+) -> Callable[[Path, Path], SplitResult]:
     def split_source(source_path: Path, output_path: Path) -> SplitResult:
         command = [python_bin, str(splitter_script), str(source_path), "-o", str(output_path)]
+        if fast_history:
+            command.append("--fast-history")
         completed = subprocess.run(command, capture_output=True, text=True)
         if completed.returncode != 0:
             message = (completed.stderr or completed.stdout or "拆解脚本执行失败").strip()
@@ -575,6 +581,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--splitter-script", default=str(SPLITTER_SCRIPT), help="拆解脚本路径")
     parser.add_argument("--python-bin", default=sys.executable, help="Python 解释器路径")
     parser.add_argument("--no-browser", action="store_true", help="禁用 Playwright 兜底抓取")
+    parser.add_argument("--high-quality-split", action="store_true", help="对历史任务禁用 fast_history，改走高质量拆解")
     return parser.parse_args()
 
 
@@ -692,7 +699,11 @@ def main() -> int:
         )
 
         fetch_source = build_changdu_fetcher(cookie=cookie, use_browser=not args.no_browser)
-        split_source = build_splitter_runner(Path(args.splitter_script).resolve(), args.python_bin)
+        split_source = build_splitter_runner(
+            Path(args.splitter_script).resolve(),
+            args.python_bin,
+            fast_history=not args.high_quality_split,
+        )
         orchestrator.fetch_source = fetch_source
         orchestrator.split_source = split_source
         orchestrator.run_from_candidates(
