@@ -251,18 +251,14 @@ function downloadGeneratedNovelAsTxt() {
 let _rewriteSelectionRange = null;
 let _lastRewriteUndo = null;
 
-function openRewriteModal(selectedText) {
+function openRewriteModal({ start, end, text }) {
     const overlay = getEl("ai-rewrite-modal-overlay");
     const preview = getEl("ai-rewrite-preview");
     const instruction = getEl("ai-rewrite-instruction");
     const modal = overlay?.querySelector(".rewrite-modal");
     if (!overlay || !preview || !instruction) return;
-    _rewriteSelectionRange = {
-        start: getEl("chapter-editor-text").selectionStart,
-        end: getEl("chapter-editor-text").selectionEnd,
-        text: selectedText,
-    };
-    preview.value = selectedText.length > 300 ? selectedText.slice(0, 300) + "…" : selectedText;
+    _rewriteSelectionRange = { start, end, text };
+    preview.value = text.length > 300 ? text.slice(0, 300) + "…" : text;
     instruction.value = "";
     // 重置弹窗位置（恢复居中）
     if (modal) {
@@ -320,17 +316,32 @@ async function submitRewriteSelection() {
             prev_context: prevContext,
             next_context: nextContext,
         });
-        const rewritten = String(data.rewritten_text || "");
+        let rewritten = String(data.rewritten_text || "");
         if (!rewritten) throw new Error("返回结果为空");
+        // 压缩连续换行，防止模型返回多余的空行
+        rewritten = rewritten.replace(/\n{2,}/g, "\n");
+
+        // 防御性校验：编辑器内容是否在弹窗打开期间被修改
+        const currentSelected = editor.value.substring(start, end);
+        let newValue;
+        let replaceStart = start;
+        if (currentSelected === text) {
+            newValue = editor.value.substring(0, start) + rewritten + editor.value.substring(end);
+        } else if (editor.value.includes(text)) {
+            // 索引已失效，降级为字符串查找替换（仅替换第一处）
+            newValue = editor.value.replace(text, rewritten);
+            replaceStart = editor.value.indexOf(text);
+        } else {
+            throw new Error("编辑器内容已变化，请关闭弹窗后重新选择文本");
+        }
 
         // 保存撤销状态，以便 Ctrl+Z 回退到改写前版本
         _lastRewriteUndo = {
             oldValue: editor.value,
-            start: start,
-            end: end,
+            start: replaceStart,
+            end: replaceStart + text.length,
         };
 
-        const newValue = editor.value.substring(0, start) + rewritten + editor.value.substring(end);
         editor.value = newValue;
         editor.dispatchEvent(new Event("input"));
 
@@ -338,11 +349,11 @@ async function submitRewriteSelection() {
         closeRewriteModal();
         editor.focus();
         // 两步设置选区：先把光标放到改写段落起始处，避免浏览器直接跳到底部
-        editor.setSelectionRange(start, start);
-        editor.setSelectionRange(start, start + rewritten.length);
+        editor.setSelectionRange(replaceStart, replaceStart);
+        editor.setSelectionRange(replaceStart, replaceStart + rewritten.length);
         // 将改写段落滚动到编辑器可视区域中上部
         const lineHeight = parseFloat(window.getComputedStyle(editor).lineHeight) || 24;
-        const linesBefore = editor.value.substring(0, start).split('\n').length;
+        const linesBefore = editor.value.substring(0, replaceStart).split('\n').length;
         const targetScroll = Math.max(0, (linesBefore - 1) * lineHeight - editor.clientHeight / 3);
         editor.scrollTop = targetScroll;
     } catch (err) {

@@ -93,11 +93,12 @@ function initChapterEditorEvents() {
 
     if (floatBtn) {
         floatBtn.addEventListener("click", () => {
+            editor.focus();
             const start = editor.selectionStart;
             const end = editor.selectionEnd;
             const selected = String(editor.value || "").slice(start, end);
             if (!selected.trim()) return;
-            openRewriteModal(selected);
+            openRewriteModal({ start, end, text: selected });
             hideFloatBtn();
         });
     }
