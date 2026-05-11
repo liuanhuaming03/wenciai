@@ -19,7 +19,7 @@ banner(){ echo -e "\n${GREEN}===================================================
 # ============================================================
 PROJECT_ROOT="${PROJECT_ROOT:-/www/wwwroot/wenciai_v3}"
 NRE_DIR="${PROJECT_ROOT}/novel-rewrite-engine"
-VENV_DIR="${PROJECT_ROOT}/.venv"
+VENV_DIR="${VENV_DIR:-/www/data/rag_venv}"
 QDRANT_STORAGE="${QDRANT_STORAGE:-/www/data/qdrant_storage}"
 MODEL_DIR="${MODEL_DIR:-/www/data/models/sbert-local}"
 QDRANT_PORT="${QDRANT_PORT:-6333}"
@@ -80,7 +80,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 NRE_DIR="${PROJECT_ROOT}/novel-rewrite-engine"
-VENV_DIR="${PROJECT_ROOT}/.venv"
+VENV_DIR="${VENV_DIR:-/www/data/rag_venv}"
 
 # ============================================================
 # 工具函数
@@ -271,30 +271,26 @@ deploy_model() {
 # Step 3: Python 环境检查
 # ============================================================
 setup_python_env() {
-    banner "Step 3: Python 环境"
+    banner "Step 3: Python 环境 (独立于项目, 位于 /www/data/rag_venv)"
 
-    if [[ ! -f "$VENV_DIR/bin/python" ]]; then
-        info "创建虚拟环境..."
+    if [[ ! -f "$VENV_DIR/bin/python3" ]]; then
+        info "创建独立虚拟环境..."
         run python3 -m venv "$VENV_DIR"
-    fi
-    ok "虚拟环境: $VENV_DIR"
-
-    # 检查关键依赖
-    local missing_deps=()
-    for pkg in qdrant-client sentence-transformers tqdm requests; do
-        if ! "$VENV_DIR/bin/pip" show "$pkg" &>/dev/null; then
-            missing_deps+=("$pkg")
-        fi
-    done
-
-    if [[ ${#missing_deps[@]} -gt 0 ]]; then
-        warn "缺少 Python 依赖: ${missing_deps[*]}"
-        info "安装依赖 (CPU 版 PyTorch)..."
-        run "$VENV_DIR/bin/pip" install torch --index-url https://download.pytorch.org/whl/cpu -q
-        run "$VENV_DIR/bin/pip" install qdrant-client sentence-transformers tqdm requests -q
-        ok "依赖安装完成"
+        run "$VENV_DIR/bin/pip" install --upgrade pip -q
+        run "$VENV_DIR/bin/pip" install torch --index-url https://download.pytorch.org/whl/cpu
+        run "$VENV_DIR/bin/pip" install qdrant-client sentence-transformers tqdm requests
+        ok "环境创建完成: $VENV_DIR"
     else
-        ok "Python 依赖完整"
+        ok "环境已存在: $VENV_DIR"
+    fi
+
+    # 快速验证
+    if "$VENV_DIR/bin/python3" -c "from qdrant_client import QdrantClient; from sentence_transformers import SentenceTransformer; print('OK')" 2>/dev/null; then
+        ok "依赖验证通过"
+    else
+        warn "依赖缺失,重新安装..."
+        run "$VENV_DIR/bin/pip" install torch --index-url https://download.pytorch.org/whl/cpu
+        run "$VENV_DIR/bin/pip" install qdrant-client sentence-transformers tqdm requests
     fi
 }
 

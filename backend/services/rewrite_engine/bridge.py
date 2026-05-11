@@ -51,6 +51,8 @@ def _build_env() -> dict[str, str]:
     env["VOLC_API_KEY"] = env.get("VOLC_API_KEY") or env.get("VOLCENGINE_API_KEY", "")
     env["VOLC_BASE_URL"] = env.get("VOLC_BASE_URL") or env.get("VOLCENGINE_BASE_URL", "")
     env["VOLC_MODEL_ID"] = env.get("VOLC_MODEL_ID") or env.get("VOLCENGINE_MODEL", "deepseek-v3-2-251201")
+    # 强制离线加载模型，避免 HuggingFace SSL 超时导致 RAG 静默失败
+    env["HF_HUB_OFFLINE"] = "1"
     return env
 
 
