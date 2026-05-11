@@ -19,6 +19,25 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
+# 自动加载项目根目录 .env，确保 VOLCENGINE_API_KEY 等变量在子进程中可用
+_PROJECT_ROOT_FOR_ENV = Path(__file__).resolve().parents[2]
+for _env_candidate in [_PROJECT_ROOT_FOR_ENV / ".env", _PROJECT_ROOT_FOR_ENV / "backend" / ".env"]:
+    if _env_candidate.exists():
+        try:
+            from dotenv import load_dotenv
+            load_dotenv(_env_candidate, override=False)
+        except ImportError:
+            # dotenv 未安装时手动解析 .env
+            with open(_env_candidate, encoding="utf-8") as _f:
+                for _line in _f:
+                    _line = _line.strip()
+                    if _line and not _line.startswith("#") and "=" in _line:
+                        _k, _, _v = _line.partition("=")
+                        _k, _v = _k.strip(), _v.strip()
+                        if _k and _k not in os.environ:
+                            os.environ[_k] = _v
+        break
+
 try:
     from tqdm import tqdm
 

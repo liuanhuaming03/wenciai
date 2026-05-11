@@ -6,6 +6,17 @@ if [[ -f "$HOME/.zshrc" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+
+# 加载 .env 环境变量（确保 VOLCENGINE_API_KEY 等变量可用）
+for env_file in "$PROJECT_ROOT/.env" "$PROJECT_ROOT/backend/.env"; do
+  if [[ -f "$env_file" ]]; then
+    set -a
+    source "$env_file"
+    set +a
+    break
+  fi
+done
 PROJECT_DIR="${PROJECT_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 DEFAULT_COOKIE_FILE="$PROJECT_DIR/scripts/changdu/cookies/changdu_cookie_final.json"
 COOKIE_FILE="${COOKIE_FILE:-$DEFAULT_COOKIE_FILE}"
