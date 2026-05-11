@@ -732,6 +732,31 @@ def main() -> int:
             run_dir=run_dir,
             logger=logger,
         )
+
+        # ── 补拆阶段：对 split_failed 的书籍自动重试一次 ──
+        summary_path = run_dir / "summary.json"
+        retry_needed = False
+        if summary_path.exists():
+            try:
+                summary_data = json.loads(summary_path.read_text(encoding="utf-8"))
+                if int(summary_data.get("split_failed", 0)) > 0:
+                    retry_needed = True
+            except Exception:
+                pass
+
+        if retry_needed:
+            failed_count = int(summary_data.get("split_failed", 0))
+            logger.info(f"检测到 {failed_count} 本拆解失败，启动自动补拆（重试1次）")
+            # 重跑会自动跳过已有 split_result.txt 的书，只重试失败的
+            orchestrator.run_from_candidates(
+                candidates,
+                business_day,
+                total_top_rows=total_top_rows,
+                run_dir=run_dir,
+                logger=logger,
+            )
+            logger.info("自动补拆阶段完成")
+
         return 0
     except Exception as exc:
         logger.info(f"任务失败：{exc}")
