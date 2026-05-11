@@ -674,6 +674,17 @@ function updateMergedNovelPreview() {
 }
 function renderChapterDraftList() {
     const container = getEl("chapter-draft-list"); if (!container) return; container.innerHTML = "";
+
+    // 导语按钮 (有 intro 时显示)
+    if (workflowState.introText) {
+        const introBtn = document.createElement("button"); introBtn.type = "button";
+        introBtn.className = "chapter-draft-item chapter-draft-item--intro";
+        if (workflowState.selectedDraftChapter === 0) introBtn.classList.add("is-active");
+        introBtn.innerHTML = '<div class="chapter-draft-item__title">导语</div><div class="chapter-draft-item__meta">小说开头文案</div><span class="chapter-draft-item__status is-completed">已完成</span>';
+        introBtn.addEventListener("click", () => { workflowState.selectedDraftChapter = 0; renderChapterDraftList(); renderIntroContent(); });
+        container.appendChild(introBtn);
+    }
+
     workflowState.chapterDrafts.forEach((item) => {
         const button = document.createElement("button"); button.type = "button"; button.className = "chapter-draft-item";
         if (Number(item.chapter) === Number(workflowState.selectedDraftChapter)) button.classList.add("is-active");
@@ -686,7 +697,18 @@ function renderChapterDraftList() {
         container.appendChild(button);
     });
 }
+function renderIntroContent() {
+    if (!workflowState.introText) return;
+    const intro = workflowState.introText;
+    if (getEl("chapter-editor-title")) getEl("chapter-editor-title").value = "导语";
+    if (getEl("chapter-editor-word-count")) getEl("chapter-editor-word-count").value = `${countDraftChars(intro)} 字`;
+    if (getEl("chapter-editor-save-status")) getEl("chapter-editor-save-status").value = "系统生成";
+    if (getEl("chapter-editor-text") && getEl("chapter-editor-text") !== document.activeElement) getEl("chapter-editor-text").value = intro;
+    if (getEl("chapter-editor-meta")) getEl("chapter-editor-meta").textContent = "AI 从完整小说中提取最爆冲突场景，重写为导语开篇文案";
+}
+
 function renderChapterEditor() {
+    if (workflowState.selectedDraftChapter === 0) { renderIntroContent(); return; }
     const draft = getChapterDraft(workflowState.selectedDraftChapter) || workflowState.chapterDrafts[0]; if (!draft) return;
     if (getEl("chapter-editor-title")) getEl("chapter-editor-title").value = `第${draft.chapter}章`;
     if (getEl("chapter-editor-word-count")) getEl("chapter-editor-word-count").value = `${countDraftChars(draft.text || "")} 字`;
@@ -909,6 +931,7 @@ function applyWriteJobStatus(job) {
     workflowState.writeJobStatus = job.status || "running"; workflowState.generatedNovel = job;
     workflowState.blueprint = job.blueprint || workflowState.blueprint || {};
     workflowState.chapterPlan = job.chapter_plan || workflowState.chapterPlan || [];
+    if (job.intro_text) workflowState.introText = job.intro_text;
     ensureChapterDrafts(job.chapter_count || (job.chapters || []).length || 10);
     (job.chapters || []).forEach((chapterData) => {
         const chapter = getChapterDraft(chapterData.chapter); if (!chapter) return;

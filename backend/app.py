@@ -1124,6 +1124,7 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     job["output_path"] = str(event.get("output_path", "") or "")
                     job["novel_text"] = str(event.get("novel_text", "") or "")
                     job["word_count"] = int(event.get("word_count", 0) or 0)
+                    job["intro_text"] = str(event.get("intro_text", "") or "")
                     job["blueprint"] = event.get("blueprint") or job.get("blueprint") or {}
                     job["chapter_plan"] = event.get("plan") or job.get("chapter_plan") or []
                     job["blueprint_path"] = str(event.get("blueprint_path", "") or "")

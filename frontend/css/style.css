@@ -1234,6 +1234,17 @@ textarea:focus + .textarea-border {
     background: rgba(255, 209, 102, 0.08);
 }
 
+/* 导语按钮特殊样式 */
+.chapter-draft-item--intro {
+    border-color: rgba(255, 209, 102, 0.3) !important;
+    background: linear-gradient(135deg, rgba(255, 209, 102, 0.08), rgba(0, 245, 212, 0.04)) !important;
+    margin-bottom: 6px;
+}
+.chapter-draft-item--intro.is-active {
+    border-color: rgba(255, 209, 102, 0.55) !important;
+    box-shadow: 0 0 12px rgba(255, 209, 102, 0.12) !important;
+}
+
 .chapter-editor-card {
     padding: 18px;
     border-radius: 16px;
