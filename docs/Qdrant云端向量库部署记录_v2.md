@@ -1,6 +1,7 @@
-# Qdrant 云端向量库部署记录 v2 (2026-05-08 完整版)
+# Qdrant 云端向量库部署记录 v3 (2026-05-11 更新)
 
-> 本文档替代旧版部署记录,记录 wenciai_v2 项目正文片段库 (`tomato_novels`) + 梗概库 (`splitter_outlines`) 完整部署流程,可作为下次重建/迁移的标准操作手册。
+> 适配 wenciai_v3 项目，使用独立 Python 环境 `/www/data/rag_venv`，不依赖 wenciai_v3。
+> 记录正文片段库 (`tomato_novels`) + 梗概库 (`splitter_outlines`) 完整部署流程。
 
 ---
 
@@ -17,16 +18,16 @@
 ### 关键路径
 | 用途 | 路径 |
 |---|---|
-| 项目根目录 | `/www/wwwroot/wenciai_v2` |
-| RAG 引擎目录 | `/www/wwwroot/wenciai_v2/novel-rewrite-engine` |
-| Python 虚拟环境 | `/www/wwwroot/wenciai_v2/.venv` |
+| 项目根目录 | `/www/wwwroot/wenciai_v3` |
+| RAG 引擎目录 | `/www/wwwroot/wenciai_v3/novel-rewrite-engine` |
+| Python 虚拟环境 | `/www/wwwroot/wenciai_v3/.venv` |
 | 嵌入模型本地路径 | `/www/data/models/sbert-local` (466MB) |
 | Qdrant 持久化目录 | `/www/data/qdrant_storage` |
 | Qdrant 数据归属 | `/www/data/qdrant_storage/collections/{splitter_outlines,tomato_novels}` |
-| 配置文件目录 | `/www/wwwroot/wenciai_v2/novel-rewrite-engine/config/` |
+| 配置文件目录 | `/www/wwwroot/wenciai_v3/novel-rewrite-engine/config/` |
 | 数据源(正文) | `data/corpus/bestseller/*.txt` (21 篇) |
 | 数据源(梗概) | `data/corpus/outline/*_拆解结果.txt` (22 篇) |
-| .env 主配置 | `/www/wwwroot/wenciai_v2/.env` |
+| .env 主配置 | `/www/wwwroot/wenciai_v3/.env` |
 | LLM 标签缓存 | `outputs/chunk_label_cache/` |
 
 ### 当前部署状态(已验证可用)
@@ -123,7 +124,7 @@ ls -lh /www/data/models/sbert-local/   # 期望看到 model.safetensors 449MB
 
 ### 加载验证
 ```bash
-source /www/wwwroot/wenciai_v2/.venv/bin/activate
+source /www/wwwroot/wenciai_v3/.venv/bin/activate
 python3 -c "
 from sentence_transformers import SentenceTransformer
 m = SentenceTransformer('/www/data/models/sbert-local')
@@ -136,27 +137,30 @@ print('维度:', v.shape)  # 期望: (1, 384)
 
 ## 四、Python 环境与依赖
 
-### 虚拟环境
-```bash
-cd /www/wwwroot/wenciai_v2
-python3 -m venv .venv
-source .venv/bin/activate
-```
+### 虚拟环境（独立于项目，位于 /www/data/）
 
-### 关键依赖(已安装)
 ```bash
-pip install torch --index-url https://download.pytorch.org/whl/cpu  # CPU 版,避免拉 1GB+ CUDA
-pip install qdrant-client sentence-transformers tqdm requests
+# 创建独立环境（不依赖 wenciai_v3 或 wenciai_v2 目录）
+python3 -m venv /www/data/rag_venv
+
+# 安装依赖 (CPU 版 PyTorch)
+/www/data/rag_venv/bin/pip install --upgrade pip
+/www/data/rag_venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+/www/data/rag_venv/bin/pip install qdrant-client sentence-transformers tqdm requests
+
+# 验证
+/www/data/rag_venv/bin/python3 -c "from qdrant_client import QdrantClient; from sentence_transformers import SentenceTransformer; print('环境就绪')"
 ```
 
 当前版本:
-- torch 2.5.1+cpu
+- torch 2.11.0+cpu
 - sentence-transformers 5.4.1
 - qdrant-client 1.17.1
 - tqdm 4.67.3
 - requests 2.33.1
 
 > ⚠️ 不要装默认 PyTorch(会拉 1GB+ CUDA 全家桶,服务器无 GPU,白浪费空间)。
+> ⚠️ 环境放在 `/www/data/rag_venv` 而非项目目录下，删项目不影响向量库重建。
 
 ---
 
@@ -187,7 +191,7 @@ pip install qdrant-client sentence-transformers tqdm requests
 
 ### 5.2 `.env` (项目主配置)
 
-路径: `/www/wwwroot/wenciai_v2/.env`
+路径: `/www/wwwroot/wenciai_v3/.env`
 
 ```bash
 # 文辞AI 环境配置
@@ -231,17 +235,24 @@ RAG_EMBED_MODEL=/www/data/models/sbert-local
 
 ## 六、构建命令
 
+### 6.0 一键重建（推荐）
+
+```bash
+bash /www/wwwroot/wenciai_v3/rebuild_rag.sh
+```
+
+脚本自动设置环境变量、清缓存、全量重建并输出结果数量。
+
 ### 6.1 构建梗概库 (splitter_outlines)
 
 ```bash
-cd /www/wwwroot/wenciai_v2/novel-rewrite-engine
-source /www/wwwroot/wenciai_v2/.venv/bin/activate
+cd /www/wwwroot/wenciai_v3/novel-rewrite-engine
 
 export QDRANT_URL=http://127.0.0.1:6333
 export RAG_EMBED_MODEL=/www/data/models/sbert-local
-export PYTHONPATH="$PWD/generators/rag:$PWD/generators:$PYTHONPATH"
+export PYTHONPATH="$PWD:$PYTHONPATH"
 
-python3 scripts/rebuild_rag.py --skip-chunks --skip-export
+/www/data/rag_venv/bin/python3 scripts/rebuild_rag.py --skip-chunks --skip-export
 ```
 
 预期结果:
@@ -251,17 +262,14 @@ python3 scripts/rebuild_rag.py --skip-chunks --skip-export
 ### 6.2 构建正文片段库 (tomato_novels)
 
 ```bash
-cd /www/wwwroot/wenciai_v2/novel-rewrite-engine
-source /www/wwwroot/wenciai_v2/.venv/bin/activate
+cd /www/wwwroot/wenciai_v3/novel-rewrite-engine
 
 export QDRANT_URL=http://127.0.0.1:6333
 export RAG_EMBED_MODEL=/www/data/models/sbert-local
-export PYTHONPATH="$PWD/generators/rag:$PWD/generators:$PYTHONPATH"
-
-# ↓↓↓ API Key 用 export 注入,命令前空格防进 history ↓↓↓
+export PYTHONPATH="$PWD:$PYTHONPATH"
  export VOLC_API_KEY="<火山方舟 API Key>"
 
-python3 scripts/rebuild_rag.py --skip-outlines --skip-export 2>&1 | tee /tmp/rag_chunk.log
+/www/data/rag_venv/bin/python3 scripts/rebuild_rag.py --skip-outlines --skip-export 2>&1 | tee /tmp/rag_chunk.log
 ```
 
 预期结果:
@@ -271,7 +279,7 @@ python3 scripts/rebuild_rag.py --skip-outlines --skip-export 2>&1 | tee /tmp/rag
 ### 6.3 一次性全量重建
 
 ```bash
-python3 scripts/rebuild_rag.py 2>&1 | tee /tmp/rag_full.log
+/www/data/rag_venv/bin/python3 scripts/rebuild_rag.py 2>&1 | tee /tmp/rag_full.log
 ```
 
 注意 `rag_chunk_build.json` 中 `reset_collection: true`,每次重建会清空 collection。
@@ -295,7 +303,7 @@ usage: rebuild_rag.py [-h] [--skip-chunks] [--skip-outlines] [--skip-export]
 如果担心一次性烧 token 过多,先试跑 2 篇:
 
 ```bash
-cd /www/wwwroot/wenciai_v2/novel-rewrite-engine/data/corpus
+cd /www/wwwroot/wenciai_v3/novel-rewrite-engine/data/corpus
 
 # 备份 + 只留 2 篇
 mkdir -p bestseller_full_backup outline_full_backup
@@ -440,23 +448,32 @@ curl -sS -X POST https://ark.cn-beijing.volces.com/api/v3/chat/completions \
 
 ## 十三、下次部署的最快路径
 
-如果是干净环境从零部署,按这个顺序:
+### 全新环境从零部署
+
+```bash
+# 一键部署（自动完成以下所有步骤）
+bash /www/wwwroot/wenciai_v3/deploy_qdrant.sh --volc-key "你的APIKey"
+```
+
+或手动按顺序:
 
 1. **建挂载目录** → `mkdir -p /www/data/qdrant_storage`
 2. **起 Qdrant 容器** → 上面 `docker run` 命令
-3. **验证两边目录一致** → 不一致就停下来排查
-4. **本地打包模型** → Mac 上 `SentenceTransformer.save()` + scp
-5. **建 venv + 装依赖** → `pip install ...`
-6. **写 model_api_keys.json** → 顶层用 `volc`
-7. **设环境变量 + export VOLC_API_KEY**
-8. **跑梗概库** → `--skip-chunks` 反着传不对,是 `--skip-outlines` 跳过 outlines。要先跑梗概就用 `--skip-chunks --skip-export`
-9. **试跑 2 篇正文** → 验证 LLM 通了
-10. **全量正文构建**
+3. **创建独立 Python 环境** → `python3 -m venv /www/data/rag_venv`
+4. **装依赖** → `/www/data/rag_venv/bin/pip install torch qdrant-client sentence-transformers tqdm requests`
+5. **本地打包模型** → Mac 上 `SentenceTransformer.save()` + scp 到 `/www/data/models/sbert-local`
+6. **一键重建** → `bash /www/wwwroot/wenciai_v3/rebuild_rag.sh`
 
-预计总耗时: **40-60 分钟**(模型上传 10 分钟 + 全量构建 5 分钟 + 排查缓冲)。
+### 已有环境仅重建向量库
+
+```bash
+bash /www/wwwroot/wenciai_v3/rebuild_rag.sh
+```
+
+预计总耗时: **5-10 分钟**（无需重建环境，仅 LLM 标注 + 向量写入）
 
 ---
 
 **记录人**: 阮景怡 (xiaoruan)
-**最后部署日期**: 2026-05-08
-**部署状态**: ✅ 全部组件可用
+**最后部署日期**: 2026-05-11
+**部署状态**: ✅ 全部组件可用（独立环境 `/www/data/rag_venv`）

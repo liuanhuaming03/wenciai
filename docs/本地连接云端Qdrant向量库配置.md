@@ -69,7 +69,24 @@ python3 app.py
 | 配置项 | 位置 | 值 |
 |------|------|------|
 | QDRANT_URL | 本地 `.env` | `http://124.174.31.51:6333` |
+| HF_HUB_OFFLINE | 本地 `.env` | `1` (强制离线加载嵌入模型,避免 HF SSL 超时) |
 | Qdrant 端口 | 服务器 Docker | `6333:6333` |
 | 安全组规则 | 火山引擎控制台 | TCP 6333 入方向 |
 | 容器重启策略 | 服务器 Docker | `--restart always` |
 | 数据目录 | 服务器 | `/www/data/qdrant_storage` |
+| 嵌入模型 | 服务器 | `/www/data/models/sbert-local` (384维) |
+| Python 环境 | 服务器 | `/www/data/rag_venv` (独立,不依赖项目目录) |
+| 一键重建脚本 | 服务器 | `bash /www/wwwroot/wenciai_v3/rebuild_rag.sh` |
+
+## 六、故障排查
+
+### RAG 返回 0 个参考片段
+
+1. 确认 `.env` 中 `QDRANT_URL=http://124.174.31.51:6333`
+2. 确认 `.env` 中 `HF_HUB_OFFLINE=1`（防止 HuggingFace SSL 超时导致 embedding 失败）
+3. `curl http://124.174.31.51:6333/collections` 确认云端可达
+4. 后端重启后重试
+
+### bridge 子进程嵌入模型加载失败
+
+`backend/services/rewrite_engine/bridge.py` 已注入 `HF_HUB_OFFLINE=1`，强制子进程使用本地缓存模型。本地需确保模型已下载到 `~/.cache/huggingface/`。
