@@ -11,7 +11,13 @@ set -euo pipefail
 
 PROJECT_ROOT="${PROJECT_ROOT:-/www/wwwroot/wenciai_v3}"
 ENGINE_DIR="$PROJECT_ROOT/novel-rewrite-engine"
-PYTHON_BIN="${PYTHON_BIN:-python3}"
+if [ -z "${PYTHON_BIN:-}" ]; then
+    if command -v python >/dev/null 2>&1; then
+        PYTHON_BIN="python"
+    else
+        PYTHON_BIN="python3"
+    fi
+fi
 QDRANT_URL="${QDRANT_URL:-http://127.0.0.1:6333}"
 RAG_EMBED_MODEL="${RAG_EMBED_MODEL:-/www/data/models/sbert-local}"
 HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
@@ -32,6 +38,11 @@ log "Python 环境"
 import sys
 print("executable =", sys.executable)
 print("version    =", sys.version.replace("\n", " "))
+if sys.prefix == sys.base_prefix and sys.executable.startswith("/usr/bin/"):
+    raise SystemExit(
+        "当前使用的是系统 Python，不是项目虚拟环境。请先 source 宝塔项目环境，"
+        "或用 PYTHON_BIN=/path/to/venv/bin/python bash deploy/install_rag_runtime_deps.sh"
+    )
 PY
 
 log "升级 pip 基础工具"
