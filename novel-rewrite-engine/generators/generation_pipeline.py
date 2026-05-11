@@ -388,6 +388,19 @@ def generate_novel(
     print(f"【参考JSON】{ref_json}")
     print(f"【参考Markdown】{ref_md}")
     print(f"【字数】{final}字（目标{w_min}~{w_max}）")
+    # —— 导语生成 ——
+    intro_text = ""
+    try:
+        from novel_introduction.generate_intro import generate_novel_intro
+        print("【导语生成】 开始...", end=" ", flush=True)
+        intro_text = generate_novel_intro(novel, force_rebuild_corpus=False)
+        # 保存导语到输出目录
+        intro_path = out.parent / f"{out.stem}_intro.txt"
+        intro_path.write_text(intro_text, encoding="utf-8")
+        print(f"完成 → {intro_path}")
+    except Exception as exc:
+        print(f"跳过 ({exc})")
+
     print(f"{'='*55}\n")
     _emit_progress(
         progress_callback,
@@ -396,6 +409,7 @@ def generate_novel(
             "output_path": str(out),
             "novel_text": novel,
             "word_count": final,
+            "intro_text": intro_text,
             "blueprint": blueprint,
             "plan": [_normalize_plan_item(ch) for ch in plan],
             "blueprint_path": blueprint_path,
