@@ -90,6 +90,16 @@ def _generate_single_chapter(
         nonlocal reference_sent
         rag_payload = (payload or {}).get("rag_payload") or {}
         reference = runtime.chapter_reference_payload(ch, sc, rag_payload)
+        # 保存 few-shot + prompt 信息到 trace
+        _extra = {
+            "fewshot_examples": str((payload or {}).get("fewshot_examples") or ""),
+            "sys_prompt": str((payload or {}).get("sys_prompt") or ""),
+            "user_prompt": str((payload or {}).get("user_prompt") or ""),
+        }
+        try:
+            runtime.update_last_rag_trace(_extra)
+        except Exception:
+            pass
         _emit_progress(
             progress_callback,
             {

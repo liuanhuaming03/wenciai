@@ -105,8 +105,6 @@ def generate_chapter(
     )
     if not rag_context:
         rag_context = "（无）"
-    if reference_callback:
-        reference_callback({"rag_context": rag_context})
     scene_card_payload = compact_scene_card_for_generation(scene_card, ch)
     prompt = (
         template.replace("{outline}", outline[:1200])
@@ -127,6 +125,14 @@ def generate_chapter(
         .replace("{paywall_note}", paywall)
         .replace("{last_lines}", last_block)
     )
+    if reference_callback:
+        reference_callback({
+            "rag_context": rag_context,
+            "fewshot_examples": fewshot_examples.strip() or "",
+            "sys_prompt": sys_prompt,
+            "user_prompt": prompt,
+            "chapter": int((ch or {}).get("chapter", 0) or 0),
+        })
 
     max_tokens = min(int(budget * 2.5), 2800)
     return llm(

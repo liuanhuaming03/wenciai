@@ -264,10 +264,31 @@ function render() {
     html += '</div></div>';
   });
 
+  // 导语 Few-Shot 示例
+  const fewshot = t.fewshot_examples || '';
+  if (fewshot) {
+    html += '<div class="query-card"><div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')"><span class="label-name">导语 Few-Shot 示例 (爆款书开头)</span><span class="label-count">' + fewshot.length + ' 字</span><span style="font-size:0.6rem;color:var(--muted);">▼</span></div>';
+    html += '<div class="query-card__body"><div class="query-text-box" style="max-height:400px;font-size:0.74rem;line-height:1.7;">' + escapeHTML(fewshot) + '</div></div></div>';
+  }
+
+  // System Prompt
+  const sysPrompt = t.sys_prompt || '';
+  if (sysPrompt) {
+    html += '<div class="query-card"><div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')"><span class="label-name">System Prompt (发给 LLM 的系统指令)</span><span class="label-count">' + sysPrompt.length + ' 字</span><span style="font-size:0.6rem;color:var(--muted);">▼</span></div>';
+    html += '<div class="query-card__body"><div class="query-text-box" style="max-height:500px;font-size:0.72rem;line-height:1.7;">' + escapeHTML(sysPrompt) + '</div></div></div>';
+  }
+
+  // User Prompt (完整拼接后的生成 prompt)
+  const userPrompt = t.user_prompt || '';
+  if (userPrompt) {
+    html += '<div class="query-card"><div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')"><span class="label-name">User Prompt (完整拼接 · 含 RAG + Few-Shot)</span><span class="label-count">' + userPrompt.length + ' 字</span><span style="font-size:0.6rem;color:var(--muted);">▼</span></div>';
+    html += '<div class="query-card__body"><div class="query-text-box" style="max-height:600px;font-size:0.72rem;line-height:1.7;">' + escapeHTML(userPrompt) + '</div></div></div>';
+  }
+
   // 最终拼接的 RAG Context（注入 Prompt 的内容）
   const finalCtx = t.final_context || '';
   if (finalCtx) {
-    html += '<div class="query-card open"><div class="query-card__header"><span class="label-name">最终 Prompt 中的 RAG 上下文</span><span class="label-count">' + (t.final_context_chars || finalCtx.length) + ' 字</span></div>';
+    html += '<div class="query-card"><div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')"><span class="label-name">RAG 上下文 (注入 User Prompt 的参考片段)</span><span class="label-count">' + (t.final_context_chars || finalCtx.length) + ' 字</span><span style="font-size:0.6rem;color:var(--muted);">▼</span></div>';
     html += '<div class="query-card__body"><div class="query-text-box" style="max-height:500px;font-size:0.74rem;line-height:1.7;">' + escapeHTML(finalCtx) + '</div></div></div>';
   }
 
