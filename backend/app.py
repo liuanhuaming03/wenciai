@@ -2639,5 +2639,49 @@ def workflow_match_hooks():
     return jsonify(result)
 
 
+# —— RAG 调试：trace 文件 API ——
+import glob as _glob
+
+_NRE_TRACES_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "novel-rewrite-engine", "outputs", "rag_traces",
+)
+
+
+@app.route("/rag-debug")
+def serve_rag_debug_page():
+    """RAG 检索链路可视化调试页面"""
+    debug_html = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend", "rag_debug.html")
+    if os.path.exists(debug_html):
+        with open(debug_html, encoding="utf-8") as f:
+            return f.read()
+    return "<h1>rag_debug.html 未找到</h1>", 404
+
+
+@app.route("/api/workflow/rag_traces")
+def list_rag_traces():
+    """列出所有 RAG trace 文件"""
+    if not os.path.isdir(_NRE_TRACES_DIR):
+        return jsonify({"files": []})
+    files = sorted(
+        [f for f in os.listdir(_NRE_TRACES_DIR) if f.endswith(".json")],
+        reverse=True,
+    )[:50]
+    return jsonify({"files": files})
+
+
+@app.route("/api/workflow/rag_trace")
+def get_rag_trace():
+    """获取单个 RAG trace 文件内容"""
+    filename = request.args.get("file", "")
+    if not filename or ".." in filename or "/" in filename:
+        return jsonify({"error": "invalid filename"}), 400
+    path = os.path.join(_NRE_TRACES_DIR, filename)
+    if not os.path.exists(path):
+        return jsonify({"error": "file not found"}), 404
+    with open(path, encoding="utf-8") as f:
+        return jsonify(json.loads(f.read()))
+
+
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=5002)

@@ -9,11 +9,16 @@ import sys
 from pathlib import Path
 from typing import Dict, List
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[2]           # wenciai_v3/
+NRE_ROOT = Path(__file__).resolve().parents[1]       # novel-rewrite-engine/
+for p in [str(ROOT), str(NRE_ROOT)]:
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
-from system.pipeline.phase1_build_reference import extract_features
+try:
+    from system.pipeline.phase1_build_reference import extract_features
+except ImportError:
+    from scorer.local_extract_features import extract_features  # noqa: E402
 
 
 VERSION_TAG = "final_rule_scorer_v1.0"

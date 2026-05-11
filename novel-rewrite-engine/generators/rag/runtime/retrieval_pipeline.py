@@ -688,6 +688,15 @@ def get_rag_bundle_with_trace(
                 stage_info["raw_hits"] = len(docs)
                 stage_info["quality_hits"] = len(enriched_candidates)
                 stage_info["reranked_hits"] = len(candidates)
+                # 保留前 5 个 pre-rerank 快照用于可视化
+                stage_info["_pre_rerank_sample"] = [
+                    {"text": str(d)[:120], "score": float(m.get("_query_score", 0) or 0), "source": str(m.get("source", ""))}
+                    for d, m, _ in enriched_candidates[:5]
+                ]
+                stage_info["_post_rerank_sample"] = [
+                    {"text": str(d)[:120], "score": float(dist or 0), "source": str((m or {}).get("source", ""))}
+                    for d, m, dist in candidates[:5]
+                ]
 
                 for d, m, dist in candidates:
                     if len(label_items) >= per_k:
@@ -761,7 +770,45 @@ def get_rag_bundle_with_trace(
         print(f"【RAG】检索失败：{exc}")
         return "", {}
 
+    trace_queries = []
+    for spec in query_specs:
+        trace_queries.append({
+            "label": spec["label"],
+            "query_text": spec["query"],
+            "rerank_text": spec.get("rerank_text", ""),
+            "base_where": {str(k): str(v) for k, v in (spec.get("base_where") or {}).items()},
+            "strict_roles": spec.get("strict_roles"),
+            "story_phases": spec.get("story_phases", [])[:10],
+        })
+    # 拼接最终 RAG context（与 get_rag_bundle 逻辑一致）
+    final_context = ""
+    if groups:
+        max_total = int(rag_cfg.get("max_total_chars", 2500))
+        label_order = [
+            "对话参考片段", "动作描写参考片段", "情绪参考片段", "环境承压参考片段",
+            "章尾钩子参考片段", "冲突/反击参考片段", "叙事推进参考片段", "付费卡点参考片段",
+        ]
+        sections, total = [], 0
+        seen_ctx = set()
+        for label in label_order:
+            chunks = groups.get(label, [])
+            if not chunks:
+                continue
+            block_lines = []
+            for s in chunks:
+                if s in seen_ctx:
+                    continue
+                if total + len(s) > max_total:
+                    break
+                block_lines.append(s)
+                seen_ctx.add(s)
+                total += len(s)
+            if block_lines:
+                sections.append(f"[{label}]\n" + "\n".join(block_lines))
+        final_context = "\n\n".join(sections)
+
     trace = {
+        "queries": trace_queries,
         "query_labels": [spec["label"] for spec in query_specs],
         "groups": groups,
         "group_items": group_items,
@@ -769,6 +816,8 @@ def get_rag_bundle_with_trace(
         "per_source_by_label": per_source_by_label,
         "distances_by_label": distances_by_label,
         "diagnostics": diagnostics,
+        "final_context": final_context,
+        "final_context_chars": len(final_context),
     }
     if not groups:
         return "", trace

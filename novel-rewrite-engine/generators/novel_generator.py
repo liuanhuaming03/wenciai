@@ -826,6 +826,18 @@ def get_rag_bundle(outline: str, blueprint: dict, ch: dict,
         get_config=c,
     )
     _LAST_RAG_TRACE = trace or {}
+    # 保存 trace 到磁盘供 HTML 可视化
+    try:
+        import json as _json, time as _time
+        _trace_dir = Path(__file__).resolve().parents[1] / "outputs" / "rag_traces"
+        _trace_dir.mkdir(parents=True, exist_ok=True)
+        _ts = _time.strftime("%Y%m%d_%H%M%S")
+        _ch = ch.get("chapter", ch.get("chapter_no", "unknown")) if isinstance(ch, dict) else "unknown"
+        _trace_path = _trace_dir / f"trace_ch{_ch}_{_ts}.json"
+        _serializable = _json.loads(_json.dumps(trace, default=str, ensure_ascii=False))
+        _trace_path.write_text(_json.dumps(_serializable, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
     return ctx
 
 
