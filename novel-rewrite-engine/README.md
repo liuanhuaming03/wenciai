@@ -13,8 +13,8 @@ python3.13 scripts/run_generation.py "data/input/xxx_拆解结果.txt" --humaniz
 # 重建 RAG 向量库
 python3.13 scripts/rebuild_rag.py
 
-# 启动 RAG 可视化工作台
-python3.13 scripts/run_rag_workspace.py
+# 查看当前 RAG 检索链路调试页
+open http://127.0.0.1:5002/rag-debug
 
 # 对生成结果评分
 python3.13 scripts/score_results.py
@@ -39,7 +39,6 @@ small_system_v2/
 ├── scripts/                    # 对外入口层（日常从这里启动）
 │   ├── run_generation.py       # 生成小说
 │   ├── rebuild_rag.py          # 重建向量库
-│   ├── run_rag_workspace.py    # 启动 RAG 可视化工作台
 │   ├── score_results.py        # 批量评分
 │   ├── freeze_final_version.py # 归档满意结果
 │   ├── validate_config.py      # 配置校验
@@ -81,9 +80,7 @@ small_system_v2/
 │   │   ├── chunk_labeler.py       # chunk 自动标注
 │   │   ├── semantic_chunker.py    # 语义分块
 │   │   ├── vector_store.py   # Qdrant 适配器
-│   │   ├── export_rag_db.py          # 导出 RAG 数据（供工作台用）
-│   │   ├── run_rag_workspace.py      # 启动本地工作台服务
-│   │   ├── rag_workspace.html        # RAG 可视化工作台
+│   │   ├── export_rag_db.py          # 导出 RAG 数据
 │   │   └── runtime/                  # RAG 运行时（召回/rerank/few-shot）
 │   │       ├── retrieval_pipeline.py # 加权多路召回 + 格式化
 │   │       ├── fewshot_builder.py    # few-shot 示例构建

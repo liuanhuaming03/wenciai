@@ -7,10 +7,7 @@
 - `chunk_labeler.py`：调用模型标注 chunk。
 - `semantic_chunker.py`：语义切块。
 - `vector_store.py`：Qdrant 向量库适配。
-- `export_rag_db.py`：导出 RAG 工作台 bundle。
-- `rag_workspace.html`：本地 RAG 可视化工作台。
-- `refresh_rag_workspace.py`：刷新工作台数据。
-- `run_rag_workspace.py`：启动本地工作台服务。
+- `export_rag_db.py`：导出 RAG 数据。
+- 当前 RAG 检索链路调试页由主站提供：`http://127.0.0.1:5002/rag-debug`，页面文件在 `frontend/rag_debug.html`。
 
 后续建议拆成 `build/`、`runtime/`、`export/`、`workspace/` 四层。
-
