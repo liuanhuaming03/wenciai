@@ -899,9 +899,16 @@ function renderChapterReferencePreview() {
     const referenceView = getEl("chapter-reference-view");
     const meta = getEl("chapter-reference-meta");
     if (!draft) {
-        if (sceneCardView) sceneCardView.innerHTML = '<div class="context-empty">场景卡生成后会显示在这里。</div>';
-        if (referenceView) referenceView.innerHTML = '<div class="context-empty">当前章参考到的爆款小说片段会显示在这里。</div>';
-        if (meta) meta.textContent = "生成当前章时检索到的参考片段会显示在这里。";
+        const isIntro = workflowState.selectedDraftChapter === 0;
+        if (sceneCardView) sceneCardView.innerHTML = isIntro
+            ? '<div class="context-empty">导语由 AI 从完整小说中提取最爆冲突场景生成，非逐章检索。</div>'
+            : '<div class="context-empty">场景卡生成后会显示在这里。</div>';
+        if (referenceView) referenceView.innerHTML = isIntro
+            ? '<div class="context-empty">导语不依赖 RAG 参考片段，由独立导语模型生成。</div>'
+            : '<div class="context-empty">当前章参考到的爆款小说片段会显示在这里。</div>';
+        if (meta) meta.textContent = isIntro
+            ? "导语基于 novel_introduction 模块，用完整小说 + 爆款导语语料库 + LLM 评审生成。"
+            : "生成当前章时检索到的参考片段会显示在这里。";
         return;
     }
     if (sceneCardView) sceneCardView.innerHTML = formatSceneCardView(draft.sceneCard);
@@ -923,6 +930,12 @@ function setGenerationInfoTab(tabName) {
     });
 }
 function copyCurrentChapterDraft() {
+    if (workflowState.selectedDraftChapter === 0) {
+        const intro = workflowState.introText;
+        if (!intro) return showError("还没有导语内容");
+        navigator.clipboard.writeText(intro).then(() => showSuccess("导语已复制到剪贴板")).catch(() => showError("复制失败"));
+        return;
+    }
     const draft = getChapterDraft(workflowState.selectedDraftChapter);
     if (!draft || !String(draft.text || "").trim()) return showError("当前章节还没有可复制的内容");
     navigator.clipboard.writeText(draft.text || "").then(() => showSuccess(`第${draft.chapter}章已复制到剪贴板`)).catch(() => showError("复制失败"));
