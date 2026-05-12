@@ -88,7 +88,7 @@ def _generate_single_chapter(
 
     def on_reference_ready(payload: dict) -> None:
         nonlocal reference_sent
-        rag_payload = (payload or {}).get("rag_payload") or {}
+        rag_payload = runtime.last_rag_trace() or {}
         reference = runtime.chapter_reference_payload(ch, sc, rag_payload)
         # 保存 few-shot + prompt 信息到 trace
         _extra = {
