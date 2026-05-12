@@ -45,6 +45,7 @@ function collectStep3DraftPayload() {
         chapter_drafts: workflowState.chapterDrafts || [],
         novel_text: generatedText,
         output_path: workflowState.generatedNovel?.output_path || getEl("generated-novel-output-path")?.textContent || "",
+        intro_text: workflowState.introText || "",
     };
 }
 
@@ -108,6 +109,7 @@ function applyStep3DraftPayload(payload) {
     ensureChapterDrafts(payload.chapter_count || workflowState.chapterDrafts.length || 10);
     workflowState.selectedDraftChapter = Number(payload.selected_draft_chapter || workflowState.selectedDraftChapter || 1);
     workflowState.autoFollowDraftChapter = Boolean(payload.auto_follow_draft_chapter ?? true);
+    workflowState.introText = payload.intro_text || "";
 
     if (getEl("rewrite-framework-text")) getEl("rewrite-framework-text").value = payload.framework_text || "";
     if (getEl("novel-title-input")) getEl("novel-title-input").value = payload.novel_title || "";
