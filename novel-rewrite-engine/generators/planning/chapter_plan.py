@@ -8,12 +8,22 @@ from typing import Callable
 from generators.outline_schema import parse_outline_book
 
 
-def pick_emotion_label(text: str) -> str:
+def _generation_default(get_config: Callable[[str, object], object], key: str) -> str:
+    defaults = get_config("generation_defaults", {}) or {}
+    return str(defaults.get(key, "") or "")
+
+
+def pick_emotion_label(text: str, *, get_config: Callable[[str, object], object]) -> str:
     s = (text or "").strip()
-    return s if s else "紧绷压抑"
+    return s if s else _generation_default(get_config, "fallback_emotion")
 
 
-def parse_outline_chapters(outline: str, *, total_chapters: int) -> list:
+def parse_outline_chapters(
+    outline: str,
+    *,
+    total_chapters: int,
+    get_config: Callable[[str, object], object],
+) -> list:
     payload = parse_outline_book(outline, "runtime_outline.txt")
     cards = payload.get("chapter_cards", []) or []
     chapters = []
@@ -29,12 +39,12 @@ def parse_outline_chapters(outline: str, *, total_chapters: int) -> list:
         elif emotions:
             emotion_arc = f"{emotions[0]}->升级"
         else:
-            emotion_arc = str(card.get("pacing", "") or "压抑->爆发")
+            emotion_arc = str(card.get("pacing", "") or _generation_default(get_config, "fallback_emotion_arc"))
         chapters.append(
             {
                 "chapter": int(card.get("chapter_no", 0) or 0),
-                "plot": str(card.get("plot_summary", "") or "推进剧情"),
-                "emotion": pick_emotion_label(article_emotion),
+                "plot": str(card.get("plot_summary", "") or _generation_default(get_config, "fallback_plot")),
+                "emotion": pick_emotion_label(article_emotion, get_config=get_config),
                 "hook": str(card.get("hook_type", "") or ""),
                 "emotion_arc": emotion_arc,
                 "beat_count": scene_count,
@@ -67,9 +77,11 @@ def plan_chapters(
     fix_json_llm: Callable[[str, str, str, str], str],
     temperatures: dict,
 ) -> list:
-    local = parse_outline_chapters(outline, total_chapters=total_chapters)
+    fallback_plot = _generation_default(get_config, "fallback_plot")
+    fallback_emotion = _generation_default(get_config, "fallback_emotion")
+    local = parse_outline_chapters(outline, total_chapters=total_chapters, get_config=get_config)
     if local:
-        print("  【确认】从梗概直接提取10章结构。")
+        print(f"  【确认】从梗概直接提取{total_chapters}章结构。")
         return local
 
     prompt_tmpl = get_config("chapter_plan_prompt", "") or ""
@@ -108,8 +120,8 @@ def plan_chapters(
         result.append(
             {
                 "chapter": i + 1,
-                "plot": item.get("plot", "推进剧情").strip() or "推进剧情",
-                "emotion": item.get("emotion", "紧绷压抑").strip() or "紧绷压抑",
+                "plot": item.get("plot", fallback_plot).strip() or fallback_plot,
+                "emotion": item.get("emotion", fallback_emotion).strip() or fallback_emotion,
                 "hook": item.get("hook", "").strip(),
                 "emotion_arc": str(item.get("emotion_arc", "") or item.get("emotion", "") or ""),
                 "beat_count": max(3, min(5, beat_count)),

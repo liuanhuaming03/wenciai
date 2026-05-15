@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG 检索链路调试</title>
+<style>
+:root {
+  --bg: #0a0e14; --card: #12171f; --border: rgba(0,212,255,0.12);
+  --accent: #00d4ff; --neon: #00f5d4; --text: #cdd6e0; --muted: #7a8b9e;
+  --warn: #ffd166; --danger: #ff6b6b; --success: #00f5d4;
+  --font: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 13px; line-height: 1.6; }
+.header { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.header h1 { font-size: 1.1rem; color: var(--accent); white-space: nowrap; }
+.header .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; border: 1px solid; }
+.badge-ch { border-color: var(--accent); color: var(--accent); }
+.badge-label { border-color: var(--neon); color: var(--neon); }
+.controls { padding: 12px 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+.controls select, .controls button, .controls input { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 6px; font-family: var(--font); font-size: 0.8rem; cursor: pointer; }
+.controls button:hover { border-color: var(--accent); color: var(--accent); }
+.container { padding: 20px 24px; max-width: 1400px; margin: 0 auto; display: grid; gap: 20px; }
+
+/* 统计卡片 */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.stat-card .num { font-size: 1.5rem; font-weight: 900; color: var(--accent); }
+.stat-card .label { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+.coverage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.coverage-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; background: rgba(255,255,255,0.02); }
+.coverage-item .name { color: var(--text); font-size: 0.74rem; }
+.coverage-item .state { flex-shrink: 0; font-size: 0.66rem; color: var(--muted); }
+.coverage-item.ok .state { color: var(--success); }
+.coverage-item.warn .state { color: var(--warn); }
+.coverage-item.miss .state { color: var(--danger); }
+
+/* 查询卡片 */
+.query-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.query-card__header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+.query-card__header:hover { background: rgba(0,212,255,0.03); }
+.query-card__header .label-name { font-weight: 800; color: var(--accent); font-size: 0.88rem; flex: 1; }
+.query-card__header .label-count { font-size: 0.74rem; color: var(--muted); }
+.query-card__body { padding: 14px 16px; display: none; }
+.query-card.open .query-card__body { display: block; }
+
+/* 查询原文 */
+.query-text-box { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.76rem; color: var(--muted); white-space: pre-wrap; word-break: break-all; max-height: 120px; overflow: auto; }
+.query-text-box.empty-note { color: var(--warn); border-style: dashed; }
+
+/* 阶段步骤 */
+.stage-steps { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.stage-step { padding: 4px 10px; border-radius: 5px; font-size: 0.68rem; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color: var(--muted); }
+.stage-step.has-hits { border-color: var(--success); color: var(--success); }
+.stage-step.no-hits { border-color: rgba(255,255,255,0.04); }
+
+/* rerank 对比表格 */
+.rerank-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.rerank-col { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.rerank-col__title { padding: 6px 12px; font-size: 0.68rem; font-weight: 800; border-bottom: 1px solid var(--border); }
+.rerank-col__title.before { background: rgba(255,209,102,0.08); color: var(--warn); }
+.rerank-col__title.after { background: rgba(0,245,212,0.08); color: var(--success); }
+.rerank-item { padding: 6px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.7rem; display: flex; justify-content: space-between; gap: 8px; }
+.rerank-item:last-child { border-bottom: none; }
+.rerank-item .text { flex: 1; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rerank-item .score { flex-shrink: 0; color: var(--muted); font-size: 0.66rem; min-width: 40px; text-align: right; }
+.rerank-item .source { flex-shrink: 0; color: rgba(255,255,255,0.3); font-size: 0.62rem; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 最终片段 */
+.final-items { display: grid; gap: 8px; }
+.final-item { border: 1px solid rgba(0,245,212,0.2); border-radius: 8px; padding: 10px 14px; background: rgba(0,245,212,0.03); }
+.final-item__text { font-size: 0.78rem; color: var(--text); line-height: 1.7; white-space: pre-wrap; margin-bottom: 6px; }
+.final-item__meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.66rem; color: var(--muted); }
+.final-item__meta span { padding: 2px 6px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.06); }
+
+/* 来源分布 */
+.source-table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+.source-table th { text-align: left; padding: 6px 10px; color: var(--muted); border-bottom: 1px solid var(--border); }
+.source-table td { padding: 5px 10px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+
+/* 空状态 */
+.empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty .icon { font-size: 2rem; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>RAG 检索链路调试</h1>
+  <span id="header-info"></span>
+</div>
+
+<div class="controls">
+  <label style="font-size:0.78rem;color:var(--muted);">加载本地 trace:</label>
+  <input type="file" id="file-input" accept=".json" style="max-width:260px;">
+  <button onclick="loadSample()">加载示例 (outputs/rag_traces/)</button>
+  <label id="chapter-label" style="display:none;font-size:0.78rem;color:var(--muted);">章节:</label>
+  <select id="chapter-select" style="display:none;max-width:420px;"></select>
+  <span style="font-size:0.7rem;color:var(--muted);margin-left:auto;" id="status"></span>
+</div>
+
+<div class="container" id="main"></div>
+
+<script>
+let traceData = null;
+let sourceData = null;
+let currentChapterIndex = 0;
+
+const LABELS = [
+  '对话参考片段',
+  '动作描写参考片段',
+  '叙事推进参考片段',
+  '情绪参考片段',
+  '环境承压参考片段',
+  '冲突/反击参考片段',
+  '章尾钩子参考片段'
+];
+
+// 自动尝试加载最新 trace；新版生成器优先读 generated_novels/references。
+async function autoLoad() {
+  const status = document.getElementById('status');
+  try {
+    const refs = await fetch('/api/rag_debug/references');
+    if (refs.ok) {
+      const data = await refs.json();
+      if (data.references && data.references.length > 0) {
+        const latest = data.references[0].name;
+        const tr = await fetch('/api/rag_debug/reference?name=' + encodeURIComponent(latest));
+        if (tr.ok) {
+          sourceData = await tr.json();
+          applyLoadedData(sourceData, latest);
+          return;
+        }
+      }
+    }
+  } catch(e) {}
+
+  try {
+    const resp = await fetch('/api/workflow/rag_traces');
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data.files && data.files.length > 0) {
+        const latest = data.files[data.files.length - 1];
+        const tr = await fetch('/api/workflow/rag_trace?file=' + encodeURIComponent(latest));
+        if (tr.ok) {
+          sourceData = await tr.json();
+          applyLoadedData(sourceData, latest);
+          return;
+        }
+      }
+    }
+  } catch(e) {}
+  status.textContent = '未找到 trace 文件，请生成小说后刷新';
+}
+
+function loadSample() {
+  const input = document.getElementById('file-input');
+  input.click();
+}
+
+document.getElementById('file-input').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      sourceData = JSON.parse(ev.target.result);
+      applyLoadedData(sourceData, file.name);
+    } catch(ex) {
+      alert('JSON 解析失败: ' + ex.message);
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('chapter-select').addEventListener('change', function(e) {
+  currentChapterIndex = Number(e.target.value || 0);
+  traceData = normalizeTrace(sourceData, currentChapterIndex);
+  render();
+});
+
+function applyLoadedData(data, name) {
+  currentChapterIndex = 0;
+  traceData = normalizeTrace(data, currentChapterIndex);
+  renderChapterSelector(data);
+  render();
+  const chapters = getChapters(data);
+  document.getElementById('status').textContent = '已加载: ' + name + (chapters.length ? ' · 全篇 ' + chapters.length + ' 章' : ' · 单章');
+}
+
+function getChapters(data) {
+  if (!data || !Array.isArray(data.chapters)) return [];
+  return data.chapters;
+}
+
+function renderChapterSelector(data) {
+  const chapters = getChapters(data);
+  const label = document.getElementById('chapter-label');
+  const select = document.getElementById('chapter-select');
+  if (!chapters.length) {
+    label.style.display = 'none';
+    select.style.display = 'none';
+    select.innerHTML = '';
+    return;
+  }
+  select.innerHTML = chapters.map((ch, idx) => {
+    const no = ch.chapter || idx + 1;
+    const plot = (ch.plot || '').slice(0, 42);
+    return '<option value="' + idx + '">第' + escapeHTML(no) + '章 · ' + escapeHTML(plot) + '</option>';
+  }).join('');
+  select.value = String(currentChapterIndex);
+  label.style.display = '';
+  select.style.display = '';
+}
+
+function normalizeTrace(data, chapterIndex) {
+  if (!data) return {};
+  if (Array.isArray(data.chapters)) {
+    return normalizeChapterTrace(data, data.chapters[chapterIndex] || data.chapters[0] || {}, chapterIndex);
+  }
+  if (data.queries || (data.diagnostics && !data.chapter)) {
+    return data;
+  }
+  if (data.chapter || data.group_items || data.scene_card) {
+    return normalizeChapterTrace({}, data, chapterIndex);
+  }
+  return data;
+}
+
+function normalizeChapterTrace(root, chapter, chapterIndex) {
+  const groupItems = chapter.group_items || chapter.groups || {};
+  const labels = orderedLabels(chapter.query_labels || Object.keys(groupItems));
+  const diagnostics = chapter.diagnostics || {};
+  const perSourceByLabel = Object.keys(chapter.per_source_by_label || {}).length ? chapter.per_source_by_label : buildPerSourceByLabel(groupItems);
+  const distances = chapter.distances_by_label || {};
+  const queries = labels.map(label => {
+    const diag = diagnostics[label] || {};
+    const textParts = [
+      '章节：第' + (chapter.chapter || chapterIndex + 1) + '章',
+      chapter.plot ? '剧情：' + chapter.plot : '',
+      chapter.emotion ? '情绪：' + chapter.emotion : '',
+      chapter.hook ? '钩子：' + chapter.hook : '',
+      chapter.function ? '功能：' + chapter.function : '',
+      '检索路由：' + label
+    ].filter(Boolean);
+    return {
+      label,
+      query_text: diag.query_text || diag.query || diag.original_query || textParts.join('\n'),
+      original_query: diag.original_query || diag.query_text || diag.query || textParts.join('\n'),
+      rewritten_query: diag.rewritten_query || diag.rerank_text || '',
+      keyword_hits: diag.keyword_hits || [],
+      keyword_recall_enabled: !!diag.keyword_recall_enabled,
+      keyword_recall_note: diag.keyword_recall_note || ''
+    };
+  });
+  return {
+    title: root.title || chapter.title || '',
+    model: root.model || chapter.model || '',
+    chapter: chapter.chapter || chapterIndex + 1,
+    plot: chapter.plot || '',
+    emotion: chapter.emotion || '',
+    hook: chapter.hook || '',
+    scene_card: chapter.scene_card || {},
+    queries,
+    groups: mapGroupTexts(groupItems),
+    group_items: groupItems,
+    per_source: chapter.per_source || countPerSource(groupItems),
+    per_source_by_label: perSourceByLabel,
+    diagnostics,
+    distances_by_label: distances,
+    outline_sources: root.outline_sources || [],
+    fewshot_sources: root.fewshot_sources || chapter.fewshot_sources || [],
+    fewshot_examples: normalizeFewshot(root.fewshot_preview || root.fewshot_examples || chapter.fewshot_examples),
+    sys_prompt: chapter.sys_prompt || chapter.system_prompt || root.sys_prompt || root.system_prompt || '',
+    user_prompt: chapter.user_prompt || chapter.prompt || root.user_prompt || '',
+    final_context: chapter.final_context || chapter.rag_context || buildFinalContext(groupItems),
+    final_context_chars: chapter.final_context_chars || 0,
+    model_answer: chapter.model_answer || chapter.text || '',
+    feedback: chapter.feedback || root.feedback || {}
+  };
+}
+
+function orderedLabels(labels) {
+  const seen = new Set();
+  const raw = (labels || []).filter(Boolean);
+  const ordered = LABELS.filter(label => raw.includes(label));
+  raw.forEach(label => {
+    if (!ordered.includes(label)) ordered.push(label);
+  });
+  return ordered.filter(label => {
+    if (seen.has(label)) return false;
+    seen.add(label);
+    return true;
+  });
+}
+
+function mapGroupTexts(groupItems) {
+  const out = {};
+  Object.keys(groupItems || {}).forEach(label => {
+    out[label] = (groupItems[label] || []).map(item => typeof item === 'string' ? item : (item.text || item.excerpt || item.document || ''));
+  });
+  return out;
+}
+
+function countPerSource(groupItems) {
+  const out = {};
+  Object.values(groupItems || {}).forEach(items => {
+    (items || []).forEach(item => {
+      const src = item && typeof item === 'object' ? (item.source || item.title || 'unknown') : 'unknown';
+      out[src] = (out[src] || 0) + 1;
+    });
+  });
+  return out;
+}
+
+function buildPerSourceByLabel(groupItems) {
+  const out = {};
+  Object.entries(groupItems || {}).forEach(([label, items]) => {
+    out[label] = {};
+    (items || []).forEach(item => {
+      const src = item && typeof item === 'object' ? (item.source || item.title || 'unknown') : 'unknown';
+      out[label][src] = (out[label][src] || 0) + 1;
+    });
+  });
+  return out;
+}
+
+function normalizeFewshot(value) {
+  if (!value) return '';
+  if (typeof value === 'string') return value;
+  if (!Array.isArray(value)) return JSON.stringify(value, null, 2);
+  return value.map((item, idx) => {
+    if (typeof item === 'string') return item;
+    const head = '[示例' + (idx + 1) + ' | 来源:' + (item.source || item.title || '-') + ']';
+    return head + '\n' + (item.prompt_block || item.excerpt || item.text || '');
+  }).join('\n\n');
+}
+
+function buildFinalContext(groupItems) {
+  const lines = [];
+  Object.entries(groupItems || {}).forEach(([label, items]) => {
+    if (!items || !items.length) return;
+    lines.push('【' + label + '】');
+    items.forEach((item, idx) => {
+      if (typeof item === 'string') {
+        lines.push((idx + 1) + '. ' + item);
+        return;
+      }
+      const source = item.source || item.title || 'unknown';
+      const text = item.text || item.excerpt || item.document || '';
+      lines.push((idx + 1) + '. 来源：' + source);
+      if (item.chunk_id || item.semantic_tag || item.content_role) {
+        lines.push('   - 标记：' + [item.chunk_id, item.semantic_tag, item.content_role].filter(Boolean).join(' / '));
+      }
+      lines.push('   - 片段：' + text);
+    });
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+function firstStageWithSample(stages, key) {
+  return (stages || []).find(s => Array.isArray(s[key]) && s[key].length > 0);
+}
+
+function renderRecallRows(rows, emptyText) {
+  rows = Array.isArray(rows) ? rows : [];
+  if (!rows.length) {
+    return '<div class="query-text-box empty-note" style="max-height:120px;">' + escapeHTML(emptyText || '未记录') + '</div>';
+  }
+  let html = '<div class="final-items" style="margin-bottom:12px;">';
+  rows.slice(0, 8).forEach((r, idx) => {
+    html += '<div class="final-item">';
+    html += '<div class="final-item__text">' + escapeHTML((r.text || '').slice(0, 320)) + '</div>';
+    html += '<div class="final-item__meta">';
+    html += '<span>#' + (idx + 1) + '</span>';
+    html += '<span>来源: ' + escapeHTML((r.source || r.title || 'unknown').slice(0, 28)) + '</span>';
+    if (r.chunk_id) html += '<span>chunk: ' + escapeHTML(String(r.chunk_id).slice(0, 18)) + '</span>';
+    if (r.record_type || r.snippet_type) html += '<span>类型: ' + escapeHTML([r.record_type, r.snippet_type].filter(Boolean).join('/')) + '</span>';
+    if (r.semantic_tag) html += '<span>语义: ' + escapeHTML(String(r.semantic_tag).slice(0, 16)) + '</span>';
+    if (r.distance != null) html += '<span>距离: ' + Number(r.distance).toFixed(3) + '</span>';
+    if (r.score != null) html += '<span>分数: ' + Number(r.score).toFixed(3) + '</span>';
+    html += '</div></div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function hasAnyStageSample(diagnostics, key) {
+  return Object.values(diagnostics || {}).some(d => (d.stages || []).some(s => Array.isArray(s[key]) && s[key].length > 0));
+}
+
+function hasAnyKeywordData(queries, diagnostics) {
+  if ((queries || []).some(q => Array.isArray(q.keyword_hits) && q.keyword_hits.length > 0)) return true;
+  return hasAnyStageSample(diagnostics, '_keyword_recall_sample');
+}
+
+function renderCoverageChecklist(t, queries, diagnostics, groupItems) {
+  const rows = [
+    ['原始 Query', queries.some(q => q.original_query || q.query_text), '可见', '缺失'],
+    ['Rerank Query / 排序用 Query', queries.some(q => q.rewritten_query), '可见', '未记录'],
+    ['向量召回结果', hasAnyStageSample(diagnostics, '_vector_recall_sample') || hasAnyStageSample(diagnostics, '_pre_rerank_sample'), '可见', '未记录'],
+    ['关键词召回结果', hasAnyKeywordData(queries, diagnostics), '可见', '未启用'],
+    ['Rerank 前后排序', hasAnyStageSample(diagnostics, '_pre_rerank_sample') && hasAnyStageSample(diagnostics, '_post_rerank_sample'), '可见', '未记录'],
+    ['最终进入 Prompt 的上下文', !!(t.final_context || Object.keys(groupItems || {}).length), '可见', '缺失'],
+    ['模型答案', !!t.model_answer, '可见', '未记录'],
+    ['引用来源', Object.keys(t.per_source || {}).length > 0, '可见', '缺失'],
+    ['用户反馈', t.feedback && Object.keys(t.feedback).length > 0, '可见', '未记录']
+  ];
+  let html = '<div class="query-card open"><div class="query-card__header"><span class="label-name">RAG 记录覆盖检查</span><span class="label-count">至少记录项</span></div>';
+  html += '<div class="query-card__body"><div class="coverage-grid">';
+  rows.forEach(([name, ok, okText, missText]) => {
+    const stateClass = ok ? 'ok' : (missText === '未启用' || missText === '未记录' ? 'warn' : 'miss');
+    html += '<div class="coverage-item ' + stateClass + '"><span class="name">' + escapeHTML(name) + '</span><span class="state">' + escapeHTML(ok ? okText : missText) + '</span></div>';
+  });
+  html += '</div></div></div>';
+  return html;
+}
+
+function render() {
+  if (!traceData) return;
+  const t = traceData;
+  const queries = t.queries || [];
+  const groups = t.groups || {};
+  const groupItems = t.group_items || {};
+  const perSource = t.per_source || {};
+  const perSourceByLabel = t.per_source_by_label || {};
+  const diagnostics = t.diagnostics || {};
+  const distances = t.distances_by_label || {};
+
+  let totalSelected = 0;
+  Object.values(groups).forEach(arr => totalSelected += arr.length);
+  let totalStages = 0, totalHits = 0;
+  Object.values(diagnostics).forEach(d => {
+    (d.stages || []).forEach(s => { totalStages++; totalHits += s.reranked_hits || 0; });
+  });
+
+  let html = '';
+
+  if (t.chapter || t.plot || t.scene_card) {
+    html += '<div class="query-card open"><div class="query-card__header"><span class="label-name">当前章节概览</span><span class="label-count">第' + escapeHTML(t.chapter || '-') + '章</span></div>';
+    html += '<div class="query-card__body">';
+    if (t.plot) html += '<div class="query-text-box" style="max-height:180px;color:var(--text);">' + escapeHTML(t.plot) + '</div>';
+    if (t.emotion || t.hook) html += '<div class="final-item__meta"><span>情绪: ' + escapeHTML(t.emotion || '-') + '</span><span>钩子: ' + escapeHTML(t.hook || '-') + '</span></div>';
+    if (t.scene_card && Object.keys(t.scene_card).length) html += '<div class="query-text-box" style="max-height:320px;margin-top:12px;">' + escapeHTML(JSON.stringify(t.scene_card, null, 2)) + '</div>';
+    html += '</div></div>';
+  }
+
+  // 统计卡片
+  html += '<div class="stats">';
+  html += statCard(queries.length, '查询路由');
+  html += statCard(totalSelected, '最终选中片段');
+  html += statCard(Object.keys(perSource).length, '命中来源书');
+  html += statCard(totalStages, '渐进阶段 (8路)');
+  html += statCard(totalHits, 'rerank 后候选');
+  html += '</div>';
+  html += renderCoverageChecklist(t, queries, diagnostics, groupItems);
+
+  // 来源分布
+  if (Object.keys(perSource).length > 0) {
+    html += '<div class="query-card open"><div class="query-card__header"><span class="label-name">来源书分布</span><span class="label-count">' + Object.keys(perSource).length + ' 本</span></div>';
+    html += '<div class="query-card__body"><table class="source-table"><tr><th>来源</th><th>总引用</th>';
+    Object.keys(perSourceByLabel).forEach(l => html += '<th>' + escapeHTML(l.slice(0,4)) + '</th>');
+    html += '</tr>';
+    Object.entries(perSource).sort((a,b) => b[1]-a[1]).forEach(([src, cnt]) => {
+      html += '<tr><td>' + escapeHTML(src.slice(0,30)) + '</td><td>' + cnt + '</td>';
+      Object.keys(perSourceByLabel).forEach(l => html += '<td>' + ((perSourceByLabel[l] || {})[src] || 0) + '</td>');
+      html += '</tr>';
+    });
+    html += '</table></div></div>';
+  }
+
+  // 每路查询详情
+  queries.forEach((q, qi) => {
+    const label = q.label;
+    const diag = diagnostics[label] || {};
+    const stages = diag.stages || [];
+    const items = groupItems[label] || [];
+    const group = groups[label] || [];
+    const dist = distances[label] || [];
+
+    html += '<div class="query-card" id="q-' + qi + '">';
+    html += '<div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')">';
+    html += '<span style="font-size:0.7rem;color:var(--muted);">#' + (qi+1) + '</span>';
+    html += '<span class="label-name">' + escapeHTML(label) + '</span>';
+    html += '<span class="label-count">' + items.length + ' / ' + (diag.requested || '-') + ' 条</span>';
+    html += '<span style="font-size:0.6rem;color:var(--muted);">▼</span>';
+    html += '</div>';
+    html += '<div class="query-card__body">';
+
+    // 原始 Query / Rerank Query
+    html += '<div style="font-size:0.7rem;color:var(--muted);margin-bottom:4px;">原始 Query</div>';
+    html += '<div class="query-text-box">' + escapeHTML(q.original_query || q.query_text || '(空)') + '</div>';
+    html += '<div style="font-size:0.7rem;color:var(--muted);margin-bottom:4px;">Rerank Query / 排序用 Query</div>';
+    html += '<div class="query-text-box' + (q.rewritten_query ? '' : ' empty-note') + '">' + escapeHTML(q.rewritten_query || '当前 trace 未记录排序用 Query；新生成的 reference 会写入该字段。') + '</div>';
+
+    // 渐进阶段
+    if (stages.length > 0) {
+      html += '<div style="font-size:0.7rem;color:var(--muted);margin-bottom:4px;">渐进检索阶段 (' + stages.length + ' 级)</div>';
+      html += '<div class="stage-steps">';
+      stages.forEach(s => {
+        const cls = (s.reranked_hits || 0) > 0 ? 'has-hits' : 'no-hits';
+        html += '<span class="stage-step ' + cls + '" title="raw:' + (s.raw_hits||0) + ' quality:' + (s.quality_hits||0) + ' reranked:' + (s.reranked_hits||0) + '">';
+        html += (s.stage || '?').replace('strict_','').replace('_only','');
+        html += ' <b>' + (s.reranked_hits||0) + '</b>';
+        html += '</span>';
+      });
+      html += '</div>';
+    }
+
+    const vectorStage = firstStageWithSample(stages, '_vector_recall_sample') || firstStageWithSample(stages, '_pre_rerank_sample');
+    html += '<div style="font-size:0.7rem;color:var(--muted);margin-bottom:4px;">向量召回结果</div>';
+    html += renderRecallRows(vectorStage ? (vectorStage._vector_recall_sample || vectorStage._pre_rerank_sample) : [], '当前 trace 未记录向量召回样本；新生成的 reference 会写入向量召回 Top 样本。');
+
+    const keywordStage = firstStageWithSample(stages, '_keyword_recall_sample');
+    const keywordRows = (q.keyword_hits && q.keyword_hits.length) ? q.keyword_hits : (keywordStage ? keywordStage._keyword_recall_sample : []);
+    html += '<div style="font-size:0.7rem;color:var(--muted);margin-bottom:4px;">关键词召回结果</div>';
+    html += renderRecallRows(keywordRows, q.keyword_recall_note || '当前生成器未启用独立关键词召回。');
+
+    // Rerank 前后对比（取第一个有效阶段）
+    const firstStageWithData = firstStageWithSample(stages, '_pre_rerank_sample');
+    if (firstStageWithData) {
+      html += '<div style="font-size:0.7rem;color:var(--muted);margin-bottom:4px;">Rerank 前后对比</div>';
+      html += '<div class="rerank-compare">';
+      html += '<div class="rerank-col"><div class="rerank-col__title before">排序前 (向量召回 Top-5)</div>';
+      firstStageWithData._pre_rerank_sample.forEach(r => {
+        html += '<div class="rerank-item"><span class="text" title="' + escapeHTML(r.text) + '">' + escapeHTML(r.text) + '</span><span class="source">' + escapeHTML((r.source||'').slice(0,12)) + '</span><span class="score">' + (r.score||0).toFixed(3) + '</span></div>';
+      });
+      html += '</div>';
+      html += '<div class="rerank-col"><div class="rerank-col__title after">排序后 (Rerank Top-5)</div>';
+      (firstStageWithData._post_rerank_sample || []).forEach(r => {
+        html += '<div class="rerank-item"><span class="text" title="' + escapeHTML(r.text) + '">' + escapeHTML(r.text) + '</span><span class="source">' + escapeHTML((r.source||'').slice(0,12)) + '</span><span class="score">' + (r.score||0).toFixed(3) + '</span></div>';
+      });
+      html += '</div>';
+      html += '</div>';
+    }
+
+    // 最终选中片段
+    if (items.length > 0) {
+      html += '<div style="font-size:0.7rem;color:var(--muted);margin-bottom:4px;">最终选入 Prompt 的片段 (' + items.length + ' 条)</div>';
+      html += '<div class="final-items">';
+      items.forEach((item, idx) => {
+        const text = typeof item === 'string' ? item : (item.text || item.excerpt || item.document || '');
+        const source = item && typeof item === 'object' ? ((item.source || item.title) || 'unknown') : 'unknown';
+        html += '<div class="final-item">';
+        html += '<div class="final-item__text">' + escapeHTML((text || '').slice(0, 400)) + '</div>';
+        html += '<div class="final-item__meta">';
+        html += '<span>来源: ' + escapeHTML(source.slice(0, 25)) + '</span>';
+        html += '<span>距离: ' + Number((dist[idx] || (item && item.distance) || 0)).toFixed(3) + '</span>';
+        const phaseTag = item && typeof item === 'object' ? (item.story_phase_tag || '') : '';
+        const funcTag = item && typeof item === 'object' ? (item.scene_function_tag || '') : '';
+        if (phaseTag) html += '<span>场景: ' + escapeHTML(phaseTag.slice(0,15)) + '</span>';
+        if (funcTag) html += '<span>功能: ' + escapeHTML(funcTag.slice(0,15)) + '</span>';
+        if (!phaseTag && !funcTag) {
+          const recordType = item && typeof item === 'object' ? (item.record_type || '?') : '?';
+          const snippetType = item && typeof item === 'object' && item.snippet_type ? '/' + item.snippet_type : '';
+          html += '<span>类型: ' + escapeHTML(recordType + snippetType) + '</span>';
+        }
+        if (item && item.semantic_focus_tags_text) html += '<span>焦点: ' + escapeHTML((item.semantic_focus_tags_text || '').slice(0,20)) + '</span>';
+        if (item && item.semantic_tag) html += '<span>语义: ' + escapeHTML((item.semantic_tag || '').slice(0,10)) + '</span>';
+        html += '</div></div>';
+      });
+      html += '</div>';
+    } else {
+      html += '<div style="padding:16px;text-align:center;color:var(--muted);font-size:0.76rem;">此路未选中任何片段</div>';
+    }
+
+    html += '</div></div>';
+  });
+
+  // 导语 Few-Shot 示例
+  const fewshot = t.fewshot_examples || '';
+  if (fewshot) {
+    html += '<div class="query-card"><div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')"><span class="label-name">导语 Few-Shot 示例 (爆款书开头)</span><span class="label-count">' + fewshot.length + ' 字</span><span style="font-size:0.6rem;color:var(--muted);">▼</span></div>';
+    html += '<div class="query-card__body"><div class="query-text-box" style="max-height:400px;font-size:0.74rem;line-height:1.7;">' + escapeHTML(fewshot) + '</div></div></div>';
+  }
+
+  // System Prompt
+  const sysPrompt = t.sys_prompt || '';
+  if (sysPrompt) {
+    html += '<div class="query-card"><div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')"><span class="label-name">System Prompt (发给 LLM 的系统指令)</span><span class="label-count">' + sysPrompt.length + ' 字</span><span style="font-size:0.6rem;color:var(--muted);">▼</span></div>';
+    html += '<div class="query-card__body"><div class="query-text-box" style="max-height:500px;font-size:0.72rem;line-height:1.7;">' + escapeHTML(sysPrompt) + '</div></div></div>';
+  }
+
+  // User Prompt (完整拼接后的生成 prompt)
+  const userPrompt = t.user_prompt || '';
+  if (userPrompt) {
+    html += '<div class="query-card"><div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')"><span class="label-name">User Prompt (完整拼接 · 含 RAG + Few-Shot)</span><span class="label-count">' + userPrompt.length + ' 字</span><span style="font-size:0.6rem;color:var(--muted);">▼</span></div>';
+    html += '<div class="query-card__body"><div class="query-text-box" style="max-height:600px;font-size:0.72rem;line-height:1.7;">' + escapeHTML(userPrompt) + '</div></div></div>';
+  }
+
+  // 最终拼接的 RAG Context（注入 Prompt 的内容）
+  const finalCtx = t.final_context || '';
+  if (finalCtx) {
+    html += '<div class="query-card"><div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')"><span class="label-name">RAG 上下文 (注入 User Prompt 的参考片段)</span><span class="label-count">' + (t.final_context_chars || finalCtx.length) + ' 字</span><span style="font-size:0.6rem;color:var(--muted);">▼</span></div>';
+    html += '<div class="query-card__body"><div class="query-text-box" style="max-height:500px;font-size:0.74rem;line-height:1.7;">' + escapeHTML(finalCtx) + '</div></div></div>';
+  }
+
+  // 模型答案
+  const modelAnswer = t.model_answer || '';
+  if (modelAnswer) {
+    html += '<div class="query-card"><div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')"><span class="label-name">模型答案 (本章最终正文)</span><span class="label-count">' + modelAnswer.length + ' 字</span><span style="font-size:0.6rem;color:var(--muted);">▼</span></div>';
+    html += '<div class="query-card__body"><div class="query-text-box" style="max-height:600px;font-size:0.74rem;line-height:1.8;color:var(--text);">' + escapeHTML(modelAnswer) + '</div></div></div>';
+  }
+
+  // 引用来源明细
+  if (Object.keys(groupItems || {}).length > 0) {
+    let sourceLines = [];
+    Object.entries(groupItems || {}).forEach(([label, items]) => {
+      (items || []).forEach((item, idx) => {
+        if (typeof item === 'string') return;
+        sourceLines.push([
+          label,
+          '#' + (idx + 1),
+          item.source || item.title || 'unknown',
+          item.chunk_id || '',
+          item.record_type || '',
+          item.semantic_tag || item.style_tag || ''
+        ].filter(Boolean).join(' | '));
+      });
+    });
+    html += '<div class="query-card"><div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')"><span class="label-name">引用来源明细</span><span class="label-count">' + sourceLines.length + ' 条</span><span style="font-size:0.6rem;color:var(--muted);">▼</span></div>';
+    html += '<div class="query-card__body"><div class="query-text-box" style="max-height:360px;font-size:0.72rem;line-height:1.7;">' + escapeHTML(sourceLines.join('\n') || '无') + '</div></div></div>';
+  }
+
+  // 用户反馈
+  const feedback = t.feedback && Object.keys(t.feedback).length ? JSON.stringify(t.feedback, null, 2) : '';
+  html += '<div class="query-card"><div class="query-card__header" onclick="this.parentElement.classList.toggle(\'open\')"><span class="label-name">用户反馈</span><span class="label-count">' + (feedback ? '已记录' : '未记录') + '</span><span style="font-size:0.6rem;color:var(--muted);">▼</span></div>';
+  html += '<div class="query-card__body"><div class="query-text-box' + (feedback ? '' : ' empty-note') + '" style="max-height:260px;">' + escapeHTML(feedback || '当前生成流程还没有接入用户反馈采集；这里保留为后续人工评分/采纳/驳回记录入口。') + '</div></div></div>';
+
+  document.getElementById('main').innerHTML = html || '<div class="empty"><div class="icon">📭</div>未加载 trace 数据<br><small style="color:var(--muted);">运行一次小说生成后，trace 文件会自动保存到 outputs/rag_traces/</small></div>';
+  const chapterBadge = t.chapter ? '<span class="badge badge-ch">第' + escapeHTML(t.chapter) + '章</span>' : '';
+  document.getElementById('header-info').innerHTML = queries.length ? chapterBadge + '<span class="badge badge-ch">' + queries.length + ' 路查询</span><span class="badge badge-label">' + totalSelected + ' 选中</span>' : '';
+}
+
+function statCard(num, label) {
+  return '<div class="stat-card"><div class="num">' + num + '</div><div class="label">' + label + '</div></div>';
+}
+
+function escapeHTML(str) {
+  const div = document.createElement('div');
+  div.textContent = str == null ? '' : String(str);
+  return div.innerHTML;
+}
+
+autoLoad();
+</script>
+</body>
+</html>

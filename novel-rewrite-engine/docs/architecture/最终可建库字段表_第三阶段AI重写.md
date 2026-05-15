@@ -1,14 +1,16 @@
 # 最终可建库字段表：第三阶段 AI 重写
 
+> 历史方案文档：本文用于后续数据库建模参考，部分输出路径沿用早期 `outputs/` 口径。当前本地生成器实际输出请以 `data/output/` 为准。
+
 本文档已按当前项目真实结构修订，主要对齐这些事实：
 
 - 当前主生成入口是 `generators/novel_generator.py`
 - 当前梗概结构来自 `generators/outline_schema.py`
 - 当前持久化结果主要是：
-  - `outputs/chapter_blueprints/*_blueprint.json`
-  - `outputs/generated_novels/result/*.txt`
-  - `outputs/generated_novels/references/*_references.json`
-  - `outputs/generated_novels/references/*_references.md`
+  - `data/output/chapter_blueprints/*_blueprint.json`
+  - `data/output/generated_novels/result/*.txt`
+  - `data/output/generated_novels/references/*_references.json`
+  - `data/output/generated_novels/references/*_references.md`
   - `data/rag_db/qdrant_db/*`
 - 当前项目不是“平台编辑系统”，代码里并没有真实落库的 `user_id`、`editor_id`、`project_id`、`edited_content`
 
@@ -267,7 +269,7 @@
 
 ### 4.9 `source_books`
 
-对应 `data/bestseller/*.txt` 和 `data/outline/*.txt` 的来源书级资产。
+对应 `data/corpus/bestseller/*.txt` 和 `data/corpus/outline/*.txt` 的来源书级资产。
 
 | 字段名 | 类型建议 | 说明 |
 |---|---|---|

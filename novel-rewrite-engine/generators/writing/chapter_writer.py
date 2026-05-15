@@ -52,6 +52,30 @@ def compact_scene_card_for_generation(scene_card: dict, ch: dict) -> dict:
     }
 
 
+def compact_blueprint_for_generation(blueprint: dict) -> dict:
+    allowed_keys = (
+        "genre",
+        "protagonist",
+        "antagonist",
+        "opening_hook",
+        "core_conflict",
+        "emotional_engine",
+        "taboo_phrases",
+    )
+    return {
+        key: blueprint.get(key)
+        for key in allowed_keys
+        if isinstance(blueprint, dict) and blueprint.get(key) not in (None, "", [])
+    }
+
+
+def _configured_chapter(get_config: Callable[[str, object], object], key: str) -> int:
+    try:
+        return int(get_config(f"commercial_structure.{key}", 0) or 0)
+    except Exception:
+        return 0
+
+
 def generate_chapter(
     outline: str,
     blueprint: dict,
@@ -80,6 +104,7 @@ def generate_chapter(
     last_lines = prev_summary.get("last_lines", "")
     last_block = f"（必须自然衔接这两句后继续）：{last_lines}" if last_lines else "（第一章，直接从开头写起）"
     paywall = get_config("chapter4_paywall_prompt", "") if is_ch4 else ""
+    opening_blast_chapter = _configured_chapter(get_config, "opening_blast_chapter")
 
     sys_prompt = "\n\n".join(
         part
@@ -88,7 +113,7 @@ def generate_chapter(
             build_framework_guidance(extra_requirement, humanized),
             prompt_block("blueprint_execution_prompt", ""),
             prompt_block("novel_quality_boost", ""),
-            prompt_block("opening_blast_prompt", "") if int((ch or {}).get("chapter", 0) or 0) == 1 else "",
+            prompt_block("opening_blast_prompt", "") if int((ch or {}).get("chapter", 0) or 0) == opening_blast_chapter else "",
             "写作时模仿参考片段和 few-shot 示例的冲突推进、节奏密度、情绪卡点与章尾钩子组织方式，但内容必须完全原创，不得照抄任何片段。",
         ]
         if str(part or "").strip()
@@ -105,12 +130,11 @@ def generate_chapter(
     )
     if not rag_context:
         rag_context = "（无）"
-    if reference_callback:
-        reference_callback({"rag_context": rag_context})
     scene_card_payload = compact_scene_card_for_generation(scene_card, ch)
+    blueprint_payload = compact_blueprint_for_generation(blueprint)
     prompt = (
         template.replace("{outline}", outline[:1200])
-        .replace("{blueprint}", json.dumps(blueprint, ensure_ascii=False))
+        .replace("{blueprint}", json.dumps(blueprint_payload, ensure_ascii=False))
         .replace("{plot}", ch["plot"])
         .replace("{emotion}", ch["emotion"])
         .replace("{chapter_function}", str(ch.get("chapter_function", "") or ch.get("function", "") or ""))
@@ -127,6 +151,14 @@ def generate_chapter(
         .replace("{paywall_note}", paywall)
         .replace("{last_lines}", last_block)
     )
+    if reference_callback:
+        reference_callback({
+            "rag_context": rag_context,
+            "final_context": rag_context,
+            "sys_prompt": sys_prompt,
+            "system_prompt": sys_prompt,
+            "user_prompt": prompt,
+        })
 
     max_tokens = min(int(budget * 2.5), 2800)
     return llm(

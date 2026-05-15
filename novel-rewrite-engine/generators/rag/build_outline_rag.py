@@ -27,8 +27,9 @@ from generators.outline_schema import (
     build_outline_book_retrieval_text,
     parse_outline_book,
 )
+from generators.core.config_paths import resolve_config_path
 CONFIG_DIR = _PROJECT_ROOT / "config"
-OUTLINE_BUILD_CONFIG_PATH = CONFIG_DIR / "rag_outline_build.json"
+OUTLINE_BUILD_CONFIG_PATH = resolve_config_path("rag_outline_build")
 
 
 def _load_json(path: Path) -> dict:
@@ -64,7 +65,10 @@ INPUT_DIR = Path(
         str(_PROJECT_ROOT / str(INPUT_CFG.get("outline_dir", "data/corpus/outline") or "data/corpus/outline")),
     )
 ).expanduser()
-INPUT_FILE_SUFFIX = str(INPUT_CFG.get("file_suffix", "_拆解结果.txt") or "_拆解结果.txt")
+INPUT_FILE_SUFFIX = os.getenv(
+    "OUTLINE_INPUT_FILE_SUFFIX",
+    str(INPUT_CFG.get("file_suffix", "_拆解结果.txt") or "_拆解结果.txt"),
+)
 
 
 def _safe_add_record(

@@ -11,11 +11,16 @@ from generators.planning.outline_schema_config import CONFLICT_HINTS as _CONFLIC
 from generators.planning.outline_schema_config import CONFLICT_TYPE_ENUM
 from generators.planning.outline_schema_config import EVIDENCE_HINTS as _EVIDENCE_HINTS
 from generators.planning.outline_schema_config import EVIDENCE_TAG_ENUM
+from generators.planning.outline_schema_config import GENRE_TAG_HINTS as _GENRE_TAG_HINTS
+from generators.planning.outline_schema_config import HOOK_STRENGTH_RULES as _HOOK_STRENGTH_RULES
+from generators.planning.outline_schema_config import HOOK_TYPE_HINTS as _HOOK_TYPE_HINTS
 from generators.planning.outline_schema_config import HOOK_TYPE_ENUM
+from generators.planning.outline_schema_config import HOOK_TYPE_PACING_RULES as _HOOK_TYPE_PACING_RULES
 from generators.planning.outline_schema_config import PACING_ENUM
 from generators.planning.outline_schema_config import ROLE_TYPE_ENUM
 from generators.planning.outline_schema_config import SCENE_HINTS as _SCENE_HINTS
 from generators.planning.outline_schema_config import SCENE_TAG_ENUM
+from generators.planning.outline_schema_config import STYLE_TAG_HINTS as _STYLE_TAG_HINTS
 
 
 OUTLINE_SECTION_RE = re.compile(r"^【([一二三四五六七]+)、([^】]+)】\s*$")
@@ -140,6 +145,35 @@ def _detect_tags(text: str, mapping: dict[str, tuple[str, ...]], limit: int = 4)
     return tags
 
 
+def _pick_label_by_hints(text: str, rules: list[tuple[str, tuple[str, ...]]], default: str = "") -> str:
+    hay = str(text or "")
+    for label, hints in rules:
+        if any(hint in hay for hint in hints):
+            return label
+    return default
+
+
+def _pick_label_by_pacing(pacing: str, rules: list[dict[str, Any]], default: str = "") -> str:
+    current = str(pacing or "").strip()
+    for rule in rules:
+        label = str(rule.get("label", "") or "").strip()
+        pacing_values = [str(item).strip() for item in (rule.get("pacing", []) or []) if str(item).strip()]
+        if label and current in pacing_values:
+            return label
+    return default
+
+
+def _pick_strength_by_rules(text: str, pacing: str, rules: dict[str, dict[str, list[str]]], default: str = "低") -> str:
+    hay = str(text or "")
+    current = str(pacing or "").strip()
+    for label, rule in rules.items():
+        pacing_values = [str(item).strip() for item in (rule.get("pacing", []) or []) if str(item).strip()]
+        hints = [str(item).strip() for item in (rule.get("hints", []) or []) if str(item).strip()]
+        if current in pacing_values or any(hint in hay for hint in hints):
+            return str(label)
+    return default
+
+
 def detect_conflict_types(text: str, limit: int = 4) -> list[str]:
     return _detect_tags(text, _CONFLICT_HINTS, limit=limit)
 
@@ -165,33 +199,15 @@ def _normalize_pacing(text: str) -> str:
 
 
 def _pick_hook_type(plot_summary: str, pacing: str) -> str:
-    text = str(plot_summary or "")
-    if any(word in text for word in ("证据", "监控", "截图", "记录", "回执")):
-        return "证据钩子"
-    if any(word in text for word in ("报警", "立案", "警方", "判刑")):
-        return "法律钩子"
-    if any(word in text for word in ("微博", "舆论", "热搜", "公开")):
-        return "舆论钩子"
-    if any(word in text for word in ("崩溃", "哭", "绝望", "愤怒")):
-        return "情绪钩子"
-    if any(word in text for word in ("反转", "真相", "竟然", "原来")):
-        return "反转钩子"
-    if any(word in text for word in ("分手", "离婚", "道歉", "拒绝复合")):
-        return "关系钩子"
-    if pacing in {"快", "爆发"}:
-        return "危机钩子"
-    if any(word in text for word in ("新生活", "回归正轨", "尘埃落定")):
-        return "收束钩子"
-    return "悬念钩子"
+    return (
+        _pick_label_by_hints(plot_summary, _HOOK_TYPE_HINTS)
+        or _pick_label_by_pacing(pacing, _HOOK_TYPE_PACING_RULES)
+        or "悬念钩子"
+    )
 
 
 def _pick_hook_strength(plot_summary: str, pacing: str) -> str:
-    text = str(plot_summary or "")
-    if pacing == "爆发" or any(word in text for word in ("当场", "立案", "崩溃", "曝光", "公开对峙", "判刑")):
-        return "高"
-    if pacing in {"中快", "快"} or any(word in text for word in ("证据", "报警", "对峙", "布局")):
-        return "中"
-    return "低"
+    return _pick_strength_by_rules(plot_summary, pacing, _HOOK_STRENGTH_RULES, default="低")
 
 
 def _pick_chapter_function(plot_summary: str, stage: str) -> str:
@@ -412,20 +428,8 @@ def parse_outline_book(text: str, source_name: str) -> dict[str, Any]:
     genre_tags: list[str] = []
     style_tags: list[str] = []
     joined = "\n".join([title, " ".join(trope_list), core_conflict, one_line_hook])
-    if any(word in joined for word in ("打脸", "复仇", "反击", "反杀")):
-        genre_tags.append("复仇打脸")
-    if any(word in joined for word in ("前夫", "前男友", "离婚", "婚", "婆婆")):
-        genre_tags.append("婚恋冲突")
-    if any(word in joined for word in ("带球", "怀孕", "孩子")):
-        genre_tags.append("带球跑")
-    if any(word in joined for word in ("都市", "公司", "北京", "微博")):
-        genre_tags.append("都市高爽")
-    if any(word in joined for word in ("冷静", "理性", "布局", "证据")):
-        style_tags.append("冷静反击")
-    if any(word in joined for word in ("舆论", "微博", "网暴")):
-        style_tags.append("舆论博弈")
-    if any(word in joined for word in ("法律", "警方", "立案", "判刑")):
-        style_tags.append("法律清算")
+    genre_tags = _detect_tags(joined, _GENRE_TAG_HINTS, limit=4)
+    style_tags = _detect_tags(joined, _STYLE_TAG_HINTS, limit=4)
 
     return {
         "book_id": book_id,

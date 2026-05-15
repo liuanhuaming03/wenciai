@@ -31,7 +31,7 @@ for env_path in [BASE_DIR.parent / ".env", BASE_DIR / ".env"]:
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from flask import Flask, jsonify, redirect, request, session
+from flask import Flask, jsonify, redirect, request, send_from_directory, session
 from flask_cors import CORS
 
 from routes.history_reference import init_history_reference_routes
@@ -63,6 +63,7 @@ ANALYSIS_FILE = BASE_DIR / "output" / "novel_environment_output" / "novel_analys
 WORLDVIEW_OPTIONS = ["现代", "年代", "古代", "未来", "玄幻"]
 HISTORY_REFERENCE_RUNS_DIR = PROJECT_ROOT / "novel-splitter" / "runs"
 REWRITE_ENGINE_DIR = PROJECT_ROOT / "novel-rewrite-engine"
+RAG_REFERENCE_DIR = REWRITE_ENGINE_DIR / "data" / "output" / "generated_novels" / "references"
 
 # 模块路径（合并后使用本地包）
 SPLITTER_HOOK_TAGS_PATH = BASE_DIR / "services" / "splitter" / "hook_tags.json"
@@ -81,6 +82,39 @@ WRITE_JOBS = {}
 WRITE_JOBS_LOCK = threading.Lock()
 
 init_history_reference_routes(app, runs_dir=HISTORY_REFERENCE_RUNS_DIR)
+
+
+@app.route("/rag-debug", methods=["GET"])
+def rag_debug_page():
+    return send_from_directory(PROJECT_ROOT / "frontend", "rag_debug.html")
+
+
+@app.route("/api/rag_debug/references", methods=["GET"])
+def rag_debug_references():
+    files = []
+    if RAG_REFERENCE_DIR.exists():
+        for path in sorted(RAG_REFERENCE_DIR.glob("*_references.json"), key=lambda p: p.stat().st_mtime, reverse=True):
+            files.append({
+                "name": path.name,
+                "path": str(path),
+                "mtime": path.stat().st_mtime,
+                "size": path.stat().st_size,
+            })
+    return jsonify({"references": files})
+
+
+@app.route("/api/rag_debug/reference", methods=["GET"])
+def rag_debug_reference():
+    name = (request.args.get("name") or "").strip()
+    if not name:
+        return bad_request("缺少参考文件名")
+    path = (RAG_REFERENCE_DIR / name).resolve()
+    if RAG_REFERENCE_DIR.resolve() not in path.parents or not path.exists() or path.suffix != ".json":
+        return jsonify({"error": "参考文件不存在"}), 404
+    try:
+        return jsonify(json.loads(path.read_text(encoding="utf-8")))
+    except Exception as exc:
+        return jsonify({"error": f"参考文件读取失败: {exc}"}), 500
 
 
 # ========================================
@@ -104,7 +138,12 @@ def check_login():
             return
 
     # 公开接口白名单（不需要登录即可访问的 API）
-    public_api_list = ['/api/workflow/metadata', '/api/demo_text']
+    public_api_list = [
+        '/api/workflow/metadata',
+        '/api/demo_text',
+        '/api/rag_debug/references',
+        '/api/rag_debug/reference',
+    ]
     for path in public_api_list:
         if request.path == path:
             return
@@ -370,7 +409,46 @@ def create_write_job_record(job_id: str, title: str, model: str, enable_polish: 
         "novel_text": "",
         "word_count": 0,
         "error": "",
+        "intro_text": "",
     }
+
+
+def normalize_intro_text(text: str) -> str:
+    intro = str(text or "").strip()
+    if not intro:
+        return ""
+    intro = re.sub(r"^\s*[#*]*\s*导语\s*[:：]?\s*", "", intro).strip()
+    return intro
+
+
+def with_intro_prefixed(text: str, intro_text: str) -> str:
+    intro = normalize_intro_text(intro_text)
+    body = str(text or "").strip()
+    if not intro:
+        return body
+    if not body:
+        return intro
+    if body.startswith(intro):
+        return body
+    return f"{intro}\n\n{body}"
+
+
+def apply_intro_to_job_payload(job: dict) -> dict:
+    payload = deepcopy(job)
+    intro = normalize_intro_text(payload.get("intro_text", ""))
+    if not intro:
+        return payload
+    payload["intro_text"] = intro
+    for chapter in payload.get("chapters") or []:
+        if int(chapter.get("chapter", 0) or 0) != 1:
+            continue
+        visible_text = with_intro_prefixed(chapter.get("text") or chapter.get("generated_text") or "", intro)
+        generated_text = with_intro_prefixed(chapter.get("generated_text") or chapter.get("text") or "", intro)
+        chapter["text"] = visible_text
+        chapter["generated_text"] = generated_text
+        chapter["word_count"] = len("".join(visible_text.split()))
+        break
+    return payload
 
 
 def upsert_job_chapter(job: dict, chapter_no: int) -> dict:
@@ -523,6 +601,7 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     job["output_path"] = str(event.get("output_path", "") or "")
                     job["novel_text"] = str(event.get("novel_text", "") or "")
                     job["word_count"] = int(event.get("word_count", 0) or 0)
+                    job["intro_text"] = normalize_intro_text(event.get("intro_text") or job.get("intro_text") or "")
                     job["blueprint"] = event.get("blueprint") or job.get("blueprint") or {}
                     job["chapter_plan"] = event.get("plan") or job.get("chapter_plan") or []
                     job["blueprint_path"] = str(event.get("blueprint_path", "") or "")
@@ -540,12 +619,17 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     job["completed_chapters"] = len([item for item in job["chapters"] if item.get("status") == "completed"])
                     persist_write_job_state(job)
 
+        with WRITE_JOBS_LOCK:
+            current_job = WRITE_JOBS.get(job_id) or {}
+            intro_text = str(current_job.get("intro_text", "") or "")
+
         output_path = writer_mod.generate_novel(
             outline=framework_text,
             title=final_title,
             model=model,
             input_filename=final_title,
             enable_polish=enable_polish,
+            intro_text=intro_text,
             progress_callback=on_progress,
         )
 
@@ -1320,7 +1404,7 @@ def pipeline_write_status(job_id: str):
         job = WRITE_JOBS.get(job_id)
         if not job:
             return jsonify({"error": "未找到对应的正文生成任务"}), 404
-        payload = deepcopy(job)
+        payload = apply_intro_to_job_payload(job)
         payload.pop("framework_text", None)
         payload.pop("fewshot_examples", None)
         return jsonify(payload)

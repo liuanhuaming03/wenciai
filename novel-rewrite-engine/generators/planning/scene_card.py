@@ -6,6 +6,18 @@ import json
 from typing import Callable
 
 
+def _generation_default(get_config: Callable[[str, object], object], key: str) -> str:
+    defaults = get_config("generation_defaults", {}) or {}
+    return str(defaults.get(key, "") or "")
+
+
+def _configured_chapter(get_config: Callable[[str, object], object], key: str) -> int:
+    try:
+        return int(get_config(f"commercial_structure.{key}", 0) or 0)
+    except Exception:
+        return 0
+
+
 def build_scene_card(
     outline: str,
     blueprint: dict,
@@ -29,10 +41,11 @@ def build_scene_card(
     hook = ch.get("hook", "")
     framework_guidance = build_framework_guidance(extra_requirement, humanized)
     blueprint_execution = prompt_block("blueprint_execution_prompt", "")
+    opening_blast_chapter = _configured_chapter(get_config, "opening_blast_chapter")
     prompt_parts = [
         framework_guidance,
         blueprint_execution,
-        prompt_block("opening_blast_prompt", "") if int((ch or {}).get("chapter", 0) or 0) == 1 else "",
+        prompt_block("opening_blast_prompt", "") if int((ch or {}).get("chapter", 0) or 0) == opening_blast_chapter else "",
         f"梗概：{outline[:800]}",
         f"蓝图：{json.dumps(blueprint, ensure_ascii=False)}",
         f"本章：第{ch['chapter']}章 剧情={ch['plot']} 情绪={ch['emotion']} 钩子={hook}\n"
@@ -60,7 +73,7 @@ def build_scene_card(
         repaired = fix_json_llm(raw, fmt, model, "object")
         parsed = parse_json(repaired, {})
     return parsed if isinstance(parsed, dict) else {
-        "opening": ch["plot"][:30],
+        "opening": _generation_default(get_config, "fallback_scene_opening") or ch["plot"][:30],
         "beats": [
             {
                 "beat": ch["plot"],
@@ -69,7 +82,7 @@ def build_scene_card(
                 "consequence": "",
                 "hook": ch.get("hook", ""),
                 "beat_budget": "280",
-                "beat_function": ch.get("function", "") or ch.get("chapter_function", ""),
+                "beat_function": ch.get("function", "") or ch.get("chapter_function", "") or _generation_default(get_config, "fallback_beat_function"),
             }
         ],
         "chapter_end_hook": ch.get("hook", ""),

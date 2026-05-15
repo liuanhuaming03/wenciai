@@ -44,6 +44,7 @@ def main() -> int:
     extra_requirement = str(payload.get("extra_requirement") or "").strip()
     humanized = bool(payload.get("humanized", False))
     save_blueprint = bool(payload.get("save_blueprint", True))
+    intro_text = str(payload.get("intro_text") or "").strip()
     mode = str(payload.get("mode") or "generate_novel").strip() or "generate_novel"
 
     if not outline:
@@ -81,6 +82,7 @@ def main() -> int:
             extra_requirement=extra_requirement,
             humanized=humanized,
             save_blueprint=save_blueprint,
+            intro_text=intro_text,
             progress_callback=on_progress,
         )
         output_file = Path(output_path)

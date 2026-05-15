@@ -47,6 +47,13 @@ def total_chapters() -> int:
     return runtime.N_CH
 
 
+def paywall_chapter() -> int:
+    try:
+        return int(runtime.c("commercial_structure.paywall_chapter", runtime.N_CH) or runtime.N_CH)
+    except Exception:
+        return runtime.N_CH
+
+
 def result_dir():
     return runtime.OUT_DIR / "result"
 
@@ -176,7 +183,11 @@ def generate_chapter(
         if not reference_callback:
             return
         enriched = dict(payload or {})
-        enriched["rag_payload"] = runtime._LAST_RAG_TRACE
+        rag_payload = dict(runtime._LAST_RAG_TRACE or {})
+        for key in ("rag_context", "final_context", "sys_prompt", "system_prompt", "user_prompt"):
+            if enriched.get(key):
+                rag_payload[key] = enriched.get(key)
+        enriched["rag_payload"] = rag_payload
         reference_callback(enriched)
 
     return writing_generate_chapter(
@@ -345,6 +356,8 @@ def save_reference_files(
     ts: str,
     outline_sources: list,
     chapter_refs: list[dict],
+    blueprint: dict | None = None,
+    chapter_plan: list[dict] | None = None,
     fewshot_sources: list[str] | None = None,
     fewshot_examples: list[dict] | None = None,
 ) -> tuple[str, str]:
@@ -356,6 +369,8 @@ def save_reference_files(
         outline_sources,
         chapter_refs,
         out_dir=runtime.OUT_DIR,
+        blueprint=blueprint,
+        chapter_plan=chapter_plan,
         fewshot_sources=fewshot_sources,
         fewshot_examples=fewshot_examples,
     )

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -24,6 +25,8 @@ def _format_reference_markdown(
     model: str,
     outline_sources: list,
     chapter_refs: list[dict],
+    blueprint: dict | None = None,
+    chapter_plan: list[dict] | None = None,
     fewshot_sources: list[str] | None = None,
     fewshot_examples: list[dict] | None = None,
 ) -> str:
@@ -31,6 +34,11 @@ def _format_reference_markdown(
     lines.append(f"# 参考片段清单：{title}")
     lines.append("")
     lines.append(f"- 模型：`{model}`")
+    if blueprint:
+        lines.append(f"- 蓝图类型：{blueprint.get('genre', '')}")
+        lines.append(f"- 情绪引擎：{blueprint.get('emotional_engine', '')}")
+    if chapter_plan:
+        lines.append(f"- 章节计划：{len(chapter_plan)}章")
     if outline_sources:
         lines.append("- 梗概检索命中：")
         for hit in outline_sources[:8]:
@@ -61,8 +69,20 @@ def _format_reference_markdown(
         lines.append("")
         lines.append(f"- 剧情：{chapter_ref.get('plot', '')}")
         lines.append(f"- 情绪：{chapter_ref.get('emotion', '')}")
+        if chapter_ref.get("emotion_arc"):
+            lines.append(f"- 情绪弧：{chapter_ref.get('emotion_arc', '')}")
+        if chapter_ref.get("chapter_function") or chapter_ref.get("function"):
+            lines.append(f"- 章节功能：{chapter_ref.get('chapter_function', '') or chapter_ref.get('function', '')}")
+        if chapter_ref.get("beat_count"):
+            lines.append(f"- 拍数：{chapter_ref.get('beat_count', '')}")
         if chapter_ref.get("hook"):
             lines.append(f"- 钩子：{chapter_ref.get('hook', '')}")
+        quality_issues = chapter_ref.get("quality_issues") or []
+        if quality_issues:
+            lines.append("- 文本质检问题：")
+            for item in quality_issues[:5]:
+                if isinstance(item, dict):
+                    lines.append(f"  - `{item.get('kind', '')}`：{item.get('sample', '')}")
         per_source = chapter_ref.get("per_source") or {}
         if per_source:
             top_sources = sorted(per_source.items(), key=lambda kv: (-kv[1], kv[0]))[:6]
@@ -113,6 +133,8 @@ def save_reference_files(
     chapter_refs: list[dict],
     *,
     out_dir: Path,
+    blueprint: dict | None = None,
+    chapter_plan: list[dict] | None = None,
     fewshot_sources: list[str] | None = None,
     fewshot_examples: list[dict] | None = None,
 ) -> tuple[str, str]:
@@ -142,6 +164,8 @@ def save_reference_files(
     payload = {
         "title": title,
         "model": model,
+        "blueprint": _copy_jsonable(blueprint or {}),
+        "chapter_plan": _copy_jsonable(chapter_plan or []),
         "outline_sources": _copy_jsonable(outline_sources or []),
         "fewshot_sources": _copy_jsonable(fewshot_sources or []),
         "fewshot_examples": _copy_jsonable(fewshot_examples or []),
@@ -155,6 +179,8 @@ def save_reference_files(
             model,
             outline_sources or [],
             chapter_refs or [],
+            blueprint or {},
+            chapter_plan or [],
             fewshot_sources or [],
             fewshot_examples or [],
         ),

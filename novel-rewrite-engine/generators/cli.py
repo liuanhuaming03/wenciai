@@ -18,7 +18,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="番茄热榜短篇小说生成器")
     parser.add_argument("input", nargs="?", default="", help="梗概文件路径")
     parser.add_argument("--title", "-t", default="", help="小说标题")
-    parser.add_argument("--model", default="", help="模型别名：deepseek / doubao / kimi")
+    parser.add_argument("--model", default="", help="模型别名：deepseek / doubao / kimi / deepseek-v4 / gemini / claude / gpt5.4")
     parser.add_argument("--target", type=int, default=runtime.W_TARGET)
     parser.add_argument("--no-polish", action="store_true")
     parser.add_argument("--config", "-c", default="", help="配置文件路径")
@@ -27,6 +27,8 @@ def main() -> int:
     parser.add_argument("--humanized", action="store_true", help="强化生活气与人味要求")
     parser.add_argument("--extra-requirement", default="", help="追加本次写作要求")
     parser.add_argument("--save-blueprint", action="store_true", help="额外导出本次蓝图与10章规划")
+    parser.add_argument("--intro-text", default="", help="要并入第一章前面的导语文本")
+    parser.add_argument("--intro-file", default="", help="要并入第一章前面的导语文本文件")
     args = parser.parse_args()
     args.model = str(args.model or runtime.DEF_MOD).strip() or runtime.DEF_MOD
 
@@ -82,6 +84,14 @@ def main() -> int:
         line = re.sub(r"[\U0001F300-\U0001F9FF\u2600-\u26FF\d\uFE0F]", "", line)
         title = line[:20].strip() or "novel"
 
+    intro_text = str(args.intro_text or "").strip()
+    if args.intro_file:
+        intro_path = Path(args.intro_file).expanduser()
+        if not intro_path.is_file():
+            print(f"【错误】导语文件不存在：{intro_path}")
+            return 1
+        intro_text = intro_path.read_text(encoding="utf-8").strip()
+
     generate_novel(
         outline=content,
         title=title,
@@ -91,6 +101,7 @@ def main() -> int:
         extra_requirement=args.extra_requirement,
         humanized=args.humanized,
         save_blueprint=args.save_blueprint,
+        intro_text=intro_text,
     )
     return 0
 

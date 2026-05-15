@@ -18,6 +18,8 @@ env/
 
 # Secrets
 config/model_api_keys.json
+config/secrets/model_api_keys.json
+config/secrets/model_api_keys.json.bak.local_*
 config/*secret*.json
 config/*secrets*.json
 

@@ -22,6 +22,7 @@ def chapter_reference_payload(ch: dict, scene_card: dict, rag_payload: dict) -> 
         "emotion_arc": str(ch.get("emotion_arc", "") or ""),
         "beat_count": int(ch.get("beat_count", 0) or 0),
         "function": str(ch.get("function", "") or ch.get("chapter_function", "") or ""),
+        "chapter_function": str(ch.get("chapter_function", "") or ch.get("function", "") or ""),
         "scene_card": _copy_jsonable(scene_card or {}),
         "query_labels": list(query_labels),
         "groups": _copy_jsonable(groups),
@@ -30,6 +31,14 @@ def chapter_reference_payload(ch: dict, scene_card: dict, rag_payload: dict) -> 
         "per_source_by_label": _copy_jsonable(per_source_by_label),
         "distances_by_label": _copy_jsonable(distances_by_label),
         "diagnostics": _copy_jsonable(diagnostics),
+        "rag_context": str(payload.get("rag_context", "") or ""),
+        "final_context": str(payload.get("final_context", "") or payload.get("rag_context", "") or ""),
+        "final_context_chars": len(str(payload.get("final_context", "") or payload.get("rag_context", "") or "")),
+        "sys_prompt": str(payload.get("sys_prompt", "") or payload.get("system_prompt", "") or ""),
+        "system_prompt": str(payload.get("system_prompt", "") or payload.get("sys_prompt", "") or ""),
+        "user_prompt": str(payload.get("user_prompt", "") or payload.get("prompt", "") or ""),
+        "model_answer": str(payload.get("model_answer", "") or ""),
+        "feedback": _copy_jsonable(payload.get("feedback", {}) if isinstance(payload.get("feedback", {}), dict) else {}),
     }
 
 

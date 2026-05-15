@@ -3,12 +3,18 @@ from __future__ import annotations
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 
 _TOKEN_RE = re.compile(r"[A-Za-z0-9_]+|[\u4e00-\u9fff]")
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
-_CONFIG_PATH = _PROJECT_ROOT / "config" / "semantic_chunker.json"
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.append(str(_PROJECT_ROOT))
+
+from generators.core.config_paths import resolve_config_path
+
+_CONFIG_PATH = resolve_config_path("semantic_chunker")
 
 
 def _load_json(path: Path) -> dict:

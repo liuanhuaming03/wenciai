@@ -35,12 +35,13 @@ from generators.outline_schema import (
     parse_outline_book,
     source_name_to_book_id,
 )
+from generators.core.config_paths import resolve_config_path
 
 # ============================================================
 # 配置
 # ============================================================
 CONFIG_DIR = _PROJECT_ROOT / "config"
-RAG_BUILD_CONFIG_PATH = CONFIG_DIR / "rag_chunk_build.json"
+RAG_BUILD_CONFIG_PATH = resolve_config_path("rag_chunk_build")
 
 
 def _load_json(path: Path) -> dict:
@@ -589,6 +590,45 @@ _HOOK_TAG_MAP = {
     str(tag): [str(word) for word in (words or []) if str(word).strip()]
     for tag, words in (SCENE_INFERENCE_CFG.get("hook_tag_map", {}) or {}).items()
 }
+_SCENE_FUNCTION_TO_NARRATIVE = {
+    str(tag): str(value)
+    for tag, value in (SCENE_INFERENCE_CFG.get("scene_function_to_narrative", {}) or {}).items()
+    if str(tag).strip() and str(value).strip()
+}
+_INTRO_SCENE_FUNCTION_TO_NARRATIVE = {
+    str(tag): str(value)
+    for tag, value in (SCENE_INFERENCE_CFG.get("intro_scene_function_to_narrative", {}) or {}).items()
+    if str(tag).strip() and str(value).strip()
+}
+_CHAPTER_FUNCTION_TO_NARRATIVE = {
+    str(tag): str(value)
+    for tag, value in (SCENE_INFERENCE_CFG.get("chapter_function_to_narrative", {}) or {}).items()
+    if str(tag).strip() and str(value).strip()
+}
+_NARRATIVE_TO_EVENT_TAGS = {
+    str(tag): [str(word) for word in (words or []) if str(word).strip()]
+    for tag, words in (SCENE_INFERENCE_CFG.get("narrative_to_event_tags", {}) or {}).items()
+}
+_SEMANTIC_FOCUS_DISPLAY_NAMES = {
+    str(tag): str(value)
+    for tag, value in (SCENE_INFERENCE_CFG.get("semantic_focus_display_names", {}) or {}).items()
+    if str(tag).strip() and str(value).strip()
+}
+_TEMPORAL_MODE_HINTS = {
+    str(tag): tuple(str(word) for word in (words or []) if str(word).strip())
+    for tag, words in (SCENE_INFERENCE_CFG.get("temporal_mode_hints", {}) or {}).items()
+}
+_DIALOGUE_PRESSURE_HINTS = tuple(
+    str(word) for word in (SCENE_INFERENCE_CFG.get("dialogue_pressure_hints", []) or []) if str(word).strip()
+)
+_CONFLICT_TONE_HINTS = {
+    str(tag): tuple(str(word) for word in (words or []) if str(word).strip())
+    for tag, words in (SCENE_INFERENCE_CFG.get("conflict_tone_hints", {}) or {}).items()
+}
+_EMOTION_MODE_HINTS = {
+    str(tag): tuple(str(word) for word in (words or []) if str(word).strip())
+    for tag, words in (SCENE_INFERENCE_CFG.get("emotion_mode_hints", {}) or {}).items()
+}
 
 
 def _chapter_no_int(value: str | int | None) -> int:
@@ -611,47 +651,11 @@ def _tag_list_from_mapping(text: str, mapping: dict[str, tuple[str, ...]], fallb
 
 
 def _pick_narrative_function(scene_function_tag: str, chapter_function: str, content_role: str) -> str:
-    mapping = {
-        "trigger_abnormal": "指控" if content_role == "intro" else "铺垫",
-        "status_confirmation": "怀疑",
-        "lie_coverup": "试探",
-        "probe_questioning": "试探",
-        "evidence_drop": "证据形成",
-        "truth_reveal": "揭露",
-        "pressure_escalation": "受压",
-        "decision_commit": "设局",
-        "counterattack_execute": "对峙",
-        "public_face_slap": "打脸",
-        "relationship_shift": "反转",
-        "hook_suspend": "反转",
-        "payoff_settlement": "追责",
-        "ending_release": "收束",
-    }
-    if scene_function_tag in mapping:
-        return mapping[scene_function_tag]
-    chapter_map = {
-        "开场指控": "指控",
-        "危机降临": "受压",
-        "初步怀疑": "怀疑",
-        "主角受压": "受压",
-        "初次反击": "对峙",
-        "证据发现": "证据形成",
-        "调查推进": "调查",
-        "冲突升级": "对峙",
-        "核心反转触发": "反转",
-        "关键证据成型": "证据形成",
-        "布局设局": "设局",
-        "公开对峙": "对峙",
-        "真相揭露": "揭露",
-        "反派崩溃": "崩溃",
-        "舆论反转": "反转",
-        "法律推进": "追责",
-        "名誉恢复": "收束",
-        "情感切断": "收束",
-        "结局收束": "收束",
-        "新生开启": "新生",
-    }
-    return chapter_map.get(chapter_function, "铺垫")
+    if content_role == "intro" and scene_function_tag in _INTRO_SCENE_FUNCTION_TO_NARRATIVE:
+        return _INTRO_SCENE_FUNCTION_TO_NARRATIVE[scene_function_tag]
+    if scene_function_tag in _SCENE_FUNCTION_TO_NARRATIVE:
+        return _SCENE_FUNCTION_TO_NARRATIVE[scene_function_tag]
+    return _CHAPTER_FUNCTION_TO_NARRATIVE.get(chapter_function, "铺垫")
 
 
 def _derive_event_tags(text: str, narrative_function: str, chapter_card: dict | None) -> list[str]:
@@ -659,21 +663,7 @@ def _derive_event_tags(text: str, narrative_function: str, chapter_card: dict | 
     hits = _tag_list_from_mapping(text, _EVENT_HINTS, fallback=[], limit=4)
     if hits:
         return hits
-    event_map = {
-        "指控": ["收到指控"],
-        "受压": ["遭遇羞辱"],
-        "怀疑": ["怀疑加深"],
-        "调查": ["调查取证"],
-        "证据形成": ["证据锁定"],
-        "设局": ["主角布局"],
-        "对峙": ["三方对峙"],
-        "揭露": ["证据公开"],
-        "打脸": ["反派崩溃"],
-        "追责": ["法律制裁"],
-        "收束": ["关系切断"],
-        "新生": ["新生开启"],
-    }
-    return event_map.get(narrative_function, fallback or ["线索发现"])
+    return _NARRATIVE_TO_EVENT_TAGS.get(narrative_function, fallback or ["线索发现"])
 
 
 def _derive_emotion_tags(text: str, legacy_semantic_tag: str, chapter_card: dict | None) -> list[str]:
@@ -698,29 +688,14 @@ def _derive_dialogue_density(text: str) -> str:
 
 
 def _derive_time_state(text: str) -> str:
-    if any(word in text for word in ("回忆", "那一年", "当年", "曾经")):
-        return "回忆"
-    if any(word in text for word in ("插叙", "与此同时")):
-        return "插叙"
-    if any(word in text for word in ("倒回", "倒叙")):
-        return "倒叙"
+    for mode, words in _TEMPORAL_MODE_HINTS.items():
+        if any(word in text for word in words):
+            return mode
     return "现实"
 
 
 def _derive_style_tags(semantic_focus_tags: list[str], dialogue_density: str) -> list[str]:
-    mapping = {
-        "dialogue_conflict": "高压对白",
-        "evidence_logic": "证据推进",
-        "emotion_pressure": "压迫情绪",
-        "identity_status": "身份落差",
-        "action_reaction": "动作推进",
-        "relationship_tension": "关系拉扯",
-        "setting_support": "环境承压",
-        "hook_signal": "悬念停钩",
-        "payoff_emotion": "清算释放",
-        "transition_bridge": "过桥推进",
-    }
-    tags = [mapping[tag] for tag in semantic_focus_tags if tag in mapping][:2]
+    tags = [_SEMANTIC_FOCUS_DISPLAY_NAMES[tag] for tag in semantic_focus_tags if tag in _SEMANTIC_FOCUS_DISPLAY_NAMES][:2]
     if dialogue_density == "高" and "高压对白" not in tags:
         tags.append("高压对白")
     return tags[:3]
@@ -836,7 +811,7 @@ def _derive_dialogue_pressure(text: str) -> str:
     t = str(text or "")
     score = 0
     score += t.count("！") + t.count("!") + t.count("？") + t.count("?")
-    score += sum(1 for word in ("凭什么", "你敢", "闭嘴", "解释", "现在轮到你", "滚", "自重") if word in t)
+    score += sum(1 for word in _DIALOGUE_PRESSURE_HINTS if word in t)
     if score >= 4:
         return "high"
     if score >= 2:
@@ -845,14 +820,7 @@ def _derive_dialogue_pressure(text: str) -> str:
 
 
 def _derive_conflict_tone(text: str) -> str:
-    mapping = {
-        "羞辱": ("贱", "不要脸", "丢人", "算计", "笑话"),
-        "试探": ("是不是", "怎么", "到底", "你说"),
-        "对峙": ("凭什么", "解释", "现在轮到你", "你敢"),
-        "揭露": ("证据", "截图", "录音", "我看见了"),
-        "冷嘲": ("呵", "可笑", "真会", "倒是"),
-    }
-    for tone, words in mapping.items():
+    for tone, words in _CONFLICT_TONE_HINTS.items():
         if any(word in text for word in words):
             return tone
     return ""
@@ -878,12 +846,9 @@ def _extract_emotion_view_text(text: str, max_sentences: int = 3) -> str:
 
 def _derive_emotion_mode(text: str, emotion_tags: list[str] | None) -> str:
     joined = "|".join(emotion_tags or [])
-    if any(word in joined or word in text for word in ("绝望", "崩溃", "心凉")):
-        return "崩开"
-    if any(word in joined or word in text for word in ("决绝", "冷", "心冷")):
-        return "决绝"
-    if any(word in joined or word in text for word in ("压抑", "慌", "紧张", "害怕")):
-        return "压着"
+    for mode, words in _EMOTION_MODE_HINTS.items():
+        if any(word in joined or word in text for word in words):
+            return mode
     return ""
 
 
