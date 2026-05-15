@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -20,6 +21,7 @@ def client(tmp_path: Path):
     backend_app.app.config["WORKFLOW_STATE_DATA_DIR"] = tmp_path / "workflow_state"
     backend_app.app.config["MOCK_USER_ID"] = "demo_user"
     backend_app.app.config["MOCK_USER_NICKNAME"] = "演示用户"
+    backend_app.app.config["STEP1_SPLITTER_LOG_PATH"] = tmp_path / "logs" / "step1-splitter.log"
     return backend_app.app.test_client()
 
 
@@ -73,6 +75,29 @@ def test_demo_split_result_returns_prebuilt_payload(client):
     assert payload["target_audience"] == "女频"
     assert payload["genre"] == "豪门恩怨"
     assert "relationship_summary" in payload["relationship_data"]
+
+
+def test_infer_outline_analysis_prefers_explicit_splitter_fields():
+    split_text = """
+【一、世界观】
+现代都市
+【男/女频】：女频
+【题材】：豪门恩怨
+
+【二、核心梗】
+【核心梗】：追妻火葬场、豪门误会
+【核心冲突】：陆沉误会许薇背叛，在离婚后疯狂挽回
+【核心冲突场景】：陆家老宅宴会厅
+
+【三、故事背景】
+现代城市 + 豪门家族权力场
+""".strip()
+
+    result = backend_app.infer_outline_analysis_from_text(split_text, parsed_outline={})
+
+    assert result["original_audience"] == "女频"
+    assert result["original_genre"] == "豪门恩怨"
+    assert result["original_core_scene"] == "陆家老宅宴会厅"
 
 
 def test_oauth_callback_creates_session_user(client, monkeypatch: pytest.MonkeyPatch):
@@ -260,6 +285,78 @@ def test_pipeline_write_start_reuses_canonical_job_id_for_task(client, monkeypat
     assert payload["job_id"] == "job_task_demo_step3_start"
     assert payload["task_id"] == "task_demo_step3_start"
     assert "job_task_demo_step3_start" in backend_app.WRITE_JOBS
+
+
+def test_pipeline_split_writes_step1_splitter_log(client, monkeypatch: pytest.MonkeyPatch):
+    class _DummySplitter:
+        API_PRESETS = {
+            "volcengine": {
+                "url": "https://example.com/v1",
+                "model": "demo-model",
+                "api_key_env": "DEMO_SPLIT_API_KEY",
+                "default_api_key": "demo-key",
+                "temperature": 0.2,
+            }
+        }
+        HOOK_TAG_RETRIEVAL_TOP_K = 12
+
+        class SplitConfig:
+            def __init__(self, api_key, base_url, model, temperature, max_tokens):
+                self.api_key = api_key
+                self.base_url = base_url
+                self.model = model
+                self.temperature = temperature
+                self.max_tokens = max_tokens
+
+        @staticmethod
+        def generate_split_result(config, novel_text, use_openai_lib=False):
+            return "【七、小说大纲】\n第1章：\n- 剧情：测试剧情"
+
+        @staticmethod
+        def get_last_split_stats_snapshot():
+            return {
+                "total_api_calls": 3,
+                "chapter_rewrite_calls": 1,
+                "rewritten_chapters": [2],
+                "alignment_retries": 0,
+                "fill_triggered": False,
+                "elapsed_seconds": 1.2,
+            }
+
+        @staticmethod
+        def load_hook_tags():
+            return []
+
+    monkeypatch.setattr(backend_app, "get_splitter_module", lambda: _DummySplitter)
+    monkeypatch.setattr(backend_app, "save_snapshot", lambda *_args, **_kwargs: None)
+
+    response = client.post(
+        "/api/pipeline/split",
+        headers={"X-User-Id": "board_user_1", "X-User-Nickname": "看板用户"},
+        json={
+            "task_id": "task_split_log_1",
+            "text": "这是一段用于测试拆解日志写入的原始小说正文。" * 20,
+        },
+    )
+
+    assert response.status_code == 200
+    log_path = Path(backend_app.app.config["STEP1_SPLITTER_LOG_PATH"])
+    assert log_path.exists()
+
+    lines = log_path.read_text(encoding="utf-8").strip().splitlines()
+    assert lines
+    payload = json.loads(lines[-1])
+    assert payload["task_id"] == "task_split_log_1"
+    assert payload["user_id"] == "board_user_1"
+    assert payload["nickname"] == "看板用户"
+    assert payload["success"] is True
+    assert payload["api_preset"] == "volcengine"
+    assert payload["model"] == "demo-model"
+    assert payload["chapter_count"] == 1
+    assert payload["input_chars"] > 200
+    assert payload["total_api_calls"] == 3
+    assert payload["chapter_rewrite_calls"] == 1
+    assert payload["rewritten_chapters"] == [2]
 
 
 def test_step3_save_then_load_roundtrip(client):

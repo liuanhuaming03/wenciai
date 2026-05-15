@@ -8,6 +8,7 @@
 """
 
 import json
+import logging
 import os
 import re
 import sys
@@ -16,6 +17,7 @@ import time
 import uuid
 from copy import deepcopy
 from datetime import timedelta
+from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
 import requests as http_requests
@@ -89,11 +91,14 @@ SNAPSHOT_DIR = BASE_DIR / "tests" / "snapshots"
 SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
 WRITE_JOB_OUTPUT_DIR = BASE_DIR / "output" / "write_jobs"
 WRITE_JOB_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+STEP1_SPLITTER_LOG_PATH = BASE_DIR / "output" / "logs" / "step1-splitter.log"
 
 # 初始化 LLM 提取器（默认使用火山引擎 ARK）
 extractor = LLMExtractor()
 _SPLITTER_MODULE = None
 _WRITER_MODULE = None
+_STEP1_SPLITTER_LOGGER = None
+_STEP1_SPLITTER_LOGGER_PATH = None
 WRITE_JOBS = {}
 WRITE_JOBS_LOCK = threading.Lock()
 
@@ -345,6 +350,65 @@ def get_writer_module():
             from services.writer import novel_generator as mod
         _WRITER_MODULE = mod
     return _WRITER_MODULE
+
+
+def get_step1_splitter_logger():
+    """Get the dedicated step1 splitter file logger."""
+    global _STEP1_SPLITTER_LOGGER, _STEP1_SPLITTER_LOGGER_PATH
+    configured_path = Path(app.config.get("STEP1_SPLITTER_LOG_PATH") or STEP1_SPLITTER_LOG_PATH)
+    if _STEP1_SPLITTER_LOGGER is not None and _STEP1_SPLITTER_LOGGER_PATH == configured_path:
+        return _STEP1_SPLITTER_LOGGER
+
+    configured_path.parent.mkdir(parents=True, exist_ok=True)
+    logger_name = f"wenciai.step1_splitter.{configured_path}"
+    logger = logging.getLogger(logger_name)
+    logger.setLevel(logging.INFO)
+    logger.propagate = False
+    logger.handlers.clear()
+
+    handler = RotatingFileHandler(
+        configured_path,
+        maxBytes=2 * 1024 * 1024,
+        backupCount=5,
+        encoding="utf-8",
+    )
+    handler.setFormatter(logging.Formatter("%(message)s"))
+    logger.addHandler(handler)
+
+    _STEP1_SPLITTER_LOGGER = logger
+    _STEP1_SPLITTER_LOGGER_PATH = configured_path
+    return logger
+
+
+def log_step1_splitter_run(
+    *,
+    task_id: str,
+    user: dict[str, str],
+    success: bool,
+    error: str = "",
+    stats: dict | None = None,
+    api_preset: str = "",
+    model: str = "",
+    chapter_count: int = 0,
+    input_chars: int = 0,
+) -> None:
+    """Write one structured step1 splitter log line."""
+    payload = {
+        "timestamp": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()),
+        "task_id": task_id,
+        "user_id": str(user.get("user_id") or "").strip(),
+        "nickname": str(user.get("nickname") or "").strip(),
+        "user_source": str(user.get("source") or "").strip(),
+        "success": bool(success),
+        "error": str(error or "").strip(),
+        "api_preset": str(api_preset or "").strip(),
+        "model": str(model or "").strip(),
+        "chapter_count": int(chapter_count or 0),
+        "input_chars": int(input_chars or 0),
+    }
+    if stats:
+        payload.update(stats)
+    get_step1_splitter_logger().info(json.dumps(payload, ensure_ascii=False))
 
 
 def infer_title_from_framework(framework_text: str) -> str:
@@ -1354,6 +1418,16 @@ def infer_outline_analysis_from_text(text: str, parsed_outline: dict | None = No
     parsed_outline = parsed_outline or {}
     raw_text = text or parsed_outline.get("raw_text") or ""
 
+    def extract_labeled_value(*labels: str) -> str:
+        for label in labels:
+            pattern = rf"{re.escape(label)}\s*[:：]\s*(.+)"
+            match = re.search(pattern, raw_text)
+            if match:
+                value = str(match.group(1) or "").strip()
+                if value:
+                    return value
+        return ""
+
     worldview_text = (
         parsed_outline.get("worldview")
         or extract_section_text(raw_text, "世界观")
@@ -1369,37 +1443,47 @@ def infer_outline_analysis_from_text(text: str, parsed_outline: dict | None = No
         original_worldview = "现代"
 
     hook_section = extract_section_text(raw_text, "核心梗")
-    original_genre = ""
+    original_genre = extract_labeled_value("【题材】", "题材")
     genre_patterns = [
         r"【?题材】?\s*[:：]\s*([^\n，,；;、]+)",
         r"题材\s*[:：]\s*([^\n，,；;、]+)",
         r"【?核心梗】?\s*[:：]\s*([^\n]+)",
     ]
-    for pattern in genre_patterns:
-        match = re.search(pattern, raw_text)
-        if match:
-            candidate = match.group(1).strip()
-            if candidate:
-                original_genre = re.split(r"[、，,；;\s]+", candidate)[0].strip()
-                break
+    if not original_genre:
+        for pattern in genre_patterns:
+            match = re.search(pattern, raw_text)
+            if match:
+                candidate = match.group(1).strip()
+                if candidate:
+                    original_genre = re.split(r"[、，,；;\s]+", candidate)[0].strip()
+                    break
     if not original_genre and hook_section:
         cleaned = re.sub(r"【?核心梗】?\s*[:：]?", "", hook_section).strip()
         original_genre = re.split(r"[、，,；;\n\s]+", cleaned)[0].strip()
 
-    full_for_audience = raw_text + "\n" + json.dumps(parsed_outline, ensure_ascii=False)
-    original_audience = "女频" if "女频" in full_for_audience else ("男频" if "男频" in full_for_audience else "")
+    explicit_audience = extract_labeled_value("【男/女频】", "男/女频", "频道", "目标读者")
+    if explicit_audience in {"男频", "女频"}:
+        original_audience = explicit_audience
+    else:
+        full_for_audience = raw_text + "\n" + json.dumps(parsed_outline, ensure_ascii=False)
+        original_audience = "女频" if "女频" in full_for_audience else ("男频" if "男频" in full_for_audience else "")
 
     background = (
         parsed_outline.get("story_summary", {}).get("background", "")
         if isinstance(parsed_outline.get("story_summary"), dict)
         else ""
     )
-    scene_text = extract_section_text(raw_text, "故事背景") or background or parsed_outline.get("environment") or ""
-    original_core_scene = ""
-    if scene_text:
-        first_part = re.split(r"[+＋。；;\n]", scene_text)[0].strip()
-        first_part = re.sub(r"^(现代|都市|现代都市|古代|年代|未来|玄幻)", "", first_part).strip(" ，,。")
-        original_core_scene = first_part or scene_text.strip()
+    original_core_scene = (
+        extract_labeled_value("【核心冲突场景】", "核心冲突场景")
+        or str(parsed_outline.get("core_conflict_scene") or "").strip()
+        or str(parsed_outline.get("scene") or "").strip()
+    )
+    if not original_core_scene:
+        scene_text = extract_section_text(raw_text, "故事背景") or background or parsed_outline.get("environment") or ""
+        if scene_text:
+            first_part = re.split(r"[+＋。；;\n]", scene_text)[0].strip()
+            first_part = re.sub(r"^(现代|都市|现代都市|古代|年代|未来|玄幻)", "", first_part).strip(" ，,。")
+            original_core_scene = first_part or scene_text.strip()
 
     return {
         "original_worldview": original_worldview,
@@ -1901,9 +1985,14 @@ def pipeline_split():
     if len(raw_text) < 200:
         return bad_request("原始小说内容过短，请至少提供 200 字以上正文")
 
+    task_id = str(data.get("task_id") or "").strip()
+    user = resolve_current_user()
+    api_preset = "volcengine"
+    chapter_count = 0
+
     try:
         splitter_mod = get_splitter_module()
-        preset = splitter_mod.API_PRESETS.get("volcengine")
+        preset = splitter_mod.API_PRESETS.get(api_preset)
         if not preset:
             return bad_request("无效的拆解模型预设")
 
@@ -1940,16 +2029,39 @@ def pipeline_split():
         chapter_count = len(re.findall(r"(?m)^第(\d+)章[:：]?", result_text))
         payload = {
             "split_result": result_text,
-            "api_preset": "volcengine",
+            "api_preset": api_preset,
             "chapter_count": chapter_count,
             "final_tags": final_tags,
         }
         save_snapshot("step0_split", {"input": {"text_preview": raw_text[:500]}, "output": payload})
+        log_step1_splitter_run(
+            task_id=task_id,
+            user=user,
+            success=True,
+            stats=getattr(splitter_mod, "get_last_split_stats_snapshot", lambda: None)(),
+            api_preset=api_preset,
+            model=config.model,
+            chapter_count=chapter_count,
+            input_chars=len("".join(raw_text.split())),
+        )
 
         print("========== [Pipeline Step 1] 原始小说拆解完成 ==========\n", flush=True)
         return jsonify(payload)
     except Exception as e:
         print(f"[Error] 原始小说拆解失败: {e}", flush=True)
+        splitter_mod = locals().get("splitter_mod")
+        stats_reader = getattr(splitter_mod, "get_last_split_stats_snapshot", lambda: None) if splitter_mod else (lambda: None)
+        log_step1_splitter_run(
+            task_id=task_id,
+            user=user,
+            success=False,
+            error=str(e),
+            stats=stats_reader(),
+            api_preset=api_preset,
+            model=str(locals().get("config").model) if locals().get("config") else "",
+            chapter_count=chapter_count,
+            input_chars=len("".join(raw_text.split())),
+        )
         return jsonify({"error": f"原始小说拆解失败: {str(e)}"}), 500
 
 
