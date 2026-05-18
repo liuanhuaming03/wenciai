@@ -170,6 +170,14 @@ _SENTENCE_END_CORE = set("。！？；…!?")
 _TRAILING_CLOSERS = set('”’」』】）》〕）)]')
 _OPENING_QUOTES = set('“‘「『《（([「')
 _CLOSING_QUOTES = set('”’」』》）)]')
+_QUOTE_PAIRS = {
+    "“": "”",
+    "‘": "’",
+    "「": "」",
+    "『": "』",
+    "《": "》",
+}
+_QUOTE_CLOSE_TO_OPEN = {close: open_ for open_, close in _QUOTE_PAIRS.items()}
 
 
 # ============================================================
@@ -218,8 +226,26 @@ def _extend_cut_to_sentence_closers(text: str, cut: int) -> int:
     return cut
 
 
+def _unclosed_quotes(text: str) -> list[str]:
+    stack: list[str] = []
+    for ch in str(text or ""):
+        if ch in _QUOTE_PAIRS:
+            stack.append(ch)
+            continue
+        if ch in _QUOTE_CLOSE_TO_OPEN:
+            if stack and stack[-1] == _QUOTE_CLOSE_TO_OPEN[ch]:
+                stack.pop()
+            continue
+        if ch == '"':
+            if stack and stack[-1] == '"':
+                stack.pop()
+            else:
+                stack.append(ch)
+    return stack
+
+
 def _split_sentences(text: str) -> list[str]:
-    """按句末标点切分，保留后置引号，绝不降级到逗号。"""
+    """按句末标点切分，保留完整对白，不把引号内短感叹拆成半句。"""
     text = text.strip()
     if not text:
         return []
@@ -230,6 +256,11 @@ def _split_sentences(text: str) -> list[str]:
     while i < n:
         if text[i] in _SENTENCE_END_CORE:
             cut = _extend_cut_to_sentence_closers(text, i + 1)
+            # 句末标点仍处在未闭合对白里时，继续向后合并，避免
+            # “姐妹！黑了！瘦了！” 被拆成多个可 overlap 的半句。
+            if _unclosed_quotes(text[start:cut]):
+                i += 1
+                continue
             seg = text[start:cut].strip()
             if seg:
                 sents.append(seg)
@@ -255,14 +286,7 @@ def _has_sentence_end(text: str) -> bool:
 
 
 def _quote_balanced(text: str) -> bool:
-    s = str(text or "")
-    if s.count("“") != s.count("”"):
-        return False
-    if s.count("‘") != s.count("’"):
-        return False
-    if s.count('"') % 2:
-        return False
-    return True
+    return not _unclosed_quotes(str(text or ""))
 
 
 def _clean_snippet_sentence(sent: str) -> str:
@@ -1223,8 +1247,12 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
             "title": title,
             "chapter_cards": [],
             "character_profiles": [],
+            "source_chapter_count": 0,
+            "chapter_count_mode": "unknown",
         }
         chapter_cards = chapter_card_map(outline_book)
+        source_chapter_count = int(outline_book.get("source_chapter_count", 0) or len(chapter_cards) or 0)
+        chapter_count_mode = str(outline_book.get("chapter_count_mode", "") or ("fixed_10" if source_chapter_count == 10 else ("source_chapters" if source_chapter_count else "unknown")))
 
         for sec_idx, sec in enumerate(sections):
             cleaned = _clean_text("\n".join(sec["lines"]))
@@ -1439,6 +1467,9 @@ def build_vector_db(model_name: str = DEFAULT_LABEL_MODEL, limit: int = 0):
                     "chapter_title": sec["chapter_title"],
                     "chapter_card_id": chapter_card_id,
                     "mapped_chapter_card_id": chapter_card_id,
+                    "outline_source_chapter_count": source_chapter_count,
+                    "outline_chapter_count_mode": chapter_count_mode,
+                    "outline_card_count": len(chapter_cards),
                     "section_type": sec["section_type"],
                     "section_index": sec_idx,
                     "chunk_level": "L1",

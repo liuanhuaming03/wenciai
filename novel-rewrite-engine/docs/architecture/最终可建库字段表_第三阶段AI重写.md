@@ -354,7 +354,6 @@
 | `hook_strength` | varchar(32) | 钩子强度 |
 | `input_status` | varchar(32) | 当前为 `unmapped` 等 |
 | `mapped_chunk_ids_json` | json / text | 映射 chunk 列表 |
-| `next_chapter_expectation` | text | 下章承接期待 |
 | `notes` | text | 备注 |
 | `created_at` | datetime | 创建时间 |
 

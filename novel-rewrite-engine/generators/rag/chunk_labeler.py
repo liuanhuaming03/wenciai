@@ -40,9 +40,25 @@ if not PROMPT_PATH.exists():
 CACHE_DIR = PROJECT_ROOT / "outputs" / "chunk_label_cache"
 LABELER_CONFIG_PATH = resolve_config_path("chunk_labeler")
 
-OUTLINE_SECTION_RE = re.compile(r"^【([一二三四五六七]+)、([^】]+)】\s*$")
-CHAPTER_HEADER_RE = re.compile(r"^第(\d+)章[:：]?\s*$")
+OUTLINE_SECTION_RE = re.compile(r"^【([一二三四五六七八九十\d]+)、([^】]+)】\s*$")
+CHAPTER_HEADER_RE = re.compile(r"^第([一二三四五六七八九十\d]+)章[:：]?\s*$")
 PLOT_LINE_RE = re.compile(r"^-+\s*剧情[:：]\s*(.+)$")
+_CN_NUM = {"零": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
+
+
+def _normalize_chapter_label(raw: str) -> int:
+    text = str(raw or "").strip()
+    if text.isdigit():
+        return int(text)
+    if text in _CN_NUM:
+        return _CN_NUM[text]
+    if len(text) == 2 and text[0] == "十" and text[1] in _CN_NUM:
+        return 10 + _CN_NUM[text[1]]
+    if len(text) == 2 and text[1] == "十" and text[0] in _CN_NUM:
+        return _CN_NUM[text[0]] * 10
+    if len(text) == 3 and text[1] == "十" and text[0] in _CN_NUM and text[2] in _CN_NUM:
+        return _CN_NUM[text[0]] * 10 + _CN_NUM[text[2]]
+    return 0
 
 
 def _load_json(path: Path) -> dict:
@@ -276,7 +292,7 @@ def _parse_outline_context(outline_text: str) -> dict[str, Any]:
         if ch_match:
             if current_chapter:
                 chapter_map[current_chapter] = "\n".join(chapter_lines).strip()
-            current_chapter = str(int(ch_match.group(1)))
+            current_chapter = str(_normalize_chapter_label(ch_match.group(1)) or ch_match.group(1))
             chapter_lines = [line]
             continue
         if current_chapter:

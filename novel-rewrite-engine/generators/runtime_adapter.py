@@ -12,6 +12,7 @@ from generators.io.output_writer import save_reference_files as io_save_referenc
 from generators.io.trace_writer import chapter_reference_payload as io_chapter_reference_payload
 from generators.planning.blueprint import extract_blueprint as planning_extract_blueprint
 from generators.planning.chapter_plan import plan_chapters as planning_plan_chapters
+from generators.planning.scene_card import build_fallback_scene_card as planning_build_fallback_scene_card
 from generators.planning.scene_card import build_scene_card as planning_build_scene_card
 from generators.rag.runtime.fewshot_builder import build_bestseller_fewshot_examples as rag_build_bestseller_fewshot_examples
 from generators.rag.runtime.fewshot_builder import build_intro_chunk_index as rag_build_intro_chunk_index
@@ -161,6 +162,10 @@ def build_scene_card(
         extra_requirement=extra_requirement,
         humanized=humanized,
     )
+
+
+def build_fallback_scene_card(chapter: dict) -> dict:
+    return planning_build_fallback_scene_card(chapter, runtime.c)
 
 
 def generate_chapter(

@@ -19,6 +19,25 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
+# 自动加载项目根目录 .env，确保 VOLCENGINE_API_KEY 等变量在子进程中可用
+_PROJECT_ROOT_FOR_ENV = Path(__file__).resolve().parents[2]
+for _env_candidate in [_PROJECT_ROOT_FOR_ENV / ".env", _PROJECT_ROOT_FOR_ENV / "backend" / ".env"]:
+    if _env_candidate.exists():
+        try:
+            from dotenv import load_dotenv
+            load_dotenv(_env_candidate, override=False)
+        except ImportError:
+            # dotenv 未安装时手动解析 .env
+            with open(_env_candidate, encoding="utf-8") as _f:
+                for _line in _f:
+                    _line = _line.strip()
+                    if _line and not _line.startswith("#") and "=" in _line:
+                        _k, _, _v = _line.partition("=")
+                        _k, _v = _k.strip(), _v.strip()
+                        if _k and _k not in os.environ:
+                            os.environ[_k] = _v
+        break
+
 try:
     from tqdm import tqdm
 
@@ -353,9 +372,18 @@ def build_changdu_fetcher(cookie: str, use_browser: bool = True) -> Callable[[Ca
     return fetch_source
 
 
-def build_splitter_runner(splitter_script: Path, python_bin: str) -> Callable[[Path, Path], SplitResult]:
+def build_splitter_runner(
+    splitter_script: Path,
+    python_bin: str,
+    fast_history: bool = False,
+    rag_corpus_mode: bool = True,
+) -> Callable[[Path, Path], SplitResult]:
     def split_source(source_path: Path, output_path: Path) -> SplitResult:
         command = [python_bin, str(splitter_script), str(source_path), "-o", str(output_path)]
+        if fast_history:
+            command.append("--fast-history")
+        if rag_corpus_mode:
+            command.append("--rag-corpus-mode")
         completed = subprocess.run(command, capture_output=True, text=True)
         if completed.returncode != 0:
             message = (completed.stderr or completed.stdout or "拆解脚本执行失败").strip()
@@ -575,6 +603,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--splitter-script", default=str(SPLITTER_SCRIPT), help="拆解脚本路径")
     parser.add_argument("--python-bin", default=sys.executable, help="Python 解释器路径")
     parser.add_argument("--no-browser", action="store_true", help="禁用 Playwright 兜底抓取")
+    parser.add_argument("--high-quality-split", action="store_true", help="对历史任务禁用 fast_history，改走高质量拆解")
+    parser.add_argument("--fixed-10-outline", action="store_true", help="历史拆解也强制输出10章；默认用于RAG语料建库并尊重原文章节")
     return parser.parse_args()
 
 
@@ -692,7 +722,12 @@ def main() -> int:
         )
 
         fetch_source = build_changdu_fetcher(cookie=cookie, use_browser=not args.no_browser)
-        split_source = build_splitter_runner(Path(args.splitter_script).resolve(), args.python_bin)
+        split_source = build_splitter_runner(
+            Path(args.splitter_script).resolve(),
+            args.python_bin,
+            fast_history=not args.high_quality_split,
+            rag_corpus_mode=not args.fixed_10_outline,
+        )
         orchestrator.fetch_source = fetch_source
         orchestrator.split_source = split_source
         orchestrator.run_from_candidates(
@@ -702,6 +737,31 @@ def main() -> int:
             run_dir=run_dir,
             logger=logger,
         )
+
+        # ── 补拆阶段：对 split_failed 的书籍自动重试一次 ──
+        summary_path = run_dir / "summary.json"
+        retry_needed = False
+        if summary_path.exists():
+            try:
+                summary_data = json.loads(summary_path.read_text(encoding="utf-8"))
+                if int(summary_data.get("split_failed", 0)) > 0:
+                    retry_needed = True
+            except Exception:
+                pass
+
+        if retry_needed:
+            failed_count = int(summary_data.get("split_failed", 0))
+            logger.info(f"检测到 {failed_count} 本拆解失败，启动自动补拆（重试1次）")
+            # 重跑会自动跳过已有 split_result.txt 的书，只重试失败的
+            orchestrator.run_from_candidates(
+                candidates,
+                business_day,
+                total_top_rows=total_top_rows,
+                run_dir=run_dir,
+                logger=logger,
+            )
+            logger.info("自动补拆阶段完成")
+
         return 0
     except Exception as exc:
         logger.info(f"任务失败：{exc}")

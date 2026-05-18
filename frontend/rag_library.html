@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG 库浏览器</title>
+<style>
+:root {
+  --bg: #0a0e14; --panel: #111821; --panel2: #0d131b; --border: rgba(0,212,255,0.14);
+  --accent: #00d4ff; --neon: #00f5d4; --text: #d5dee8; --muted: #8090a4;
+  --warn: #ffd166; --danger: #ff6b6b; --soft: rgba(255,255,255,0.045);
+  --font: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 13px; line-height: 1.65; }
+button, input, select { font: inherit; }
+.header { height: 60px; padding: 0 22px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); background: rgba(10,14,20,0.94); position: sticky; top: 0; z-index: 10; }
+.header h1 { margin: 0; color: var(--accent); font-size: 1.05rem; }
+.header a { color: var(--muted); text-decoration: none; border: 1px solid rgba(255,255,255,0.08); padding: 5px 10px; border-radius: 6px; }
+.header a:hover { color: var(--accent); border-color: var(--accent); }
+.status { margin-left: auto; color: var(--muted); font-size: 0.72rem; }
+.layout { display: grid; grid-template-columns: 360px 1fr; min-height: calc(100vh - 60px); }
+.sidebar { border-right: 1px solid var(--border); background: var(--panel2); padding: 14px; position: sticky; top: 60px; height: calc(100vh - 60px); overflow: auto; }
+.main { padding: 18px 22px 44px; max-width: 1580px; min-width: 0; }
+.search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.input, .select { width: 100%; background: #080d13; color: var(--text); border: 1px solid rgba(255,255,255,0.09); border-radius: 7px; padding: 8px 10px; outline: none; }
+.input:focus, .select:focus { border-color: var(--accent); }
+.book-list { display: grid; gap: 8px; }
+.book-item { border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 10px; background: rgba(255,255,255,0.025); cursor: pointer; }
+.book-item:hover, .book-item.active { border-color: var(--accent); background: rgba(0,212,255,0.055); }
+.book-title { color: var(--text); font-weight: 800; margin-bottom: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.book-meta, .muted { color: var(--muted); font-size: 0.7rem; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.chip { border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.025); border-radius: 5px; padding: 2px 6px; color: var(--muted); font-size: 0.68rem; }
+.chip.hot { border-color: rgba(0,245,212,0.25); color: var(--neon); }
+.chip.warn { border-color: rgba(255,209,102,0.28); color: var(--warn); }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat { border: 1px solid var(--border); border-radius: 9px; background: var(--panel); padding: 12px 14px; }
+.stat .num { color: var(--accent); font-size: 1.42rem; font-weight: 900; }
+.stat .label { color: var(--muted); font-size: 0.7rem; }
+.tabs { display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; }
+.tab { border: 1px solid rgba(255,255,255,0.08); color: var(--muted); background: var(--panel); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.tab.active { color: var(--neon); border-color: var(--neon); background: rgba(0,245,212,0.06); }
+.panel { border: 1px solid var(--border); border-radius: 10px; background: var(--panel); margin-bottom: 14px; overflow: hidden; }
+.panel-head { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.panel-title { color: var(--accent); font-weight: 900; }
+.panel-body { padding: 14px; }
+.dist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.bar-row { display: grid; grid-template-columns: minmax(0,1fr) 52px; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.035); }
+.bar-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bar-count { color: var(--muted); text-align: right; }
+.field-row { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 12px; align-items: start; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.035); }
+.field-label { color: var(--muted); }
+.field-value { color: var(--text); white-space: pre-wrap; word-break: break-word; }
+.field-value.missing { color: var(--warn); }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.chapter { border: 1px solid rgba(255,255,255,0.08); border-radius: 9px; margin-bottom: 10px; background: rgba(0,0,0,0.12); overflow: hidden; }
+.chapter-head { padding: 10px 12px; display: flex; gap: 10px; align-items: center; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.chapter-head:hover { background: rgba(0,212,255,0.035); }
+.chapter-title { color: var(--neon); font-weight: 900; }
+.chapter-body { display: none; padding: 10px; }
+.chapter.open .chapter-body { display: grid; gap: 10px; }
+.record { border: 1px solid rgba(0,245,212,0.18); border-radius: 8px; background: rgba(0,245,212,0.028); padding: 10px 12px; }
+.record-text { white-space: pre-wrap; word-break: break-word; margin-bottom: 8px; color: var(--text); }
+.record-details { margin-top: 8px; }
+.record-details summary { color: var(--warn); cursor: pointer; }
+.mono-box { margin-top: 8px; padding: 10px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.06); border-radius: 7px; white-space: pre-wrap; word-break: break-word; color: var(--muted); max-height: 260px; overflow: auto; }
+.empty { color: var(--muted); text-align: center; padding: 50px 20px; }
+.danger { color: var(--danger); }
+.warn-text { color: var(--warn); }
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>RAG 库浏览器</h1>
+  <a href="/rag-debug">检索链路调试</a>
+  <span class="status" id="status">加载中...</span>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="search-row">
+      <input class="input" id="bookSearch" placeholder="搜索标题 / 来源 / book_id">
+      <button class="tab" onclick="loadBooks()">查询</button>
+    </div>
+    <div class="book-list" id="bookList"></div>
+  </aside>
+  <main class="main">
+    <div id="summary"></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="overview" onclick="switchTab('overview')">总览</button>
+      <button class="tab" data-tab="chunks" onclick="switchTab('chunks')">正文片段库</button>
+      <button class="tab" data-tab="outlines" onclick="switchTab('outlines')">梗概库</button>
+      <button class="tab" data-tab="diagnostics" onclick="switchTab('diagnostics')">标签诊断</button>
+      <button class="tab" data-tab="search" onclick="switchTab('search')">全库搜索</button>
+    </div>
+    <div id="content"></div>
+  </main>
+</div>
+
+<script>
+let manifestData = null;
+let books = [];
+let selectedBook = null;
+let selectedBookData = null;
+let currentTab = 'overview';
+
+async function fetchJSON(url) {
+  const resp = await fetch(url);
+  const data = await resp.json();
+  if (!resp.ok) throw new Error(data.error || '请求失败');
+  return data;
+}
+
+async function init() {
+  try {
+    manifestData = await fetchJSON('/api/rag_library/manifest');
+    renderSummary();
+    await loadBooks();
+    switchTab('overview');
+    const m = manifestData.manifest || {};
+    document.getElementById('status').textContent = '导出时间: ' + (m.generated_at || '未知');
+  } catch (err) {
+    document.getElementById('status').textContent = err.message;
+    document.getElementById('content').innerHTML = '<div class="empty danger">' + escapeHTML(err.message) + '</div>';
+  }
+}
+
+async function loadBooks() {
+  const q = document.getElementById('bookSearch').value.trim();
+  const data = await fetchJSON('/api/rag_library/books' + (q ? '?q=' + encodeURIComponent(q) : ''));
+  books = data.books || [];
+  renderBooks();
+  if (!selectedBook && books.length) await selectBook(books[0].book_id);
+}
+
+async function selectBook(bookId) {
+  selectedBook = bookId;
+  selectedBookData = await fetchJSON('/api/rag_library/book?book_id=' + encodeURIComponent(bookId));
+  renderBooks();
+  renderCurrentTab();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab[data-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+  renderCurrentTab();
+}
+
+function renderSummary() {
+  const summary = manifestData.summary || {};
+  const exports = manifestData.exports || {};
+  document.getElementById('summary').innerHTML = `
+    <div class="summary-grid">
+      ${stat(summary.book_count || 0, '小说数')}
+      ${stat(summary.chunk_records || 0, '正文库记录')}
+      ${stat(summary.outline_records || 0, '梗概库记录')}
+      ${stat((exports.chunks || {}).collection || '-', '正文集合')}
+      ${stat((exports.outlines || {}).collection || '-', '梗概集合')}
+    </div>
+  `;
+}
+
+function renderBooks() {
+  const el = document.getElementById('bookList');
+  if (!books.length) {
+    el.innerHTML = '<div class="empty">没有匹配小说</div>';
+    return;
+  }
+  el.innerHTML = books.map(book => `
+    <div class="book-item ${book.book_id === selectedBook ? 'active' : ''}" onclick="selectBook('${escapeAttr(book.book_id)}')">
+      <div class="book-title">${escapeHTML(book.title || book.source || book.book_id)}</div>
+      <div class="book-meta">${escapeHTML(book.source || '')}</div>
+      <div class="chips">
+        <span class="chip hot">${escapeHTML(book.book_id)}</span>
+        <span class="chip">章节 ${book.chapter_count}</span>
+        <span class="chip">chunk ${book.chunk_records}</span>
+        <span class="chip">outline ${book.outline_records}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCurrentTab() {
+  if (currentTab === 'overview') return renderOverview();
+  if (!selectedBookData && currentTab !== 'search') {
+    document.getElementById('content').innerHTML = '<div class="empty">请先选择小说</div>';
+    return;
+  }
+  if (currentTab === 'chunks') return renderChunks();
+  if (currentTab === 'outlines') return renderOutlines();
+  if (currentTab === 'diagnostics') return renderDiagnostics();
+  if (currentTab === 'search') return renderSearch();
+}
+
+function renderOverview() {
+  const s = manifestData.summary || {};
+  const book = selectedBookData ? selectedBookData.book : null;
+  document.getElementById('content').innerHTML = `
+    ${book ? panel('当前小说', `
+      <div class="summary-grid">
+        ${stat(book.chapter_count || 0, '正文章节')}
+        ${stat(book.outline_chapter_count || 0, '梗概章节卡')}
+        ${stat(book.body_chunks || 0, 'body_chunk')}
+        ${stat(book.style_snippets || 0, 'style_snippet')}
+      </div>
+      <div class="muted">${escapeHTML(book.title || '')}<br>${escapeHTML(book.source || '')}<br>${escapeHTML(book.book_id || '')}</div>
+    `) : ''}
+    <div class="dist-grid">
+      ${distPanel('record_type', s.record_type)}
+      ${distPanel('snippet_type', s.snippet_type)}
+      ${distPanel('scene_function', s.scene_function)}
+      ${distPanel('story_phase', s.story_phase)}
+      ${distPanel('label_source', s.label_source)}
+    </div>
+  `;
+}
+
+function renderChunks() {
+  const chapters = selectedBookData.chapters || [];
+  const oldChapter = document.getElementById('chapterFilter')?.value || '';
+  const oldSnippet = document.getElementById('snippetFilter')?.value || '';
+  document.getElementById('content').innerHTML = panel('正文片段库 · ' + escapeHTML(selectedBookData.book.title || selectedBook), `
+    <div class="filters">
+      <select class="select" id="chapterFilter" onchange="renderChunks()">
+        <option value="">全部章节</option>
+        ${chapters.map(ch => `<option value="${escapeAttr(ch.chapter_no)}" ${String(ch.chapter_no) === oldChapter ? 'selected' : ''}>${escapeHTML(chapterOptionLabel(ch))}</option>`).join('')}
+      </select>
+      <select class="select" id="snippetFilter" onchange="renderChunks()">
+        <option value="">全部 snippet_type</option>
+        ${['dialogue','action','emotion','hook','setting'].map(v => `<option ${v === oldSnippet ? 'selected' : ''}>${v}</option>`).join('')}
+      </select>
+    </div>
+    ${renderChapterList(chapters, oldChapter, oldSnippet)}
+  `);
+}
+
+function renderChapterList(chapters, oldChapter, oldSnippet) {
+  let shown = chapters;
+  if (oldChapter) shown = shown.filter(ch => String(ch.chapter_no) === oldChapter);
+  return shown.map((ch, idx) => {
+    let records = oldSnippet ? ch.records.filter(r => (r.metadata.snippet_type || '') === oldSnippet) : ch.records;
+    if (isIntroChapter(ch.chapter_no) && !oldSnippet) {
+      records = records.filter(r => (r.metadata.record_type || '') === 'body_chunk');
+    }
+    if (!records.length) return '';
+    return `
+      <div class="chapter ${idx === 0 ? 'open' : ''}">
+        <div class="chapter-head" onclick="this.parentElement.classList.toggle('open')">
+          <span class="chapter-title">${escapeHTML(chapterLabel(ch.chapter_no))}</span>
+          <span class="muted">${records.length} 条</span>
+          <span class="chips">${smallDist(ch.stats.snippet_type)}</span>
+        </div>
+        <div class="chapter-body">
+          ${records.map(recordCard).join('')}
+        </div>
+      </div>
+    `;
+  }).join('') || '<div class="empty">当前过滤条件下没有片段</div>';
+}
+
+function renderOutlines() {
+  const groups = selectedBookData.outline_records || {};
+  const order = ['outline_book', 'character_profile', 'chapter_card'];
+  const keys = [...order, ...Object.keys(groups).filter(k => !order.includes(k))];
+  document.getElementById('content').innerHTML = keys.map(key => {
+    const records = groups[key] || [];
+    if (!records.length) return '';
+    return panel(key + ' · ' + records.length + ' 条', records.map(outlineRecordCard).join(''));
+  }).join('') || '<div class="empty">没有梗概记录</div>';
+}
+
+function renderDiagnostics() {
+  const d = selectedBookData.diagnostics || {};
+  document.getElementById('content').innerHTML = `
+    ${panel('章节对应', `
+      <div class="chips">
+        <span class="chip ${d.missing_outline_chapters?.length ? 'warn' : 'hot'}">正文有但梗概缺: ${(d.missing_outline_chapters || []).join(', ') || '无'}</span>
+        <span class="chip ${d.outline_without_chunks?.length ? 'warn' : 'hot'}">梗概有但正文缺: ${(d.outline_without_chunks || []).join(', ') || '无'}</span>
+      </div>
+    `)}
+    ${panel('空标签统计', `
+      <div class="summary-grid">
+        ${stat(d.empty_scene_function_records || 0, 'scene_function 为空')}
+        ${stat(d.empty_story_phase_records || 0, 'story_phase 为空')}
+      </div>
+    `)}
+    ${panel('低信号章节', `
+      ${(d.low_signal_chapters || []).map(ch => `
+        <div class="bar-row">
+          <div class="bar-label">${escapeHTML(chapterLabel(ch.chapter_no))} · action ${ch.action} / hook ${ch.hook} / emotion ${ch.emotion} / dialogue ${ch.dialogue}</div>
+          <div class="bar-count">${ch.records}</div>
+        </div>
+      `).join('') || '<div class="muted">未发现明显低信号章节</div>'}
+    `)}
+  `;
+}
+
+function renderSearch() {
+  document.getElementById('content').innerHTML = panel('全库搜索', `
+    <div class="filters">
+      <input class="input" id="globalQ" placeholder="文本搜索：原文 / retrieval_text / 标题">
+      <input class="input" id="globalBook" placeholder="book_id，可留空" value="${escapeAttr(selectedBook || '')}">
+      <input class="input" id="globalChapter" placeholder="chapter_no">
+      <select class="select" id="globalRecordType"><option value="">record_type</option><option>body_chunk</option><option>style_snippet</option><option>chapter_card</option><option>outline_book</option><option>character_profile</option></select>
+      <select class="select" id="globalSnippet"><option value="">snippet_type</option><option>dialogue</option><option>action</option><option>emotion</option><option>hook</option><option>setting</option></select>
+      <input class="input" id="globalScene" placeholder="scene_function_tag">
+      <input class="input" id="globalPhase" placeholder="story_phase_tag">
+      <button class="tab active" onclick="runSearch()">搜索</button>
+    </div>
+    <div id="searchResult" class="muted">输入条件后搜索。留空时默认展示前 80 条。</div>
+  `);
+}
+
+function outlineRecordCard(r) {
+  const m = r.metadata || {};
+  const type = m.record_type || '';
+  if (type === 'outline_book') {
+    return structuredCard('全书梗概', [
+      ['书名', m.title || r.title],
+      ['章节数', m.source_chapter_count],
+      ['章节模式', m.chapter_count_mode],
+      ['男/女频', extractLine(r.document, '男/女频')],
+      ['题材', extractLine(r.document, '题材')],
+      ['世界观', extractLine(r.document, '世界观')],
+      ['核心梗', extractLine(r.document, '核心梗')],
+      ['核心冲突', extractLine(r.document, '核心冲突')],
+      ['开场冲突', extractLine(r.document, '开场冲突')],
+      ['主角画像', extractLine(r.document, '主角画像')],
+      ['主线事件', extractLine(r.document, '主线事件')],
+      ['结局', extractLine(r.document, '结局')],
+      ['卖点', extractLine(r.document, '卖点')],
+    ], r);
+  }
+  if (type === 'character_profile') {
+    return structuredCard('人物卡', [
+      ['人物', extractLine(r.document, '人物')],
+      ['定位', extractLine(r.document, '定位')],
+      ['关系定位', extractLine(r.document, '关系定位')],
+      ['阵营', extractLine(r.document, '阵营')],
+      ['标签', extractLine(r.document, '标签')],
+      ['性格', extractLine(r.document, '性格')],
+      ['经历', extractLine(r.document, '经历')],
+      ['情感变化', extractLine(r.document, '情感变化')],
+      ['最终结局', extractLine(r.document, '最终结局')],
+    ], r);
+  }
+  if (type === 'chapter_card') {
+    return structuredCard('章节卡', [
+      ['章节', chapterLabel(m.chapter_no || r.chapter_no)],
+      ['阶段', extractLine(r.document, '阶段')],
+      ['章节功能', extractLine(r.document, '章节功能')],
+      ['剧情', extractLine(r.document, '剧情')],
+      ['文章情绪', extractLine(r.document, '文章情绪')],
+      ['读者情绪', extractLine(r.document, '读者情绪')],
+      ['节奏', extractLine(r.document, '节奏')],
+      ['冲突', extractLine(r.document, '冲突')],
+      ['关键事件', extractLine(r.document, '关键事件')],
+      ['关键人物', extractLine(r.document, '关键人物')],
+      ['场景', extractLine(r.document, '场景')],
+      ['证据', extractLine(r.document, '证据')],
+      ['钩子', extractLine(r.document, '钩子')],
+    ], r);
+  }
+  return recordCard(r);
+}
+
+function structuredCard(title, rows, record) {
+  const body = rows.map(([key, value]) => {
+    const text = String(value ?? '').trim();
+    const missing = !text;
+    return `<div class="field-row"><div class="field-label">${escapeHTML(key)}</div><div class="field-value ${missing ? 'missing' : ''}">${missing ? '解析未命中' : escapeHTML(text)}</div></div>`;
+  }).join('');
+  const m = record.metadata || {};
+  return `
+    <div class="record">
+      <div class="record-text" style="color:var(--accent);font-weight:900;">${escapeHTML(title)}</div>
+      ${body}
+      <div class="chips" style="margin-top:10px;">
+        <span class="chip">来源: ${escapeHTML(m.source || record.source || '')}</span>
+        <span class="chip">record: ${escapeHTML(m.record_type || '')}</span>
+        ${m.chapter_no ? `<span class="chip">章: ${escapeHTML(chapterLabel(m.chapter_no))}</span>` : ''}
+      </div>
+      <details class="record-details">
+        <summary>查看原始 document / metadata</summary>
+        <div class="mono-box">${escapeHTML(record.document || record.preview || '')}</div>
+        <div class="mono-box">${escapeHTML(JSON.stringify(m, null, 2))}</div>
+      </details>
+    </div>
+  `;
+}
+
+function extractLine(text, key) {
+  const prefix = key + ':';
+  const prefixCn = key + '：';
+  for (const raw of String(text || '').split(/\n/)) {
+    const line = raw.trim();
+    if (line.startsWith(prefix)) return line.slice(prefix.length).trim();
+    if (line.startsWith(prefixCn)) return line.slice(prefixCn.length).trim();
+  }
+  return '';
+}
+
+async function runSearch() {
+  const params = new URLSearchParams();
+  const fields = [
+    ['q', 'globalQ'], ['book_id', 'globalBook'], ['chapter_no', 'globalChapter'],
+    ['record_type', 'globalRecordType'], ['snippet_type', 'globalSnippet'],
+    ['scene_function_tag', 'globalScene'], ['story_phase_tag', 'globalPhase']
+  ];
+  fields.forEach(([key, id]) => {
+    const value = document.getElementById(id).value.trim();
+    if (value) params.set(key, value);
+  });
+  const data = await fetchJSON('/api/rag_library/search?' + params.toString());
+  document.getElementById('searchResult').innerHTML = `
+    <div class="muted" style="margin-bottom:10px;">共 ${data.total} 条，显示 ${data.records.length} 条</div>
+    ${(data.records || []).map(recordCard).join('') || '<div class="empty">没有匹配记录</div>'}
+  `;
+}
+
+function recordCard(r) {
+  const m = r.metadata || {};
+  const tags = [
+    ['来源', m.source || r.source],
+    ['章', chapterLabel(r.chapter_no)],
+    ['record', m.record_type],
+    ['level', m.chunk_level],
+    ['snippet', m.snippet_type],
+    ['场景', m.scene_function_tag],
+    ['阶段', m.story_phase_tag],
+    ['功能', m.narrative_function || m.chapter_function],
+    ['语义', m.semantic_tag],
+    ['情绪', m.emotion_tag_text],
+    ['读者', m.reader_effect_tag_text],
+    ['动作', m.action_pattern_tag],
+    ['label', m.label_source],
+    ['conf', m.label_confidence]
+  ].filter(item => item[1] !== undefined && item[1] !== null && String(item[1]) !== '');
+  const retrieval = [m.retrieval_text || r.retrieval_text, m._search_text || r.search_text].filter(Boolean).join('\n\n--- search text ---\n');
+  return `
+    <div class="record">
+      <div class="record-text">${escapeHTML(r.document || r.preview || '')}</div>
+      <div class="chips">${tags.map(([k,v]) => `<span class="chip">${escapeHTML(k)}: ${escapeHTML(String(v)).slice(0, 80)}</span>`).join('')}</div>
+      <details class="record-details">
+        <summary>查看 retrieval_text / metadata</summary>
+        ${retrieval ? `<div class="mono-box">${escapeHTML(retrieval)}</div>` : ''}
+        <div class="mono-box">${escapeHTML(JSON.stringify(m, null, 2))}</div>
+      </details>
+    </div>
+  `;
+}
+
+function stat(num, label) {
+  return `<div class="stat"><div class="num">${escapeHTML(formatNum(num))}</div><div class="label">${escapeHTML(label)}</div></div>`;
+}
+
+function panel(title, body) {
+  return `<section class="panel"><div class="panel-head"><span class="panel-title">${escapeHTML(title)}</span></div><div class="panel-body">${body}</div></section>`;
+}
+
+function distPanel(title, items) {
+  return panel(title, (items || []).slice(0, 18).map(item => `
+    <div class="bar-row"><div class="bar-label">${escapeHTML(item.label)}</div><div class="bar-count">${item.count}</div></div>
+  `).join('') || '<div class="muted">无数据</div>');
+}
+
+function smallDist(items) {
+  return (items || []).slice(0, 5).map(item => `<span class="chip">${escapeHTML(item.label)} ${item.count}</span>`).join('');
+}
+
+function isIntroChapter(value) {
+  return String(value ?? '').trim() === '0';
+}
+
+function chapterLabel(value) {
+  return isIntroChapter(value) ? '导语' : '第 ' + String(value ?? '未分章') + ' 章';
+}
+
+function chapterOptionLabel(ch) {
+  if (isIntroChapter(ch.chapter_no)) {
+    const mainCount = (ch.records || []).filter(r => (r.metadata.record_type || '') === 'body_chunk').length;
+    return `导语 · ${mainCount || 1} 条主导语 / 共 ${ch.records.length} 片段`;
+  }
+  return `${chapterLabel(ch.chapter_no)} · ${ch.records.length} 条`;
+}
+
+function formatNum(value) {
+  if (typeof value === 'number') return value.toLocaleString('zh-CN');
+  return String(value ?? '');
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function escapeAttr(value) {
+  return escapeHTML(value).replace(/`/g, '&#96;');
+}
+
+document.getElementById('bookSearch').addEventListener('keydown', event => {
+  if (event.key === 'Enter') loadBooks();
+});
+
+init();
+</script>
+</body>
+</html>

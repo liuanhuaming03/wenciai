@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 
-PROJECT_ROOT = Path("/Users/anan/PycharmProjects/wenciai/novel-splitter")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PIPELINE_PATH = PROJECT_ROOT / "scripts" / "daily_rank_once_pipeline.py"
 TIANZHI_PATH = PROJECT_ROOT / "scripts" / "tianzhi" / "scripts" / "fetch_tianzhi_daily_top.py"
 SPLITTER_PATH = PROJECT_ROOT / "novel_splitter1.0.py"
@@ -363,6 +363,58 @@ class DailyRankOncePipelineTests(unittest.TestCase):
         self.assertEqual("前任 / 对立", relationship_data["relationships"][0]["relation"])
         self.assertEqual("叶南星", relationship_data["relationships"][0]["source"])
         self.assertEqual("傅淮川", relationship_data["relationships"][0]["target"])
+
+
+    def test_splitter_parse_args_supports_fast_history_and_rag_corpus_flags(self):
+        splitter_mod = load_module("novel_splitter_runtime_fast_flag", SPLITTER_PATH)
+
+        original_argv = sys.argv[:]
+        try:
+            sys.argv = ["novel_splitter1.0.py", "input.txt", "--fast-history", "--rag-corpus-mode"]
+            args = splitter_mod.parse_args()
+        finally:
+            sys.argv = original_argv
+
+        self.assertTrue(args.fast_history)
+        self.assertTrue(args.rag_corpus_mode)
+
+    def test_build_splitter_runner_passes_fast_history_flag(self):
+        pipeline_mod = load_module("daily_rank_once_pipeline_fast_runner", PIPELINE_PATH)
+
+        captured = {}
+
+        class FakeCompleted:
+            def __init__(self):
+                self.returncode = 0
+                self.stdout = "ok"
+                self.stderr = ""
+
+        def fake_run(command, capture_output, text):
+            captured["command"] = command
+            output_path = Path(command[command.index("-o") + 1])
+            output_path.write_text("拆解结果", encoding="utf-8")
+            return FakeCompleted()
+
+        original_run = pipeline_mod.subprocess.run
+        pipeline_mod.subprocess.run = fake_run
+        try:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                source_path = Path(tmpdir) / "source.txt"
+                output_path = Path(tmpdir) / "split_result.txt"
+                source_path.write_text("正文", encoding="utf-8")
+
+                runner = pipeline_mod.build_splitter_runner(
+                    SPLITTER_PATH,
+                    python_bin="python3",
+                    fast_history=True,
+                )
+                result = runner(source_path, output_path)
+        finally:
+            pipeline_mod.subprocess.run = original_run
+
+        self.assertEqual("success", result.status)
+        self.assertIn("--fast-history", captured["command"])
+        self.assertIn("--rag-corpus-mode", captured["command"])
 
 
 if __name__ == "__main__":

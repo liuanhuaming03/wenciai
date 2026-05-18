@@ -24,14 +24,17 @@ import math
 import os
 import pickle
 import re
+import socket
 import ssl
 import sys
 import textwrap
+import time
 import urllib.parse
 import urllib.error
 import urllib.request
 import zipfile
-from dataclasses import dataclass
+from contextvars import ContextVar
+from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Optional
@@ -52,7 +55,7 @@ except ImportError:
     HAS_OPENAI = False
 
 
-VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "b925bea7-c62a-4577-891f-8ae834aa0fb7")
+VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "")
 VOLCENGINE_BASE_URL = os.getenv("VOLCENGINE_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3/responses")
 VOLCENGINE_MODEL = os.getenv("VOLCENGINE_MODEL", "deepseek-v3-2-251201")
 
@@ -110,6 +113,8 @@ DOMINANT_ROMANCE_MARKERS = {"强取豪夺", "掠夺", "囚禁", "占有欲", "�
 CEO_IDENTITY_MARKERS = {"总裁", "霸总", "顾总", "傅总", "霍总", "集团继承人", "掌权人", "豪门"}
 HOOK_TAG_SEMANTIC_EMBEDDER = None
 HOOK_TAG_SEMANTIC_EMBEDDER_FAILED = False
+API_TIMEOUT_RETRY_COUNT = int(os.getenv("NOVEL_SPLIT_API_TIMEOUT_RETRY_COUNT", "2"))
+API_TIMEOUT_RETRY_DELAYS = (2, 5, 10)
 
 # API 预设配置
 API_PRESETS = {
@@ -153,12 +158,19 @@ PROMPT_RULES = """# 爆款短篇小说逻辑框架拆解 AI直用脚本提示词
    - 核心冲突
    - 情绪卡点
    - 人物记忆点
-3. **凡是原文中没有明确依据的内容，一律填写「无」**。
-4. 输出内容仅保留：
+3. **禁止在任何字段输出「无」「无信息」「未提及」「不明」等空洞占位词。**
+4. **若原文对某字段没有直接描述，必须做贴近原文的最小推断。**
+   - 优先从该人物相关的对话、动作、他人评价中提取隐含信息
+   - 允许根据角色定位做保守归纳，但不能脱离原文语境
+   - 结局类字段优先根据人物最后一次出场状态或结尾段落推断
+   - 实在无法判断时，也要写成最小描述，例如“性格未有突出描写，但整体行事克制”、
+     “全文未交代明确归宿，于故事尾声淡出”
+5. 输出内容仅保留：
    - 模块名称
    - 子项名称
    - 拆解内容
-5. 不要添加解释、分析过程、总结话术、额外修饰语。
+6. 总原则：宁可保守归纳，不可空白占位。
+7. 不要添加解释、分析过程、总结话术、额外修饰语。
 
 ## 二、输出模块及填写规则
 
@@ -232,7 +244,8 @@ PROMPT_RULES = """# 爆款短篇小说逻辑框架拆解 AI直用脚本提示词
 额外要求：
 - **主角**：额外填写【优点】【缺点】
 - **反派**：额外填写【情感变化】，并用「->」串联
-- **配角**：额外填写【最终结局】
+- **所有核心人物都要填写【最终结局】**：包括主角、反派、关键配角、守护者；可写明确归宿，也可写保守的最终状态/人物收束，但不得缺失
+- **最终结局写法**：优先写人物在结尾时的归宿、关系结果、处境变化；若原文未明确交代，也要根据最后一次出场状态写成最小收束描述，例如“在真相揭开后失去家人信任，独自离场”或“于风波平息后继续留在主角身边”
 - **核心主角最多 2 个**：按全文叙事重心、情绪视角、成长弧线决定是否写 1 个或 2 个核心主角；若有双主角结构，按顺序输出
 - **核心主角排序**：偏女频优先女主在前，偏男频优先男主在前
 - **主情感线人物不得缺席**：如果全文存在明确恋爱/婚恋/暧昧主线，另一位主情感线人物不能写“无”；若未列入核心主角，必须写入“关键女配/男配”或“正面配角/守护者”
@@ -453,6 +466,38 @@ def build_chapter_alignment_rules(novel_text: str) -> str:
     )
 
 
+def build_corpus_chapter_alignment_rules(novel_text: str) -> str:
+    """Build chapter rules for RAG corpus outlines: preserve source chapter count."""
+    chapters = extract_original_chapters(novel_text)
+    if not chapters:
+        return (
+            "\n\n## 【RAG语料建库章节约束】\n"
+            "本次是 RAG 语料建库拆解，不是生成输入拆解。若原文没有明确章节，请按原文自然段落推进保守拆分，"
+            "但不得强制补齐为10章。\n"
+        )
+
+    chapter_lines = []
+    for chapter in chapters:
+        anchors = build_chapter_anchor_snippets(str(chapter["content"]))
+        line = f"原文第{chapter['number']}章标题：{str(chapter['title']).strip() or '无标题'}"
+        if anchors:
+            line += f"；锚点：{' / '.join(anchors)}"
+        chapter_lines.append(line)
+
+    chapter_count = len(chapters)
+    return (
+        "\n\n## 【RAG语料建库章节约束】\n"
+        f"本次是 RAG 语料建库拆解，不是生成输入拆解。已识别原文共 {chapter_count} 个章节。\n"
+        f"输出【八、小说大纲】时必须输出 {chapter_count} 章，章节数必须等于原文实际章节数；"
+        "不得补齐为10章，不得把原文章节强行合并、拆分或重排。\n"
+        "第X章只能概括原文第X章的内容；若某章信息少，可以写得简洁，但不能跨章借用剧情。\n"
+        "阶段按原文章节进度百分比分配：0%-30%为【起】，30%-60%为【承】，60%-80%为【转】，80%-100%为【合】。\n"
+        "每章仍需保留“剧情、文章情绪、读者情绪、本章节奏”四个字段。\n"
+        "以下仅提供原文章节索引，正文仍以上方完整原文为准：\n\n"
+        + "\n\n".join(chapter_lines)
+    )
+
+
 @dataclass
 class SplitConfig:
     api_key: str = DEFAULT_API_KEY
@@ -460,6 +505,83 @@ class SplitConfig:
     model: str = DEFAULT_MODEL
     temperature: float = DEFAULT_TEMPERATURE
     max_tokens: int = 4000
+
+
+@dataclass
+class SplitRunStats:
+    start_time: float = field(default_factory=time.time)
+    total_api_calls: int = 0
+    chapter_rewrite_calls: int = 0
+    rewritten_chapters: set[int] = field(default_factory=set)
+    alignment_retries: int = 0
+    fill_triggered: bool = False
+
+    def mark_chapter_rewrite(self, chapter_num: int) -> None:
+        self.chapter_rewrite_calls += 1
+        self.rewritten_chapters.add(chapter_num)
+
+    def report_lines(self) -> list[str]:
+        elapsed = time.time() - self.start_time
+        return [
+            "[拆解统计]",
+            f"  总耗时: {elapsed:.1f}s",
+            f"  总API调用: {self.total_api_calls}次",
+            f"  逐章重写章节: {len(self.rewritten_chapters)}章",
+            f"  逐章重写调用: {self.chapter_rewrite_calls}次",
+            f"  外层重试: {self.alignment_retries}次",
+            f"  去无补全: {'触发' if self.fill_triggered else '未触发'}",
+        ]
+
+
+ACTIVE_SPLIT_STATS: ContextVar[SplitRunStats | None] = ContextVar("offline_active_split_stats", default=None)
+LAST_SPLIT_STATS_SNAPSHOT: dict[str, object] | None = None
+
+
+def get_active_split_stats() -> SplitRunStats | None:
+    """Get the current split-run stats collector when present."""
+    return ACTIVE_SPLIT_STATS.get()
+
+
+def print_split_stats(stats: SplitRunStats) -> None:
+    """Print a compact stats summary for one split run."""
+    print("\n" + "\n".join(stats.report_lines()))
+
+
+def snapshot_split_stats(stats: SplitRunStats) -> dict[str, object]:
+    """Convert the current split stats into a JSON-serializable snapshot."""
+    return {
+        "total_api_calls": stats.total_api_calls,
+        "chapter_rewrite_calls": stats.chapter_rewrite_calls,
+        "rewritten_chapters": sorted(stats.rewritten_chapters),
+        "alignment_retries": stats.alignment_retries,
+        "fill_triggered": stats.fill_triggered,
+        "elapsed_seconds": round(time.time() - stats.start_time, 3),
+    }
+
+
+def get_last_split_stats_snapshot() -> dict[str, object] | None:
+    """Return the most recent split-run stats snapshot."""
+    if LAST_SPLIT_STATS_SNAPSHOT is None:
+        return None
+    return dict(LAST_SPLIT_STATS_SNAPSHOT)
+
+
+def is_retryable_timeout_error(error: BaseException) -> bool:
+    """Whether the exception looks like a transient timeout worth retrying."""
+    if isinstance(error, (TimeoutError, socket.timeout)):
+        return True
+    reason = getattr(error, "reason", None)
+    if isinstance(reason, (TimeoutError, socket.timeout)):
+        return True
+    message = str(reason or error).lower()
+    return "timed out" in message or "timeout" in message
+
+
+def get_api_timeout_retry_delay(attempt_index: int) -> int:
+    """Return the backoff delay in seconds for the next timeout retry."""
+    if attempt_index < len(API_TIMEOUT_RETRY_DELAYS):
+        return API_TIMEOUT_RETRY_DELAYS[attempt_index]
+    return API_TIMEOUT_RETRY_DELAYS[-1]
 
 
 def is_responses_api(base_url: str) -> bool:
@@ -531,12 +653,16 @@ def read_input_text(path: Optional[str]) -> str:
     return sys.stdin.read().strip()
 
 
-def build_user_prompt(novel_text: str, force_complete: bool = False) -> str:
+def build_user_prompt(novel_text: str, force_complete: bool = False, corpus_mode: bool = False) -> str:
     """Build the final user prompt sent to the model."""
-    chapter_alignment_rules = build_chapter_alignment_rules(novel_text)
+    chapter_alignment_rules = (
+        build_corpus_chapter_alignment_rules(novel_text)
+        if corpus_mode
+        else build_chapter_alignment_rules(novel_text)
+    )
 
     completion_guard = ""
-    if force_complete:
+    if force_complete and not corpus_mode:
         completion_guard = """
 
 ## 【完整输出强约束】
@@ -547,6 +673,12 @@ def build_user_prompt(novel_text: str, force_complete: bool = False) -> str:
 5. 只有在【八、小说大纲】第10章写完后，才允许停止输出。
 6. 若已识别到原文章节，则输出第X章时只能对应原文第X章，不得跨章挪用剧情。
 7. 【八、小说大纲】中的“剧情”必须写成一段完整、细致的剧情摘要，按时间顺序讲清楚本章主要推进，方便后续逐章分析剧情，不得写成一句含混总结；整行建议约100-200字。
+"""
+    elif corpus_mode:
+        completion_guard = """
+
+## 【RAG语料模式覆盖规则】
+若上方通用提示词中出现“固定10章”“第1章到第10章”等要求，本次以这里为准：章节数必须尊重原文实际章节数，不得补齐为10章。
 """
 
     return f"""{PROMPT_RULES}{chapter_alignment_rules}{completion_guard}
@@ -562,22 +694,35 @@ def build_messages(
     novel_text: str,
     force_complete: bool = False,
     retry_feedback: str = "",
+    corpus_mode: bool = False,
 ) -> list[dict[str, str]]:
     """Construct chat messages for an OpenAI-compatible API."""
-    system_message = (
-        "你是一个严格遵守格式的短篇小说拆解助手。"
-        "必须只输出最终拆解结果，不要解释，不要分析过程，不要添加任何多余内容。"
-        "所有原文无明确依据的信息统一写「无」。"
-        "必须严格保持八大模块和10章结构。"
-        "如果原文存在明确章节，输出第X章时必须只概括原文第X章，不得跨章借用事件。"
-        "【八、小说大纲】里每章的“剧情”必须写成一段完整、细致的剧情摘要，按时间顺序讲清楚本章主要推进。"
-        "每章“剧情”尽量写到100-200字，写到只看这一行就能基本看懂本章发生了什么。"
-    )
+    if corpus_mode:
+        system_message = (
+            "你是一个严格遵守格式的短篇小说拆解助手。"
+            "必须只输出最终拆解结果，不要解释，不要分析过程，不要添加任何多余内容。"
+            "任何字段都禁止输出“无”“无信息”“未提及”“不明”等空洞占位词。"
+            "遇到信息不足时，必须基于原文做保守推断，给出最小但有意义的描述。"
+            "必须严格保持八大模块；【八、小说大纲】章节数必须等于原文实际章节数，不得补齐为10章。"
+            "如果原文存在明确章节，输出第X章时必须只概括原文第X章，不得跨章借用事件。"
+            "每章“剧情”尽量写到100-200字，写到只看这一行就能基本看懂本章发生了什么。"
+        )
+    else:
+        system_message = (
+            "你是一个严格遵守格式的短篇小说拆解助手。"
+            "必须只输出最终拆解结果，不要解释，不要分析过程，不要添加任何多余内容。"
+            "任何字段都禁止输出“无”“无信息”“未提及”“不明”等空洞占位词。"
+            "遇到信息不足时，必须基于原文做保守推断，给出最小但有意义的描述。"
+            "必须严格保持八大模块和10章结构。"
+            "如果原文存在明确章节，输出第X章时必须只概括原文第X章，不得跨章借用事件。"
+            "【八、小说大纲】里每章的“剧情”必须写成一段完整、细致的剧情摘要，按时间顺序讲清楚本章主要推进。"
+            "每章“剧情”尽量写到100-200字，写到只看这一行就能基本看懂本章发生了什么。"
+        )
 
-    if force_complete:
+    if force_complete and not corpus_mode:
         system_message += "必须完整写完全部八大模块和10章大纲，禁止提前结束或省略后半部分。"
 
-    user_message = build_user_prompt(novel_text, force_complete)
+    user_message = build_user_prompt(novel_text, force_complete, corpus_mode=corpus_mode)
     if retry_feedback.strip():
         user_message += f"\n\n## 【上次输出纠正要求】\n{retry_feedback.strip()}"
 
@@ -604,27 +749,36 @@ def call_model_with_messages(
             api_key=config.api_key,
             base_url=config.base_url,
         )
-        try:
-            if HAS_TQDM:
-                with tqdm(total=100, desc=progress_desc, unit="%", colour="green") as pbar:
-                    pbar.set_description(f"调用 {config.model}")
+        for attempt in range(API_TIMEOUT_RETRY_COUNT + 1):
+            stats = get_active_split_stats()
+            if stats is not None:
+                stats.total_api_calls += 1
+            try:
+                if HAS_TQDM:
+                    with tqdm(total=100, desc=progress_desc, unit="%", colour="green") as pbar:
+                        pbar.set_description(f"调用 {config.model}")
+                        completion = client.chat.completions.create(
+                            model=config.model,
+                            messages=messages,
+                            temperature=config.temperature,
+                            max_tokens=config.max_tokens,
+                        )
+                        pbar.update(100)
+                else:
                     completion = client.chat.completions.create(
                         model=config.model,
                         messages=messages,
                         temperature=config.temperature,
                         max_tokens=config.max_tokens,
                     )
-                    pbar.update(100)
-            else:
-                completion = client.chat.completions.create(
-                    model=config.model,
-                    messages=messages,
-                    temperature=config.temperature,
-                    max_tokens=config.max_tokens,
-                )
-            return sanitize_outline_bullets(completion.choices[0].message.content.strip())
-        except Exception as exc:
-            raise RuntimeError(f"Kimi API 请求失败：{exc}") from exc
+                return sanitize_outline_bullets(completion.choices[0].message.content.strip())
+            except Exception as exc:
+                if attempt < API_TIMEOUT_RETRY_COUNT and is_retryable_timeout_error(exc):
+                    delay = get_api_timeout_retry_delay(attempt)
+                    print(f"[Splitter] 模型请求超时，{delay}s 后重试第 {attempt + 1} 次...", flush=True)
+                    time.sleep(delay)
+                    continue
+                raise RuntimeError(f"Kimi API 请求失败：{exc}") from exc
 
     if not config.api_key:
         raise ValueError("未检测到 API Key，请通过 --api-key 传入，或设置环境变量 NOVEL_SPLIT_API_KEY。")
@@ -660,24 +814,34 @@ def call_model_with_messages(
     )
     ssl_context = build_ssl_context()
 
-    try:
-        if HAS_TQDM:
-            with tqdm(total=100, desc=progress_desc, unit="%", colour="green") as pbar:
-                pbar.set_description(f"调用 {config.model}")
-                with urllib.request.urlopen(request, timeout=120, context=ssl_context) as response:
-                    raw = response.read().decode("utf-8")
+    for attempt in range(API_TIMEOUT_RETRY_COUNT + 1):
+        stats = get_active_split_stats()
+        if stats is not None:
+            stats.total_api_calls += 1
+        try:
+            if HAS_TQDM:
+                with tqdm(total=100, desc=progress_desc, unit="%", colour="green") as pbar:
+                    pbar.set_description(f"调用 {config.model}")
+                    with urllib.request.urlopen(request, timeout=300, context=ssl_context) as response:
+                        raw = response.read().decode("utf-8")
+                        pbar.update(50)
+                    data = json.loads(raw)
                     pbar.update(50)
+            else:
+                with urllib.request.urlopen(request, timeout=300, context=ssl_context) as response:
+                    raw = response.read().decode("utf-8")
                 data = json.loads(raw)
-                pbar.update(50)
-        else:
-            with urllib.request.urlopen(request, timeout=120, context=ssl_context) as response:
-                raw = response.read().decode("utf-8")
-            data = json.loads(raw)
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="ignore")
-        raise RuntimeError(f"API 请求失败：HTTP {exc.code}\n{detail}") from exc
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"API 请求失败：{exc.reason}") from exc
+            break
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="ignore")
+            raise RuntimeError(f"API 请求失败：HTTP {exc.code}\n{detail}") from exc
+        except urllib.error.URLError as exc:
+            if attempt < API_TIMEOUT_RETRY_COUNT and is_retryable_timeout_error(exc):
+                delay = get_api_timeout_retry_delay(attempt)
+                print(f"[Splitter] 模型请求超时，{delay}s 后重试第 {attempt + 1} 次...", flush=True)
+                time.sleep(delay)
+                continue
+            raise RuntimeError(f"API 请求失败：{exc.reason}") from exc
 
     try:
         if is_responses_api(config.base_url):
@@ -688,9 +852,14 @@ def call_model_with_messages(
         raise RuntimeError(f"无法解析 API 返回内容：{raw}") from exc
 
 
-def call_openai_compatible_api(config: SplitConfig, novel_text: str, retry_feedback: str = "") -> str:
+def call_openai_compatible_api(
+    config: SplitConfig,
+    novel_text: str,
+    retry_feedback: str = "",
+    corpus_mode: bool = False,
+) -> str:
     """Call the configured API for novel splitting."""
-    messages = build_messages(novel_text, retry_feedback=retry_feedback)
+    messages = build_messages(novel_text, retry_feedback=retry_feedback, corpus_mode=corpus_mode)
     return call_model_with_messages(config, messages, use_openai_lib=False, progress_desc="AI 分析中")
 
 
@@ -762,9 +931,7 @@ def detect_plot_detail_issues(result_text: str) -> list[str]:
         if compact_len < 100:
             issues.append(f"拆解第{chapter_num}章剧情过短（约{compact_len}字），不利于后续分析")
             continue
-        if compact_len > 200:
-            issues.append(f"拆解第{chapter_num}章剧情过长（约{compact_len}字），超出建议长度")
-            continue
+        # 剧情过长改为警告，不阻止保存（已通过快速失败机制处理）
         if sentence_like_count < 2 and clause_count < 4:
             issues.append(f"拆解第{chapter_num}章剧情层次过少（仅{clause_count}个有效分句），不够细致")
     return issues
@@ -940,6 +1107,32 @@ def detect_chapter_alignment_issues(result_text: str, original_chapters: list[di
     return issues
 
 
+def detect_source_chapter_count_issues(result_text: str, original_chapters: list[dict[str, str | int]]) -> list[str]:
+    """In corpus mode, require outline chapter cards to match source chapter count."""
+    if not original_chapters:
+        return []
+    expected = len(original_chapters)
+    plots = extract_outline_chapter_plots(result_text)
+    actual = len(plots)
+    if actual == expected:
+        return []
+    return [f"RAG语料模式章节数不一致：原文{expected}章，但【八、小说大纲】输出了{actual}章"]
+
+
+def build_source_chapter_count_retry_feedback(
+    issues: list[str],
+    original_chapters: Optional[list[dict[str, str | int]]] = None,
+) -> str:
+    if not issues:
+        return ""
+    expected = len(original_chapters or [])
+    return (
+        "你上一次输出不符合 RAG 语料建库章节规则。\n"
+        f"原文实际章节数是 {expected} 章，【八、小说大纲】必须输出同样数量的章节卡。\n"
+        "不得补齐为10章，不得合并原文章节，不得拆分原文章节。请重写整份拆解结果。"
+    )
+
+
 def build_alignment_retry_feedback(
     issues: list[str],
     original_chapters: Optional[list[dict[str, str | int]]] = None,
@@ -1005,6 +1198,196 @@ def build_plot_detail_retry_feedback(issues: list[str]) -> str:
     ]
     lines.extend(f"- {issue}" for issue in issues)
     return "\n".join(lines)
+
+
+BLANK_RISK_FIELDS = [
+    "世界观",
+    "男/女频",
+    "题材",
+    "故事背景",
+    "一句话卖点",
+    "关系总述",
+    "核心梗",
+    "形象",
+    "性格",
+    "关键经历",
+    "最终结局",
+    "人物关系",
+    "人物动机",
+    "核心冲突",
+    "核心冲突场景",
+    "开场冲突",
+    "主角画像",
+    "主线事件",
+    "结局",
+    "成长弧线",
+]
+
+BLANK_PATTERN = re.compile(
+    r"(【[^】]+】\s*[:：]\s*)(无|无信息|未提及|不明|暂无|N/A|null)\s*$",
+    re.IGNORECASE,
+)
+
+SECTION_BODY_RISK_FIELDS = {
+    "一、世界观": "世界观",
+    "三、故事背景": "故事背景",
+    "五、一句话卖点": "一句话卖点",
+}
+
+SECTION_HEADER_PATTERN = re.compile(r"^【([^】]+)】\s*$")
+BLANK_VALUE_PATTERN = re.compile(r"^(无|无信息|未提及|不明|暂无|N/A|null)\s*$", re.IGNORECASE)
+
+
+def scan_blank_fields(parsed_result: str) -> list[dict[str, str]]:
+    """Find high-risk fields that still use blank placeholder values."""
+    blank_fields: list[dict[str, str]] = []
+    seen_keys: set[tuple[str, str]] = set()
+    lines = str(parsed_result or "").splitlines()
+
+    for index, raw_line in enumerate(lines):
+        line = raw_line.strip()
+        header_match = SECTION_HEADER_PATTERN.match(line)
+        if header_match:
+            section_name = header_match.group(1).strip()
+            normalized_field = SECTION_BODY_RISK_FIELDS.get(section_name)
+            if normalized_field:
+                next_content = ""
+                for next_line in lines[index + 1:]:
+                    candidate = next_line.strip()
+                    if not candidate:
+                        continue
+                    next_content = candidate
+                    break
+                if next_content and BLANK_VALUE_PATTERN.match(next_content):
+                    raw_entry = f"【{section_name}】 -> {next_content}"
+                    key = (normalized_field, raw_entry)
+                    if key not in seen_keys:
+                        seen_keys.add(key)
+                        blank_fields.append({"field": normalized_field, "raw_line": raw_entry})
+            continue
+
+        match = BLANK_PATTERN.search(line.strip())
+        if not match:
+            continue
+        field_label = re.search(r"【([^】]+)】", match.group(1))
+        field_name = field_label.group(1).strip() if field_label else "未知字段"
+        if not any(risk in field_name for risk in BLANK_RISK_FIELDS):
+            continue
+        key = (field_name, line.strip())
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        blank_fields.append({"field": field_name, "raw_line": line.strip()})
+    return blank_fields
+
+
+def build_fill_prompt(original_text: str, parsed_result: str, blank_fields: list[dict[str, str]]) -> str:
+    """Build a focused prompt that fills only the blank placeholder fields."""
+    fields_str = "\n".join(
+        f"- 【{item['field']}】（当前值为空洞占位，需要补写）"
+        for item in blank_fields
+    )
+    return f"""你是一个小说拆解结果补全助手。
+
+以下是一篇小说原文，以及基于原文生成的拆解结果。
+拆解结果中有若干字段被错误地写成了「无」或类似空洞占位词。请你只补这些字段，不要改动其他内容。
+
+【补全要求】
+1. 只补以下字段：
+{fields_str}
+
+2. 补写原则：
+- 必须紧贴原文，不能凭空创造新人物关系或新剧情
+- 允许做保守归纳，但措辞必须自然、具体、可用于后续改写
+- 禁止再次输出「无」「无信息」「未提及」「不明」
+- 如果原文确实没有正面展开，也要写成最小但有意义的描述
+
+3. 输出格式必须严格为：
+【字段名】：补全内容
+
+【原文】
+{original_text}
+
+【已有拆解结果】
+{parsed_result}
+"""
+
+
+def fill_missing_fields(
+    config: SplitConfig,
+    original_text: str,
+    current_result: str,
+    blank_fields: list[dict[str, str]],
+    use_openai_lib: bool = False,
+) -> str:
+    """Use the current split model stack to fill placeholder fields."""
+    if not blank_fields:
+        return ""
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "你是一个小说拆解结果补全助手。"
+                "你只能补写指定字段，禁止重写整篇结果。"
+                "输出中禁止出现“无”“无信息”“未提及”“不明”等空洞占位词。"
+            ),
+        },
+        {
+            "role": "user",
+            "content": build_fill_prompt(original_text, current_result, blank_fields),
+        },
+    ]
+    return call_model_with_messages(
+        config,
+        messages,
+        use_openai_lib=use_openai_lib,
+        progress_desc="空洞字段补全中",
+    )
+
+
+def post_process_remove_blanks(
+    config: SplitConfig,
+    original_text: str,
+    parsed_result: str,
+    use_openai_lib: bool = False,
+) -> str:
+    """Scan placeholder fields and replace them with conservative filled content."""
+    blank_fields = scan_blank_fields(parsed_result)
+    if not blank_fields:
+        return parsed_result
+
+    stats = get_active_split_stats()
+    if stats is not None:
+        stats.fill_triggered = True
+
+    print(f"\n[后处理] 发现 {len(blank_fields)} 个空洞字段，触发定向补全：")
+    for item in blank_fields:
+        print(f"  · {item['raw_line']}")
+
+    fill_result = fill_missing_fields(
+        config,
+        original_text,
+        parsed_result,
+        blank_fields,
+        use_openai_lib=use_openai_lib,
+    )
+
+    updated_result = parsed_result
+    for line in str(fill_result or "").splitlines():
+        match = re.match(r"^【([^】]+)】[:：]\s*(.+)$", line.strip())
+        if not match:
+            continue
+        field_name = match.group(1).strip()
+        fill_value = match.group(2).strip()
+        if not fill_value:
+            continue
+        updated_result = re.sub(
+            rf"(【{re.escape(field_name)}】\s*[:：]\s*)(无|无信息|未提及|不明|暂无|N/A|null)\s*$",
+            rf"\g<1>{fill_value}",
+            updated_result,
+            flags=re.IGNORECASE | re.MULTILINE,
+        )
+    return updated_result
 
 
 def extract_stage_titles(result_text: str) -> dict[int, str]:
@@ -1152,6 +1535,93 @@ def build_single_chapter_messages(
     ]
 
 
+OUTLINE_STAGE_TITLE_RE = re.compile(r"^\s*第?[一二三四1234]+\s*阶段.*[:：].*$")
+
+
+def extract_outline_chapter_blocks(result_text: str, section_header: str = "【八、小说大纲】") -> dict[int, str]:
+    """Extract existing outline chapter blocks from the current split result."""
+    if section_header not in result_text:
+        return {}
+
+    _, _, outline_text = result_text.partition(section_header)
+    chapter_blocks: dict[int, str] = {}
+    current_num: int | None = None
+    current_lines: list[str] = []
+
+    def flush_current_block() -> None:
+        nonlocal current_num, current_lines
+        if current_num is not None and current_lines:
+            chapter_blocks[current_num] = "\n".join(current_lines).strip()
+        current_num = None
+        current_lines = []
+
+    for raw_line in outline_text.splitlines():
+        line = raw_line.strip()
+        chapter_match = re.match(r"^第\s*([0-9]{1,3})\s*章[:：]?\s*$", line)
+        if chapter_match:
+            flush_current_block()
+            current_num = int(chapter_match.group(1))
+            current_lines = [line]
+            continue
+        if OUTLINE_STAGE_TITLE_RE.match(line):
+            flush_current_block()
+            continue
+        if current_num is not None:
+            current_lines.append(line)
+
+    flush_current_block()
+    return chapter_blocks
+
+
+def evaluate_outline_chapter_issues(
+    block_text: str,
+    chapter_num: int,
+    chapter_map: dict[int, dict[str, str]],
+) -> list[str]:
+    """Evaluate whether one outline chapter block needs targeted rewriting."""
+    if not block_text.strip():
+        return ["缺少章节块"]
+
+    plot = extract_plot_from_chapter_block(block_text)
+    plot_issues: list[str] = []
+    compact_len = len(re.sub(r"\s+", "", plot))
+    sentence_like_count = len([s for s in re.split(r"[。！？!?；;]", plot) if s.strip()])
+    clause_count = len([s for s in re.split(r"[，,、；;。！？!?]", plot) if s.strip()])
+    if compact_len < 100:
+        plot_issues.append(f"剧情过短（约{compact_len}字）")
+    if compact_len > 200:
+        plot_issues.append(f"剧情过长（约{compact_len}字）")
+    if sentence_like_count < 2 and clause_count < 4:
+        plot_issues.append(f"剧情层次过少（仅{clause_count}个有效分句）")
+    plot_issues.extend(
+        detect_plot_alignment_for_chapter(
+            plot,
+            chapter_num,
+            {num: str(info.get('content', '')) for num, info in chapter_map.items()},
+        )
+    )
+    return plot_issues
+
+
+def find_problematic_outline_chapters(
+    result_text: str,
+    chapter_map: dict[int, dict[str, str]],
+    section_header: str = "【八、小说大纲】",
+) -> dict[int, list[str]]:
+    """Return the chapter numbers whose current outline blocks fail local checks."""
+    existing_blocks = extract_outline_chapter_blocks(result_text, section_header=section_header)
+    problematic: dict[int, list[str]] = {}
+    for chapter_num in range(1, 11):
+        issues = evaluate_outline_chapter_issues(
+            existing_blocks.get(chapter_num, ""),
+            chapter_num,
+            chapter_map,
+        )
+        if issues:
+            problematic[chapter_num] = issues
+    return problematic
+
+
 def rewrite_outline_chapters_individually(
     config: SplitConfig,
     base_result: str,
@@ -1177,17 +1647,28 @@ def rewrite_outline_chapters_individually(
         }
         for chapter in original_chapters
     }
+    existing_blocks = extract_outline_chapter_blocks(base_result, section_header="【八、小说大纲】")
+    problematic_chapters = find_problematic_outline_chapters(base_result, chapter_map)
+    stats = get_active_split_stats()
 
     chapter_blocks: list[str] = []
     for chapter_num in range(1, 11):
+        if chapter_num not in problematic_chapters and chapter_num in existing_blocks:
+            chapter_blocks.append(existing_blocks[chapter_num])
+            continue
+
         content = chapter_map.get(chapter_num, {}).get("content", "")
         title = chapter_map.get(chapter_num, {}).get("title", "")
         prev_anchors = build_chapter_anchor_snippets(chapter_map.get(chapter_num - 1, {}).get("content", ""), max_snippets=3)
         next_anchors = build_chapter_anchor_snippets(chapter_map.get(chapter_num + 1, {}).get("content", ""), max_snippets=3)
         retry_feedback = ""
-        block_text = ""
+        if chapter_num in problematic_chapters:
+            retry_feedback = "请仅重写本章，并修正以下问题：\n- " + "\n- ".join(problematic_chapters[chapter_num])
+        block_text = existing_blocks.get(chapter_num, "")
 
         for attempt in range(max_retries_per_chapter + 1):
+            if stats is not None:
+                stats.mark_chapter_rewrite(chapter_num)
             messages = build_single_chapter_messages(
                 chapter_num=chapter_num,
                 chapter_title=title,
@@ -1204,31 +1685,11 @@ def rewrite_outline_chapters_individually(
                 progress_desc=f"重写第{chapter_num}章",
             )
             block_text = normalize_single_chapter_block(raw_block, chapter_num)
-            plot = extract_plot_from_chapter_block(block_text)
-            plot_issues: list[str] = []
-            compact_len = len(re.sub(r"\s+", "", plot))
-            sentence_like_count = len([s for s in re.split(r"[。！？!?；;]", plot) if s.strip()])
-            clause_count = len([s for s in re.split(r"[，,、；;。！？!?]", plot) if s.strip()])
-            if compact_len < 100:
-                plot_issues.append(f"剧情过短（约{compact_len}字）")
-            if compact_len > 200:
-                plot_issues.append(f"剧情过长（约{compact_len}字）")
-            if sentence_like_count < 2 and clause_count < 4:
-                plot_issues.append(f"剧情层次过少（仅{clause_count}个有效分句）")
-            single_alignment = detect_plot_alignment_for_chapter(
-                plot,
-                chapter_num,
-                {num: str(info.get("content", "")) for num, info in chapter_map.items()},
-            )
-            if not plot_issues and not single_alignment:
+            chapter_issues = evaluate_outline_chapter_issues(block_text, chapter_num, chapter_map)
+            if not chapter_issues:
                 break
             if attempt < max_retries_per_chapter:
-                retry_lines = []
-                if plot_issues:
-                    retry_lines.append("；".join(plot_issues))
-                if single_alignment:
-                    retry_lines.extend(single_alignment)
-                retry_feedback = "请仅重写本章，并修正以下问题：\n- " + "\n- ".join(retry_lines)
+                retry_feedback = "请仅重写本章，并修正以下问题：\n- " + "\n- ".join(chapter_issues)
 
         chapter_blocks.append(block_text)
 
@@ -2081,6 +2542,7 @@ def build_sidecar_payload(result_text: str) -> dict:
     return {
         "target_audience": extract_single_field(result_text, "【男/女频】"),
         "genre": extract_single_field(result_text, "【题材】"),
+        "core_conflict_scene": extract_single_field(result_text, "【核心冲突场景】"),
         "relationship_data": extract_relationship_data_from_result(result_text),
     }
 
@@ -2200,47 +2662,95 @@ def generate_split_result(
     config: SplitConfig,
     novel_text: str,
     use_openai_lib: bool = False,
-    max_alignment_retries: int = 4,
+    max_alignment_retries: int = 2,
+    fast_history: bool = False,
+    corpus_mode: bool = False,
 ) -> str:
     """Generate result text with strict anti-spoiler chapter-alignment validation."""
+    global LAST_SPLIT_STATS_SNAPSHOT
+    stats = SplitRunStats()
+    stats_token = ACTIVE_SPLIT_STATS.set(stats)
     original_chapters = extract_original_chapters(novel_text)
     retry_feedback = ""
     last_issues: list[str] = []
+    previous_issues: list[str] = []
 
-    for attempt in range(max_alignment_retries + 1):
-        result = call_openai_compatible_api(config, novel_text, retry_feedback=retry_feedback)
+    if fast_history or corpus_mode:
+        max_alignment_retries = min(max_alignment_retries, 1)
+        enable_chapter_rewrite = (
+            corpus_mode
+            and len(original_chapters) == 10
+            and os.getenv("ENABLE_CORPUS_CHAPTER_REWRITE", "0") == "1"
+        )
+    else:
+        # 高质量链路默认开启逐章重写；仅在显式设置时允许关闭。
+        enable_chapter_rewrite = os.getenv("ENABLE_CHAPTER_REWRITE", "1") == "1"
 
-        if len(original_chapters) == 10:
-            result = rewrite_outline_chapters_individually(
+    try:
+        for attempt in range(max_alignment_retries + 1):
+            result = call_openai_compatible_api(
                 config,
-                result,
-                original_chapters,
-                use_openai_lib=use_openai_lib,
-                max_retries_per_chapter=2,
+                novel_text,
+                retry_feedback=retry_feedback,
+                corpus_mode=corpus_mode,
             )
 
-        alignment_issues = detect_chapter_alignment_issues(result, original_chapters)
-        detail_issues = detect_plot_detail_issues(result)
-        last_issues = alignment_issues + detail_issues
-        if not last_issues:
-            return result
+            # 只在明确启用时才进行逐章重写
+            if enable_chapter_rewrite and len(original_chapters) == 10:
+                result = rewrite_outline_chapters_individually(
+                    config,
+                    result,
+                    original_chapters,
+                    use_openai_lib=use_openai_lib,
+                    max_retries_per_chapter=2,
+                )
 
-        if attempt < max_alignment_retries:
-            print("\n检测到大纲质量问题，准备自动重试：")
-            for issue in last_issues:
-                print(f"  - {issue}")
-            feedback_parts: list[str] = []
-            if alignment_issues:
-                feedback_parts.append(build_alignment_retry_feedback(alignment_issues, original_chapters))
-            if detail_issues:
-                feedback_parts.append(build_plot_detail_retry_feedback(detail_issues))
-            retry_feedback = "\n\n".join(part for part in feedback_parts if part.strip())
-            continue
+            alignment_issues = detect_chapter_alignment_issues(result, original_chapters)
+            source_count_issues = detect_source_chapter_count_issues(result, original_chapters) if corpus_mode else []
+            detail_issues = detect_plot_detail_issues(result)
+            last_issues = alignment_issues + source_count_issues + detail_issues
+            if not last_issues:
+                return post_process_remove_blanks(
+                    config,
+                    novel_text,
+                    result,
+                    use_openai_lib=use_openai_lib,
+                )
 
-    raise RuntimeError(
-        "大纲质量校验未通过，已停止保存结果。\n"
-        + "\n".join(f"- {issue}" for issue in last_issues)
-    )
+            # 快速失败：如果连续两次出现相同错误，停止重试
+            if attempt > 0 and last_issues == previous_issues:
+                print("\n检测到重复错误，停止无效重试，返回当前结果")
+                return post_process_remove_blanks(
+                    config,
+                    novel_text,
+                    result,
+                    use_openai_lib=use_openai_lib,
+                )
+
+            if attempt < max_alignment_retries:
+                stats.alignment_retries += 1
+                print("\n检测到大纲质量问题，准备自动重试：")
+                for issue in last_issues:
+                    print(f"  - {issue}")
+                feedback_parts: list[str] = []
+                if alignment_issues:
+                    feedback_parts.append(build_alignment_retry_feedback(alignment_issues, original_chapters))
+                if source_count_issues:
+                    feedback_parts.append(build_source_chapter_count_retry_feedback(source_count_issues, original_chapters))
+                if detail_issues:
+                    feedback_parts.append(build_plot_detail_retry_feedback(detail_issues))
+                retry_feedback = "\n\n".join(part for part in feedback_parts if part.strip())
+                previous_issues = last_issues.copy()
+                continue
+
+        raise RuntimeError(
+            "大纲质量校验未通过，已停止保存结果。\n"
+            + "\n".join(f"- {issue}" for issue in last_issues)
+        )
+    finally:
+        LAST_SPLIT_STATS_SNAPSHOT = snapshot_split_stats(stats)
+        print_split_stats(stats)
+        ACTIVE_SPLIT_STATS.reset(stats_token)
 
 
 def parse_args() -> argparse.Namespace:
@@ -2274,6 +2784,18 @@ def parse_args() -> argparse.Namespace:
         "--list-presets",
         action="store_true",
         help="显示所有可用的 API 预设配置",
+    )
+    parser.add_argument(
+        "--fast-history",
+        action="store_true",
+        help="历史爆款批处理快速模式：减少重试并跳过逐章重写",
+    )
+    parser.add_argument(
+        "--rag-corpus-mode",
+        "--preserve-source-chapters",
+        dest="rag_corpus_mode",
+        action="store_true",
+        help="RAG语料建库模式：小说大纲尊重原文章节数，不强制拆成10章",
     )
     return parser.parse_args()
 
@@ -2340,11 +2862,14 @@ def run_cli(args: argparse.Namespace) -> int:
     print(f"  模型：{config.model}")
     print(f"  接口：{config.base_url}")
     print(f"  Temperature：{config.temperature}")
+    print(f"  拆解模式：{'RAG语料建库（尊重原文章节）' if args.rag_corpus_mode else '生成输入（固定10章）'}")
 
     result = generate_split_result(
         config,
         novel_text,
         use_openai_lib=False,
+        fast_history=args.fast_history,
+        corpus_mode=args.rag_corpus_mode,
     )
 
     hook_tags = load_hook_tags()

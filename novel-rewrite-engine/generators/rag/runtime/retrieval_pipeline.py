@@ -641,10 +641,14 @@ def get_rag_bundle_with_trace(
     query_fetch_min = int(rag_cfg.get("query_fetch_min", 24))
     max_chars = int(rag_cfg.get("max_query_chars", 600))
     max_each = int(rag_cfg.get("max_chunk_chars", 600))
+    max_candidate_sources = int(rag_cfg.get("max_candidate_sources", 20) or 20)
     source_names(sources or [])
     source_limits = build_source_limits(sources or [], max_per_source)
     source_priors = build_source_prior_map(sources or [])
-    source_filter, candidate_book_ids, candidate_source_aliases = _candidate_source_where(sources or [])
+    source_filter, candidate_book_ids, candidate_source_aliases = _candidate_source_where(
+        sources or [],
+        max_sources=max_candidate_sources,
+    )
 
     action_body_tags = target_body_reaction_tags(ch or {}, scene_card or {}, "动作描写参考片段", get_config=get_config)
     action_patterns = target_action_patterns(ch or {}, scene_card or {}, "动作描写参考片段", get_config=get_config)

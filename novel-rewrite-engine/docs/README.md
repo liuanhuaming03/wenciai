@@ -4,6 +4,7 @@
 
 ## 当前有效文档
 
+- [novel-rewrite-engine 完整结构与执行说明](architecture/novel-rewrite-engine完整结构与执行说明.md)
 - [当前项目目录总览](architecture/当前项目目录总览.md)
 - [当前最终版小说生成器结构](architecture/当前最终版小说生成器结构.md)
 - [当前小说生成器全流程说明](architecture/当前小说生成器全流程说明.md)
@@ -11,6 +12,7 @@
 - [RAG配置总说明与模块总览图](architecture/RAG配置总说明与模块总览图.md)
 - [脚本功能与生成阶段说明](operations/脚本功能与生成阶段说明.md)
 - [爆款闭环使用说明](operations/爆款闭环使用说明.md)
+- [RAG建库章节策略说明](operations/RAG建库章节策略说明.md)
 - [硬编码收口说明](operations/硬编码收口说明.md)
 
 ## 操作与资产

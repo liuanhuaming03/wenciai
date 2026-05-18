@@ -409,7 +409,6 @@ generation_run
 | `hook_strength` | 钩子强度 |
 | `input_status` | 输入映射状态 |
 | `mapped_chunk_ids_json` | 已映射 chunk |
-| `next_chapter_expectation` | 下章期待 |
 | `notes` | 备注 |
 | `created_at` | 创建时间 |
 

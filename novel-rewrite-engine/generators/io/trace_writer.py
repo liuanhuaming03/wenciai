@@ -7,6 +7,11 @@ from generators.core.json_utils import copy_jsonable as _copy_jsonable
 
 def chapter_reference_payload(ch: dict, scene_card: dict, rag_payload: dict) -> dict:
     payload = rag_payload if isinstance(rag_payload, dict) else {}
+    scene_card_payload = _copy_jsonable(scene_card or {})
+    scene_card_quality = {}
+    if isinstance(scene_card_payload, dict):
+        raw_quality = scene_card_payload.pop("_scene_card_quality", {})
+        scene_card_quality = raw_quality if isinstance(raw_quality, dict) else {}
     query_labels = payload.get("query_labels") if isinstance(payload.get("query_labels"), list) else []
     group_items = payload.get("group_items") if isinstance(payload.get("group_items"), dict) else {}
     groups = payload.get("groups") if isinstance(payload.get("groups"), dict) else {}
@@ -23,7 +28,8 @@ def chapter_reference_payload(ch: dict, scene_card: dict, rag_payload: dict) -> 
         "beat_count": int(ch.get("beat_count", 0) or 0),
         "function": str(ch.get("function", "") or ch.get("chapter_function", "") or ""),
         "chapter_function": str(ch.get("chapter_function", "") or ch.get("function", "") or ""),
-        "scene_card": _copy_jsonable(scene_card or {}),
+        "scene_card": scene_card_payload,
+        "scene_card_quality": _copy_jsonable(scene_card_quality),
         "query_labels": list(query_labels),
         "groups": _copy_jsonable(groups),
         "group_items": _copy_jsonable(group_items),

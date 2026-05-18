@@ -203,7 +203,6 @@
 | hook_strength | string | 否 | 钩子强度 |
 | input_status | string | 否 | 映射状态 |
 | mapped_chunk_ids | array[string] | 否 | 对应正文 Chunk ID |
-| next_chapter_expectation | string | 否 | 下一章预期推进 |
 | notes | string | 否 | 备注 |
 
 ### 4.2 核心字段规范
@@ -363,7 +362,6 @@
       "type": "array",
       "items": { "type": "string" }
     },
-    "next_chapter_expectation": { "type": "string" },
     "notes": { "type": "string" }
   }
 }
@@ -879,7 +877,6 @@ novel_001_char_002
   "hook_strength": "",
   "input_status": "",
   "mapped_chunk_ids": [],
-  "next_chapter_expectation": "",
   "notes": ""
 }
 ```

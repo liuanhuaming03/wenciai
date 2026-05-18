@@ -130,7 +130,7 @@ def _generate_single_chapter(
         )
         print("完成")
     except Exception as exc:
-        sc = {"opening": ch["plot"][:20], "beats": [], "chapter_end_hook": ch.get("hook", "")}
+        sc = runtime.build_fallback_scene_card(ch)
         print(f"兜底({exc})")
 
     reference_sent = False
