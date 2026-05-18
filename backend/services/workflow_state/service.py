@@ -282,3 +282,72 @@ class Step3DraftService:
             return completed >= total
 
         return not str(payload.get("write_job_id") or "").strip()
+
+
+class Step4DraftService:
+    def __init__(self, repository: WorkflowStateRepository):
+        self.repository = repository
+
+    def save(self, user_id: str, payload: dict) -> dict:
+        task_id = str(payload.get("task_id") or "").strip()
+        if not task_id:
+            raise ValueError("task_id 不能为空")
+
+        now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        current_step = str(payload.get("current_step") or "step4_init").strip() or "step4_init"
+        step4_status = self._infer_step4_status(payload)
+
+        draft_record = {
+            "step4_id": f"step4_{task_id}",
+            "task_id": task_id,
+            "title": str(payload.get("title") or "").strip() or "未命名任务",
+            "current_step": current_step,
+            "original_intro_text": str(payload.get("original_intro_text") or ""),
+            "edited_intro_text": str(payload.get("edited_intro_text") or ""),
+            "edit_state_json": payload.get("edit_state_json") or {},
+            "gmt_modified": now,
+        }
+        self.repository.save_step4_draft(user_id, task_id, draft_record)
+
+        task_record = {
+            "task_id": task_id,
+            "task_no": str(payload.get("task_no") or task_id),
+            "title": draft_record["title"],
+            "current_step": "step4",
+            "current_step_status": step4_status,
+            "step1_status": str(payload.get("step1_status") or "completed"),
+            "step2_status": str(payload.get("step2_status") or "completed"),
+            "step3_status": str(payload.get("step3_status") or "completed"),
+            "step4_status": step4_status,
+            "last_summary": self._build_summary(draft_record),
+            "gmt_modified": now,
+        }
+        self.repository.save_task(user_id, task_record)
+
+        return {
+            "success": True,
+            "task_id": task_id,
+            "step4_id": draft_record["step4_id"],
+            "gmt_modified": now,
+        }
+
+    def load(self, user_id: str, task_id: str) -> dict:
+        record = self.repository.load_step4_draft(user_id, task_id)
+        if not record:
+            raise FileNotFoundError(f"未找到 task_id={task_id} 的第四阶段保存记录")
+        return record
+
+    def _infer_step4_status(self, payload: dict) -> str:
+        if str(payload.get("edited_intro_text") or "").strip():
+            return "completed"
+        if payload.get("edit_state_json") and isinstance(payload["edit_state_json"], dict):
+            if payload["edit_state_json"].get("final_result"):
+                return "completed"
+        return "init"
+
+    def _build_summary(self, draft_record: dict) -> str:
+        if draft_record.get("edited_intro_text"):
+            return "已完成导语编辑优化"
+        if draft_record.get("edit_state_json"):
+            return "导语编辑进行中"
+        return "尚未开始导语编辑"

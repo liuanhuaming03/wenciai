@@ -45,8 +45,10 @@ from services.workflow_state import (
     Step1DraftService,
     Step2DraftService,
     Step3DraftService,
+    Step4DraftService,
     TaskService,
 )
+from services.intro_editor import editor as intro_editor
 
 # 本地开发时，Flask 同时提供前端静态文件服务
 FRONTEND_DIR = BASE_DIR.parent / "frontend"
@@ -536,6 +538,10 @@ def get_step2_draft_service() -> Step2DraftService:
 
 def get_step3_draft_service() -> Step3DraftService:
     return Step3DraftService(get_workflow_state_repository())
+
+
+def get_step4_draft_service() -> Step4DraftService:
+    return Step4DraftService(get_workflow_state_repository())
 
 
 def resolve_current_user() -> dict[str, str]:
@@ -1621,6 +1627,97 @@ def workflow_step3_load():
     except FileNotFoundError as e:
         return jsonify({"error": str(e)}), 404
     return jsonify(result)
+
+
+# ============================================================
+# Step 4: 导语编辑
+# ============================================================
+
+@app.route("/api/workflow/step4/save", methods=["POST"])
+def workflow_step4_save():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供第四阶段保存数据")
+    user = get_current_user_payload()
+    try:
+        result = get_step4_draft_service().save(user["user_id"], data)
+    except ValueError as e:
+        return bad_request(str(e))
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step4/load", methods=["GET"])
+def workflow_step4_load():
+    task_id = str(request.args.get("task_id") or "").strip()
+    if not task_id:
+        return bad_request("请提供 task_id")
+    user = get_current_user_payload()
+    try:
+        result = get_step4_draft_service().load(user["user_id"], task_id)
+    except FileNotFoundError as e:
+        return jsonify({"error": str(e)}), 404
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step4/intro/generate_first", methods=["POST"])
+def workflow_step4_intro_generate_first():
+    """Step 4.1: 生成3个候选第一句话"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+    original_text = (data.get("original_intro_text") or "").strip()
+    if not original_text:
+        return bad_request("请提供原始导语文本")
+    metadata = {}
+    if data.get("genre"):
+        metadata["type"] = data.get("genre")
+    if data.get("style"):
+        metadata["style"] = data.get("style")
+    try:
+        candidates = intro_editor.generate_first_sentences(original_text, metadata)
+        return jsonify({"candidates": candidates})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/workflow/step4/intro/restructure", methods=["POST"])
+def workflow_step4_intro_restructure():
+    """Step 4.2: 基于选定的第一句话重新编排导语结构"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+    original_text = (data.get("original_intro_text") or "").strip()
+    first_sentence = (data.get("first_sentence") or "").strip()
+    if not original_text or not first_sentence:
+        return bad_request("请提供原始导语和选定的第一句话")
+    metadata = {}
+    if data.get("genre"):
+        metadata["type"] = data.get("genre")
+    if data.get("style"):
+        metadata["style"] = data.get("style")
+    try:
+        result = intro_editor.restructure_intro(original_text, first_sentence, metadata)
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/workflow/step4/intro/polish", methods=["POST"])
+def workflow_step4_intro_polish():
+    """Step 4.3: 逐句润色导语"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+    draft_text = (data.get("draft_text") or "").strip()
+    original_text = (data.get("original_intro_text") or "").strip()
+    if not draft_text:
+        return bad_request("请提供待润色的导语文本")
+    selected_skills = data.get("selected_skills") or None
+    try:
+        result = intro_editor.polish_sentences(draft_text, original_text, selected_skills)
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 @app.route("/api/workflow/metadata", methods=["GET"])

@@ -407,7 +407,7 @@ body {
 
 .workflow-progress {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr) 80px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr) 80px minmax(0, 1fr) 80px minmax(0, 1fr);
     gap: 10px;
     align-items: center;
     padding: 20px;
@@ -3673,4 +3673,160 @@ textarea:focus + .textarea-border {
 .rewrite-modal__btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+/* ========================================
+   导语编辑 (Step 4 / Stage 8)
+   ======================================== */
+
+.intro-edit-step-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+    background: var(--card-bg, rgba(12, 17, 38, 0.7));
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+    border-radius: 14px;
+}
+
+.intro-edit-step {
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 8px;
+    color: var(--muted, #8892a4);
+    transition: all 0.25s ease;
+}
+
+.intro-edit-step.is-active {
+    color: var(--accent, #00d4ff);
+    background: rgba(0, 212, 255, 0.1);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
+}
+
+.intro-edit-step.is-done {
+    color: var(--accent-green, #00f5d4);
+}
+
+.intro-edit-step-arrow {
+    color: var(--muted, #4a5068);
+    margin: 0 8px;
+    font-size: 0.85rem;
+}
+
+.intro-edit-result {
+    margin-bottom: 16px;
+    line-height: 1.7;
+}
+
+.intro-edit-step-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent, #00d4ff);
+    margin-bottom: 20px;
+}
+
+.intro-edit-candidate {
+    background: rgba(0, 0, 0, 0.22);
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    position: relative;
+}
+
+.intro-edit-candidate:hover {
+    border-color: rgba(0, 245, 212, 0.35);
+    background: rgba(0, 245, 212, 0.05);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 245, 212, 0.1);
+}
+
+.intro-edit-candidate--selected {
+    border-color: var(--neon-cyan) !important;
+    background: rgba(0, 245, 212, 0.1) !important;
+    box-shadow: 0 0 0 2px rgba(0, 245, 212, 0.2), 0 6px 20px rgba(0, 245, 212, 0.14) !important;
+    transform: translateY(-3px);
+}
+
+.intro-edit-candidate--selected::after {
+    content: "✓";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--neon-cyan);
+    color: #08111a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 900;
+}
+
+.intro-edit-candidate strong {
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    display: block;
+    margin-bottom: 8px;
+    line-height: 1.7;
+    padding-right: 30px;
+}
+
+.intro-edit-candidate--selected strong {
+    color: var(--neon-cyan);
+}
+
+.intro-edit-candidate-meta {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.intro-edit-info {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.intro-edit-analysis {
+    color: var(--accent, #00d4ff);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.intro-edit-changes {
+    margin-bottom: 12px;
+}
+
+.intro-edit-changes ul {
+    margin: 6px 0 0 16px;
+    padding: 0;
+}
+
+.intro-edit-changes li {
+    margin-bottom: 4px;
+    font-size: 0.88rem;
+    color: var(--fg-muted, #b0b5d0);
+}
+
+.intro-edit-reasoning {
+    color: var(--fg-muted, #b0b5d0);
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.intro-edit-change-item {
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid var(--accent, #00d4ff);
+    padding: 8px 14px;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+    line-height: 1.5;
 }

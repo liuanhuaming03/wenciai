@@ -21,6 +21,7 @@ class Task(Base):
     step1_status: Mapped[str | None] = mapped_column(String(32), nullable=True, default="init")
     step2_status: Mapped[str | None] = mapped_column(String(32), nullable=True, default="init")
     step3_status: Mapped[str | None] = mapped_column(String(32), nullable=True, default="init")
+    step4_status: Mapped[str | None] = mapped_column(String(32), nullable=True, default="init")
     step1_modified_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     step2_modified_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     step3_modified_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)

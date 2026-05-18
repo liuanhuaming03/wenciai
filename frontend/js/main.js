@@ -10,8 +10,8 @@ let originalGraphChart = null;
 let newGraphChart = null;
 
 const GROUP_COLOR_POOL = ["#00d4ff", "#ff006e", "#ffbe0b", "#8892a4", "#00f5d4", "#b24bff", "#39ff14", "#fb5607", "#8338ec", "#3a86ff"];
-const TOTAL_STEPS = 7;
-const TOTAL_PROGRESS_STEPS = 3;
+const TOTAL_STEPS = 8;
+const TOTAL_PROGRESS_STEPS = 4;
 const MAX_GENRE_SELECTION = 1;
 
 const WORLDVIEW_OPTIONS_MAP = {
@@ -351,13 +351,18 @@ function enterModule(module) {
         syncRewriteFrameworkInput(); switchToStep(7); getEl("rewrite-framework-text")?.focus();
         if (getCurrentFrameworkText()) showSuccess("已进入 AI重写模块，可以直接生成正文");
         else showSuccess("已进入 AI重写模块，请先粘贴或上传最终框架");
+        return;
+    }
+    if (module === "intro") {
+        enterIntroEdit(); showSuccess("已进入 导语优化模块"); return;
     }
 }
 
 function getProgressStepForStage(step) {
     if (step <= 1) return 1;
     if (step <= 6) return 2;
-    return 3;
+    if (step <= 7) return 3;
+    return 4;
 }
 
 function updateAdaptationSubsteps(step) {

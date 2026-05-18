@@ -71,6 +71,7 @@ class MysqlWorkflowStateRepository:
             task.step1_status = self._nullable_str(task_data.get("step1_status")) or task.step1_status
             task.step2_status = self._nullable_str(task_data.get("step2_status")) or task.step2_status
             task.step3_status = self._nullable_str(task_data.get("step3_status")) or task.step3_status
+            task.step4_status = self._nullable_str(task_data.get("step4_status")) or task.step4_status
             task.source_type = self._nullable_str(task_data.get("source_type"))
             task.last_summary = self._nullable_str(task_data.get("last_summary"))
 
@@ -323,6 +324,61 @@ class MysqlWorkflowStateRepository:
 
             return self._step3_to_dict(db, jobs[0], task)
 
+    def save_step4_draft(self, user_id: str, task_id: str, draft_data: dict) -> dict:
+        with self.session_factory() as db:
+            user_repo = UserAccountRepository(db)
+            task_repo = TaskRepository(db)
+
+            user = user_repo.get_or_create(
+                user_id=user_id,
+                nickname=str(draft_data.get("nickname") or user_id),
+            )
+
+            task = task_repo.get_by_task_no(task_id)
+            if not task:
+                task = task_repo.create(
+                    task_no=task_id,
+                    user_id=user.id,
+                    title=str(draft_data.get("title") or "未命名任务").strip() or "未命名任务",
+                    task_status="init",
+                )
+
+            task.user_id = user.id
+            task.title = str(draft_data.get("title") or task.title or "未命名任务").strip() or "未命名任务"
+            task.current_step = "step4"
+            task.current_step_status = str(draft_data.get("step4_status") or "init")
+            task.step4_status = str(draft_data.get("step4_status") or "init")
+            task.last_summary = self._nullable_str(draft_data.get("last_summary"))
+
+            db.add(task)
+            db.commit()
+            db.refresh(task)
+            return draft_data
+
+    def load_step4_draft(self, user_id: str, task_id: str) -> dict | None:
+        with self.session_factory() as db:
+            user_repo = UserAccountRepository(db)
+            task_repo = TaskRepository(db)
+
+            user = user_repo.get_by_user_id(user_id)
+            if not user:
+                return None
+
+            task = task_repo.get_by_task_no(task_id)
+            if not task or task.user_id != user.id:
+                return None
+
+            return {
+                "step4_id": f"step4_{task_id}",
+                "task_id": task.task_no or str(task.id),
+                "title": task.title,
+                "current_step": task.current_step or "step4_init",
+                "original_intro_text": "",
+                "edited_intro_text": "",
+                "edit_state_json": {},
+                "gmt_modified": task.gmt_modified.strftime("%Y-%m-%d %H:%M:%S") if task.gmt_modified else "",
+            }
+
     def _task_to_dict(self, task: Task) -> dict:
         return {
             "task_id": task.task_no or str(task.id),
@@ -333,6 +389,7 @@ class MysqlWorkflowStateRepository:
             "step1_status": task.step1_status,
             "step2_status": task.step2_status,
             "step3_status": task.step3_status,
+            "step4_status": task.step4_status,
             "last_summary": task.last_summary,
             "gmt_modified": task.gmt_modified.strftime("%Y-%m-%d %H:%M:%S") if task.gmt_modified else "",
         }

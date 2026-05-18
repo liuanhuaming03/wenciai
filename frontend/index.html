@@ -43,6 +43,11 @@
                 <span class="progress-step__index">3</span>
                 <span class="progress-step__label">AI重写</span>
             </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="4" role="button" tabindex="0" onclick="enterModule('intro')">
+                <span class="progress-step__index">4</span>
+                <span class="progress-step__label">导语优化</span>
+            </div>
         </section>
 
         <section class="workflow-subprogress" id="adaptation-substeps">
@@ -777,6 +782,74 @@
                     </div>
                 </div>
             </section>
+
+            <!-- ============================================ -->
+            <!-- Stage 8: 导语优化 -->
+            <!-- ============================================ -->
+            <section class="workflow-stage" id="stage-8" style="display:none;">
+                <div class="stage-header">
+                    <h2>导语优化</h2>
+                    <p class="stage-desc">基于 AI 编辑技能，三步优化小说导语：生成爆款第一句 → 结构编排 → 逐句润色</p>
+                </div>
+
+                <!-- 步骤进度条 -->
+                <div class="intro-edit-step-bar" id="intro-edit-step-bar">
+                    <span class="intro-edit-step is-active" data-intro-step="1">1. 生成第一句</span>
+                    <span class="intro-edit-step-arrow">→</span>
+                    <span class="intro-edit-step" data-intro-step="2">2. 整体编排</span>
+                    <span class="intro-edit-step-arrow">→</span>
+                    <span class="intro-edit-step" data-intro-step="3">3. 逐句润色</span>
+                </div>
+
+                <!-- 原始导语 -->
+                <div class="stage-card">
+                    <div class="stage-badge">原始导语</div>
+                    <div class="form-row">
+                        <textarea id="intro-edit-original" class="form-textarea" rows="6" placeholder="从正文生成阶段自动带入，也可手动粘贴..." style="flex:1;"></textarea>
+                        <button class="btn btn-primary" id="intro-edit-step1-btn" onclick="introEditStep1Generate()" style="align-self:flex-end;">
+                            生成候选第一句
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 1 结果：候选第一句 -->
+                <div class="stage-card" id="intro-edit-step1-card" style="display:none;">
+                    <div class="stage-badge">Step 1 · 候选第一句</div>
+                    <div id="intro-edit-step1-result" class="intro-edit-result prose"></div>
+                    <button class="btn btn-primary" id="intro-edit-confirm-step1-btn" style="display:none;" onclick="introEditConfirmStep1()">
+                        确认第一句，进入结构编排
+                    </button>
+                </div>
+
+                <!-- Step 2 结果：结构编排 -->
+                <div class="stage-card" id="intro-edit-step2-card" style="display:none;">
+                    <div class="stage-badge">Step 2 · 结构编排</div>
+                    <div id="intro-edit-step2-header" class="intro-edit-result prose"></div>
+                    <div class="form-group">
+                        <label class="form-label">编排结果（可编辑微调）</label>
+                        <textarea id="intro-edit-step2-text" class="form-textarea" rows="8" placeholder="编排结果将显示在此处..."></textarea>
+                    </div>
+                    <div id="intro-edit-step2-info" class="intro-edit-info prose"></div>
+                    <button class="btn btn-primary" id="intro-edit-confirm-step2-btn" style="display:none;" onclick="introEditConfirmStep2()">
+                        确认编排，进入逐句润色
+                    </button>
+                </div>
+
+                <!-- Step 3 结果：最终润色 -->
+                <div class="stage-card" id="intro-edit-step3-card" style="display:none;">
+                    <div class="stage-badge">Step 3 · 最终导语</div>
+                    <div id="intro-edit-step3-header" class="intro-edit-result prose"></div>
+                    <div class="form-group">
+                        <label class="form-label">最终导语（可编辑微调，满意后保存或复制）</label>
+                        <textarea id="intro-edit-step3-text" class="form-textarea" rows="8" placeholder="润色结果将显示在此处..."></textarea>
+                    </div>
+                    <div id="intro-edit-step3-info" class="intro-edit-info prose"></div>
+                    <div class="btn-row" style="margin-top:12px;">
+                        <button class="btn btn-primary" onclick="saveCurrentStep4Draft()">保存导语</button>
+                        <button class="btn btn-secondary" onclick="copyEditedIntro()">复制导语</button>
+                    </div>
+                </div>
+            </section>
             </div>
         </div>
     </div>
@@ -841,6 +914,7 @@
     <script src="js/workflow/task1-split.js?v=20260509-v8"></script>
     <script src="js/workflow/task2-adapt.js?v=20260509-v8"></script>
     <script src="js/workflow/task3-write.js?v=20260509-v8"></script>
+    <script src="js/workflow/task4-intro-edit.js?v=20260518-v1"></script>
     <script src="js/workflow/init.js?v=20260509-v8"></script>
 </body>
 </html>
