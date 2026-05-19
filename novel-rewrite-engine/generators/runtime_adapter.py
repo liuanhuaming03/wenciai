@@ -231,6 +231,10 @@ def last_rag_trace() -> dict:
     return runtime._LAST_RAG_TRACE
 
 
+def update_last_rag_trace(extra: dict) -> None:
+    runtime._update_last_rag_trace(extra)
+
+
 def postprocess_chapter_text(text: str) -> str:
     return postprocess_generated_text(
         text,

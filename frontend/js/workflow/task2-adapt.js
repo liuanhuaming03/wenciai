@@ -3,6 +3,196 @@
 // ========================================
 // Step 2: 进入改编工作流
 // ========================================
+function inferStep2TaskTitle() {
+    const outlineText = (getEl("input-outline-text")?.value || workflowState.originalOutlineText || workflowState.splitterResultText || "").trim();
+    const parsedTitle = workflowState.parsedOutline?.title || workflowState.parsedOutline?.["标题"] || "";
+    const source = parsedTitle || outlineText || workflowState.currentTaskId || "未命名任务";
+    const firstLine = source.split(/\n+/).find((line) => line.trim()) || source;
+    return firstLine.trim().slice(0, 24) || "未命名任务";
+}
+
+function inferStep2CurrentStep() {
+    if (workflowState.currentStep >= 6 || (getEl("new-outline-text")?.value || workflowState.newOutlineText || "").trim()) {
+        return "step2_outline";
+    }
+    if (workflowState.currentStep >= 5 || workflowState.newCharacterBios) return "step2_characters";
+    if (workflowState.currentStep >= 4 || workflowState.selectedWorldview || workflowState.selectedGenres.length || workflowState.selectedCoreScene) {
+        return "step2_settings";
+    }
+    return "step2_input_outline";
+}
+
+function getStageStepForStep2State(currentStep) {
+    const normalized = String(currentStep || "").trim().toLowerCase();
+    if (normalized === "step2_outline") return 6;
+    if (normalized === "step2_characters") return 5;
+    if (normalized === "step2_settings") return 4;
+    return 2;
+}
+
+function renderSavedGenreSelection() {
+    const previewBox = getEl("selected-genres-preview");
+    const tagsContainer = getEl("selected-genres-tags");
+    document.querySelectorAll(".genre-tag").forEach((tag) => {
+        tag.classList.toggle("genre-tag--selected", workflowState.selectedGenres.includes(tag.dataset.value));
+    });
+    if (getEl("selected-genre-count")) {
+        getEl("selected-genre-count").textContent = `已选 ${workflowState.selectedGenres.length} / ${MAX_GENRE_SELECTION}`;
+    }
+    if (previewBox && tagsContainer) {
+        if (workflowState.selectedGenres.length) {
+            previewBox.style.display = "block";
+            tagsContainer.innerHTML = workflowState.selectedGenres.map((genre) => `<span class="selected-tag">${escapeHTML(genre)}</span>`).join("");
+        } else {
+            previewBox.style.display = "none";
+            tagsContainer.innerHTML = "";
+        }
+    }
+}
+
+function renderSavedSceneSelection() {
+    const matchedArea = getEl("matched-scenes-area");
+    const selection = getEl("new-scene-selection");
+    if (!matchedArea || !selection) return;
+    if (!workflowState.selectedCoreScene || workflowState.keptOriginalScene) {
+        matchedArea.style.display = "none";
+        selection.innerHTML = "";
+        return;
+    }
+    matchedArea.style.display = "block";
+    selection.innerHTML = `
+        <div class="scene-option scene-option--selected" data-value="${escapeHTML(workflowState.selectedCoreScene)}">
+            <div class="scene-option__name">${escapeHTML(workflowState.selectedCoreScene)}</div>
+        </div>
+    `;
+}
+
+function renderStep2SummaryLabels() {
+    if (getEl("outline-worldview-label")) getEl("outline-worldview-label").textContent = workflowState.selectedWorldview || "—";
+    if (getEl("outline-genre-label")) getEl("outline-genre-label").textContent = workflowState.selectedGenres.join("、") || "—";
+    if (getEl("outline-audience-label")) getEl("outline-audience-label").textContent = workflowState.targetAudience || "—";
+    if (getEl("outline-scene-label")) getEl("outline-scene-label").textContent = workflowState.selectedCoreScene || "—";
+}
+
+function collectStep2DraftPayload() {
+    const outlineInput = (getEl("input-outline-text")?.value || workflowState.originalOutlineText || workflowState.splitterResultText || "").trim();
+    const originalCharactersText = getEl("original-characters-display")?.value || "";
+    const aiCharactersText = getEl("new-character-bios")?.value || workflowState.newCharacterBios || "";
+    const outputOutlineText = getEl("new-outline-text")?.value || workflowState.newOutlineText || "";
+    return {
+        task_id: workflowState.currentTaskId || createClientTaskId(),
+        title: inferStep2TaskTitle(),
+        current_step: inferStep2CurrentStep(),
+        selected_worldview: workflowState.selectedWorldview || "",
+        selected_genre: workflowState.selectedGenres[0] || "",
+        selected_core_scene: workflowState.selectedCoreScene || "",
+        target_audience: workflowState.targetAudience || "",
+        kept_original_worldview: workflowState.keptOriginalWorldview,
+        kept_original_genre: workflowState.keptOriginalGenre,
+        kept_original_scene: workflowState.keptOriginalScene,
+        kept_original_characters: workflowState.keptOriginalCharacters,
+        input_outline_text: outlineInput,
+        parsed_outline_json: workflowState.parsedOutline || {},
+        relationship_data_json: workflowState.relationshipData || {},
+        outline_analysis_json: workflowState.outlineAnalysis || {},
+        matched_scenes_json: {
+            selected_core_scene: workflowState.selectedCoreScene || "",
+            selected_genres: workflowState.selectedGenres || [],
+        },
+        original_characters_text: originalCharactersText,
+        ai_generated_characters_text: aiCharactersText,
+        new_outline_draft_text: outputOutlineText,
+        output_outline_text: outputOutlineText,
+    };
+}
+
+async function saveCurrentStep2Draft() {
+    workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId();
+    try {
+        const payload = collectStep2DraftPayload();
+        const data = await postJSON("/api/workflow/step2/save", payload);
+        workflowState.currentTaskId = data.task_id || workflowState.currentTaskId;
+        await loadTaskSidebarList();
+        showSuccess("第二环节进度已保存");
+    } catch (err) {
+        showError(err.message || "保存第二环节进度失败");
+    }
+}
+
+function applyStep2DraftPayload(payload) {
+    workflowState.currentTaskId = String(payload.task_id || workflowState.currentTaskId || "");
+    workflowState.originalOutlineText = payload.input_outline_text || "";
+    workflowState.splitterResultText = payload.input_outline_text || workflowState.splitterResultText || "";
+    workflowState.parsedOutline = payload.parsed_outline_json || null;
+    workflowState.relationshipData = payload.relationship_data_json || null;
+    workflowState.outlineAnalysis = payload.outline_analysis_json || null;
+    workflowState.selectedWorldview = payload.selected_worldview || "";
+    workflowState.selectedGenres = payload.selected_genre ? [payload.selected_genre] : [];
+    workflowState.targetAudience = payload.target_audience || "";
+    workflowState.selectedCoreScene = payload.selected_core_scene || "";
+    workflowState.keptOriginalWorldview = Boolean(payload.kept_original_worldview);
+    workflowState.keptOriginalGenre = Boolean(payload.kept_original_genre);
+    workflowState.keptOriginalScene = Boolean(payload.kept_original_scene);
+    workflowState.keptOriginalCharacters = Boolean(payload.kept_original_characters);
+    workflowState.newCharacterBios = payload.ai_generated_characters_text || payload.original_characters_text || "";
+    workflowState.newOutlineText = payload.output_outline_text || payload.new_outline_draft_text || "";
+    workflowState.finalFramework = workflowState.newOutlineText ? { final_text: workflowState.newOutlineText } : workflowState.finalFramework;
+
+    if (getEl("input-outline-text")) getEl("input-outline-text").value = workflowState.originalOutlineText;
+    if (getEl("original-characters-display")) getEl("original-characters-display").value = payload.original_characters_text || "";
+    if (getEl("new-character-bios")) getEl("new-character-bios").value = payload.ai_generated_characters_text || "";
+    if (getEl("new-outline-text")) getEl("new-outline-text").value = workflowState.newOutlineText;
+    if (getEl("original-scene-text")) getEl("original-scene-text").textContent = workflowState.outlineAnalysis?.original_core_scene || "未知";
+    if (getEl("genre-user-note")) getEl("genre-user-note").value = "";
+
+    if (workflowState.relationshipData?.characters?.length) renderRelationshipResult(workflowState.relationshipData);
+    else hideRelationshipResult();
+
+    const worldviewSelect = getEl("worldview-select");
+    if (worldviewSelect) worldviewSelect.value = workflowState.selectedWorldview || "";
+    if (workflowState.selectedWorldview) renderGenreOptions(workflowState.selectedWorldview);
+    renderSavedGenreSelection();
+
+    const audienceSelect = getEl("audience-select");
+    if (audienceSelect) audienceSelect.value = workflowState.targetAudience || "";
+
+    if (getEl("skip-worldview-value")) getEl("skip-worldview-value").textContent = workflowState.selectedWorldview || "—";
+    if (getEl("skip-worldview-info")) getEl("skip-worldview-info").classList.toggle("is-visible", workflowState.keptOriginalWorldview);
+    if (getEl("skip-genre-value")) getEl("skip-genre-value").textContent = `题材：${workflowState.selectedGenres[0] || "未知"} | 频道：${workflowState.targetAudience || "未知"}`;
+    if (getEl("skip-genre-info")) getEl("skip-genre-info").classList.toggle("is-visible", workflowState.keptOriginalGenre);
+    if (getEl("skip-scene-value")) getEl("skip-scene-value").textContent = workflowState.selectedCoreScene || "—";
+    if (getEl("skip-scene-info")) getEl("skip-scene-info").classList.toggle("is-visible", workflowState.keptOriginalScene);
+    if (getEl("generated-characters-area")) {
+        getEl("generated-characters-area").style.display = payload.ai_generated_characters_text ? "block" : "none";
+    }
+    if (getEl("name-replace-tool")) {
+        getEl("name-replace-tool").style.display = payload.ai_generated_characters_text ? "block" : "none";
+    }
+    if (getEl("confirm-character-btn")) {
+        getEl("confirm-character-btn").disabled = !(payload.ai_generated_characters_text || payload.original_characters_text);
+    }
+    if (getEl("new-outline-result-card")) {
+        getEl("new-outline-result-card").style.display = workflowState.newOutlineText ? "block" : "none";
+    }
+
+    renderSavedSceneSelection();
+    renderStep2SummaryLabels();
+    updateAdaptationConfirmButton();
+    renderTaskSidebar();
+    switchToStep(getStageStepForStep2State(payload.current_step));
+}
+
+async function loadStep2Draft(taskId, options = {}) {
+    const { silent = false } = options;
+    try {
+        const payload = await fetchJSON(`/api/workflow/step2/load?task_id=${encodeURIComponent(taskId)}`);
+        applyStep2DraftPayload(payload);
+        if (!silent) showSuccess(`已载入任务：${payload.title || taskId}`);
+    } catch (err) {
+        if (!silent) showError(err.message || "加载第二环节保存记录失败");
+    }
+}
+
 async function analyzeOutlineStep() {
     const text = getEl("input-outline-text").value.trim();
     if (!text) return showError("请输入爆款小说拆解结果");
@@ -465,4 +655,3 @@ function batchReplaceName() {
     if (totalCount > 0) showSuccess(`已替换 ${totalCount} 处「${oldName}」→「${newName}」`);
     else showError(`未找到「${oldName}」`);
 }
-

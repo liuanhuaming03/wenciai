@@ -5,15 +5,32 @@
 // ========================================
 
 // API 基地址：部署环境为空（同域 Nginx 代理），本地开发改为 'http://localhost:5002'
+// API 基地址：本地 OAuth 测试时设为空（Flask 同时提供前端静态文件，同域访问）
+// 如需前后端分离开发（不测OAuth），改为 'http://localhost:5002'
 const API_BASE = '';
+const SIDEBAR_WIDTH_STORAGE_KEY = "wenciai_task_sidebar_width";
+
+// 从当前页面 URL 提取看板注入的用户信息，确保后续 AJAX 请求都带上身份
+const _CURRENT_URL_PARAMS = new URLSearchParams(window.location.search);
+const _USER_ID = _CURRENT_URL_PARAMS.get("user_id");
+const _USER_NICKNAME = _CURRENT_URL_PARAMS.get("nickname");
+function appendUserQuery(url) {
+    if (!_USER_ID) return url;
+    const sep = url.includes("?") ? "&" : "?";
+    return `${url}${sep}user_id=${encodeURIComponent(_USER_ID)}&nickname=${encodeURIComponent(_USER_NICKNAME || "")}`;
+}
+const SIDEBAR_COLLAPSED_STORAGE_KEY = "wenciai_task_sidebar_collapsed";
+const SIDEBAR_MIN_WIDTH = 260;
+const SIDEBAR_MAX_WIDTH = 520;
+const SIDEBAR_DEFAULT_WIDTH = 320;
 
 let graphChart = null;
 let originalGraphChart = null;
 let newGraphChart = null;
 
 const GROUP_COLOR_POOL = ["#00d4ff", "#ff006e", "#ffbe0b", "#8892a4", "#00f5d4", "#b24bff", "#39ff14", "#fb5607", "#8338ec", "#3a86ff"];
-const TOTAL_STEPS = 7;
-const TOTAL_PROGRESS_STEPS = 3;
+const TOTAL_STEPS = 8;
+const TOTAL_PROGRESS_STEPS = 4;
 const MAX_GENRE_SELECTION = 1;
 
 const WORLDVIEW_OPTIONS_MAP = {
@@ -25,6 +42,12 @@ const WORLDVIEW_OPTIONS_MAP = {
 };
 
 const workflowState = {
+    currentUser: null,
+    tasks: [],
+    currentTaskId: "",
+    sidebarWidth: SIDEBAR_DEFAULT_WIDTH,
+    sidebarCollapsed: false,
+    sidebarDragging: false,
     rawNovelText: "",
     splitterResultText: "",
     originalOutlineText: "",
@@ -68,6 +91,7 @@ const workflowState = {
     historicalReferenceDetail: null,
     selectedHistoricalDate: "",
     selectedHistoricalBookId: "",
+    currentInputMode: "raw_text",
 };
 
 // ========================================
@@ -113,6 +137,13 @@ function initParticles() {
 // ========================================
 function getEl(id) { return document.getElementById(id); }
 
+async function fetchJSON(url) {
+    const res = await fetch(API_BASE + appendUserQuery(url), { credentials: 'include' });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || "请求失败");
+    return data;
+}
+
 function showToast(msg, isSuccess = false) {
     const toast = getEl("error-toast"); const msgEl = getEl("error-msg");
     const iconEl = toast.querySelector(".error-icon");
@@ -155,7 +186,7 @@ const OAUTH_CONFIG = {
 
 async function checkAuthStatus() {
     try {
-        const res = await fetch(API_BASE + '/auth/status', { credentials: 'include' });
+        const res = await fetch(API_BASE + appendUserQuery('/auth/status'), { credentials: 'include' });
         const data = await res.json();
         OAUTH_CONFIG.currentUser = data.logged_in ? data.user : null;
         if (data.logged_in) {
@@ -176,7 +207,7 @@ function renderUserInfo(user) {
     }
     container.style.display = 'flex';
     const nameEl = document.getElementById('user-display-name');
-    if (nameEl) nameEl.textContent = user.userName || user.loginName || '用户';
+    if (nameEl) nameEl.textContent = user.nickname || user.userName || user.loginName || user.user_id || '用户';
     const roleEl = document.getElementById('user-display-role');
     if (roleEl) roleEl.textContent = (user.roles || []).join(', ') || '';
 }
@@ -195,7 +226,7 @@ function redirectToOAuthLogin(authorizeUrl) {
 
 async function handleLogout() {
     try {
-        await fetch(API_BASE + '/api/user/logout', { method: 'POST', credentials: 'include' });
+        await fetch(API_BASE + appendUserQuery('/api/user/logout'), { method: 'POST', credentials: 'include' });
     } catch { /* ignore */ }
     OAUTH_CONFIG.currentUser = null;
     renderUserInfo(null);
@@ -204,8 +235,28 @@ async function handleLogout() {
     setTimeout(() => window.location.reload(), 1000);
 }
 
+function startAuthHeartbeat() {
+    setInterval(async () => {
+        try {
+            const status = await checkAuthStatus();
+            if (status.oauth_enabled && !status.logged_in) {
+                showError('登录已过期，正在跳转到看板登录...');
+                setTimeout(() => redirectToOAuthLogin(), 1500);
+            }
+        } catch (e) { /* 忽略网络错误 */ }
+    }, 30 * 1000);
+}
+
+// 监听看板 iframe postMessage 注销通知（若看板支持）
+window.addEventListener('message', (event) => {
+    if (event.origin !== 'https://manager.tianzhi8888.com') return;
+    if (event.data === 'logout') {
+        handleLogout();
+    }
+});
+
 async function postJSON(url, payload) {
-    const res = await fetch(API_BASE + url, {
+    const res = await fetch(API_BASE + appendUserQuery(url), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -228,7 +279,7 @@ async function postJSON(url, payload) {
 
 // 包装 fetch GET 请求，也处理 401
 async function apiGet(url) {
-    const res = await fetch(API_BASE + url, { credentials: "include" });
+    const res = await fetch(API_BASE + appendUserQuery(url), { credentials: "include" });
     if (res.status === 401) {
         const data = await res.json().catch(() => ({}));
         if (data.login_required && data.authorize_url) {
@@ -247,6 +298,264 @@ function copyTextFromTextarea(id) {
 }
 
 function escapeHTML(str) { const div = document.createElement("div"); div.textContent = String(str || ""); return div.innerHTML; }
+
+function createClientTaskId() {
+    return `task_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function clampSidebarWidth(value) {
+    return Math.max(SIDEBAR_MIN_WIDTH, Math.min(SIDEBAR_MAX_WIDTH, Number(value) || SIDEBAR_DEFAULT_WIDTH));
+}
+
+function loadSidebarPreference() {
+    try {
+        const savedWidth = Number(localStorage.getItem(SIDEBAR_WIDTH_STORAGE_KEY));
+        const savedCollapsed = localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY);
+        workflowState.sidebarWidth = clampSidebarWidth(savedWidth || SIDEBAR_DEFAULT_WIDTH);
+        workflowState.sidebarCollapsed = savedCollapsed === "1";
+    } catch {
+        workflowState.sidebarWidth = SIDEBAR_DEFAULT_WIDTH;
+        workflowState.sidebarCollapsed = false;
+    }
+}
+
+function persistSidebarPreference() {
+    try {
+        localStorage.setItem(SIDEBAR_WIDTH_STORAGE_KEY, String(workflowState.sidebarWidth));
+        localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, workflowState.sidebarCollapsed ? "1" : "0");
+    } catch {
+        // ignore storage failures
+    }
+}
+
+function applySidebarLayout() {
+    const shell = document.querySelector(".workflow-shell");
+    const icon = getEl("task-sidebar-toggle-icon");
+    if (!shell) return;
+    const effectiveSidebarWidth = workflowState.sidebarCollapsed ? 0 : clampSidebarWidth(workflowState.sidebarWidth);
+    const effectiveDividerWidth = workflowState.sidebarCollapsed ? 0 : 18;
+    shell.style.setProperty("--sidebar-width", `${effectiveSidebarWidth}px`);
+    shell.style.setProperty("--sidebar-divider-width", `${effectiveDividerWidth}px`);
+    shell.classList.toggle("is-sidebar-collapsed", !!workflowState.sidebarCollapsed);
+    shell.classList.toggle("is-sidebar-dragging", !!workflowState.sidebarDragging);
+    if (icon) icon.textContent = workflowState.sidebarCollapsed ? "›" : "‹";
+}
+
+function setSidebarWidth(nextWidth) {
+    workflowState.sidebarWidth = clampSidebarWidth(nextWidth);
+    applySidebarLayout();
+    persistSidebarPreference();
+}
+
+function toggleTaskSidebarCollapse() {
+    workflowState.sidebarCollapsed = !workflowState.sidebarCollapsed;
+    workflowState.sidebarDragging = false;
+    applySidebarLayout();
+    persistSidebarPreference();
+}
+
+function initTaskSidebarInteractions() {
+    loadSidebarPreference();
+    applySidebarLayout();
+    const divider = getEl("task-sidebar-divider");
+    const handle = getEl("task-sidebar-toggle");
+    if (!divider || !handle || window.innerWidth <= 1024) return;
+
+    const onPointerMove = (event) => {
+        if (!workflowState.sidebarDragging) return;
+        const shell = document.querySelector(".workflow-shell");
+        if (!shell) return;
+        const shellRect = shell.getBoundingClientRect();
+        const nextWidth = event.clientX - shellRect.left;
+        workflowState.sidebarCollapsed = false;
+        workflowState.sidebarWidth = clampSidebarWidth(nextWidth);
+        applySidebarLayout();
+    };
+
+    const stopDragging = () => {
+        if (!workflowState.sidebarDragging) return;
+        workflowState.sidebarDragging = false;
+        applySidebarLayout();
+        persistSidebarPreference();
+        window.removeEventListener("pointermove", onPointerMove);
+        window.removeEventListener("pointerup", stopDragging);
+    };
+
+    divider.addEventListener("pointerdown", (event) => {
+        if (event.target === handle || handle.contains(event.target)) return;
+        workflowState.sidebarDragging = true;
+        workflowState.sidebarCollapsed = false;
+        applySidebarLayout();
+        window.addEventListener("pointermove", onPointerMove);
+        window.addEventListener("pointerup", stopDragging);
+    });
+}
+
+function inferStep1TaskTitle() {
+    const rawText = (getEl("raw-novel-text")?.value || "").trim();
+    const outlineText = (getEl("input-outline-text")?.value || "").trim();
+    const referenceTitle = workflowState.historicalReferenceDetail?.title || workflowState.selectedHistoricalBookId || "";
+    const source = rawText || outlineText || referenceTitle || "未命名任务";
+    const firstLine = source.split(/\n+/).find((line) => line.trim()) || source;
+    return firstLine.trim().slice(0, 24) || "未命名任务";
+}
+
+function inferStep1CurrentStep() {
+    const rawText = (getEl("raw-novel-text")?.value || "").trim();
+    const outlineText = (getEl("input-outline-text")?.value || "").trim();
+    if (workflowState.outlineAnalysis || workflowState.relationshipData) return "step1_parse_done";
+    if (workflowState.splitterResultText || outlineText) return "step1_split_done";
+    if (rawText) return "step1_raw_input";
+    return "step1_init";
+}
+
+function inferStep1InputMode() {
+    if (workflowState.historicalReferenceDetail?.split_result) return "history_reference";
+    if ((getEl("raw-novel-text")?.value || "").trim()) return "raw_text";
+    if ((getEl("input-outline-text")?.value || "").trim()) return "outline_text";
+    return "raw_text";
+}
+
+function getStageStepForStep1State(currentStep) {
+    if (currentStep === "step1_raw_input" || currentStep === "step1_init") return 1;
+    return 2;
+}
+
+function resetStep1Workspace() {
+    workflowState.rawNovelText = "";
+    workflowState.splitterResultText = "";
+    workflowState.originalOutlineText = "";
+    workflowState.parsedOutline = null;
+    workflowState.relationshipData = null;
+    workflowState.outlineAnalysis = null;
+    workflowState.currentInputMode = "raw_text";
+    workflowState.selectedHistoricalDate = "";
+    workflowState.selectedHistoricalBookId = "";
+    workflowState.historicalReferenceDetail = null;
+    if (getEl("raw-novel-text")) getEl("raw-novel-text").value = "";
+    if (getEl("input-outline-text")) getEl("input-outline-text").value = "";
+    renderHistoryReferenceDates();
+    renderHistoryReferenceBooks();
+    renderHistoryReferenceDetail();
+    renderHistoryReferenceStatus();
+    hideRelationshipResult();
+}
+
+function renderTaskSidebar() {
+    const userEl = getEl("task-sidebar-user");
+    const metaEl = getEl("task-sidebar-meta");
+    const listEl = getEl("task-sidebar-list");
+    if (!userEl || !metaEl || !listEl) return;
+    userEl.textContent = workflowState.currentUser
+        ? `${workflowState.currentUser.nickname} · ${workflowState.currentUser.user_id}`
+        : "未识别当前用户";
+    metaEl.textContent = workflowState.currentTaskId
+        ? `当前任务 ID：${workflowState.currentTaskId}`
+        : "点击“新建任务”开始新的第一页处理。";
+    if (!workflowState.tasks.length) {
+        listEl.innerHTML = '<div class="task-sidebar__empty">当前用户还没有已保存的历史任务。先处理第一页内容，再点击“保存当前进度”。</div>';
+        return;
+    }
+    listEl.innerHTML = workflowState.tasks.map((item) => `
+        <button
+            type="button"
+            class="task-sidebar-card ${String(item.task_id) === String(workflowState.currentTaskId) ? "is-active" : ""}"
+            onclick="selectTaskFromSidebar('${escapeHTML(String(item.task_id))}')"
+        >
+            <div class="task-sidebar-card__title">${escapeHTML(item.title || "未命名任务")}</div>
+            <div class="task-sidebar-card__status">${escapeHTML(item.current_step || "step1_init")} · ${escapeHTML(item.current_step_status || "init")}</div>
+            <div class="task-sidebar-card__time">${escapeHTML(item.gmt_modified || "未保存")}</div>
+            <div class="task-sidebar-card__summary">${escapeHTML(item.last_summary || "暂无摘要")}</div>
+        </button>
+    `).join("");
+}
+
+async function loadCurrentUser() {
+    workflowState.currentUser = await fetchJSON("/api/me");
+    renderTaskSidebar();
+}
+
+async function loadTaskSidebarList(options = {}) {
+    const { autoSelectLatest = false } = options;
+    const data = await fetchJSON("/api/tasks");
+    workflowState.tasks = data.items || [];
+    renderTaskSidebar();
+    if (autoSelectLatest && workflowState.tasks.length) {
+        await selectTaskFromSidebar(String(workflowState.tasks[0].task_id), { silent: true });
+    }
+}
+
+function getTaskModuleFromItem(item) {
+    const currentStep = String(item?.current_step || "").trim().toLowerCase();
+    if (currentStep === "step3" || currentStep.startsWith("step3")) return "step3";
+    if (currentStep === "step2" || currentStep.startsWith("step2")) return "step2";
+    return "step1";
+}
+
+function startNewTaskDraft() {
+    workflowState.currentTaskId = createClientTaskId();
+    resetStep1Workspace();
+    switchToStep(1);
+    renderTaskSidebar();
+    showSuccess("已创建新任务草稿，请开始填写第一页内容");
+}
+
+function applyStep1DraftPayload(payload) {
+    workflowState.currentTaskId = String(payload.task_id || workflowState.currentTaskId || "");
+    workflowState.currentInputMode = payload.input_mode || "raw_text";
+    workflowState.rawNovelText = payload.raw_source_text || "";
+    workflowState.splitterResultText = payload.split_result_text || "";
+    workflowState.originalOutlineText = payload.outline_source_text || "";
+    workflowState.parsedOutline = payload.parsed_outline_json || null;
+    workflowState.relationshipData = payload.relationship_data_json || null;
+    workflowState.outlineAnalysis = payload.outline_analysis_json || null;
+    workflowState.selectedHistoricalDate = payload.reference_date || "";
+    workflowState.selectedHistoricalBookId = payload.reference_book_id || "";
+    workflowState.historicalReferenceDetail = payload.reference_title
+        ? {
+            title: payload.reference_title || "",
+            split_result: payload.outline_source_text || payload.split_result_text || "",
+            ...(payload.reference_meta_json || {}),
+        }
+        : null;
+    if (getEl("raw-novel-text")) getEl("raw-novel-text").value = workflowState.rawNovelText;
+    if (getEl("input-outline-text")) getEl("input-outline-text").value = workflowState.originalOutlineText || workflowState.splitterResultText;
+    if (workflowState.relationshipData?.characters?.length) renderRelationshipResult(workflowState.relationshipData);
+    else hideRelationshipResult();
+    renderHistoryReferenceDates();
+    renderHistoryReferenceBooks();
+    renderHistoryReferenceStatus();
+    renderHistoryReferenceDetail();
+    renderTaskSidebar();
+    switchToStep(getStageStepForStep1State(payload.current_step));
+}
+
+async function loadStep1Draft(taskId, options = {}) {
+    const { silent = false } = options;
+    try {
+        const payload = await fetchJSON(`/api/workflow/step1/load?task_id=${encodeURIComponent(taskId)}`);
+        applyStep1DraftPayload(payload);
+        if (!silent) showSuccess(`已载入任务：${payload.title || taskId}`);
+    } catch (err) {
+        if (!silent) showError(err.message || "加载第一页保存记录失败");
+    }
+}
+
+async function selectTaskFromSidebar(taskId, options = {}) {
+    workflowState.currentTaskId = String(taskId || "");
+    renderTaskSidebar();
+    const taskItem = workflowState.tasks.find((item) => String(item.task_id) === workflowState.currentTaskId);
+    const taskModule = getTaskModuleFromItem(taskItem);
+    if (taskModule === "step3" && typeof loadStep3Draft === "function") {
+        await loadStep3Draft(workflowState.currentTaskId, options);
+        return;
+    }
+    if (taskModule === "step2" && typeof loadStep2Draft === "function") {
+        await loadStep2Draft(workflowState.currentTaskId, options);
+        return;
+    }
+    await loadStep1Draft(workflowState.currentTaskId, options);
+}
 
 function resetDownstreamFromWorldview() {
     workflowState.availableGenres = []; workflowState.selectedGenres = []; workflowState.targetAudience = "";
@@ -301,6 +610,7 @@ function countDraftChars(text) { return String(text || "").replace(/\s+/g, "").l
 function stopWriteJobPolling() {
     if (workflowState.writePollTimer) { clearInterval(workflowState.writePollTimer); workflowState.writePollTimer = null; }
     workflowState.writePollBusy = false;
+    if (getEl("stop-generation-btn")) getEl("stop-generation-btn").style.display = "none";
 }
 function getPreferredFollowChapter() {
     const running = workflowState.generatedNovel?.current_chapter;
@@ -364,17 +674,41 @@ function updateMergedNovelPreview() {
 }
 function renderChapterDraftList() {
     const container = getEl("chapter-draft-list"); if (!container) return; container.innerHTML = "";
+
+    // 导语按钮 (有 intro 时显示)
+    if (workflowState.introText) {
+        const introBtn = document.createElement("button"); introBtn.type = "button";
+        introBtn.className = "chapter-draft-item chapter-draft-item--intro";
+        if (workflowState.selectedDraftChapter === 0) introBtn.classList.add("is-active");
+        introBtn.innerHTML = '<div class="chapter-draft-item__title">导语</div><div class="chapter-draft-item__meta">小说开头文案</div><span class="chapter-draft-item__status is-completed">已完成</span>';
+        introBtn.addEventListener("click", () => { workflowState.selectedDraftChapter = 0; renderChapterDraftList(); renderIntroContent(); });
+        container.appendChild(introBtn);
+    }
+
     workflowState.chapterDrafts.forEach((item) => {
         const button = document.createElement("button"); button.type = "button"; button.className = "chapter-draft-item";
         if (Number(item.chapter) === Number(workflowState.selectedDraftChapter)) button.classList.add("is-active");
         const statusClass = item.edited ? "is-edited" : item.status === "completed" ? "is-completed" : item.status === "generating" ? "is-generating" : "";
         const statusText = item.edited ? "已修改" : item.status === "completed" ? "已完成" : item.status === "generating" ? "生成中" : "待生成";
-        button.innerHTML = `<div class="chapter-draft-item__title">第${item.chapter}章</div><div class="chapter-draft-item__meta">${escapeHTML((item.plot || "尚未开始生成").slice(0, 24))}</div><span class="chapter-draft-item__status ${statusClass}">${statusText}</span>`;
+        const plotText = (item.plot || "").trim() || "尚未开始生成";
+        const displayPlot = plotText.length > 60 ? plotText.slice(0, 60) + "…" : plotText;
+        button.innerHTML = `<div class="chapter-draft-item__title">第${item.chapter}章</div><div class="chapter-draft-item__meta">${escapeHTML(displayPlot)}</div><span class="chapter-draft-item__status ${statusClass}">${statusText}</span>`;
         button.addEventListener("click", () => { workflowState.autoFollowDraftChapter = false; workflowState.selectedDraftChapter = item.chapter; renderChapterDraftList(); renderChapterEditor(); updateChapterFollowButton(); });
         container.appendChild(button);
     });
 }
+function renderIntroContent() {
+    if (!workflowState.introText) return;
+    const intro = workflowState.introText;
+    if (getEl("chapter-editor-title")) getEl("chapter-editor-title").value = "导语";
+    if (getEl("chapter-editor-word-count")) getEl("chapter-editor-word-count").value = `${countDraftChars(intro)} 字`;
+    if (getEl("chapter-editor-save-status")) getEl("chapter-editor-save-status").value = "系统生成";
+    if (getEl("chapter-editor-text") && getEl("chapter-editor-text") !== document.activeElement) getEl("chapter-editor-text").value = intro;
+    if (getEl("chapter-editor-meta")) getEl("chapter-editor-meta").textContent = "AI 从完整小说中提取最爆冲突场景，重写为导语开篇文案";
+}
+
 function renderChapterEditor() {
+    if (workflowState.selectedDraftChapter === 0) { renderIntroContent(); return; }
     const draft = getChapterDraft(workflowState.selectedDraftChapter) || workflowState.chapterDrafts[0]; if (!draft) return;
     if (getEl("chapter-editor-title")) getEl("chapter-editor-title").value = `第${draft.chapter}章`;
     if (getEl("chapter-editor-word-count")) getEl("chapter-editor-word-count").value = `${countDraftChars(draft.text || "")} 字`;
@@ -387,7 +721,8 @@ function renderChapterEditor() {
     const metaParts = [];
     if (draft.plot) metaParts.push(`剧情：${draft.plot}`); if (draft.emotion) metaParts.push(`情绪：${draft.emotion}`);
     if (draft.hook) metaParts.push(`钩子：${draft.hook}`); if (draft.edited) metaParts.push("当前章节已手动修改");
-    if (getEl("chapter-editor-meta")) getEl("chapter-editor-meta").textContent = metaParts.join(" · ") || "生成后可在这里实时查看并修改每章正文";
+    if (getEl("chapter-editor-meta")) getEl("chapter-editor-meta").textContent = metaParts.join(" · ") || "";
+    if (getEl("write-toolbar-plot")) getEl("write-toolbar-plot").textContent = draft.plot || "";
     renderBlueprintPreview();
     renderChapterReferencePreview();
 }
@@ -564,9 +899,16 @@ function renderChapterReferencePreview() {
     const referenceView = getEl("chapter-reference-view");
     const meta = getEl("chapter-reference-meta");
     if (!draft) {
-        if (sceneCardView) sceneCardView.innerHTML = '<div class="context-empty">场景卡生成后会显示在这里。</div>';
-        if (referenceView) referenceView.innerHTML = '<div class="context-empty">当前章参考到的爆款小说片段会显示在这里。</div>';
-        if (meta) meta.textContent = "生成当前章时检索到的参考片段会显示在这里。";
+        const isIntro = workflowState.selectedDraftChapter === 0;
+        if (sceneCardView) sceneCardView.innerHTML = isIntro
+            ? '<div class="context-empty">导语由 AI 从完整小说中提取最爆冲突场景生成，非逐章检索。</div>'
+            : '<div class="context-empty">场景卡生成后会显示在这里。</div>';
+        if (referenceView) referenceView.innerHTML = isIntro
+            ? '<div class="context-empty">导语不依赖 RAG 参考片段，由独立导语模型生成。</div>'
+            : '<div class="context-empty">当前章参考到的爆款小说片段会显示在这里。</div>';
+        if (meta) meta.textContent = isIntro
+            ? "导语基于 novel_introduction 模块，用完整小说 + 爆款导语语料库 + LLM 评审生成。"
+            : "生成当前章时检索到的参考片段会显示在这里。";
         return;
     }
     if (sceneCardView) sceneCardView.innerHTML = formatSceneCardView(draft.sceneCard);
@@ -588,6 +930,12 @@ function setGenerationInfoTab(tabName) {
     });
 }
 function copyCurrentChapterDraft() {
+    if (workflowState.selectedDraftChapter === 0) {
+        const intro = workflowState.introText;
+        if (!intro) return showError("还没有导语内容");
+        navigator.clipboard.writeText(intro).then(() => showSuccess("导语已复制到剪贴板")).catch(() => showError("复制失败"));
+        return;
+    }
     const draft = getChapterDraft(workflowState.selectedDraftChapter);
     if (!draft || !String(draft.text || "").trim()) return showError("当前章节还没有可复制的内容");
     navigator.clipboard.writeText(draft.text || "").then(() => showSuccess(`第${draft.chapter}章已复制到剪贴板`)).catch(() => showError("复制失败"));
@@ -596,6 +944,7 @@ function applyWriteJobStatus(job) {
     workflowState.writeJobStatus = job.status || "running"; workflowState.generatedNovel = job;
     workflowState.blueprint = job.blueprint || workflowState.blueprint || {};
     workflowState.chapterPlan = job.chapter_plan || workflowState.chapterPlan || [];
+    if (job.intro_text) workflowState.introText = job.intro_text;
     ensureChapterDrafts(job.chapter_count || (job.chapters || []).length || 10);
     (job.chapters || []).forEach((chapterData) => {
         const chapter = getChapterDraft(chapterData.chapter); if (!chapter) return;
@@ -630,20 +979,25 @@ function applyWriteJobStatus(job) {
     if (getEl("generated-novel-title")) getEl("generated-novel-title").textContent = job.title || inferNovelTitle();
     if (getEl("generated-novel-output-path")) getEl("generated-novel-output-path").textContent = job.output_path || "生成中";
     renderChapterDraftList(); renderChapterEditor(); updateChapterFollowButton(); updateMergedNovelPreview();
+    const stopBtn = getEl("stop-generation-btn");
+    if (stopBtn) {
+        const running = ["running", "queued", "processing"].includes(String(job.status || "").toLowerCase());
+        stopBtn.style.display = running ? "inline-flex" : "none";
+    }
     if (job.status === "completed" && workflowState.writeLastNotifiedStatus !== "completed") { workflowState.writeLastNotifiedStatus = "completed"; showSuccess("整本小说已逐章生成完成"); }
     else if (job.status === "error" && workflowState.writeLastNotifiedStatus !== "error") { workflowState.writeLastNotifiedStatus = "error"; showError(job.error || "正文生成失败"); }
 }
 async function pollWriteJobStatus(jobId) {
     if (!jobId || workflowState.writePollBusy) return; workflowState.writePollBusy = true;
     try {
-        const res = await fetch(`${API_BASE}/api/pipeline/write/status/${jobId}`); const data = await res.json();
+        const res = await fetch(API_BASE + appendUserQuery(`/api/pipeline/write/status/${jobId}`)); const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || "获取正文生成状态失败");
         applyWriteJobStatus(data);
         if (data.status === "completed" || data.status === "error") stopWriteJobPolling();
     } catch (err) { stopWriteJobPolling(); showError(err.message || "获取正文生成状态失败"); }
     finally { workflowState.writePollBusy = false; }
 }
-function startWriteJobPolling(jobId) { stopWriteJobPolling(); workflowState.writeJobId = jobId; pollWriteJobStatus(jobId); workflowState.writePollTimer = setInterval(() => pollWriteJobStatus(jobId), 1800); }
+function startWriteJobPolling(jobId) { stopWriteJobPolling(); workflowState.writeJobId = jobId; pollWriteJobStatus(jobId); workflowState.writePollTimer = setInterval(() => pollWriteJobStatus(jobId), 1800); if (getEl("stop-generation-btn")) getEl("stop-generation-btn").style.display = "inline-flex"; }
 
 function syncRewriteFrameworkInput() {
     const rewriteInput = getEl("rewrite-framework-text"); if (!rewriteInput) return;
@@ -681,13 +1035,18 @@ function enterModule(module) {
         syncRewriteFrameworkInput(); switchToStep(7); getEl("rewrite-framework-text")?.focus();
         if (getCurrentFrameworkText()) showSuccess("已进入 AI重写模块，可以直接生成正文");
         else showSuccess("已进入 AI重写模块，请先粘贴或上传最终框架");
+        return;
+    }
+    if (module === "intro") {
+        enterIntroEdit(); showSuccess("已进入 导语优化模块"); return;
     }
 }
 
 function getProgressStepForStage(step) {
     if (step <= 1) return 1;
     if (step <= 6) return 2;
-    return 3;
+    if (step <= 7) return 3;
+    return 4;
 }
 
 function updateAdaptationSubsteps(step) {
@@ -831,7 +1190,7 @@ async function loadHistoricalReferenceDates(options = {}) {
     const previousDate = preserveSelection ? workflowState.selectedHistoricalDate : "";
     const previousBookId = preserveSelection ? workflowState.selectedHistoricalBookId : "";
     try {
-        const res = await fetch(`${API_BASE}/api/history_reference/dates?max_days=7`);
+        const res = await fetch(API_BASE + appendUserQuery('/api/history_reference/dates?max_days=7'));
         const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || "加载日期失败");
         workflowState.historicalReferenceDates = data.dates || [];
@@ -863,7 +1222,7 @@ async function selectHistoricalDate(dateText, options = {}) {
     renderHistoryReferenceBooks();
     renderHistoryReferenceDetail();
     try {
-        const res = await fetch(`${API_BASE}/api/history_reference/books?date=${encodeURIComponent(dateText)}`);
+        const res = await fetch(API_BASE + appendUserQuery(`/api/history_reference/books?date=${encodeURIComponent(dateText)}`));
         const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || "加载书单失败");
         workflowState.historicalReferenceBooks = data.books || [];
@@ -887,7 +1246,7 @@ async function selectHistoricalBook(bookId, options = {}) {
     renderHistoryReferenceDetail();
     try {
         const dateText = workflowState.selectedHistoricalDate;
-        const res = await fetch(`${API_BASE}/api/history_reference/detail?date=${encodeURIComponent(dateText)}&book_id=${encodeURIComponent(bookId)}`);
+        const res = await fetch(API_BASE + appendUserQuery(`/api/history_reference/detail?date=${encodeURIComponent(dateText)}&book_id=${encodeURIComponent(bookId)}`));
         const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || "加载详情失败");
         workflowState.historicalReferenceDetail = data;
@@ -940,7 +1299,7 @@ function renderRelationshipResult(data) {
 // 元数据
 // ========================================
 async function loadWorkflowMetadata() {
-    try { const res = await fetch(API_BASE + "/api/workflow/metadata"); workflowState.metadata = await res.json(); }
+    try { const res = await fetch(API_BASE + appendUserQuery("/api/workflow/metadata")); workflowState.metadata = await res.json(); }
     catch { workflowState.metadata = { loaded: false, worldviews: ["现代", "年代", "古代", "未来", "玄幻"], worldview_genre_mapping: {}, worldview_scene_mapping: {}, all_scenes: [], scene_library: [] }; }
 }
 

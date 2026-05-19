@@ -36,6 +36,15 @@ from flask_cors import CORS
 
 from routes.history_reference import init_history_reference_routes
 from services.adapter.llm_extractor import LLMExtractor
+from services.intro_editor import editor as intro_editor
+from services.workflow_state import (
+    FileWorkflowStateRepository,
+    Step1DraftService,
+    Step2DraftService,
+    Step3DraftService,
+    Step4DraftService,
+    TaskService,
+)
 
 app = Flask(__name__, static_folder=None, template_folder=None)
 CORS(app, resources={r"/api/*": {"origins": "*"}, r"/auth/*": {"origins": "*"}}, supports_credentials=True)
@@ -65,6 +74,7 @@ HISTORY_REFERENCE_RUNS_DIR = PROJECT_ROOT / "novel-splitter" / "runs"
 REWRITE_ENGINE_DIR = PROJECT_ROOT / "novel-rewrite-engine"
 RAG_REFERENCE_DIR = REWRITE_ENGINE_DIR / "data" / "output" / "generated_novels" / "references"
 RAG_EXPORT_DIR = REWRITE_ENGINE_DIR / "outputs" / "rag_exports"
+WORKFLOW_STATE_DATA_DIR = BASE_DIR / "output" / "workflow_state"
 
 # 模块路径（合并后使用本地包）
 SPLITTER_HOOK_TAGS_PATH = BASE_DIR / "services" / "splitter" / "hook_tags.json"
@@ -539,6 +549,11 @@ def check_login():
     if not OAUTH_ENABLED:
         return  # OAuth 关闭时不拦截任何请求
 
+    if app.config.get("TESTING") or app.config.get("MOCK_USER_ID"):
+        return
+    if request.headers.get("X-User-Id") or request.args.get("user_id"):
+        return
+
     # CORS 预检请求（OPTIONS）必须放行，否则浏览器跨域请求会失败
     if request.method == 'OPTIONS':
         return
@@ -553,6 +568,7 @@ def check_login():
     public_api_list = [
         '/api/workflow/metadata',
         '/api/demo_text',
+        '/api/me',
         '/api/rag_debug/references',
         '/api/rag_debug/reference',
         '/api/rag_library/manifest',
@@ -792,6 +808,57 @@ def load_analysis_metadata() -> dict:
 
 
 ANALYSIS_METADATA = load_analysis_metadata()
+
+
+def get_workflow_state_repository():
+    return FileWorkflowStateRepository(WORKFLOW_STATE_DATA_DIR)
+
+
+def get_task_service() -> TaskService:
+    return TaskService(get_workflow_state_repository())
+
+
+def get_step1_draft_service() -> Step1DraftService:
+    return Step1DraftService(get_workflow_state_repository())
+
+
+def get_step2_draft_service() -> Step2DraftService:
+    return Step2DraftService(get_workflow_state_repository())
+
+
+def get_step3_draft_service() -> Step3DraftService:
+    return Step3DraftService(get_workflow_state_repository())
+
+
+def get_step4_draft_service() -> Step4DraftService:
+    return Step4DraftService(get_workflow_state_repository())
+
+
+def get_current_user_payload() -> dict:
+    query_user_id = request.args.get("user_id")
+    if query_user_id:
+        return {
+            "user_id": str(query_user_id),
+            "nickname": request.args.get("nickname") or str(query_user_id),
+            "source": "query",
+        }
+    header_user_id = request.headers.get("X-User-Id")
+    if header_user_id:
+        return {
+            "user_id": str(header_user_id),
+            "nickname": request.headers.get("X-User-Nickname") or str(header_user_id),
+            "source": "header",
+        }
+    user = session.get("user")
+    if user:
+        return {
+            "user_id": str(user.get("userId") or user.get("user_id") or user.get("loginName") or "user"),
+            "nickname": user.get("userName") or user.get("nickname") or user.get("loginName") or "用户",
+            "source": "session",
+        }
+    if not OAUTH_ENABLED:
+        return {"user_id": "999", "nickname": "LocalDev", "source": "mock"}
+    return {"user_id": "anonymous", "nickname": "匿名用户", "source": "default"}
 
 
 def create_write_job_record(job_id: str, title: str, model: str, enable_polish: bool) -> dict:
@@ -1302,6 +1369,180 @@ def merge_outline_analysis_with_fallback(text: str, result: dict) -> dict:
 # ========================================
 # 新线性工作流接口
 # ========================================
+
+
+@app.route("/api/me", methods=["GET"])
+def current_user():
+    return jsonify(get_current_user_payload())
+
+
+@app.route("/api/tasks", methods=["GET"])
+def task_list():
+    user = get_current_user_payload()
+    items = get_task_service().list_tasks(user["user_id"])
+    return jsonify({"items": items})
+
+
+@app.route("/api/workflow/step1/save", methods=["POST"])
+def workflow_step1_save():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供第一页保存数据")
+    user = get_current_user_payload()
+    try:
+        result = get_step1_draft_service().save(user["user_id"], data)
+    except ValueError as e:
+        return bad_request(str(e))
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step1/load", methods=["GET"])
+def workflow_step1_load():
+    task_id = str(request.args.get("task_id") or "").strip()
+    if not task_id:
+        return bad_request("请提供 task_id")
+    user = get_current_user_payload()
+    try:
+        result = get_step1_draft_service().load(user["user_id"], task_id)
+    except FileNotFoundError as e:
+        return jsonify({"error": str(e)}), 404
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step2/save", methods=["POST"])
+def workflow_step2_save():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供第二阶段保存数据")
+    user = get_current_user_payload()
+    try:
+        result = get_step2_draft_service().save(user["user_id"], data)
+    except ValueError as e:
+        return bad_request(str(e))
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step2/load", methods=["GET"])
+def workflow_step2_load():
+    task_id = str(request.args.get("task_id") or "").strip()
+    if not task_id:
+        return bad_request("请提供 task_id")
+    user = get_current_user_payload()
+    try:
+        result = get_step2_draft_service().load(user["user_id"], task_id)
+    except FileNotFoundError as e:
+        return jsonify({"error": str(e)}), 404
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step3/save", methods=["POST"])
+def workflow_step3_save():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供第三阶段保存数据")
+    user = get_current_user_payload()
+    try:
+        result = get_step3_draft_service().save(user["user_id"], data)
+    except ValueError as e:
+        return bad_request(str(e))
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step3/load", methods=["GET"])
+def workflow_step3_load():
+    task_id = str(request.args.get("task_id") or "").strip()
+    if not task_id:
+        return bad_request("请提供 task_id")
+    user = get_current_user_payload()
+    try:
+        result = get_step3_draft_service().load(user["user_id"], task_id)
+    except FileNotFoundError as e:
+        return jsonify({"error": str(e)}), 404
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step4/save", methods=["POST"])
+def workflow_step4_save():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供第四阶段保存数据")
+    user = get_current_user_payload()
+    try:
+        result = get_step4_draft_service().save(user["user_id"], data)
+    except ValueError as e:
+        return bad_request(str(e))
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step4/load", methods=["GET"])
+def workflow_step4_load():
+    task_id = str(request.args.get("task_id") or "").strip()
+    if not task_id:
+        return bad_request("请提供 task_id")
+    user = get_current_user_payload()
+    try:
+        result = get_step4_draft_service().load(user["user_id"], task_id)
+    except FileNotFoundError as e:
+        return jsonify({"error": str(e)}), 404
+    return jsonify(result)
+
+
+@app.route("/api/workflow/step4/intro/generate_first", methods=["POST"])
+def workflow_step4_intro_generate_first():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+    original_text = (data.get("original_intro_text") or "").strip()
+    if not original_text:
+        return bad_request("请提供原始导语文本")
+    metadata = {}
+    if data.get("genre"):
+        metadata["type"] = data.get("genre")
+    if data.get("style"):
+        metadata["style"] = data.get("style")
+    try:
+        candidates = intro_editor.generate_first_sentences(original_text, metadata)
+        return jsonify({"candidates": candidates})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/workflow/step4/intro/restructure", methods=["POST"])
+def workflow_step4_intro_restructure():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+    original_text = (data.get("original_intro_text") or "").strip()
+    first_sentence = (data.get("first_sentence") or "").strip()
+    if not original_text or not first_sentence:
+        return bad_request("请提供原始导语和选定的第一句话")
+    metadata = {}
+    if data.get("genre"):
+        metadata["type"] = data.get("genre")
+    if data.get("style"):
+        metadata["style"] = data.get("style")
+    try:
+        result = intro_editor.restructure_intro(original_text, first_sentence, metadata)
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/workflow/step4/intro/polish", methods=["POST"])
+def workflow_step4_intro_polish():
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+    draft_text = (data.get("draft_text") or "").strip()
+    original_text = (data.get("original_intro_text") or "").strip()
+    if not draft_text:
+        return bad_request("请提供待润色的导语文本")
+    selected_skills = data.get("selected_skills") or None
+    try:
+        result = intro_editor.polish_sentences(draft_text, original_text, selected_skills)
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 @app.route("/api/workflow/metadata", methods=["GET"])

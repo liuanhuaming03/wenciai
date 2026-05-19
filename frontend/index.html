@@ -43,6 +43,11 @@
                 <span class="progress-step__index">3</span>
                 <span class="progress-step__label">AI重写</span>
             </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="4" role="button" tabindex="0" onclick="enterModule('intro')">
+                <span class="progress-step__index">4</span>
+                <span class="progress-step__label">导语优化</span>
+            </div>
         </section>
 
         <section class="workflow-subprogress" id="adaptation-substeps">
@@ -53,7 +58,42 @@
             </div>
         </section>
 
-        <div id="stages-container">
+        <div class="workflow-shell">
+            <aside class="task-sidebar" id="task-sidebar">
+                <div class="task-sidebar__header">
+                    <div>
+                        <div class="task-sidebar__eyebrow">Task Console</div>
+                        <div class="task-sidebar__title">我的任务</div>
+                    </div>
+                    <button class="btn btn-secondary btn-secondary--small" type="button" onclick="startNewTaskDraft()">
+                        <span class="btn-icon">＋</span>
+                        <span class="btn-text">新建任务</span>
+                    </button>
+                </div>
+                <div class="task-sidebar__user" id="task-sidebar-user">正在识别当前用户...</div>
+                <div class="task-sidebar__meta" id="task-sidebar-meta">载入后可查看该用户的历史任务记录。</div>
+                <div class="task-sidebar__list" id="task-sidebar-list"></div>
+            </aside>
+
+            <div
+                class="task-sidebar-divider"
+                id="task-sidebar-divider"
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="调整任务导航宽度"
+            >
+                <button
+                    type="button"
+                    class="task-sidebar-divider__handle"
+                    id="task-sidebar-toggle"
+                    aria-label="收起或展开任务导航"
+                    onclick="toggleTaskSidebarCollapse()"
+                >
+                    <span class="task-sidebar-divider__chevron" id="task-sidebar-toggle-icon">‹</span>
+                </button>
+            </div>
+
+            <div class="workflow-main" id="stages-container">
             <!-- ====== Stage 1: AI拆解 ====== -->
             <section class="workflow-stage" id="stage-1">
                 <div class="stage-header">
@@ -62,6 +102,15 @@
                         <p class="stage-desc">先把原始小说正文送入 novel-splitter，自动生成标准化拆解框架。你也可以跳过这一步，直接使用已有拆解稿。</p>
                     </div>
                     <div class="stage-header-actions">
+                        <button
+                            type="button"
+                            id="step1-save-btn"
+                            class="stage-header-toggle stage-header-toggle--save"
+                            onclick="saveCurrentStep1Draft()"
+                        >
+                            <span class="stage-header-toggle__text">保存当前进度</span>
+                            <span class="stage-header-toggle__icon">💾</span>
+                        </button>
                         <button
                             type="button"
                             id="history-reference-toggle"
@@ -215,7 +264,17 @@
                         <h2 class="stage-title">第二步 · AI改编</h2>
                         <p class="stage-desc">这里是 AI改编 的入口。你可以直接粘贴或上传已有拆解稿，也可以承接上一步的拆解结果，继续进入改编流程。</p>
                     </div>
-                    <div class="stage-badge">当前步骤</div>
+                    <div class="stage-header-actions">
+                        <button
+                            type="button"
+                            class="stage-header-toggle stage-header-toggle--save"
+                            onclick="saveCurrentStep2Draft()"
+                        >
+                            <span class="stage-header-toggle__text">保存当前进度</span>
+                            <span class="stage-header-toggle__icon">💾</span>
+                        </button>
+                        <div class="stage-badge">当前步骤</div>
+                    </div>
                 </div>
                 <div class="stage-card">
                     <label class="field-label" for="input-outline-text">爆款小说拆解输入</label>
@@ -263,7 +322,17 @@
                         <h2 class="stage-title">第二步 · AI改编</h2>
                         <p class="stage-desc">请配置改编设定：选择世界观、题材、目标读者和核心场景。每项都可以保持原样。</p>
                     </div>
-                    <div class="stage-badge">当前步骤</div>
+                    <div class="stage-header-actions">
+                        <button
+                            type="button"
+                            class="stage-header-toggle stage-header-toggle--save"
+                            onclick="saveCurrentStep2Draft()"
+                        >
+                            <span class="stage-header-toggle__text">保存当前进度</span>
+                            <span class="stage-header-toggle__icon">💾</span>
+                        </button>
+                        <div class="stage-badge">当前步骤</div>
+                    </div>
                 </div>
                 <div class="stage-card">
                     <!-- 区块A: 世界观选择 -->
@@ -390,7 +459,17 @@
                         <h2 class="stage-title">第二步 · AI改编</h2>
                         <p class="stage-desc">你可以保持原始人物信息，也可以让AI生成新的候选人物小传。</p>
                     </div>
-                    <div class="stage-badge">当前步骤</div>
+                    <div class="stage-header-actions">
+                        <button
+                            type="button"
+                            class="stage-header-toggle stage-header-toggle--save"
+                            onclick="saveCurrentStep2Draft()"
+                        >
+                            <span class="stage-header-toggle__text">保存当前进度</span>
+                            <span class="stage-header-toggle__icon">💾</span>
+                        </button>
+                        <div class="stage-badge">当前步骤</div>
+                    </div>
                 </div>
                 <div class="stage-card">
                     <div class="field-label">原始人物小传</div>
@@ -444,7 +523,17 @@
                         <h2 class="stage-title">第二步 · AI改编</h2>
                         <p class="stage-desc">基于前面的选择生成新大纲。如果全部保持原样，则直接输出原始大纲。</p>
                     </div>
-                    <div class="stage-badge">当前步骤</div>
+                    <div class="stage-header-actions">
+                        <button
+                            type="button"
+                            class="stage-header-toggle stage-header-toggle--save"
+                            onclick="saveCurrentStep2Draft()"
+                        >
+                            <span class="stage-header-toggle__text">保存当前进度</span>
+                            <span class="stage-header-toggle__icon">💾</span>
+                        </button>
+                        <div class="stage-badge">当前步骤</div>
+                    </div>
                 </div>
                 <div class="stage-card">
                     <div class="selection-toolbar">
@@ -501,9 +590,26 @@
                         <h2 class="stage-title">第三步 · AI重写</h2>
                         <p class="stage-desc">最后一步会调用 novel-rewrite-engine，根据上一步确认后的新框架扩写出完整小说正文，并支持复制与导出。</p>
                     </div>
-                    <div class="stage-badge">当前步骤</div>
+                    <div class="stage-header-actions">
+                        <button
+                            type="button"
+                            class="stage-header-toggle stage-header-toggle--save"
+                            onclick="saveCurrentStep3Draft()"
+                        >
+                            <span class="stage-header-toggle__text">保存当前进度</span>
+                            <span class="stage-header-toggle__icon">💾</span>
+                        </button>
+                        <div class="stage-badge">当前步骤</div>
+                    </div>
                 </div>
-                <div class="stage-card">
+
+                <!-- 输入配置区（可折叠） -->
+                <div class="stage-card stage-card--collapsible" id="step3-config-card">
+                    <div class="collapsible-header" onclick="toggleStep3Config()">
+                        <span class="collapsible-header__icon" id="step3-config-arrow">▼</span>
+                        <span class="collapsible-header__title">输入配置</span>
+                    </div>
+                    <div class="collapsible-body" id="step3-config-body">
                     <label class="field-label" for="rewrite-framework-text">最终框架输入</label>
                     <div class="textarea-wrapper">
                         <textarea id="rewrite-framework-text" class="workflow-textarea workflow-textarea--xl" placeholder="你可以直接粘贴已有最终框架，单独使用 AI重写模块；如果是从第二步进入，这里会自动带入当前框架。" spellcheck="false"></textarea>
@@ -545,91 +651,99 @@
                             <span class="btn-glow"></span>
                         </button>
                     </div>
+                    </div><!-- .collapsible-body -->
                 </div>
 
                 <div class="stage-card stage-result" id="novel-generation-card" style="display:none;">
-                    <div class="selection-toolbar">
-                        <div class="selection-toolbar__item">
-                            <span class="selection-toolbar__label">生成状态</span>
-                            <span class="selection-toolbar__value" id="novel-job-status">等待开始</span>
-                        </div>
-                        <div class="selection-toolbar__item">
-                            <span class="selection-toolbar__label">完成章节</span>
-                            <span class="selection-toolbar__value" id="novel-job-progress">0 / 10</span>
-                        </div>
-                        <div class="selection-toolbar__item">
-                            <span class="selection-toolbar__label">当前章节</span>
-                            <span class="selection-toolbar__value" id="novel-job-current-chapter">—</span>
-                        </div>
-                    </div>
-                    <div class="chapter-draft-grid" id="chapter-draft-list"></div>
-                    <div class="chapter-workspace">
-                        <div class="chapter-editor-card chapter-editor-card--main">
-                            <div class="chapter-editor-card__header">
-                                <div>
-                                    <div class="field-label" style="margin-bottom:6px;">章节编辑窗口</div>
-                                    <div class="chapter-editor-card__meta" id="chapter-editor-meta">生成后可在这里实时查看并修改每章正文</div>
-                                </div>
-                                <div class="chapter-toolstrip" aria-label="章节操作">
-                                    <button class="chapter-toolbtn" id="chapter-follow-toggle-btn" onclick="toggleChapterAutoFollow()" title="自动跟随生成">
-                                        <span class="btn-icon">◎</span>
-                                        <span class="btn-text">跟随</span>
-                                    </button>
-                                    <button class="chapter-toolbtn" onclick="copyCurrentChapterDraft()" title="复制当前章">
-                                        <span class="btn-icon">⧉</span>
-                                        <span class="btn-text">复制</span>
-                                    </button>
-                                    <button class="chapter-toolbtn chapter-toolbtn--primary" onclick="saveCurrentChapterDraft(true)" title="保存当前章">
-                                        <span class="btn-icon">▣</span>
-                                        <span class="btn-text">保存</span>
-                                    </button>
-                                    <button class="chapter-toolbtn chapter-toolbtn--warn" onclick="regenerateCurrentChapter()" title="重生成当前章">
-                                        <span class="btn-icon">↻</span>
-                                        <span class="btn-text">重生成</span>
-                                    </button>
-                                </div>
+                    <!-- 顶部写作工具栏 -->
+                    <div class="write-toolbar" id="write-toolbar">
+                        <div class="write-toolbar__row">
+                            <button class="write-toolbar__sidebar-toggle" id="chapter-sidebar-toggle-btn" onclick="toggleChapterSidebar()" title="折叠/展开章节列表">
+                                <span>☰</span>
+                            </button>
+                            <div class="write-toolbar__chapter-info">
+                                <input id="chapter-editor-title" class="write-toolbar__chapter-title" type="text" readonly value="未选择">
+                                <span class="write-toolbar__sep">·</span>
+                                <input id="chapter-editor-word-count" class="write-toolbar__stat" type="text" readonly value="0 字">
+                                <span class="write-toolbar__sep">·</span>
+                                <input id="chapter-editor-save-status" class="write-toolbar__stat" type="text" readonly value="未保存">
                             </div>
-                            <div class="structured-grid structured-grid--result">
-                                <div class="structured-field">
-                                    <label class="field-label" for="chapter-editor-title">当前章节</label>
-                                    <input id="chapter-editor-title" class="workflow-input" type="text" readonly value="未选择">
-                                </div>
-                                <div class="structured-field">
-                                    <label class="field-label" for="chapter-editor-word-count">当前章字数</label>
-                                    <input id="chapter-editor-word-count" class="workflow-input" type="text" readonly value="0 字">
-                                </div>
-                                <div class="structured-field">
-                                    <label class="field-label" for="chapter-editor-save-status">保存状态</label>
-                                    <input id="chapter-editor-save-status" class="workflow-input" type="text" readonly value="未保存">
-                                </div>
-                                <div class="structured-field structured-field--full">
-                                    <label class="field-label" for="chapter-editor-text">章节正文（可随时修改）</label>
-                                    <textarea id="chapter-editor-text" class="workflow-textarea workflow-textarea--xl" spellcheck="false" placeholder="生成开始后，这里会显示当前章节正文；你可以直接修改。"></textarea>
-                                </div>
+                            <div class="write-toolbar__spacer"></div>
+                            <button class="chapter-toolbtn" id="chapter-follow-toggle-btn" onclick="toggleChapterAutoFollow()" title="自动跟随生成">
+                                <span class="btn-icon">◎</span>
+                                <span class="btn-text">跟随</span>
+                            </button>
+                            <button class="chapter-toolbtn" onclick="copyCurrentChapterDraft()" title="复制当前章">
+                                <span class="btn-icon">⧉</span>
+                                <span class="btn-text">复制</span>
+                            </button>
+                            <button class="chapter-toolbtn chapter-toolbtn--primary" onclick="saveCurrentChapterDraft(true)" title="保存当前章">
+                                <span class="btn-icon">▣</span>
+                                <span class="btn-text">保存</span>
+                            </button>
+                            <button class="chapter-toolbtn chapter-toolbtn--warn" onclick="regenerateCurrentChapter()" title="重生成当前章">
+                                <span class="btn-icon">↻</span>
+                                <span class="btn-text">重生成</span>
+                            </button>
+                            <button class="chapter-toolbtn chapter-toolbtn--warn" id="stop-generation-btn" onclick="stopGeneration()" style="display:none;" title="中断生成">
+                                <span class="btn-icon">⏹</span>
+                                <span class="btn-text">中断</span>
+                            </button>
+                        </div>
+                        <div class="write-toolbar__plot-row">
+                            <span id="write-toolbar-plot" class="write-toolbar__plot"></span>
+                        </div>
+                        <span class="chapter-editor-card__meta" id="chapter-editor-meta" style="display:none;"></span>
+                        <span id="novel-job-current-chapter" style="display:none;">—</span>
+                        <span id="novel-job-status" style="display:none;">等待开始</span>
+                        <span id="novel-job-progress" style="display:none;">0/10</span>
+                    </div>
+
+                    <div class="chapter-workspace">
+                        <!-- 左侧：章节列表（可折叠） -->
+                        <div class="chapter-sidebar" id="chapter-sidebar">
+                            <div class="chapter-sidebar__label">章节列表</div>
+                            <div class="chapter-draft-list-vertical" id="chapter-draft-list"></div>
+                            <button class="chapter-sidebar__config-toggle" id="step3-config-quick-toggle" onclick="toggleStep3Config()" title="展开/收起输入配置">
+                                <span class="btn-icon">⚙</span>
+                                <span class="btn-text">输入配置</span>
+                            </button>
+                        </div>
+
+                        <!-- 中间：编辑器 -->
+                        <div class="chapter-editor-area">
+                            <div class="chapter-editor-card chapter-editor-card--main chapter-editor-card--bare">
+                                <textarea id="chapter-editor-text" class="workflow-textarea workflow-textarea--xl chapter-editor-textarea--full" spellcheck="false" placeholder="生成开始后，这里会显示当前章节正文；你可以直接修改。"></textarea>
                             </div>
                         </div>
 
-                        <aside class="chapter-context-panel">
-                            <div class="chapter-context-tabs" role="tablist" aria-label="写作资料">
-                                <button class="chapter-context-tab is-active" type="button" data-context-tab="reference" onclick="setGenerationInfoTab('reference')">参考</button>
-                                <button class="chapter-context-tab" type="button" data-context-tab="blueprint" onclick="setGenerationInfoTab('blueprint')">蓝图</button>
-                            </div>
-                            <div class="chapter-context-pane is-active" data-context-pane="reference">
-                                <div class="chapter-context-title">当前章参考爆款片段</div>
-                                <div class="chapter-editor-card__meta" id="chapter-reference-meta">生成当前章时检索到的参考片段会显示在这里。</div>
-                                <div class="context-section-heading">场景卡</div>
-                                <div id="chapter-scene-card-view" class="scene-card-view">
-                                    <div class="context-empty">场景卡生成后会显示在这里。</div>
+                        <!-- 右侧：参考 / 蓝图面板（可折叠） -->
+                        <aside class="chapter-context-panel" id="chapter-context-panel">
+                            <button class="chapter-context-panel__toggle" id="context-panel-toggle" onclick="toggleContextPanel()" title="折叠 / 展开侧边面板">
+                                <span class="chapter-context-panel__toggle-icon">◀</span>
+                            </button>
+                            <div class="chapter-context-panel__inner" id="context-panel-inner">
+                                <div class="chapter-context-tabs" role="tablist" aria-label="写作资料">
+                                    <button class="chapter-context-tab is-active" type="button" data-context-tab="reference" onclick="setGenerationInfoTab('reference')">参考</button>
+                                    <button class="chapter-context-tab" type="button" data-context-tab="blueprint" onclick="setGenerationInfoTab('blueprint')">蓝图</button>
                                 </div>
-                                <div class="context-section-heading">参考片段</div>
-                                <div id="chapter-reference-view" class="reference-card-list">
-                                    <div class="context-empty">当前章参考到的爆款小说片段会显示在这里。</div>
+                                <div class="chapter-context-pane is-active" data-context-pane="reference">
+                                    <div class="chapter-context-title">当前章参考爆款片段</div>
+                                    <div class="chapter-editor-card__meta" id="chapter-reference-meta">生成当前章时检索到的参考片段会显示在这里。</div>
+                                    <div class="context-section-heading">场景卡</div>
+                                    <div id="chapter-scene-card-view" class="scene-card-view">
+                                        <div class="context-empty">场景卡生成后会显示在这里。</div>
+                                    </div>
+                                    <div class="context-section-heading">参考片段</div>
+                                    <div id="chapter-reference-view" class="reference-card-list">
+                                        <div class="context-empty">当前章参考到的爆款小说片段会显示在这里。</div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="chapter-context-pane" data-context-pane="blueprint">
-                                <div class="chapter-context-title">生成蓝图</div>
-                                <div class="chapter-editor-card__meta">故事蓝图会跟随生成任务自动更新。</div>
-                                <div id="novel-blueprint-view" class="blueprint-summary-view"></div>
+                                <div class="chapter-context-pane" data-context-pane="blueprint">
+                                    <div class="chapter-context-title">生成蓝图</div>
+                                    <div class="chapter-editor-card__meta">故事蓝图会跟随生成任务自动更新。</div>
+                                    <div id="novel-blueprint-view" class="blueprint-summary-view"></div>
+                                </div>
                             </div>
                         </aside>
                     </div>
@@ -668,6 +782,75 @@
                     </div>
                 </div>
             </section>
+
+            <!-- ============================================ -->
+            <!-- Stage 8: 导语优化 -->
+            <!-- ============================================ -->
+            <section class="workflow-stage" id="stage-8" style="display:none;">
+                <div class="stage-header">
+                    <h2>导语优化</h2>
+                    <p class="stage-desc">基于 AI 编辑技能，三步优化小说导语：生成爆款第一句 → 结构编排 → 逐句润色</p>
+                </div>
+
+                <!-- 步骤进度条 -->
+                <div class="intro-edit-step-bar" id="intro-edit-step-bar">
+                    <span class="intro-edit-step is-active" data-intro-step="1">1. 生成第一句</span>
+                    <span class="intro-edit-step-arrow">→</span>
+                    <span class="intro-edit-step" data-intro-step="2">2. 整体编排</span>
+                    <span class="intro-edit-step-arrow">→</span>
+                    <span class="intro-edit-step" data-intro-step="3">3. 逐句润色</span>
+                </div>
+
+                <!-- 原始导语 -->
+                <div class="stage-card">
+                    <div class="stage-badge">原始导语</div>
+                    <div class="form-row">
+                        <textarea id="intro-edit-original" class="form-textarea" rows="6" placeholder="从正文生成阶段自动带入，也可手动粘贴..." style="flex:1;"></textarea>
+                        <button class="btn btn-primary" id="intro-edit-step1-btn" onclick="introEditStep1Generate()" style="align-self:flex-end;">
+                            生成候选第一句
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 1 结果：候选第一句 -->
+                <div class="stage-card" id="intro-edit-step1-card" style="display:none;">
+                    <div class="stage-badge">Step 1 · 候选第一句</div>
+                    <div id="intro-edit-step1-result" class="intro-edit-result prose"></div>
+                    <button class="btn btn-primary" id="intro-edit-confirm-step1-btn" style="display:none;" onclick="introEditConfirmStep1()">
+                        确认第一句，进入结构编排
+                    </button>
+                </div>
+
+                <!-- Step 2 结果：结构编排 -->
+                <div class="stage-card" id="intro-edit-step2-card" style="display:none;">
+                    <div class="stage-badge">Step 2 · 结构编排</div>
+                    <div id="intro-edit-step2-header" class="intro-edit-result prose"></div>
+                    <div class="form-group">
+                        <label class="form-label">编排结果（可编辑微调）</label>
+                        <textarea id="intro-edit-step2-text" class="form-textarea" rows="8" placeholder="编排结果将显示在此处..."></textarea>
+                    </div>
+                    <div id="intro-edit-step2-info" class="intro-edit-info prose"></div>
+                    <button class="btn btn-primary" id="intro-edit-confirm-step2-btn" style="display:none;" onclick="introEditConfirmStep2()">
+                        确认编排，进入逐句润色
+                    </button>
+                </div>
+
+                <!-- Step 3 结果：最终润色 -->
+                <div class="stage-card" id="intro-edit-step3-card" style="display:none;">
+                    <div class="stage-badge">Step 3 · 最终导语</div>
+                    <div id="intro-edit-step3-header" class="intro-edit-result prose"></div>
+                    <div class="form-group">
+                        <label class="form-label">最终导语（可编辑微调，满意后保存或复制）</label>
+                        <textarea id="intro-edit-step3-text" class="form-textarea" rows="8" placeholder="润色结果将显示在此处..."></textarea>
+                    </div>
+                    <div id="intro-edit-step3-info" class="intro-edit-info prose"></div>
+                    <div class="btn-row" style="margin-top:12px;">
+                        <button class="btn btn-primary" onclick="saveCurrentStep4Draft()">保存导语</button>
+                        <button class="btn btn-secondary" onclick="copyEditedIntro()">复制导语</button>
+                    </div>
+                </div>
+            </section>
+            </div>
         </div>
     </div>
 
@@ -699,10 +882,39 @@
         </div>
     </div>
 
-    <script src="js/workflow/common.js?v=20260430-context-cards"></script>
-    <script src="js/workflow/task1-split.js?v=20260430-context-cards"></script>
-    <script src="js/workflow/task2-adapt.js?v=20260430-context-cards"></script>
-    <script src="js/workflow/task3-write.js?v=20260430-context-cards"></script>
-    <script src="js/workflow/init.js?v=20260430-context-cards"></script>
+    <!-- AI 改写浮动按钮（挂到 body 下，避免祖先包含块影响 position:fixed） -->
+    <button id="ai-rewrite-float-btn" class="ai-rewrite-float-btn" type="button" title="AI 改写选中段落">
+        <span>✨</span>
+        <span>AI 改写</span>
+    </button>
+
+    <!-- AI 改写弹窗 -->
+    <div id="ai-rewrite-modal-overlay" class="rewrite-modal-overlay">
+        <div class="rewrite-modal">
+            <div class="rewrite-modal__header">
+                <div class="rewrite-modal__title">AI 改写</div>
+                <button class="rewrite-modal__close" type="button" onclick="closeRewriteModal()">✕</button>
+            </div>
+            <div>
+                <div class="rewrite-modal__label">原文段落</div>
+                <textarea id="ai-rewrite-preview" class="rewrite-modal__preview" readonly></textarea>
+            </div>
+            <div>
+                <div class="rewrite-modal__label">修改意见</div>
+                <textarea id="ai-rewrite-instruction" class="rewrite-modal__input" placeholder="例如：让这段更紧张刺激，增加人物内心独白"></textarea>
+            </div>
+            <div class="rewrite-modal__actions">
+                <button class="rewrite-modal__btn rewrite-modal__btn--secondary" type="button" onclick="closeRewriteModal()">取消</button>
+                <button class="rewrite-modal__btn rewrite-modal__btn--primary" type="button" id="ai-rewrite-submit-btn" onclick="submitRewriteSelection()">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/workflow/common.js?v=20260509-v8"></script>
+    <script src="js/workflow/task1-split.js?v=20260509-v8"></script>
+    <script src="js/workflow/task2-adapt.js?v=20260509-v8"></script>
+    <script src="js/workflow/task3-write.js?v=20260509-v8"></script>
+    <script src="js/workflow/task4-intro-edit.js?v=20260518-v1"></script>
+    <script src="js/workflow/init.js?v=20260509-v8"></script>
 </body>
 </html>
