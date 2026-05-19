@@ -77,6 +77,17 @@ def _format_reference_markdown(
             lines.append(f"- 拍数：{chapter_ref.get('beat_count', '')}")
         if chapter_ref.get("hook"):
             lines.append(f"- 钩子：{chapter_ref.get('hook', '')}")
+        source_progress = chapter_ref.get("source_progress_context") or {}
+        if isinstance(source_progress, dict) and source_progress:
+            anchors = [
+                str(item).strip()
+                for item in (source_progress.get("anchors") or [])
+                if str(item).strip()
+            ]
+            brief = " / ".join(anchors[:3])
+            lines.append(f"- 原文进度：原文章节 {source_progress.get('source_chapter_range', '')}")
+            if brief:
+                lines.append(f"- 原文锚点：{brief}")
         quality_issues = chapter_ref.get("quality_issues") or []
         if quality_issues:
             lines.append("- 文本质检问题：")

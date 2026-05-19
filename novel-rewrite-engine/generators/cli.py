@@ -10,6 +10,7 @@ from pathlib import Path
 
 import generators.novel_generator as runtime
 from generators.generation_pipeline import generate_novel
+from generators.planning.source_progress import read_source_text_file
 
 __all__ = ["main"]
 
@@ -29,6 +30,8 @@ def main() -> int:
     parser.add_argument("--save-blueprint", action="store_true", help="额外导出本次蓝图与10章规划")
     parser.add_argument("--intro-text", default="", help="要并入第一章前面的导语文本")
     parser.add_argument("--intro-file", default="", help="要并入第一章前面的导语文本文件")
+    parser.add_argument("--source-file", default="", help="原文文件路径，用于构建每章原文情节发展参考")
+    parser.add_argument("--max-chapters", type=int, default=0, help="实验模式：只生成前 N 章")
     args = parser.parse_args()
     args.model = str(args.model or runtime.DEF_MOD).strip() or runtime.DEF_MOD
 
@@ -92,6 +95,14 @@ def main() -> int:
             return 1
         intro_text = intro_path.read_text(encoding="utf-8").strip()
 
+    source_text = ""
+    if args.source_file:
+        try:
+            source_text = read_source_text_file(args.source_file)
+        except Exception as exc:
+            print(f"【错误】原文文件读取失败：{exc}")
+            return 1
+
     generate_novel(
         outline=content,
         title=title,
@@ -102,6 +113,8 @@ def main() -> int:
         humanized=args.humanized,
         save_blueprint=args.save_blueprint,
         intro_text=intro_text,
+        source_text=source_text,
+        max_chapters=args.max_chapters if args.max_chapters > 0 else None,
     )
     return 0
 

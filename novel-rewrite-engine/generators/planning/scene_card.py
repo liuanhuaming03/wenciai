@@ -6,6 +6,8 @@ import json
 import re
 from typing import Callable
 
+from generators.planning.source_progress import format_source_progress_for_prompt
+
 
 _BEAT_FIELDS = (
     "beat",
@@ -99,18 +101,34 @@ def _fallback_opening(ch: dict, get_config: Callable[[str, object], object]) -> 
     return configured or "我意识到事情不对，冲突已经推到眼前。"
 
 
-def _fallback_dialogue_trigger(unit: str, ch: dict) -> str:
+def _fallback_dialogue_trigger(
+    unit: str,
+    ch: dict,
+    get_config: Callable[[str, object], object] | None = None,
+) -> str:
     subject = unit or _chapter_plot(ch) or "这件事"
-    return f"我盯着对方问：'{subject}，你打算怎么解释？'"
+    template = ""
+    if get_config:
+        defaults = get_config("generation_defaults", {}) or {}
+        template = _clean_text(defaults.get("fallback_dialogue_template"))
+    template = template or "我追问：'{subject}？'"
+    return template.replace("{subject}", subject)
 
 
-def _fallback_physical_detail(index: int) -> str:
-    details = [
-        "我把手机攥紧，屏幕边缘硌着掌心。",
-        "我往前一步，把证据推到对方面前。",
-        "我停在原地，没有再替对方找借口。",
-        "我按亮屏幕，指尖停在报警电话上。",
-    ]
+def _fallback_physical_detail(index: int, get_config: Callable[[str, object], object] | None = None) -> str:
+    details = []
+    if get_config:
+        defaults = get_config("generation_defaults", {}) or {}
+        raw_details = defaults.get("fallback_physical_details", [])
+        if isinstance(raw_details, list):
+            details = [_clean_text(item) for item in raw_details if _clean_text(item)]
+    if not details:
+        details = [
+            "我停住动作，等对方给出解释。",
+            "我把当前证据摆到明处。",
+            "我没有接话，让现场安静下来。",
+            "我确认下一步决定，不再顺着对方的话走。",
+        ]
     return details[index % len(details)]
 
 
@@ -125,13 +143,140 @@ def _fallback_consequence(ch: dict, get_config: Callable[[str, object], object])
     return "本章冲突继续推进，我做出下一步决定。"
 
 
-def _fallback_hook(ch: dict, index: int, total: int) -> str:
+def _fallback_hook(
+    ch: dict,
+    index: int,
+    total: int,
+    get_config: Callable[[str, object], object] | None = None,
+) -> str:
     hook = _chapter_hook(ch)
     if hook:
         return hook
+    defaults = get_config("generation_defaults", {}) if get_config else {}
     if index >= total - 1:
-        return "事情还没完，我等的就是这一刻。"
-    return "我知道，真正的冲突才刚开始。"
+        return _clean_text(defaults.get("fallback_hook_final")) or "新的结果很快就会出现。"
+    return _clean_text(defaults.get("fallback_hook_continue")) or "这件事还会继续往前推。"
+
+
+def _source_scene_blocks(ch: dict, source_progress_context: dict | None = None) -> list[dict]:
+    context = source_progress_context if isinstance(source_progress_context, dict) else (ch or {}).get("source_progress_context")
+    if not isinstance(context, dict):
+        return []
+    blocks = context.get("source_scene_blocks") or []
+    return [item for item in blocks if isinstance(item, dict) and _clean_text(item.get("plot_window"))]
+
+
+def _source_block_to_beat(block: dict, ch: dict, get_config: Callable[[str, object], object], index: int, total: int) -> dict:
+    dialogue = [
+        _clean_text(item)
+        for item in (block.get("dialogue_excerpts") or [])
+        if _clean_text(item)
+    ]
+    actions = [
+        _clean_text(item)
+        for item in (block.get("action_excerpts") or [])
+        if _clean_text(item)
+    ]
+    results = [
+        _clean_text(item)
+        for item in (block.get("result_excerpts") or [])
+        if _clean_text(item)
+    ]
+    function = (
+        _clean_text(block.get("beat_function"))
+        or _clean_text(block.get("scene_function"))
+        or _chapter_function(ch, get_config)
+    )
+    plot_window = _clean_text(block.get("beat")) or _clean_text(block.get("plot_window"))
+    return {
+        "beat": plot_window,
+        "dialogue_trigger": dialogue[0] if dialogue else _fallback_dialogue_trigger(plot_window, ch, get_config),
+        "physical_detail": actions[0] if actions else _fallback_physical_detail(index, get_config),
+        "consequence": results[0] if results else _fallback_consequence(ch, get_config),
+        "hook": results[-1] if results else _fallback_hook(ch, index, total, get_config),
+        "beat_budget": "260",
+        "beat_function": function,
+    }
+
+
+def _source_block_to_scene(
+    block: dict,
+    ch: dict,
+    get_config: Callable[[str, object], object],
+    *,
+    scene_index: int,
+    beat_start_index: int,
+    total_beats: int,
+) -> tuple[dict, list[dict]]:
+    raw_beats = [item for item in (block.get("beats") or []) if isinstance(item, dict)]
+    if not raw_beats:
+        raw_beats = [block]
+    beats = [
+        _source_block_to_beat(item, ch, get_config, beat_start_index + idx, total_beats)
+        for idx, item in enumerate(raw_beats)
+    ]
+    scene_title = _clean_text(block.get("scene_title")) or f"场面{scene_index}"
+    scene_window = _clean_text(block.get("plot_window")) or (beats[0]["beat"] if beats else "")
+    scene = {
+        "scene": scene_title,
+        "scene_function": _clean_text(block.get("scene_function")) or _chapter_function(ch, get_config),
+        "scene_goal": _clean_text(block.get("scene_goal")) or _fallback_consequence(ch, get_config),
+        "scene_window": scene_window,
+        "anchors": [
+            _clean_text(item)
+            for item in (block.get("anchors") or [])
+            if _clean_text(item)
+        ][:4],
+        "beats": beats,
+        "scene_hook": (beats[-1]["hook"] if beats else "") or _chapter_hook(ch),
+    }
+    return scene, beats
+
+
+def build_source_scene_card(ch: dict, get_config: Callable[[str, object], object], source_progress_context: dict | None = None) -> dict:
+    """Build a scene card directly from source scene blocks when source progression is available."""
+    blocks = _source_scene_blocks(ch, source_progress_context)
+    if not blocks:
+        return {}
+    total_beats = sum(
+        len([item for item in (block.get("beats") or []) if isinstance(item, dict)]) or 1
+        for block in blocks
+    )
+    scenes: list[dict] = []
+    beats: list[dict] = []
+    beat_index = 0
+    for scene_index, block in enumerate(blocks, 1):
+        scene, scene_beats = _source_block_to_scene(
+            block,
+            ch,
+            get_config,
+            scene_index=scene_index,
+            beat_start_index=beat_index,
+            total_beats=max(1, total_beats),
+        )
+        scenes.append(scene)
+        beats.extend(scene_beats)
+        beat_index += len(scene_beats)
+    return {
+        "opening": scenes[0]["scene_window"] or beats[0]["beat"],
+        "scenes": scenes,
+        "beats": beats,
+        "chapter_end_hook": beats[-1]["hook"] or _chapter_hook(ch),
+        "_scene_card_quality": {
+            "valid": True,
+            "issues": [],
+            "blank_fields_after_normalize": [],
+            "fallback_filled_fields": ["source_scene_blocks"],
+            "initial_valid": True,
+            "initial_issues": [],
+            "initial_blank_fields": [],
+            "repaired_by_llm": False,
+            "issue_count": 0,
+            "source_scene_block_count": len(blocks),
+            "source_scene_count": len(scenes),
+            "source_scene_beat_count": len(beats),
+        },
+    }
 
 
 def build_fallback_scene_card(ch: dict, get_config: Callable[[str, object], object]) -> dict:
@@ -147,10 +292,10 @@ def build_fallback_scene_card(ch: dict, get_config: Callable[[str, object], obje
     for idx, unit in enumerate(units[:count]):
         beats.append({
             "beat": unit,
-            "dialogue_trigger": _fallback_dialogue_trigger(unit, ch),
-            "physical_detail": _fallback_physical_detail(idx),
+            "dialogue_trigger": _fallback_dialogue_trigger(unit, ch, get_config),
+            "physical_detail": _fallback_physical_detail(idx, get_config),
             "consequence": _fallback_consequence(ch, get_config),
-            "hook": _fallback_hook(ch, idx, count),
+            "hook": _fallback_hook(ch, idx, count, get_config),
             "beat_budget": "280",
             "beat_function": _chapter_function(ch, get_config),
         })
@@ -290,7 +435,12 @@ def build_scene_card(
     fewshot_examples: str = "",
     extra_requirement: str = "",
     humanized: bool = False,
+    source_progress_context: dict | None = None,
 ) -> dict:
+    source_card = build_source_scene_card(ch, get_config, source_progress_context)
+    if source_card:
+        return source_card
+
     sys_prompt = get_config("scene_card_system_prompt", "") or ""
     fmt = get_config("scene_card_format", "{}") or "{}"
     hook = ch.get("hook", "")
@@ -310,6 +460,7 @@ def build_scene_card(
         f"关键事件={json.dumps(ch.get('key_events', []), ensure_ascii=False)}\n"
         f"关键人物={json.dumps(ch.get('key_characters', []), ensure_ascii=False)}\n"
         f"场景={json.dumps(ch.get('scene_list', []), ensure_ascii=False)} 证据={json.dumps(ch.get('evidence_list', []), ensure_ascii=False)}",
+        format_source_progress_for_prompt(source_progress_context or (ch or {}).get("source_progress_context")),
         f"上章摘要：{json.dumps(prev_summary, ensure_ascii=False)}",
         prompt_block("scene_card_quality_boost", ""),
         f"【导语 Few-Shot（只借开头抓手、冲突推进和钩子组织，不借剧情）】\n{fewshot_examples}" if fewshot_examples.strip() else "",

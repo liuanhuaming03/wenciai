@@ -48,6 +48,24 @@ body { background: var(--bg); color: var(--text); font-family: var(--font); font
 /* 查询原文 */
 .query-text-box { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.76rem; color: var(--muted); white-space: pre-wrap; word-break: break-all; max-height: 120px; overflow: auto; }
 .query-text-box.empty-note { color: var(--warn); border-style: dashed; }
+.chapter-overview { display: grid; gap: 12px; margin-top: 12px; }
+.overview-section { border: 1px solid rgba(0,245,212,0.16); border-radius: 10px; background: rgba(0,245,212,0.025); overflow: hidden; }
+.overview-section__head { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.overview-section__title { color: var(--neon); font-weight: 900; font-size: 0.78rem; }
+.overview-chip { padding: 2px 7px; border: 1px solid rgba(255,255,255,0.08); border-radius: 5px; color: var(--muted); font-size: 0.64rem; background: rgba(255,255,255,0.02); }
+.overview-section__body { padding: 10px 12px; display: grid; gap: 10px; }
+.overview-row { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: start; }
+.overview-row__label { color: var(--muted); font-size: 0.68rem; padding-top: 1px; }
+.overview-row__text { color: var(--text); font-size: 0.75rem; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.overview-beats { display: grid; gap: 8px; }
+.overview-beat { border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; background: rgba(0,0,0,0.22); padding: 9px 11px; display: grid; gap: 7px; }
+.overview-beat__title { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; color: var(--text); font-weight: 800; font-size: 0.76rem; }
+.overview-beat__num { color: var(--warn); font-size: 0.68rem; }
+.overview-beat__meta { display: flex; gap: 6px; flex-wrap: wrap; }
+.overview-empty { border: 1px dashed rgba(255,209,102,0.28); color: var(--warn); padding: 10px 12px; border-radius: 8px; background: rgba(255,209,102,0.03); }
+.raw-json-toggle { margin-top: 10px; color: var(--warn); font-size: 0.7rem; }
+.raw-json-toggle summary { cursor: pointer; user-select: none; }
+.raw-json-toggle .query-text-box { margin-top: 8px; max-height: 280px; }
 
 /* 阶段步骤 */
 .stage-steps { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -417,6 +435,98 @@ function renderCoverageChecklist(t, queries, diagnostics, groupItems) {
   return html;
 }
 
+function renderOverviewRow(label, value) {
+  if (value == null || value === '') return '';
+  if (Array.isArray(value)) {
+    if (!value.length) return '';
+    value = value.join(' | ');
+  } else if (typeof value === 'object') {
+    const compact = Object.entries(value)
+      .filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length))
+      .map(([k, v]) => k + ': ' + (Array.isArray(v) ? v.join(' | ') : String(v)))
+      .join('\n');
+    value = compact;
+  }
+  const text = String(value).trim();
+  if (!text) return '';
+  return '<div class="overview-row"><div class="overview-row__label">' + escapeHTML(label) + '</div><div class="overview-row__text">' + escapeHTML(text) + '</div></div>';
+}
+
+function renderOverviewChips(items) {
+  items = (items || []).filter(v => v != null && String(v).trim() !== '');
+  if (!items.length) return '';
+  return '<div class="overview-beat__meta">' + items.map(v => '<span class="overview-chip">' + escapeHTML(v) + '</span>').join('') + '</div>';
+}
+
+function renderBeatOverview(beat, idx) {
+  if (typeof beat === 'string') {
+    return '<div class="overview-beat"><div class="overview-beat__title"><span class="overview-beat__num">子项 ' + (idx + 1) + '</span></div>' + renderOverviewRow('内容', beat) + '</div>';
+  }
+  beat = beat || {};
+  const title = beat.title || beat.scene_title || beat.beat || ('子项 ' + (idx + 1));
+  let html = '<div class="overview-beat">';
+  html += '<div class="overview-beat__title"><span class="overview-beat__num">子项 ' + (idx + 1) + '</span><span>' + escapeHTML(title) + '</span></div>';
+  html += renderOverviewChips([
+    beat.beat_function ? '功能: ' + beat.beat_function : '',
+    beat.beat_budget ? '预算: ' + beat.beat_budget : ''
+  ]);
+  if (beat.beat && beat.beat !== title) html += renderOverviewRow('内容', beat.beat);
+  html += renderOverviewRow('对白触发', beat.dialogue_trigger);
+  html += renderOverviewRow('身体细节', beat.physical_detail);
+  html += renderOverviewRow('结果', beat.consequence);
+  html += renderOverviewRow('钩子', beat.hook);
+  html += '</div>';
+  return html;
+}
+
+function renderSceneOverview(scene, idx) {
+  scene = scene || {};
+  const beats = Array.isArray(scene.beats) ? scene.beats : [];
+  const title = scene.title || scene.scene_title || scene.name || ('场面块 ' + (idx + 1));
+  let html = '<div class="overview-section">';
+  html += '<div class="overview-section__head">';
+  html += '<span class="overview-section__title">' + escapeHTML(title) + '</span>';
+  html += renderOverviewChips([
+    scene.scene_function || scene.function || scene.scene_type || '',
+    beats.length ? ('子项 ' + beats.length) : ''
+  ]);
+  html += '</div><div class="overview-section__body">';
+  html += renderOverviewRow('场面目标', scene.scene_goal || scene.goal || scene.intent);
+  html += renderOverviewRow('原文窗口', scene.source_window || scene.source_range || scene.chapter_range);
+  html += renderOverviewRow('情节锚点', scene.anchors || scene.plot_anchors);
+  html += renderOverviewRow('关键摘录', scene.excerpts || scene.key_excerpts);
+  html += renderOverviewRow('开场', scene.opening);
+  if (beats.length) {
+    html += '<div class="overview-row"><div class="overview-row__label">子项</div><div class="overview-beats">';
+    beats.forEach((beat, beatIdx) => { html += renderBeatOverview(beat, beatIdx); });
+    html += '</div></div>';
+  }
+  html += '</div></div>';
+  return html;
+}
+
+function renderSceneCardOverview(sceneCard) {
+  sceneCard = sceneCard || {};
+  const scenes = Array.isArray(sceneCard.scenes) ? sceneCard.scenes : [];
+  const beats = Array.isArray(sceneCard.beats) ? sceneCard.beats : [];
+  let html = '<div class="chapter-overview">';
+  html += renderOverviewRow('本章开场', sceneCard.opening);
+  if (scenes.length) {
+    scenes.forEach((scene, idx) => { html += renderSceneOverview(scene, idx); });
+  } else if (beats.length) {
+    html += '<div class="overview-section"><div class="overview-section__head"><span class="overview-section__title">场面子项</span>' + renderOverviewChips(['子项 ' + beats.length]) + '</div>';
+    html += '<div class="overview-section__body"><div class="overview-beats">';
+    beats.forEach((beat, idx) => { html += renderBeatOverview(beat, idx); });
+    html += '</div></div></div>';
+  } else {
+    html += '<div class="overview-empty">当前 trace 没有记录场面块或子项；可以检查 scene_card 生成是否为空。</div>';
+  }
+  html += renderOverviewRow('章尾钩子', sceneCard.chapter_end_hook);
+  html += '<details class="raw-json-toggle"><summary>查看原始 scene_card JSON</summary><div class="query-text-box">' + escapeHTML(JSON.stringify(sceneCard, null, 2)) + '</div></details>';
+  html += '</div>';
+  return html;
+}
+
 function render() {
   if (!traceData) return;
   const t = traceData;
@@ -442,7 +552,7 @@ function render() {
     html += '<div class="query-card__body">';
     if (t.plot) html += '<div class="query-text-box" style="max-height:180px;color:var(--text);">' + escapeHTML(t.plot) + '</div>';
     if (t.emotion || t.hook) html += '<div class="final-item__meta"><span>情绪: ' + escapeHTML(t.emotion || '-') + '</span><span>钩子: ' + escapeHTML(t.hook || '-') + '</span></div>';
-    if (t.scene_card && Object.keys(t.scene_card).length) html += '<div class="query-text-box" style="max-height:320px;margin-top:12px;">' + escapeHTML(JSON.stringify(t.scene_card, null, 2)) + '</div>';
+    if (t.scene_card && Object.keys(t.scene_card).length) html += renderSceneCardOverview(t.scene_card);
     html += '</div></div>';
   }
 

@@ -19,6 +19,7 @@ def chapter_reference_payload(ch: dict, scene_card: dict, rag_payload: dict) -> 
     per_source_by_label = payload.get("per_source_by_label") if isinstance(payload.get("per_source_by_label"), dict) else {}
     distances_by_label = payload.get("distances_by_label") if isinstance(payload.get("distances_by_label"), dict) else {}
     diagnostics = payload.get("diagnostics") if isinstance(payload.get("diagnostics"), dict) else {}
+    source_progress = ch.get("source_progress_context") if isinstance(ch, dict) else {}
     return {
         "chapter": int(ch.get("chapter", 0) or 0),
         "plot": str(ch.get("plot", "") or ""),
@@ -28,6 +29,7 @@ def chapter_reference_payload(ch: dict, scene_card: dict, rag_payload: dict) -> 
         "beat_count": int(ch.get("beat_count", 0) or 0),
         "function": str(ch.get("function", "") or ch.get("chapter_function", "") or ""),
         "chapter_function": str(ch.get("chapter_function", "") or ch.get("function", "") or ""),
+        "source_progress_context": _copy_jsonable(source_progress if isinstance(source_progress, dict) else {}),
         "scene_card": scene_card_payload,
         "scene_card_quality": _copy_jsonable(scene_card_quality),
         "query_labels": list(query_labels),

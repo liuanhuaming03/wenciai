@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from typing import Callable
 
+from generators.planning.source_progress import format_source_progress_for_prompt
+
 
 def build_style_rules(*, get_config: Callable[[str, object], object]) -> str:
     rules = get_config("style_rules", []) or []
@@ -28,7 +30,46 @@ def build_context_rules(*, get_format_value: Callable[[str, object], object]) ->
 
 def compact_scene_card_for_generation(scene_card: dict, ch: dict) -> dict:
     beats = []
-    max_beats = max(2, min(4, int((ch or {}).get("beat_count", 3) or 3)))
+    scenes = []
+    source_blocks = (
+        ((ch or {}).get("source_progress_context") or {}).get("source_scene_blocks", [])
+        if isinstance((ch or {}).get("source_progress_context"), dict)
+        else []
+    )
+    source_beat_count = sum(
+        len([beat for beat in (block.get("beats") or []) if isinstance(beat, dict)]) or 1
+        for block in source_blocks
+        if isinstance(block, dict)
+    )
+    if source_blocks:
+        max_beats = max(3, min(6, source_beat_count or len(source_blocks)))
+    else:
+        max_beats = max(2, min(4, int((ch or {}).get("beat_count", 3) or 3)))
+    for scene in (scene_card or {}).get("scenes", []) or []:
+        if not isinstance(scene, dict):
+            continue
+        scene_beats = []
+        for item in scene.get("beats", []) or []:
+            if not isinstance(item, dict):
+                continue
+            beat = {
+                "beat": str(item.get("beat", "") or "").strip(),
+                "dialogue_trigger": str(item.get("dialogue_trigger", "") or "").strip(),
+                "physical_detail": str(item.get("physical_detail", "") or "").strip(),
+                "consequence": str(item.get("consequence", "") or "").strip(),
+                "hook": str(item.get("hook", "") or "").strip(),
+                "beat_function": str(item.get("beat_function", "") or "").strip(),
+            }
+            if any(beat.values()):
+                scene_beats.append(beat)
+        scenes.append({
+            "scene": str(scene.get("scene", "") or "").strip(),
+            "scene_function": str(scene.get("scene_function", "") or "").strip(),
+            "scene_goal": str(scene.get("scene_goal", "") or "").strip(),
+            "scene_window": str(scene.get("scene_window", "") or "").strip(),
+            "beats": scene_beats[:4],
+            "scene_hook": str(scene.get("scene_hook", "") or "").strip(),
+        })
     for item in (scene_card or {}).get("beats", []) or []:
         if not isinstance(item, dict):
             continue
@@ -47,6 +88,7 @@ def compact_scene_card_for_generation(scene_card: dict, ch: dict) -> dict:
             break
     return {
         "opening": str((scene_card or {}).get("opening", "") or "").strip(),
+        "scenes": scenes,
         "beats": beats,
         "chapter_end_hook": str((scene_card or {}).get("chapter_end_hook", "") or "").strip(),
     }
@@ -132,6 +174,7 @@ def generate_chapter(
         rag_context = "（无）"
     scene_card_payload = compact_scene_card_for_generation(scene_card, ch)
     blueprint_payload = compact_blueprint_for_generation(blueprint)
+    source_progress_prompt = format_source_progress_for_prompt((ch or {}).get("source_progress_context"))
     prompt = (
         template.replace("{outline}", outline[:1200])
         .replace("{blueprint}", json.dumps(blueprint_payload, ensure_ascii=False))
@@ -144,6 +187,7 @@ def generate_chapter(
         .replace("{prev_summary}", json.dumps(prev_summary, ensure_ascii=False))
         .replace("{rag_context}", rag_context)
         .replace("{fewshot_examples}", fewshot_examples.strip() or "（无）")
+        .replace("{source_progress_context}", source_progress_prompt or "（无）")
         .replace("{style_rules}", build_style_rules())
         .replace("{format_rules}", build_format_rules())
         .replace("{context_rules}", build_context_rules())
@@ -151,6 +195,12 @@ def generate_chapter(
         .replace("{paywall_note}", paywall)
         .replace("{last_lines}", last_block)
     )
+    if source_progress_prompt and "{source_progress_context}" not in template:
+        prompt = "\n\n".join([
+            prompt,
+            source_progress_prompt,
+            "写作约束：本章只能吸收以上原文进度里的事件顺序和冲突递进，不得提前写后续原文情节，不得照抄原文句子。",
+        ])
     if reference_callback:
         reference_callback({
             "rag_context": rag_context,

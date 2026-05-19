@@ -144,6 +144,7 @@ def build_scene_card(
     fewshot_examples: str = "",
     extra_requirement: str = "",
     humanized: bool = False,
+    source_progress_context: dict | None = None,
 ) -> dict:
     return planning_build_scene_card(
         outline,
@@ -161,6 +162,7 @@ def build_scene_card(
         fewshot_examples=fewshot_examples,
         extra_requirement=extra_requirement,
         humanized=humanized,
+        source_progress_context=source_progress_context,
     )
 
 
