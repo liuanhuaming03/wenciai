@@ -171,12 +171,14 @@ async function generateNovelFromFramework() {
     if (!frameworkText) return showError("请先粘贴或带入最终框架");
     const title = getEl("novel-title-input")?.value?.trim() || inferNovelTitle() || "";
     const enablePolish = getEl("novel-enable-polish")?.checked ?? true;
+    const sourceText = (workflowState.rawNovelText || getEl("raw-novel-text")?.value || "").trim();
     showPageLoading("正在启动逐章小说生成...");
     try {
         const data = await postJSON("/api/pipeline/write/start", {
             framework_text: frameworkText,
             title,
             enable_polish: enablePolish,
+            source_text: sourceText,
             task_id: workflowState.currentTaskId || "",
         });
         const jobId = data.job_id; if (!jobId) throw new Error("未返回 job_id");
