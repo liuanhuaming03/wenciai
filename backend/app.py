@@ -75,6 +75,7 @@ REWRITE_ENGINE_DIR = PROJECT_ROOT / "novel-rewrite-engine"
 RAG_REFERENCE_DIR = REWRITE_ENGINE_DIR / "data" / "output" / "generated_novels" / "references"
 RAG_EXPORT_DIR = REWRITE_ENGINE_DIR / "outputs" / "rag_exports"
 WORKFLOW_STATE_DATA_DIR = BASE_DIR / "output" / "workflow_state"
+FRONTEND_DIR = PROJECT_ROOT / "frontend"
 
 # 模块路径（合并后使用本地包）
 SPLITTER_HOOK_TAGS_PATH = BASE_DIR / "services" / "splitter" / "hook_tags.json"
@@ -95,6 +96,27 @@ RAG_LIBRARY_CACHE = {}
 RAG_LIBRARY_CACHE_LOCK = threading.Lock()
 
 init_history_reference_routes(app, runs_dir=HISTORY_REFERENCE_RUNS_DIR)
+
+
+@app.route("/", methods=["GET"])
+@app.route("/index.html", methods=["GET"])
+def index_page():
+    return send_from_directory(FRONTEND_DIR, "index.html")
+
+
+@app.route("/css/<path:filename>", methods=["GET"])
+def frontend_css(filename: str):
+    return send_from_directory(FRONTEND_DIR / "css", filename)
+
+
+@app.route("/js/<path:filename>", methods=["GET"])
+def frontend_js(filename: str):
+    return send_from_directory(FRONTEND_DIR / "js", filename)
+
+
+@app.route("/assets/<path:filename>", methods=["GET"])
+def frontend_assets(filename: str):
+    return send_from_directory(FRONTEND_DIR / "assets", filename)
 
 
 @app.route("/rag-debug", methods=["GET"])
