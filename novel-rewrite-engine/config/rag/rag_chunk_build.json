@@ -189,6 +189,91 @@
       "hook_suspend": ["悬念钩子"],
       "public_face_slap": ["反转钩子"],
       "ending_release": ["收束钩子"]
+    },
+    "scene_function_to_narrative": {
+      "trigger_abnormal": "铺垫",
+      "status_confirmation": "怀疑",
+      "lie_coverup": "试探",
+      "probe_questioning": "试探",
+      "evidence_drop": "证据形成",
+      "truth_reveal": "揭露",
+      "pressure_escalation": "受压",
+      "decision_commit": "设局",
+      "counterattack_execute": "对峙",
+      "public_face_slap": "打脸",
+      "relationship_shift": "反转",
+      "hook_suspend": "反转",
+      "payoff_settlement": "追责",
+      "ending_release": "收束"
+    },
+    "intro_scene_function_to_narrative": {
+      "trigger_abnormal": "指控"
+    },
+    "chapter_function_to_narrative": {
+      "开场指控": "指控",
+      "危机降临": "受压",
+      "初步怀疑": "怀疑",
+      "主角受压": "受压",
+      "初次反击": "对峙",
+      "证据发现": "证据形成",
+      "调查推进": "调查",
+      "冲突升级": "对峙",
+      "核心反转触发": "反转",
+      "关键证据成型": "证据形成",
+      "布局设局": "设局",
+      "公开对峙": "对峙",
+      "真相揭露": "揭露",
+      "反派崩溃": "崩溃",
+      "舆论反转": "反转",
+      "法律推进": "追责",
+      "名誉恢复": "收束",
+      "情感切断": "收束",
+      "结局收束": "收束",
+      "新生开启": "新生"
+    },
+    "narrative_to_event_tags": {
+      "指控": ["收到指控"],
+      "受压": ["遭遇羞辱"],
+      "怀疑": ["怀疑加深"],
+      "调查": ["调查取证"],
+      "证据形成": ["证据锁定"],
+      "设局": ["主角布局"],
+      "对峙": ["三方对峙"],
+      "揭露": ["证据公开"],
+      "打脸": ["反派崩溃"],
+      "追责": ["法律制裁"],
+      "收束": ["关系切断"],
+      "新生": ["新生开启"]
+    },
+    "semantic_focus_display_names": {
+      "dialogue_conflict": "高压对白",
+      "evidence_logic": "证据推进",
+      "emotion_pressure": "压迫情绪",
+      "identity_status": "身份落差",
+      "action_reaction": "动作推进",
+      "relationship_tension": "关系拉扯",
+      "setting_support": "环境承压",
+      "hook_signal": "悬念停钩",
+      "payoff_emotion": "清算释放",
+      "transition_bridge": "过桥推进"
+    },
+    "temporal_mode_hints": {
+      "回忆": ["回忆", "那一年", "当年", "曾经"],
+      "插叙": ["插叙", "与此同时"],
+      "倒叙": ["倒回", "倒叙"]
+    },
+    "dialogue_pressure_hints": ["凭什么", "你敢", "闭嘴", "解释", "现在轮到你", "滚", "自重"],
+    "conflict_tone_hints": {
+      "羞辱": ["贱", "不要脸", "丢人", "算计", "笑话"],
+      "试探": ["是不是", "怎么", "到底", "你说"],
+      "对峙": ["凭什么", "解释", "现在轮到你", "你敢"],
+      "揭露": ["证据", "截图", "录音", "我看见了"],
+      "冷嘲": ["呵", "可笑", "真会", "倒是"]
+    },
+    "emotion_mode_hints": {
+      "崩开": ["绝望", "崩溃", "心凉"],
+      "决绝": ["决绝", "冷", "心冷"],
+      "压着": ["压抑", "慌", "紧张", "害怕"]
     }
   }
 }

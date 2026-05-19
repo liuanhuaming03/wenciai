@@ -8,8 +8,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULT_DIR = ROOT / "outputs" / "generated_novels" / "result"
-REPORT_DIR = ROOT / "outputs" / "scorer_reports"
+RESULT_DIR = ROOT / "data" / "output" / "generated_novels" / "result"
+REPORT_DIR = ROOT / "data" / "output" / "scorer_reports"
 
 
 def main() -> int:

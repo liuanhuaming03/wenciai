@@ -77,6 +77,8 @@ def generate_novel(
     extra_requirement: str = "",
     humanized: bool = False,
     save_blueprint: bool = True,
+    intro_text: str = "",
+    source_text: str = "",
 ) -> str:
     if not ENGINE_ENTRY.exists():
         raise RuntimeError(f"第三部分引擎入口不存在: {ENGINE_ENTRY}")
@@ -90,6 +92,8 @@ def generate_novel(
         "extra_requirement": extra_requirement,
         "humanized": bool(humanized),
         "save_blueprint": bool(save_blueprint),
+        "intro_text": str(intro_text or "").strip(),
+        "source_text": str(source_text or "").strip(),
     }
 
     proc = subprocess.Popen(

@@ -9,16 +9,11 @@ import sys
 from pathlib import Path
 from typing import Dict, List
 
-ROOT = Path(__file__).resolve().parents[2]           # wenciai_v3/
-NRE_ROOT = Path(__file__).resolve().parents[1]       # novel-rewrite-engine/
-for p in [str(ROOT), str(NRE_ROOT)]:
-    if p not in sys.path:
-        sys.path.insert(0, p)
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-try:
-    from system.pipeline.phase1_build_reference import extract_features
-except ImportError:
-    from scorer.local_extract_features import extract_features  # noqa: E402
+from scorer.local_extract_features import extract_features
 
 
 VERSION_TAG = "final_rule_scorer_v1.0"
@@ -248,24 +243,29 @@ def write_markdown(report: Dict[str, object], out_path: Path) -> None:
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def resolve_project_path(raw: str) -> Path:
+    path = Path(raw).expanduser()
+    return path if path.is_absolute() else ROOT / path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Final pure rule scorer for one article")
     parser.add_argument("input", help="待评分文章路径")
     parser.add_argument("--reference-profile", default="outputs/phase3/phase3.v6/phase3_reference_profile.csv")
     parser.add_argument("--weights", default="outputs/phase3/phase3.v6/phase3_feature_weights.csv")
     parser.add_argument("--calibration", default="outputs/phase3/phase3.v6/phase3_calibration.csv")
-    parser.add_argument("--output-dir", default="outputs/scorer_reports")
+    parser.add_argument("--output-dir", default="data/output/scorer_reports")
     args = parser.parse_args()
 
-    article_path = Path(args.input).resolve()
-    out_dir = Path(args.output_dir).resolve()
+    article_path = resolve_project_path(args.input).resolve()
+    out_dir = resolve_project_path(args.output_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
     report = score_one_article(
         article_path=article_path,
-        reference_profile_path=Path(args.reference_profile).resolve(),
-        weight_path=Path(args.weights).resolve(),
-        calibration_path=Path(args.calibration).resolve(),
+        reference_profile_path=resolve_project_path(args.reference_profile).resolve(),
+        weight_path=resolve_project_path(args.weights).resolve(),
+        calibration_path=resolve_project_path(args.calibration).resolve(),
     )
 
     stem = article_path.stem

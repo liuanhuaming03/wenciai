@@ -1,34 +1,34 @@
-# small_system_v2 final engineered export
+# novel-rewrite-engine 当前工程清单
 
-导出日期：2026-04-29
+更新日期：2026-05-14
 
-这是当前最终版小说生成器的工程化导出目录。导出时保留了可运行代码、配置、RAG 库、语料、工作台、评分器、文档和历史生成小说；清理了 `.git`、虚拟环境、`__pycache__`、`.DS_Store` 等运行垃圾。
+本文档记录当前小说生成器仓库的主要目录、入口命令和本地运行资产。旧版导出目录名 `small_system_v2` 已不再作为当前结构口径。
 
 ## 目录结构
 
 ```text
-config/        主配置、格式控制、chunk 标注配置、密钥占位模板
-data/          爆款库、梗概库、输入样例、Qdrant RAG 数据
-docs/          架构说明、RAG 方案、操作记录
-generators/    生成器、RAG 构建、RAG 工作台、模块化门面
-outputs/       历史生成小说、references、蓝图、评分报告
-scorer/        规则评分器
-scripts/       标准运行脚本
+config/        分层配置：generator、taxonomy、rag、secrets
+data/          输入、输出、语料、Qdrant RAG 数据和待清洗爆款库
+docs/          当前说明、历史方案、操作记录
+generators/    生成器主链路：规划、写作、RAG、IO、core
+scorer/        爆款特征提取与规则评分器
+scripts/       标准运行脚本、分析脚本和格式处理脚本
 ```
 
 ## 标准命令
 
 ```bash
-python3.13 scripts/run_generation.py "data/outline/1寿司老鼠_拆解结果.txt" --humanized --save-blueprint
-python3.13 scripts/run_rag_workspace.py
+python3.13 scripts/run_generation.py "data/input/508_许你一场流星念_拆解结果.txt" --model gpt5.4 --save-blueprint
 python3.13 scripts/rebuild_rag.py
 python3.13 scripts/score_results.py
+python3.13 scripts/analyze_bestseller_corpus.py --corpus data/corpus_100 --include-bestsellers
+python3.13 scripts/diagnose_generation.py --latest
 python3.13 scripts/validate_config.py
 ```
 
 ## 密钥说明
 
-`config/model_api_keys.json` 在导出版中已替换为空模板。运行前请在本机填写：
+`config/secrets/model_api_keys.json` 是本地密钥文件，默认不应提交。运行前请在本机填写：
 
 ```json
 {
@@ -44,7 +44,9 @@ python3.13 scripts/validate_config.py
 
 - 主入口：`scripts/run_generation.py`
 - CLI：`generators/cli.py`
-- 生成内核：`generators/novel_generator.py`
+- 生成编排：`generators/generation_pipeline.py`
+- 运行时适配：`generators/runtime_adapter.py`
+- 兼容内核：`generators/novel_generator.py`
 - 配置加载：`generators/core/config_loader.py`
 - 模型调用：`generators/core/llm_client.py`
 - RAG 运行时：`generators/rag/runtime/`
@@ -52,7 +54,7 @@ python3.13 scripts/validate_config.py
 
 ## 最近验证
 
-- 配置校验通过：`scripts/validate_config.py`
-- 标准生成入口可用：`scripts/run_generation.py --help`
-- 最近一次生成结果：
-  `outputs/generated_novels/result/1寿司老鼠_拆解结果_20260429_105736.txt`
+- 配置校验入口：`scripts/validate_config.py`
+- 标准生成入口：`scripts/run_generation.py`
+- 当前生成结果默认写入：`data/output/generated_novels/`
+- 章节蓝图和 reference trace 默认写入：`data/output/chapter_blueprints/`、`data/output/generated_novels/references/`

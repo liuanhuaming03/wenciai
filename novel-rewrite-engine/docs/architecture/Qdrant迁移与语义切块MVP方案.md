@@ -1,5 +1,7 @@
 # Qdrant迁移与语义切块MVP方案
 
+> 历史迁移文档：Qdrant 和语义切块已经并入当前生成器。当前 RAG 配置和入口请优先看 `docs/architecture/当前检索增强生成与小说生成器结构.md` 和 `docs/architecture/RAG配置总说明与模块总览图.md`。
+
 这版改造的目标是：
 
 - 保留现有逐章生成和 trace 结构
@@ -8,12 +10,12 @@
 
 ## 已接入的文件
 
-- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/vector_store.py`
-- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/semantic_chunker.py`
-- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/build_chunk_rag.py`
-- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/build_outline_rag.py`
-- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/rag/export_rag_db.py`
-- `/Users/xiaoruan/Desktop/4.10 小软/small_system_v2/generators/novel_generator.py`
+- [generators/rag/vector_store.py](/Users/xiaoruan/Desktop/wenciai_v3/novel-rewrite-engine/generators/rag/vector_store.py)
+- [generators/rag/semantic_chunker.py](/Users/xiaoruan/Desktop/wenciai_v3/novel-rewrite-engine/generators/rag/semantic_chunker.py)
+- [generators/rag/build_chunk_rag.py](/Users/xiaoruan/Desktop/wenciai_v3/novel-rewrite-engine/generators/rag/build_chunk_rag.py)
+- [generators/rag/build_outline_rag.py](/Users/xiaoruan/Desktop/wenciai_v3/novel-rewrite-engine/generators/rag/build_outline_rag.py)
+- [generators/rag/export_rag_db.py](/Users/xiaoruan/Desktop/wenciai_v3/novel-rewrite-engine/generators/rag/export_rag_db.py)
+- [generators/novel_generator.py](/Users/xiaoruan/Desktop/wenciai_v3/novel-rewrite-engine/generators/novel_generator.py)
 
 ## 现在的结构
 

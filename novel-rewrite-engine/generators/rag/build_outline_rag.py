@@ -27,8 +27,9 @@ from generators.outline_schema import (
     build_outline_book_retrieval_text,
     parse_outline_book,
 )
+from generators.core.config_paths import resolve_config_path
 CONFIG_DIR = _PROJECT_ROOT / "config"
-OUTLINE_BUILD_CONFIG_PATH = CONFIG_DIR / "rag_outline_build.json"
+OUTLINE_BUILD_CONFIG_PATH = resolve_config_path("rag_outline_build")
 
 
 def _load_json(path: Path) -> dict:
@@ -60,11 +61,17 @@ EMBED_MODEL = os.getenv(
 )
 INPUT_DIR = Path(
     os.getenv(
-        "OUTLINE_INPUT_DIR",
-        str(_PROJECT_ROOT / str(INPUT_CFG.get("outline_dir", "data/corpus/outline") or "data/corpus/outline")),
+        "RAG_OUTLINE_DIR",
+        os.getenv(
+            "OUTLINE_INPUT_DIR",
+            str(_PROJECT_ROOT / str(INPUT_CFG.get("outline_dir", "data/corpus/outline") or "data/corpus/outline")),
+        ),
     )
 ).expanduser()
-INPUT_FILE_SUFFIX = str(INPUT_CFG.get("file_suffix", "_拆解结果.txt") or "_拆解结果.txt")
+INPUT_FILE_SUFFIX = os.getenv(
+    "OUTLINE_INPUT_FILE_SUFFIX",
+    str(INPUT_CFG.get("file_suffix", "_拆解结果.txt") or "_拆解结果.txt"),
+)
 
 
 def _safe_add_record(
@@ -152,9 +159,12 @@ def build_outline_db() -> None:
                 "book_id": book_id,
                 "source": source,
                 "title": title,
+                "audience_gender": str(payload.get("audience_gender", "") or ""),
+                "original_genre": str(payload.get("original_genre", "") or ""),
                 "world_setting": str(payload.get("world_setting", "") or ""),
                 "core_trope_text": "|".join(payload.get("core_trope", []) or []),
                 "core_conflict": str(payload.get("core_conflict", "") or ""),
+                "core_conflict_scene": str(payload.get("core_conflict_scene", "") or ""),
                 "story_background": str(payload.get("story_background", "") or ""),
                 "opening_conflict": str(payload.get("opening_conflict", "") or ""),
                 "protagonist_profile": str(payload.get("protagonist_profile", "") or ""),
@@ -162,6 +172,9 @@ def build_outline_db() -> None:
                 "ending_summary": str(payload.get("ending_summary", "") or ""),
                 "one_line_hook": str(payload.get("one_line_hook", "") or ""),
                 "chapter_card_count": len(payload.get("chapter_cards", []) or []),
+                "source_chapter_count": int(payload.get("source_chapter_count", 0) or 0),
+                "chapter_count_mode": str(payload.get("chapter_count_mode", "") or ""),
+                "relationship_summary": str(payload.get("relationship_summary", "") or ""),
                 "character_count": len(payload.get("character_list", []) or []),
                 "version": str(payload.get("version", "") or ""),
             },
@@ -186,7 +199,10 @@ def build_outline_db() -> None:
                     "title": title,
                     "name": name,
                     "role_position": str(profile.get("role_position", "") or ""),
+                    "relationship_position": str(profile.get("relationship_position", "") or ""),
+                    "relationship_group": str(profile.get("relationship_group", "") or ""),
                     "tags_text": "|".join(profile.get("tags", []) or []),
+                    "relationship_tags_text": "|".join(profile.get("relationship_tags", []) or []),
                     "image_desc": str(profile.get("image_desc", "") or ""),
                     "personality": str(profile.get("personality", "") or ""),
                     "key_experiences_text": "|".join(profile.get("key_experiences", []) or []),
@@ -212,6 +228,8 @@ def build_outline_db() -> None:
                     "source": source,
                     "title": title,
                     "chapter_no": chapter_no,
+                    "source_chapter_count": int(payload.get("source_chapter_count", 0) or 0),
+                    "chapter_count_mode": str(payload.get("chapter_count_mode", "") or ""),
                     "stage": str(card.get("stage", "") or ""),
                     "plot_summary": str(card.get("plot_summary", "") or ""),
                     "pacing": str(card.get("pacing", "") or ""),

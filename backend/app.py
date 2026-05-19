@@ -1032,6 +1032,7 @@ def create_write_job_record(job_id: str, title: str, model: str, enable_polish: 
         "chapter_count": 10,
         "completed_chapters": 0,
         "framework_text": "",
+        "source_text": "",
         "blueprint": {},
         "chapter_plan": [],
         "outline_sources": [],
@@ -1105,7 +1106,14 @@ def persist_chapter_edit(job: dict, chapter: dict) -> str:
     return str(target)
 
 
-def run_write_job(job_id: str, framework_text: str, title: str, model: str, enable_polish: bool):
+def run_write_job(
+    job_id: str,
+    framework_text: str,
+    title: str,
+    model: str,
+    enable_polish: bool,
+    source_text: str = "",
+):
     try:
         writer_mod = get_writer_module()
         final_title = title or infer_title_from_framework(framework_text)
@@ -1125,6 +1133,7 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     job["current_stage"] = "正在准备蓝图与章节规划"
                     job["title"] = event.get("title", final_title) or final_title
                     job["framework_text"] = framework_text
+                    job["source_text"] = source_text
                     persist_write_job_state(job)
                     snapshot = deepcopy(job)
                 elif event_name == "blueprint_ready":
@@ -1217,13 +1226,17 @@ def run_write_job(job_id: str, framework_text: str, title: str, model: str, enab
                     persist_write_job_snapshot(snapshot)
                 except Exception as persist_err:
                     print(f"[Warn] 持久化写作任务快照失败: {persist_err}", flush=True)
-        
+        with WRITE_JOBS_LOCK:
+            current_job = WRITE_JOBS.get(job_id) or {}
+            source_text = source_text or str(current_job.get("source_text", "") or "")
+
         output_path = writer_mod.generate_novel(
             outline=framework_text,
             title=final_title,
             model=model,
             input_filename=final_title,
             enable_polish=enable_polish,
+            source_text=source_text,
             progress_callback=on_progress,
         )
 
@@ -2173,6 +2186,7 @@ def pipeline_write():
 
     framework_text = (data.get("framework_text") or "").strip()
     title = (data.get("title") or "").strip()
+    source_text = (data.get("source_text") or "").strip()
     model = "volc" if REWRITE_ENGINE_DIR.exists() else "volcengine"
     enable_polish = bool(data.get("enable_polish", True))
 
@@ -2190,6 +2204,7 @@ def pipeline_write():
             model=model,
             input_filename=final_title,
             enable_polish=enable_polish,
+            source_text=source_text,
         )
         output_file = Path(output_path)
         novel_text = output_file.read_text(encoding="utf-8") if output_file.exists() else ""
@@ -2223,6 +2238,7 @@ def pipeline_write_start():
 
     framework_text = (data.get("framework_text") or "").strip()
     title = (data.get("title") or "").strip()
+    source_text = (data.get("source_text") or "").strip()
     task_id = str(data.get("task_id") or "").strip()
     model = "volc" if REWRITE_ENGINE_DIR.exists() else "volcengine"
     enable_polish = bool(data.get("enable_polish", True))
@@ -2245,6 +2261,7 @@ def pipeline_write_start():
         nickname=str(user.get("nickname") or ""),
     )
     record["framework_text"] = framework_text
+    record["source_text"] = source_text
 
     with WRITE_JOBS_LOCK:
         WRITE_JOBS[job_id] = record
@@ -2257,7 +2274,7 @@ def pipeline_write_start():
 
     worker = threading.Thread(
         target=run_write_job,
-        args=(job_id, framework_text, final_title, model, enable_polish),
+        args=(job_id, framework_text, final_title, model, enable_polish, source_text),
         daemon=True,
     )
     worker.start()
@@ -2283,6 +2300,7 @@ def pipeline_write_status(job_id: str):
         job = WRITE_JOBS.get(job_id)
         payload = deepcopy(job)
         payload.pop("framework_text", None)
+        payload.pop("source_text", None)
         payload.pop("fewshot_examples", None)
         return jsonify(payload)
 

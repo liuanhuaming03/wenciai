@@ -12,6 +12,7 @@ from generators.io.output_writer import save_reference_files as io_save_referenc
 from generators.io.trace_writer import chapter_reference_payload as io_chapter_reference_payload
 from generators.planning.blueprint import extract_blueprint as planning_extract_blueprint
 from generators.planning.chapter_plan import plan_chapters as planning_plan_chapters
+from generators.planning.scene_card import build_fallback_scene_card as planning_build_fallback_scene_card
 from generators.planning.scene_card import build_scene_card as planning_build_scene_card
 from generators.rag.runtime.fewshot_builder import build_bestseller_fewshot_examples as rag_build_bestseller_fewshot_examples
 from generators.rag.runtime.fewshot_builder import build_intro_chunk_index as rag_build_intro_chunk_index
@@ -45,6 +46,13 @@ def config_path():
 
 def total_chapters() -> int:
     return runtime.N_CH
+
+
+def paywall_chapter() -> int:
+    try:
+        return int(runtime.c("commercial_structure.paywall_chapter", runtime.N_CH) or runtime.N_CH)
+    except Exception:
+        return runtime.N_CH
 
 
 def result_dir():
@@ -136,6 +144,7 @@ def build_scene_card(
     fewshot_examples: str = "",
     extra_requirement: str = "",
     humanized: bool = False,
+    source_progress_context: dict | None = None,
 ) -> dict:
     return planning_build_scene_card(
         outline,
@@ -153,7 +162,12 @@ def build_scene_card(
         fewshot_examples=fewshot_examples,
         extra_requirement=extra_requirement,
         humanized=humanized,
+        source_progress_context=source_progress_context,
     )
+
+
+def build_fallback_scene_card(chapter: dict) -> dict:
+    return planning_build_fallback_scene_card(chapter, runtime.c)
 
 
 def generate_chapter(
@@ -176,7 +190,11 @@ def generate_chapter(
         if not reference_callback:
             return
         enriched = dict(payload or {})
-        enriched["rag_payload"] = runtime._LAST_RAG_TRACE
+        rag_payload = dict(runtime._LAST_RAG_TRACE or {})
+        for key in ("rag_context", "final_context", "sys_prompt", "system_prompt", "user_prompt"):
+            if enriched.get(key):
+                rag_payload[key] = enriched.get(key)
+        enriched["rag_payload"] = rag_payload
         reference_callback(enriched)
 
     return writing_generate_chapter(
@@ -349,6 +367,8 @@ def save_reference_files(
     ts: str,
     outline_sources: list,
     chapter_refs: list[dict],
+    blueprint: dict | None = None,
+    chapter_plan: list[dict] | None = None,
     fewshot_sources: list[str] | None = None,
     fewshot_examples: list[dict] | None = None,
 ) -> tuple[str, str]:
@@ -360,6 +380,8 @@ def save_reference_files(
         outline_sources,
         chapter_refs,
         out_dir=runtime.OUT_DIR,
+        blueprint=blueprint,
+        chapter_plan=chapter_plan,
         fewshot_sources=fewshot_sources,
         fewshot_examples=fewshot_examples,
     )

@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -22,21 +23,42 @@ from typing import Any
 import requests
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.append(str(PROJECT_ROOT))
+
+from generators.core.config_paths import resolve_config_path
+
 CONFIG_DIR = PROJECT_ROOT / "config"
-MODEL_KEYS_PATH = CONFIG_DIR / "model_api_keys.json"
-SCHEMA_PATH = CONFIG_DIR / "chunk_label_schema_v2.json"
-PROMPT_PATH = CONFIG_DIR / "chunk_label_prompt_v2.md"
-RAG_BUILD_CONFIG_PATH = CONFIG_DIR / "rag_chunk_build.json"
+MODEL_KEYS_PATH = resolve_config_path("model_api_keys")
+SCHEMA_PATH = resolve_config_path("chunk_label_schema")
+PROMPT_PATH = resolve_config_path("chunk_label_prompt")
+RAG_BUILD_CONFIG_PATH = resolve_config_path("rag_chunk_build")
 if not SCHEMA_PATH.exists():
     raise FileNotFoundError(f"缺少 chunk 标注 schema：{SCHEMA_PATH}")
 if not PROMPT_PATH.exists():
     raise FileNotFoundError(f"缺少 chunk 标注 prompt：{PROMPT_PATH}")
 CACHE_DIR = PROJECT_ROOT / "outputs" / "chunk_label_cache"
-LABELER_CONFIG_PATH = CONFIG_DIR / "chunk_labeler.json"
+LABELER_CONFIG_PATH = resolve_config_path("chunk_labeler")
 
-OUTLINE_SECTION_RE = re.compile(r"^【([一二三四五六七]+)、([^】]+)】\s*$")
-CHAPTER_HEADER_RE = re.compile(r"^第(\d+)章[:：]?\s*$")
+OUTLINE_SECTION_RE = re.compile(r"^【([一二三四五六七八九十\d]+)、([^】]+)】\s*$")
+CHAPTER_HEADER_RE = re.compile(r"^第([一二三四五六七八九十\d]+)章[:：]?\s*$")
 PLOT_LINE_RE = re.compile(r"^-+\s*剧情[:：]\s*(.+)$")
+_CN_NUM = {"零": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
+
+
+def _normalize_chapter_label(raw: str) -> int:
+    text = str(raw or "").strip()
+    if text.isdigit():
+        return int(text)
+    if text in _CN_NUM:
+        return _CN_NUM[text]
+    if len(text) == 2 and text[0] == "十" and text[1] in _CN_NUM:
+        return 10 + _CN_NUM[text[1]]
+    if len(text) == 2 and text[1] == "十" and text[0] in _CN_NUM:
+        return _CN_NUM[text[0]] * 10
+    if len(text) == 3 and text[1] == "十" and text[0] in _CN_NUM and text[2] in _CN_NUM:
+        return _CN_NUM[text[0]] * 10 + _CN_NUM[text[2]]
+    return 0
 
 
 def _load_json(path: Path) -> dict:
@@ -62,6 +84,7 @@ RUNTIME_CFG = LABELER_CFG.get("runtime", {}) if isinstance(LABELER_CFG, dict) el
 OUTLINE_MAPPING_CFG = LABELER_CFG.get("outline_mapping", {}) if isinstance(LABELER_CFG, dict) else {}
 TAG_SETS_CFG = LABELER_CFG.get("tag_sets", {}) if isinstance(LABELER_CFG, dict) else {}
 HINT_WORDS_CFG = LABELER_CFG.get("hint_words", {}) if isinstance(LABELER_CFG, dict) else {}
+FALLBACK_SCENE_FUNCTION_RULES = LABELER_CFG.get("fallback_scene_function_rules", []) if isinstance(LABELER_CFG, dict) else []
 SCHEMA_TEXT = json.dumps(_load_json(SCHEMA_PATH), ensure_ascii=False, indent=2)
 PROMPT_TEMPLATE = PROMPT_PATH.read_text(encoding="utf-8").strip() if PROMPT_PATH.exists() else ""
 SCHEMA_SIGNATURE = hashlib.sha1((SCHEMA_TEXT + "\n" + PROMPT_TEMPLATE).encode("utf-8")).hexdigest()[:16]
@@ -111,6 +134,19 @@ _RELATIONSHIP_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("relations
 _HOOK_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("hook_hints", []) or []) if str(item).strip())
 _PAYOFF_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("payoff_hints", []) or []) if str(item).strip())
 _ENDING_HINTS = tuple(str(item) for item in (HINT_WORDS_CFG.get("ending_hints", []) or []) if str(item).strip())
+_HINT_GROUPS = {
+    "question_hints": _QUESTION_HINTS,
+    "lie_hints": _LIE_HINTS,
+    "evidence_hints": _EVIDENCE_HINTS,
+    "truth_hints": _TRUTH_HINTS,
+    "decision_hints": _DECISION_HINTS,
+    "execute_hints": _EXECUTE_HINTS,
+    "public_hints": _PUBLIC_HINTS,
+    "relationship_hints": _RELATIONSHIP_HINTS,
+    "hook_hints": _HOOK_HINTS,
+    "payoff_hints": _PAYOFF_HINTS,
+    "ending_hints": _ENDING_HINTS,
+}
 
 
 def _pick_model_config(model_name: str = "volc") -> dict[str, str]:
@@ -256,7 +292,7 @@ def _parse_outline_context(outline_text: str) -> dict[str, Any]:
         if ch_match:
             if current_chapter:
                 chapter_map[current_chapter] = "\n".join(chapter_lines).strip()
-            current_chapter = str(int(ch_match.group(1)))
+            current_chapter = str(_normalize_chapter_label(ch_match.group(1)) or ch_match.group(1))
             chapter_lines = [line]
             continue
         if current_chapter:
@@ -317,6 +353,35 @@ def _fallback_scene_summary(chunk_text: str, section_type: str, scene_function_t
     return f"{seed}{suffix}"[:48]
 
 
+def _match_hint_group(text: str, group_name: str) -> bool:
+    hints = _HINT_GROUPS.get(str(group_name or "").strip(), ())
+    return any(hint in text for hint in hints)
+
+
+def _pick_scene_function_by_rules(text: str, *, is_paywall_candidate: bool) -> str:
+    if not isinstance(FALLBACK_SCENE_FUNCTION_RULES, list):
+        return ""
+    for rule in FALLBACK_SCENE_FUNCTION_RULES:
+        if not isinstance(rule, dict):
+            continue
+        tag = str(rule.get("tag", "") or "").strip()
+        if not tag:
+            continue
+        if bool(rule.get("requires_paywall_candidate", False)) and not is_paywall_candidate:
+            continue
+
+        all_groups = rule.get("all_hint_groups", [])
+        if isinstance(all_groups, list) and all_groups:
+            if all(_match_hint_group(text, str(group)) for group in all_groups):
+                return tag
+            continue
+
+        group = str(rule.get("hint_group", "") or "").strip()
+        if group and _match_hint_group(text, group):
+            return tag
+    return ""
+
+
 def _pick_scene_function_tag(
     *,
     section_type: str,
@@ -332,28 +397,11 @@ def _pick_scene_function_tag(
         if any(h in text for h in _HOOK_HINTS) or legacy_semantic_tag in {"Conflict", "Plot"}:
             return "trigger_abnormal"
         return "status_confirmation"
-    if any(h in text for h in _ENDING_HINTS):
-        return "ending_release"
-    if any(h in text for h in _PAYOFF_HINTS):
-        return "payoff_settlement"
-    if is_paywall_candidate and any(h in text for h in _HOOK_HINTS):
-        return "hook_suspend"
-    if any(h in text for h in _PUBLIC_HINTS) and (any(h in text for h in _EVIDENCE_HINTS) or legacy_semantic_tag == "Conflict"):
+    configured_tag = _pick_scene_function_by_rules(text, is_paywall_candidate=is_paywall_candidate)
+    if configured_tag:
+        return configured_tag
+    if any(h in text for h in _PUBLIC_HINTS) and legacy_semantic_tag == "Conflict":
         return "public_face_slap"
-    if any(h in text for h in _EVIDENCE_HINTS):
-        return "evidence_drop"
-    if any(h in text for h in _TRUTH_HINTS):
-        return "truth_reveal"
-    if any(h in text for h in _LIE_HINTS):
-        return "lie_coverup"
-    if any(h in text for h in _QUESTION_HINTS):
-        return "probe_questioning"
-    if any(h in text for h in _DECISION_HINTS):
-        return "decision_commit"
-    if any(h in text for h in _EXECUTE_HINTS):
-        return "counterattack_execute"
-    if any(h in text for h in _RELATIONSHIP_HINTS):
-        return "relationship_shift"
     if legacy_semantic_tag == "Conflict":
         return "pressure_escalation"
     if legacy_semantic_tag == "Plot":

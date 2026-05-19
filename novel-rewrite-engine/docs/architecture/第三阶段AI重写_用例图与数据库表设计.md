@@ -1,5 +1,7 @@
 # 第三阶段 AI 重写：当前项目用例图与数据库表设计
 
+> 历史方案文档：本文是未来数据库化/后台化阶段的设计参考，部分输出路径沿用早期 `outputs/` 口径。当前本地生成器路径以 `data/output/` 和当前架构文档为准。
+
 本文档已按当前项目真实文件结构重写，主要参考：
 
 - `generators/novel_generator.py`
@@ -8,8 +10,8 @@
 - `generators/rag/build_chunk_rag.py`
 - `docs/architecture/当前系统数据库表设计.md`
 - `docs/architecture/当前项目目录总览.md`
-- `outputs/chapter_blueprints/*_blueprint.json`
-- `outputs/generated_novels/references/*_references.json`
+- `data/output/chapter_blueprints/*_blueprint.json`
+- `data/output/generated_novels/references/*_references.json`
 
 ---
 
@@ -407,7 +409,6 @@ generation_run
 | `hook_strength` | 钩子强度 |
 | `input_status` | 输入映射状态 |
 | `mapped_chunk_ids_json` | 已映射 chunk |
-| `next_chapter_expectation` | 下章期待 |
 | `notes` | 备注 |
 | `created_at` | 创建时间 |
 

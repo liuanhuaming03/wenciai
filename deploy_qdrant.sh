@@ -19,6 +19,7 @@ banner(){ echo -e "\n${GREEN}===================================================
 # ============================================================
 PROJECT_ROOT="${PROJECT_ROOT:-/www/wwwroot/wenciai_v3}"
 NRE_DIR="${PROJECT_ROOT}/novel-rewrite-engine"
+CORPUS_ROOT="${CORPUS_ROOT:-${NRE_DIR}/data/corpus_100}"
 VENV_DIR="${VENV_DIR:-/www/data/rag_venv}"
 QDRANT_STORAGE="${QDRANT_STORAGE:-/www/data/qdrant_storage}"
 MODEL_DIR="${MODEL_DIR:-/www/data/models/sbert-local}"
@@ -42,6 +43,7 @@ usage() {
 
 选项:
   --project-root PATH    项目根目录 (默认: /www/wwwroot/wenciai_v3)
+  --corpus-root PATH     RAG 语料根目录 (默认: novel-rewrite-engine/data/corpus_100)
   --volc-key KEY         火山引擎 API Key
   --skip-qdrant          跳过 Qdrant Docker 部署
   --skip-model           跳过嵌入模型部署
@@ -67,6 +69,7 @@ EOF
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --project-root) PROJECT_ROOT="$2"; shift 2 ;;
+        --corpus-root)  CORPUS_ROOT="$2"; shift 2 ;;
         --volc-key)     VOLC_API_KEY="$2"; shift 2 ;;
         --skip-qdrant)  SKIP_QDRANT=true; shift ;;
         --skip-model)   SKIP_MODEL=true; shift ;;
@@ -80,6 +83,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 NRE_DIR="${PROJECT_ROOT}/novel-rewrite-engine"
+CORPUS_ROOT="${CORPUS_ROOT:-${NRE_DIR}/data/corpus_100}"
 VENV_DIR="${VENV_DIR:-/www/data/rag_venv}"
 
 # ============================================================
@@ -134,8 +138,17 @@ preflight() {
     ok "RAG 引擎: $NRE_DIR"
 
     # 检查数据源
-    local bestseller_count=$(ls "$NRE_DIR/data/corpus/bestseller/"*.txt 2>/dev/null | wc -l)
-    local outline_count=$(ls "$NRE_DIR/data/corpus/outline/"*拆解结果.txt 2>/dev/null | wc -l)
+    local bestseller_dir="${CORPUS_ROOT}/bestseller"
+    local outline_dir="${CORPUS_ROOT}/outline"
+    if [[ ! -d "$bestseller_dir" ]]; then
+        step_fail "正文语料目录不存在: $bestseller_dir"
+    fi
+    if [[ ! -d "$outline_dir" ]]; then
+        step_fail "梗概语料目录不存在: $outline_dir"
+    fi
+    local bestseller_count=$(ls "$bestseller_dir/"*.txt 2>/dev/null | wc -l)
+    local outline_count=$(ls "$outline_dir/"*拆解结果.txt 2>/dev/null | wc -l)
+    info "数据源: $CORPUS_ROOT"
     info "数据源: bestseller ${bestseller_count} 篇, outline ${outline_count} 篇"
 
     # 检查 API Key
@@ -152,7 +165,7 @@ preflight() {
     ok "API Key 已配置 (长度: ${#VOLC_API_KEY})"
 
     # 检查配置文件
-    for conf in "$NRE_DIR/config/novel_config.json" "$NRE_DIR/config/rag_chunk_build.json" "$NRE_DIR/config/rag_outline_build.json"; do
+    for conf in "$NRE_DIR/config/generator/novel_config.json" "$NRE_DIR/config/rag/rag_chunk_build.json" "$NRE_DIR/config/rag/rag_outline_build.json"; do
         if [[ -f "$conf" ]]; then
             ok "配置文件: $(basename $conf)"
         else
@@ -301,7 +314,7 @@ setup_config() {
     banner "Step 4: 配置文件"
 
     # 4.1 确保 novel_config.json 中 Qdrant URL 正确
-    local config_file="$NRE_DIR/config/novel_config.json"
+    local config_file="$NRE_DIR/config/generator/novel_config.json"
     if [[ -f "$config_file" ]]; then
         # 检查 rag_settings.url
         local rag_url=$("$VENV_DIR/bin/python" -c "
@@ -341,9 +354,10 @@ print('config updated')
     fi
 
     # 4.3 确保 model_api_keys.json 存在
-    local keys_file="$NRE_DIR/config/model_api_keys.json"
+    local keys_file="$NRE_DIR/config/secrets/model_api_keys.json"
     if [[ ! -f "$keys_file" ]]; then
         info "创建 model_api_keys.json..."
+        run mkdir -p "$(dirname "$keys_file")"
         cat > "$keys_file" << EOF
 {
   "volc": {
@@ -370,8 +384,13 @@ build_collections() {
     # 设置环境变量
     export QDRANT_URL="http://127.0.0.1:6333"
     export RAG_EMBED_MODEL="$MODEL_DIR"
+    export RAG_BESTSELLER_DIR="${CORPUS_ROOT}/bestseller"
+    export RAG_OUTLINE_DIR="${CORPUS_ROOT}/outline"
     export VOLC_API_KEY="$VOLC_API_KEY"
     export PYTHONPATH="$NRE_DIR/generators/rag:$NRE_DIR/generators:$PYTHONPATH"
+
+    info "RAG_BESTSELLER_DIR=$RAG_BESTSELLER_DIR"
+    info "RAG_OUTLINE_DIR=$RAG_OUTLINE_DIR"
 
     # 5.1 梗概库
     if $SKIP_OUTLINES; then
@@ -485,6 +504,7 @@ main() {
     echo "配置概览:"
     echo "  项目根目录:    $PROJECT_ROOT"
     echo "  RAG 引擎:      $NRE_DIR"
+    echo "  RAG 语料:      $CORPUS_ROOT"
     echo "  虚拟环境:      $VENV_DIR"
     echo "  Qdrant 存储:   $QDRANT_STORAGE"
     echo "  嵌入模型:      $MODEL_DIR"

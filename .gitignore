@@ -34,6 +34,8 @@ novel-rewrite-engine/data/rag_db/
 novel-rewrite-engine/data/output/generated_novels/
 novel-rewrite-engine/.local/
 novel-rewrite-engine/config/model_api_keys.json
+novel-rewrite-engine/config/secrets/model_api_keys.json
+novel-rewrite-engine/config/secrets/model_api_keys.json.bak.local_*
 .qdrant-initialized
 
 # 后端输出

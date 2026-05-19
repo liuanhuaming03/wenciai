@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import Callable
 
 from generators import runtime_adapter as runtime
+from generators.planning.source_progress import build_source_progress_contexts
 from generators.writing.postprocess import fallback_summary_from_text
 
 __all__ = ["generate_novel", "regenerate_chapter"]
@@ -20,7 +21,7 @@ def _emit_progress(progress_callback: Callable[[dict], None] | None, payload: di
 
 
 def _normalize_plan_item(ch: dict) -> dict:
-    return {
+    item = {
         "chapter": ch.get("chapter", 0),
         "plot": ch.get("plot", ""),
         "emotion": ch.get("emotion", ""),
@@ -29,6 +30,59 @@ def _normalize_plan_item(ch: dict) -> dict:
         "emotion_arc": ch.get("emotion_arc", ""),
         "beat_count": ch.get("beat_count", 0),
     }
+    source_progress = ch.get("source_progress_context") if isinstance(ch, dict) else None
+    if isinstance(source_progress, dict) and source_progress:
+        item["source_progress_context"] = source_progress
+    return item
+
+
+def _normalize_intro_text(text: str) -> str:
+    intro = str(text or "").strip()
+    if not intro:
+        return ""
+    intro = re.sub(r"^\s*[#*]*\s*导语\s*[:：]?\s*", "", intro).strip()
+    return intro
+
+
+def _prepend_intro_to_first_chapter(chapters: list[str], intro_text: str) -> list[str]:
+    intro = _normalize_intro_text(intro_text)
+    if not intro or not chapters:
+        return chapters
+    first = str(chapters[0] or "").strip()
+    if not first:
+        chapters[0] = intro
+        return chapters
+    if first.startswith(intro):
+        return chapters
+    chapters[0] = f"{intro}\n\n{first}"
+    return chapters
+
+
+def _intro_generation_enabled() -> bool:
+    raw = os.getenv("NOVEL_INTRO_ENABLED", "1").strip().lower()
+    return raw not in {"0", "false", "no", "off"}
+
+
+def _generate_intro_after_full_text(novel_text: str) -> str:
+    if not _intro_generation_enabled():
+        return ""
+    try:
+        from novel_introduction.generate_intro import generate_novel_intro
+    except Exception as exc:
+        print(f"  【导语】跳过（导语模块不可用: {exc}）")
+        return ""
+
+    print("  【导语】根据完整正文生成...", end=" ", flush=True)
+    try:
+        intro = _normalize_intro_text(generate_novel_intro(novel_text, force_rebuild_corpus=False))
+        if intro:
+            print(f"完成（{runtime.count_chars(intro)}字）")
+        else:
+            print("跳过（空结果）")
+        return intro
+    except Exception as exc:
+        print(f"跳过（{exc}）")
+        return ""
 
 
 def _generate_single_chapter(
@@ -78,10 +132,11 @@ def _generate_single_chapter(
             fewshot_examples=fewshot_examples,
             extra_requirement=extra_requirement,
             humanized=humanized,
+            source_progress_context=ch.get("source_progress_context") if isinstance(ch, dict) else None,
         )
         print("完成")
     except Exception as exc:
-        sc = {"opening": ch["plot"][:20], "beats": [], "chapter_end_hook": ch.get("hook", "")}
+        sc = runtime.build_fallback_scene_card(ch)
         print(f"兜底({exc})")
 
     reference_sent = False
@@ -123,7 +178,7 @@ def _generate_single_chapter(
             budget,
             model,
             outline_sources=outline_sources,
-            is_ch4=(num == 4),
+            is_ch4=(num == runtime.paywall_chapter()),
             fewshot_examples=fewshot_examples,
             extra_requirement=extra_requirement,
             humanized=humanized,
@@ -189,6 +244,7 @@ def _generate_single_chapter(
             print(f"失败({exc})", end=" ", flush=True)
 
     quality_issues = runtime.collect_text_quality_issues(raw)
+    reference["quality_issues"] = quality_issues
     quality_threshold = runtime.text_quality_threshold()
     if len(quality_issues) >= max(1, quality_threshold):
         print("  文本质检...", end=" ", flush=True)
@@ -204,6 +260,8 @@ def _generate_single_chapter(
                 print("跳过(偏移)", end=" ", flush=True)
         except Exception as exc:
             print(f"失败({exc})", end=" ", flush=True)
+
+    reference["model_answer"] = raw
 
     cc = runtime.count_chars(raw)
     cumulative = done_chars + cc
@@ -248,6 +306,9 @@ def generate_novel(
     extra_requirement: str = "",
     humanized: bool = False,
     save_blueprint: bool = False,
+    intro_text: str = "",
+    source_text: str = "",
+    max_chapters: int | None = None,
 ) -> str:
     w_min, w_max = runtime.target_word_range()
     print(f"\n{'='*55}")
@@ -301,8 +362,34 @@ def generate_novel(
         },
     )
 
-    print("\n【2/3】构建10章节奏表...")
+    print(f"\n【2/3】构建{runtime.total_chapters()}章节奏表...")
     plan = runtime.plan_chapters(outline, blueprint, model)
+    source_progress_contexts = (
+        build_source_progress_contexts(
+            source_text,
+            runtime.total_chapters(),
+            config=runtime.c("source_progress", {}) or {},
+        )
+        if str(source_text or "").strip()
+        else []
+    )
+    if source_progress_contexts:
+        for ch in plan:
+            try:
+                chapter_no = int(ch.get("chapter", 0) or 0)
+            except Exception:
+                chapter_no = 0
+            if 1 <= chapter_no <= len(source_progress_contexts):
+                ch["source_progress_context"] = source_progress_contexts[chapter_no - 1]
+        print(f"  【原文进度】已注入{len(source_progress_contexts)}章情节发展参考。")
+    if max_chapters is not None:
+        try:
+            limit = max(1, min(len(plan), int(max_chapters)))
+        except Exception:
+            limit = len(plan)
+        if limit < len(plan):
+            print(f"  【实验模式】只生成前{limit}章。")
+            plan = plan[:limit]
     for ch in plan:
         print(f"  第{ch['chapter']}章 [{ch['emotion']}] {ch['plot'][:28]}")
     _emit_progress(
@@ -347,7 +434,10 @@ def generate_novel(
 
     total = sum(runtime.count_chars(t) for t in chapters_text)
     print(f"\n【统计】初稿 {total} 字")
-    if total > w_max:
+    limited_run = max_chapters is not None and len(plan) < runtime.total_chapters()
+    if limited_run:
+        print("  【实验模式】跳过全书字数补裁。")
+    elif total > w_max:
         print(f"  裁剪（>{w_max}）...")
         chapters_text = runtime.global_trim(chapters_text)
     elif total < w_min:
@@ -356,9 +446,24 @@ def generate_novel(
 
     sep = "\n\n" + "─" * 20 + "\n\n"
     blocks = [f"第{i+1}章\n\n{chapters_text[i]}" for i in range(len(chapters_text))]
-    novel = f"{title}\n\n" + sep.join(blocks)
+    body_without_intro = sep.join(blocks)
+    novel_without_intro = f"{title}\n\n{body_without_intro}"
 
-    final = sum(runtime.count_chars(t) for t in chapters_text)
+    normalized_intro = _normalize_intro_text(intro_text)
+    if normalized_intro:
+        print(f"  【导语】使用外部传入导语（{runtime.count_chars(normalized_intro)}字）")
+    elif limited_run:
+        normalized_intro = ""
+        print("  【实验模式】跳过完整正文导语生成。")
+    else:
+        normalized_intro = _generate_intro_after_full_text(novel_without_intro)
+
+    if normalized_intro:
+        novel = f"{title}\n\n{normalized_intro}\n\n{body_without_intro}"
+    else:
+        novel = novel_without_intro
+
+    final = sum(runtime.count_chars(t) for t in chapters_text) + runtime.count_chars(normalized_intro)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     base = input_filename or re.sub(r'[\\/:" *?<>|]', "_", title).strip("_") or "novel"
     blueprint_path = ""
@@ -368,6 +473,11 @@ def generate_novel(
     result_dir.mkdir(parents=True, exist_ok=True)
     out = result_dir / f"{base}_{ts}.txt"
     out.write_text(novel, encoding="utf-8")
+    intro_path = ""
+    if normalized_intro:
+        intro_out = out.parent / f"{out.stem}_intro.txt"
+        intro_out.write_text(normalized_intro, encoding="utf-8")
+        intro_path = str(intro_out)
     ref_json, ref_md = runtime.save_reference_files(
         title=title,
         model=model,
@@ -375,6 +485,8 @@ def generate_novel(
         ts=ts,
         outline_sources=outline_sources,
         chapter_refs=chapter_refs,
+        blueprint=blueprint,
+        chapter_plan=[_normalize_plan_item(ch) for ch in plan],
         fewshot_sources=fewshot_sources,
         fewshot_examples=fewshot_items,
     )
@@ -385,6 +497,8 @@ def generate_novel(
     if blueprint_path:
         print(f"【蓝图】{blueprint_path}")
     print(f"【输出】{out}")
+    if intro_path:
+        print(f"【导语】{intro_path}")
     print(f"【参考JSON】{ref_json}")
     print(f"【参考Markdown】{ref_md}")
     print(f"【字数】{final}字（目标{w_min}~{w_max}）")
@@ -415,6 +529,8 @@ def generate_novel(
             "blueprint_path": blueprint_path,
             "reference_json_path": ref_json,
             "reference_md_path": ref_md,
+            "intro_text": normalized_intro,
+            "intro_path": intro_path,
             "chapters": [
                 {
                     "chapter": idx + 1,

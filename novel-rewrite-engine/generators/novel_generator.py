@@ -43,6 +43,7 @@ from generators.core.config_loader import (
     project_path_from_config,
     prompt_block as read_prompt_block,
 )
+from generators.core.config_paths import resolve_config_path
 from generators.core.budgeting import (
     calc_budget as core_calc_budget,
     global_pad as core_global_pad,
@@ -102,10 +103,10 @@ os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 #  路径
 # ═══════════════════════════════════════════
 ROOT       = Path(__file__).resolve().parent
-CFG_PATH   = ROOT.parent / "config" / "novel_config.json"
-FORMAT_CFG_PATH = ROOT.parent / "config" / "format_control.json"
+CFG_PATH   = resolve_config_path("novel_config")
+FORMAT_CFG_PATH = resolve_config_path("format_control")
 FORMAT_LIB_PATH = ROOT / "format_control.py"
-KEYS_PATH  = ROOT.parent / "config" / "model_api_keys.json"
+KEYS_PATH  = resolve_config_path("model_api_keys")
 OUT_DIR    = ROOT.parent / "outputs" / "generated_novels"
 BLUEPRINT_DIR = ROOT.parent / "outputs" / "chapter_blueprints"
 INPUT_DIR  = ROOT.parent / "data" / "input"

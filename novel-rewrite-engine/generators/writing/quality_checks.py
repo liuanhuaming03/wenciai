@@ -16,7 +16,11 @@ def fix_language_precision_issues(
     rules = ((get_config("text_quality_control", {}) or {}).get("language_precision_rules", {}) or {})
     if not isinstance(rules, dict) or not rules.get("enabled", True):
         return result
-    for item in rules.get("regex_replacements", []) or []:
+    replacement_groups = [
+        *(rules.get("regex_replacements", []) or []),
+        *(rules.get("legacy_specific_replacements", []) or []),
+    ]
+    for item in replacement_groups:
         if not isinstance(item, dict):
             continue
         pattern = str(item.get("pattern", "") or "")
@@ -126,6 +130,20 @@ def _starts_with_any(text: str, words: list[str]) -> bool:
     return any(s.startswith(str(word)) for word in words if str(word).strip())
 
 
+def _detector_enabled(tqc: dict, key: str) -> bool:
+    detectors = tqc.get("quality_issue_detectors", {}) or {}
+    cfg = detectors.get(key, {}) if isinstance(detectors, dict) else {}
+    return bool(cfg.get("enabled", True)) if isinstance(cfg, dict) else True
+
+
+def _detector_reason(tqc: dict, key: str, fallback: str) -> str:
+    detectors = tqc.get("quality_issue_detectors", {}) or {}
+    cfg = detectors.get(key, {}) if isinstance(detectors, dict) else {}
+    if isinstance(cfg, dict):
+        return str(cfg.get("reason", "") or fallback)
+    return fallback
+
+
 def collect_text_quality_issues(
     text: str,
     *,
@@ -168,27 +186,27 @@ def collect_text_quality_issues(
         starts_body = _starts_with_any(line, body_starts)
         after_dialogue = _line_is_dialogue_or_message(prev_line, get_config=get_config)
 
-        if starts_action and not explicit_actor:
+        if _detector_enabled(tqc, "subjectless_action") and starts_action and not explicit_actor:
             subjectless_streak.append(line)
             if after_dialogue:
-                add("dialogue_after_subject_missing", line, "对话后动作句缺少明确执行者")
+                add("dialogue_after_subject_missing", line, _detector_reason(tqc, "subjectless_action", "对话后动作句缺少明确执行者"))
             elif len(subjectless_streak) >= 2:
-                add("serial_subject_missing", " / ".join(subjectless_streak[-2:]), "连续动作句省略主语，读者需要回头猜是谁在做")
+                add("serial_subject_missing", " / ".join(subjectless_streak[-2:]), _detector_reason(tqc, "subjectless_action", "连续动作句省略主语，读者需要回头猜是谁在做"))
         else:
             subjectless_streak = []
 
-        if starts_body and not explicit_actor and any(word in line for word in weak_patterns):
-            add("floating_body_detail", line, "身体部位当主语且带弱副词，容易显得悬浮")
+        if _detector_enabled(tqc, "body_part_as_subject") and starts_body and not explicit_actor and any(word in line for word in weak_patterns):
+            add("floating_body_detail", line, _detector_reason(tqc, "body_part_as_subject", "身体部位当主语且带弱副词，容易显得悬浮"))
 
-        if _is_low_signal_sentence(line, get_config=get_config):
+        if _detector_enabled(tqc, "mechanical_action_chain") and _is_low_signal_sentence(line, get_config=get_config):
             low_signal_streak.append(line)
             if len(low_signal_streak) >= 3:
-                add("mechanical_action_chain", " / ".join(low_signal_streak[-3:]), "连续短动作像流程清单，缺少目的或结果")
+                add("mechanical_action_chain", " / ".join(low_signal_streak[-3:]), _detector_reason(tqc, "mechanical_action_chain", "连续短动作像流程清单，缺少目的或结果"))
         else:
             low_signal_streak = []
 
-        if any(word in line for word in weak_patterns) and len(line) <= 34:
-            add("weak_modifier", line, "短句里出现弱化副词，语气容易软和模板")
+        if _detector_enabled(tqc, "weak_modifier") and any(word in line for word in weak_patterns) and len(line) <= 34:
+            add("weak_modifier", line, _detector_reason(tqc, "weak_modifier", "短句里出现弱化副词，语气容易软和模板"))
 
         prev_line = line
         if len(issues) >= max_examples:

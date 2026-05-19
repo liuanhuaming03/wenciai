@@ -12,15 +12,18 @@
 - `validate_config.py`：校验核心 JSON 配置是否存在且合法。
 - `clean_runtime_artifacts.py`：清理 `.DS_Store`、`__pycache__`、`*.pyc` 等运行垃圾。
 - `run_generation.py`：统一小说生成入口，调用 `generators.cli`。
-- `run_rag_workspace.py`：统一 RAG 工作台启动入口。
 - `rebuild_rag.py`：一键重建 chunk/outline RAG 并导出工作台数据。
+- `analyze_bestseller_corpus.py`：分析爆款语料库，输出轻量基线报告，不改 RAG。
 - `score_results.py`：批量评分入口。
-- `freeze_final_version.py`：把满意结果复制到 `outputs/final_versions/`。
+- `diagnose_generation.py`：结合正文、reference trace 和爆款基线，定位生成结果弱项。
+- `freeze_final_version.py`：把满意结果复制到 `data/output/final_versions/`。
 
 日常建议：
 
 - 跑生成：`python3.13 scripts/run_generation.py`
-- 启动 RAG 工作台：`python3.13 scripts/run_rag_workspace.py`
+- 生成爆款基线：`python3.13 scripts/analyze_bestseller_corpus.py data/corpus_100`
+- 诊断生成结果：`python3.13 scripts/diagnose_generation.py data/output/generated_novels/result/xxx.txt`
+- 查看 RAG 检索链路：启动主服务后打开 `http://127.0.0.1:5002/rag-debug`
 - 重建 RAG：`python3.13 scripts/rebuild_rag.py`
 - 校验配置：`python3.13 scripts/validate_config.py`
 

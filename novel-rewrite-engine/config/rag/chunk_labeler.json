@@ -99,5 +99,18 @@
     "hook_hints": ["门开了", "手机震了", "电话响了", "下一秒", "就在这时", "递过来", "我看见", "名字", "声音", "突然"],
     "payoff_hints": ["追回", "赔偿", "判决", "坐牢", "开除", "辞退", "封杀", "升职", "卖房", "还钱", "报应", "道歉", "终于"],
     "ending_hints": ["后来", "从那以后", "几个月后", "一年后", "如今", "那天之后", "故事到这里", "尘埃落定", "新生活"]
-  }
+  },
+  "fallback_scene_function_rules": [
+    { "tag": "ending_release", "hint_group": "ending_hints" },
+    { "tag": "hook_suspend", "hint_group": "hook_hints", "requires_paywall_candidate": true },
+    { "tag": "public_face_slap", "all_hint_groups": ["public_hints", "evidence_hints"] },
+    { "tag": "evidence_drop", "hint_group": "evidence_hints" },
+    { "tag": "truth_reveal", "hint_group": "truth_hints" },
+    { "tag": "payoff_settlement", "hint_group": "payoff_hints" },
+    { "tag": "lie_coverup", "hint_group": "lie_hints" },
+    { "tag": "probe_questioning", "hint_group": "question_hints" },
+    { "tag": "decision_commit", "hint_group": "decision_hints" },
+    { "tag": "counterattack_execute", "hint_group": "execute_hints" },
+    { "tag": "relationship_shift", "hint_group": "relationship_hints" }
+  ]
 }

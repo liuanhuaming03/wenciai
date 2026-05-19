@@ -14,6 +14,136 @@ OUTLINE_QUERY_WEIGHTS = {
 }
 
 
+def trim_query_text(text: str, max_chars: int) -> str:
+    """Trim query text near a readable boundary instead of cutting mid-sentence."""
+    s = (text or "").strip()
+    if max_chars <= 0 or not s:
+        return ""
+    if len(s) <= max_chars:
+        return s
+
+    window = s[:max_chars]
+    min_boundary = max(12, int(max_chars * 0.55))
+    boundary_chars = "\n。！？；;，,、：: "
+    best_idx = -1
+    best_include = 0
+    for ch in boundary_chars:
+        idx = window.rfind(ch)
+        if idx >= min_boundary and idx > best_idx:
+            best_idx = idx
+            best_include = 0 if ch.isspace() else 1
+    if best_idx != -1:
+        trimmed = window[: best_idx + best_include].strip()
+        if trimmed:
+            return trimmed
+    return window.strip()
+
+
+def trim_query_text_complete(text: str, max_chars: int, *, min_chars: int = 24) -> str:
+    """Return a prefix that ends at a readable boundary; never return a raw half-clause cut."""
+    s = (text or "").strip()
+    if max_chars <= 0 or not s:
+        return ""
+    if len(s) <= max_chars:
+        return s
+
+    units = re.findall(r"[^。！？；;，,\n]+[。！？；;，,]?", s)
+    chunks: list[str] = []
+    used = 0
+    for unit in units:
+        unit = unit.strip()
+        if not unit:
+            continue
+        sep_len = 1 if chunks else 0
+        if used + sep_len + len(unit) > max_chars:
+            break
+        chunks.append(unit)
+        used += sep_len + len(unit)
+    candidate = "".join(chunks).strip()
+    if len(candidate) >= min_chars:
+        return candidate
+    return ""
+
+
+def _query_field(label: str, value: object, *, max_chars: int | None = None, min_chars: int = 12) -> str:
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    if max_chars is not None:
+        text = trim_query_text_complete(text, max_chars, min_chars=min_chars)
+    if not text:
+        return ""
+    return f"{label}:{text}"
+
+
+def _compact_items(items: list[object], *, limit: int = 3, item_chars: int = 80) -> list[str]:
+    out: list[str] = []
+    for item in items:
+        text = trim_query_text_complete(str(item or "").strip(), item_chars, min_chars=8)
+        if text:
+            out.append(text)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def build_priority_query(parts: list[tuple[int, str]], *, max_chars: int, min_field_chars: int = 24) -> str:
+    """Build a query by keeping complete high-priority fields and skipping overflow fields."""
+    ordered = [
+        (priority, idx, (text or "").strip())
+        for idx, (priority, text) in enumerate(parts)
+        if (text or "").strip()
+    ]
+    ordered.sort(key=lambda item: (item[0], item[1]))
+
+    chunks: list[str] = []
+    used = 0
+    for priority, _idx, text in ordered:
+        sep_len = 1 if chunks else 0
+        available = max_chars - used - sep_len
+        if available <= 0:
+            break
+        if len(text) > available:
+            text = trim_query_text_complete(text, available, min_chars=min_field_chars)
+        if not text:
+            continue
+        chunks.append(text)
+        used += len(text) + sep_len
+        if used >= max_chars:
+            break
+    return "\n".join(chunks).strip()
+
+
+def build_chapter_query_brief(ch: dict, scene_card: dict | None, *, max_chars: int = 140) -> str:
+    """Build a short complete chapter brief for route queries."""
+    key_events = "、".join(str(x).strip() for x in (ch or {}).get("key_events", []) or [] if str(x).strip())
+    raw_beats = [
+        str(item.get("beat", "")).strip()
+        for item in (scene_card or {}).get("beats", []) or []
+        if isinstance(item, dict) and str(item.get("beat", "")).strip()
+    ]
+    beat_texts = _compact_items(raw_beats, limit=2, item_chars=60)
+    candidates = []
+    for item in [
+        str((ch or {}).get("plot", "") or "").strip(),
+        str((scene_card or {}).get("opening", "") or "").strip(),
+        key_events,
+        "；".join(beat_texts),
+    ]:
+        item = item.rstrip("。").strip()
+        if not item:
+            continue
+        current = "。".join(candidates)
+        if current and (item in current or current in item):
+            continue
+        candidates.append(item)
+    text = "。".join(candidates)
+    brief = trim_query_text_complete(text, max_chars, min_chars=30)
+    if brief and not re.search(r"[。！？；;，,]$", brief) and len(brief) < max_chars:
+        brief += "。"
+    return brief
+
+
 def _build_weighted_outline_queries(
     outline: str,
     blueprint: dict,
@@ -47,16 +177,18 @@ def _build_weighted_outline_queries(
             ])
         if not value:
             continue
-        query = "\n".join([
-            f"section:{key}",
-            f"内容:{value[:1200]}",
-            f"题材:{(blueprint or {}).get('genre','')}",
-            f"主角:{(blueprint or {}).get('protagonist','')}",
-            f"冲突:{(blueprint or {}).get('core_conflict','')}",
-        ])
+        max_query = int(outline_rag_cfg.get("max_query_chars", 800))
+        content_budget = max(220, max_query - 180)
+        query = build_priority_query([
+            (0, f"section:{key}"),
+            (0, _query_field("内容", value, max_chars=content_budget, min_chars=40)),
+            (1, _query_field("题材", (blueprint or {}).get("genre", ""), max_chars=50, min_chars=2)),
+            (1, _query_field("主角", (blueprint or {}).get("protagonist", ""), max_chars=50, min_chars=2)),
+            (1, _query_field("冲突", (blueprint or {}).get("core_conflict", ""), max_chars=100, min_chars=8)),
+        ], max_chars=max_query)
         queries.append({
             "section_key": key,
-            "query": query[:int(outline_rag_cfg.get("max_query_chars", 800))],
+            "query": query,
             "weight": float(weight),
         })
     return queries
@@ -71,15 +203,14 @@ def build_outline_query(
     build_outline_book_retrieval_text: Callable[[dict], str],
 ) -> str:
     payload = parse_outline_book(outline, "runtime_outline.txt")
-    parts = [
-        f"梗概:{build_outline_book_retrieval_text(payload)[:800]}",
-        f"题材:{(blueprint or {}).get('genre','')}",
-        f"主角:{(blueprint or {}).get('protagonist','')}",
-        f"冲突:{(blueprint or {}).get('core_conflict','')}",
-    ]
-    q = "\n".join([p for p in parts if p.strip()])
     max_chars = int(outline_rag_cfg.get("max_query_chars", 800))
-    return q[:max_chars]
+    content_budget = max(220, max_chars - 180)
+    return build_priority_query([
+        (0, _query_field("梗概", build_outline_book_retrieval_text(payload), max_chars=content_budget, min_chars=80)),
+        (1, _query_field("题材", (blueprint or {}).get("genre", ""), max_chars=50, min_chars=2)),
+        (1, _query_field("主角", (blueprint or {}).get("protagonist", ""), max_chars=50, min_chars=2)),
+        (1, _query_field("冲突", (blueprint or {}).get("core_conflict", ""), max_chars=100, min_chars=8)),
+    ], max_chars=max_chars)
 
 
 def get_top_sources_from_outline(
@@ -235,6 +366,58 @@ def _and_where(*clauses: dict | None) -> dict:
     return {"$and": flat}
 
 
+def _source_aliases_for_filter(source: str) -> list[str]:
+    s = str(source or "").strip()
+    if not s:
+        return []
+    aliases: list[str] = []
+
+    def add(value: str) -> None:
+        value = str(value or "").strip()
+        if value and value not in aliases:
+            aliases.append(value)
+
+    add(s)
+    base = s.replace("\\", "/").split("/")[-1]
+    add(base)
+    stem = re.sub(r"\.txt$", "", base, flags=re.I)
+    add(stem)
+    add(f"{stem}.txt")
+    plain = re.sub(r"_拆解结果$", "", stem)
+    add(plain)
+    add(f"{plain}.txt")
+    match = re.match(r"^0*(\d+)_(.+)$", plain)
+    if match:
+        number = int(match.group(1))
+        suffix = match.group(2)
+        for width in (2, 3):
+            add(f"{number:0{width}d}_{suffix}")
+            add(f"{number:0{width}d}_{suffix}.txt")
+            add(f"{number:0{width}d}_{suffix}_拆解结果")
+            add(f"{number:0{width}d}_{suffix}_拆解结果.txt")
+    return aliases
+
+
+def _candidate_source_where(sources: list | None, *, max_sources: int = 20) -> tuple[dict, list[str], list[str]]:
+    candidate_ids: list[str] = []
+    aliases: list[str] = []
+    for item in sources or []:
+        src = item.get("source") if isinstance(item, dict) else item
+        normalized = str(src or "").strip()
+        if not normalized:
+            continue
+        if normalized not in candidate_ids:
+            candidate_ids.append(normalized)
+        for alias in _source_aliases_for_filter(normalized):
+            if alias not in aliases:
+                aliases.append(alias)
+        if len(candidate_ids) >= max_sources:
+            break
+    if not aliases:
+        return {}, [], []
+    return {"source": {"$in": aliases}}, candidate_ids, aliases
+
+
 def _rag_level_where(base_where: dict | None, levels: list[str], content_roles: list[str] | None = None) -> dict:
     clauses = _where_clauses(base_where)
     if levels:
@@ -274,17 +457,6 @@ def build_query_stage_plan(
     scene_functions: list[str] | None,
 ) -> list[dict]:
     plans = []
-    is_style_route = label in {
-        "对话参考片段",
-        "动作描写参考片段",
-        "情绪参考片段",
-        "环境承压参考片段",
-        "章尾钩子参考片段",
-    }
-    if is_style_route:
-        story_phases = None
-        scene_functions = None
-
     def push(name: str, where_filter: dict):
         if not where_filter:
             return
@@ -385,6 +557,40 @@ def _build_trace_item(doc, meta, dist, *, max_each: int, normalize_source_name: 
     }
 
 
+def _sample_recall_candidates(
+    candidates: list[tuple],
+    *,
+    max_items: int = 8,
+    max_text: int = 260,
+    normalize_source_name: Callable[[str], str],
+    trim_to_sentence_boundary: Callable[[str, int], str],
+) -> list[dict]:
+    rows = []
+    for doc, meta, dist in (candidates or [])[:max_items]:
+        meta = meta or {}
+        query_score = meta.get("_query_score")
+        if query_score not in (None, ""):
+            score = float(query_score)
+        else:
+            score = 0.0 if dist is None else 1.0 / (1.0 + max(float(dist), 0.0))
+        rows.append({
+            "text": trim_to_sentence_boundary(str(doc or ""), max_text),
+            "source": normalize_source_name(meta.get("source", "unknown")),
+            "title": str(meta.get("title", "") or ""),
+            "chunk_id": str(meta.get("chunk_id", "") or ""),
+            "record_type": str(meta.get("record_type", "") or ""),
+            "snippet_type": str(meta.get("snippet_type", "") or ""),
+            "content_role": str(meta.get("content_role", "") or ""),
+            "semantic_tag": str(meta.get("semantic_tag", "") or meta.get("style_tag", "") or ""),
+            "story_phase_tag": str(meta.get("story_phase_tag", "") or ""),
+            "scene_function_tag": str(meta.get("scene_function_tag", "") or ""),
+            "query_score": None if query_score in (None, "") else round(float(query_score), 6),
+            "distance": None if dist is None else round(float(dist), 6),
+            "score": round(score, 6),
+        })
+    return rows
+
+
 def _query_templates(key: str, fallback: list[str], load_sentence_templates: Callable[[], dict]) -> list[str]:
     data = load_sentence_templates()
     vals = data.get(key, []) if isinstance(data, dict) else []
@@ -435,158 +641,41 @@ def get_rag_bundle_with_trace(
     query_fetch_min = int(rag_cfg.get("query_fetch_min", 24))
     max_chars = int(rag_cfg.get("max_query_chars", 600))
     max_each = int(rag_cfg.get("max_chunk_chars", 600))
+    max_candidate_sources = int(rag_cfg.get("max_candidate_sources", 20) or 20)
     source_names(sources or [])
     source_limits = build_source_limits(sources or [], max_per_source)
     source_priors = build_source_prior_map(sources or [])
+    source_filter, candidate_book_ids, candidate_source_aliases = _candidate_source_where(
+        sources or [],
+        max_sources=max_candidate_sources,
+    )
 
-    emo_templates = _query_templates("emotion", [
-        "手心全是汗。",
-        "我盯着他，后槽牙都咬紧了。",
-        "空气像一下子绷住了。",
-    ], load_sentence_templates)
-    setting_templates = _query_templates("setting", [
-        "走廊里安静得只剩脚步声。",
-        "灯光冷得像一层霜，压得人喘不过气。",
-        "门口那点风一灌进来，气氛更僵了。",
-    ], load_sentence_templates)
-    dia_templates = _query_templates("dialogue", [
-        "你凭什么这么做。",
-        "现在轮到你解释了。",
-        "我一句都不会再忍。",
-    ], load_sentence_templates)
-    conflict_templates = _query_templates("conflict", [
-        "证据拍在桌上那一刻，全场都安静了。",
-        "他以为我会退，我偏要当众翻盘。",
-        "我把那句话原封不动还给了他。",
-    ], load_sentence_templates)
-    paywall_templates = _query_templates("paywall", [
-        "就在这时，我手机震了。",
-        "他递过来的东西，让我当场愣住。",
-        "门开的一瞬间，我看见了那张脸。",
-    ], load_sentence_templates)
-    hook_templates = _query_templates("hook", paywall_templates, load_sentence_templates)
-
-    chapter_emotion_tags = target_emotion_tags(ch or {}, "情绪参考片段", get_config=get_config)
-    chapter_reader_tags = target_reader_effect_tags("情绪参考片段", is_ch4, get_config=get_config)
-    action_pacing_tags = target_pacing_tags("动作描写参考片段", is_ch4, get_config=get_config)
-    narrative_pacing_tags = target_pacing_tags("叙事推进参考片段", is_ch4, get_config=get_config)
-    setting_pacing_tags = target_pacing_tags("环境承压参考片段", is_ch4, get_config=get_config)
     action_body_tags = target_body_reaction_tags(ch or {}, scene_card or {}, "动作描写参考片段", get_config=get_config)
     action_patterns = target_action_patterns(ch or {}, scene_card or {}, "动作描写参考片段", get_config=get_config)
 
     bp = blueprint or {}
     beat_texts = _scene_card_beats(scene_card or {})
-    beat_block = "\n".join(f"- {beat}" for beat in beat_texts[:6])
     dialogue_triggers = [
-        str(item.get("dialogue_trigger", "")).strip()
+        trim_query_text_complete(str(item.get("dialogue_trigger", "")).strip(), 90, min_chars=8)
         for item in (scene_card or {}).get("beats", []) or []
         if isinstance(item, dict) and str(item.get("dialogue_trigger", "")).strip()
     ][:4]
-    base = [
-        f"梗概:{outline[:500]}",
-        f"题材:{bp.get('genre','')}",
-        f"主角:{bp.get('protagonist','')}",
-    ]
-    action_q = "\n".join(base + [
-        "只找带情绪和结果的身体动作、近景动作、离场动作、对峙动作。",
-        "不要调查取证解释，不要宏观铺垫，不要大段真相说明。",
-        f"本章剧情:{ch.get('plot','')}",
-        f"章节功能:{ch.get('chapter_function','')}",
-        f"情绪弧:{ch.get('emotion_arc','')}",
-        f"目标动作模式:{'|'.join(action_patterns)}",
-        f"目标身体反应:{'|'.join(action_body_tags)}",
-        f"目标情绪标签:{'|'.join(target_emotion_tags(ch or {}, '动作描写参考片段', get_config=get_config))}",
-        f"目标读者反馈:{'|'.join(target_reader_effect_tags('动作描写参考片段', is_ch4, get_config=get_config))}",
-        f"目标节奏:{'|'.join(action_pacing_tags)}",
-        f"场景开头:{(scene_card or {}).get('opening','')}",
-        "本章拍点：",
-        beat_block,
-        f"上章人物状态:{(prev_summary or {}).get('char_state','')}",
-    ])[:max_chars]
-    plot_q = "\n".join(base + [
-        f"冲突:{bp.get('core_conflict','')}",
-        f"本章剧情:{ch.get('plot','')}",
-        f"章节功能:{ch.get('chapter_function','')}",
-        f"冲突类型:{'|'.join(ch.get('conflict_type', []) or [])}",
-        f"关键事件:{'|'.join(ch.get('key_events', []) or [])}",
-        f"目标情绪标签:{'|'.join(chapter_emotion_tags)}",
-        f"目标读者反馈:{'|'.join(chapter_reader_tags)}",
-        f"目标节奏:{'|'.join(narrative_pacing_tags)}",
-        f"场景开头:{(scene_card or {}).get('opening','')}",
-        "本章拍点：",
-        beat_block,
-        f"上章摘要:{(prev_summary or {}).get('what','')}",
-        f"上章揭露:{(prev_summary or {}).get('revealed_info','')}",
-        f"未解悬念:{'|'.join((prev_summary or {}).get('open_threads', []) or [])}",
-    ])[:max_chars]
-    emo_q = "\n".join(base + [
-        f"情绪:{ch.get('emotion','')}",
-        f"文章情绪:{'|'.join(ch.get('article_emotion', []) or [])}",
-        f"读者情绪:{'|'.join(ch.get('reader_emotion', []) or [])}",
-        f"引擎:{bp.get('emotional_engine','')}",
-        f"目标情绪标签:{'|'.join(chapter_emotion_tags)}",
-        f"目标读者反馈:{'|'.join(chapter_reader_tags)}",
-        "本章拍点：",
-        beat_block,
-        *emo_templates,
-    ])[:max_chars]
-    setting_q = "\n".join(base + [
-        "只找带压力感的现场环境句，不要空镜头，不要风景抒情。",
-        f"本章剧情:{ch.get('plot','')}",
-        f"章节功能:{ch.get('chapter_function','')}",
-        f"目标情绪标签:{'|'.join(target_emotion_tags(ch or {}, '环境承压参考片段', get_config=get_config))}",
-        f"目标读者反馈:{'|'.join(target_reader_effect_tags('环境承压参考片段', is_ch4, get_config=get_config))}",
-        f"目标节奏:{'|'.join(setting_pacing_tags)}",
-        f"场景开头:{(scene_card or {}).get('opening','')}",
-        "本章拍点：",
-        beat_block,
-        *setting_templates,
-    ])[:max_chars]
-    dia_q = "\n".join(base + [
-        "本章对白触发：",
-        "\n".join(dialogue_triggers),
-        "本章拍点：",
-        beat_block,
-        f"目标情绪标签:{'|'.join(target_emotion_tags(ch or {}, '对话参考片段', get_config=get_config))}",
-        f"目标读者反馈:{'|'.join(target_reader_effect_tags('对话参考片段', is_ch4, get_config=get_config))}",
-        *dia_templates,
-        f"本章剧情:{ch.get('plot','')}",
-    ])[:max_chars]
-    conflict_q = "\n".join(base + [
-        *conflict_templates,
-        f"冲突:{bp.get('core_conflict','')}",
-        f"本章剧情:{ch.get('plot','')}",
-        f"章节功能:{ch.get('chapter_function','')}",
-        f"冲突类型:{'|'.join(ch.get('conflict_type', []) or [])}",
-        f"证据元素:{'|'.join(ch.get('evidence_list', []) or [])}",
-        f"目标情绪标签:{'|'.join(target_emotion_tags(ch or {}, '冲突/反击参考片段', get_config=get_config))}",
-        f"目标读者反馈:{'|'.join(target_reader_effect_tags('冲突/反击参考片段', is_ch4, get_config=get_config))}",
-        f"目标节奏:{'|'.join(target_pacing_tags('冲突/反击参考片段', is_ch4, get_config=get_config))}",
-        "本章拍点：",
-        beat_block,
-    ])[:max_chars]
-    paywall_q = "\n".join(base + [
-        *paywall_templates,
-        f"本章剧情:{ch.get('plot','')}",
-        f"章节功能:{ch.get('chapter_function','')}",
-        f"钩子:{ch.get('hook','')}",
-        f"目标读者反馈:{'|'.join(target_reader_effect_tags('付费卡点参考片段', is_ch4, get_config=get_config))}",
-        f"目标节奏:{'|'.join(target_pacing_tags('付费卡点参考片段', is_ch4, get_config=get_config))}",
-        "本章拍点：",
-        beat_block,
-    ])[:max_chars]
-    hook_q = "\n".join(base + [
-        "只找章尾停顿、悬念中断、反转前收束句。",
-        "不要解释结局，不要完整交代真相。",
-        f"本章剧情:{ch.get('plot','')}",
-        f"章节功能:{ch.get('chapter_function','')}",
-        f"钩子:{ch.get('hook','')}",
-        f"目标情绪标签:{'|'.join(target_emotion_tags(ch or {}, '章尾钩子参考片段', get_config=get_config))}",
-        f"目标读者反馈:{'|'.join(target_reader_effect_tags('章尾钩子参考片段', is_ch4, get_config=get_config))}",
-        "本章拍点：",
-        beat_block,
-        *hook_templates,
-    ])[:max_chars]
+    dialogue_triggers = [item for item in dialogue_triggers if item]
+    chapter_brief = build_chapter_query_brief(ch or {}, scene_card or {}, max_chars=150)
+    def route_query(intent: str) -> str:
+        return build_priority_query([
+            (0, _query_field("本章简述", chapter_brief, max_chars=160, min_chars=30)),
+            (0, _query_field("检索目标", intent, max_chars=120, min_chars=8)),
+        ], max_chars=min(max_chars, 260))
+
+    action_q = route_query("找近景身体动作、取证动作、对峙动作；动作要带情绪和结果。")
+    plot_q = route_query("找冲突升级、事件推进、证据公开、局势反转的叙事写法。")
+    emo_q = route_query("找压抑、愤怒、爆发、冷静反击等情绪推进写法。")
+    setting_q = route_query("找带压力感的现场环境句；不要空镜头，不要风景抒情。")
+    dia_q = route_query("找质问、狡辩、压迫感对白和对峙对白。")
+    conflict_q = route_query("找证据、报警、公开对峙、法律介入、反击推进片段。")
+    paywall_q = route_query("找第4章付费卡点、强悬念、突发信息和下一章牵引。")
+    hook_q = route_query("找章尾停顿、悬念中断、反转前收束句；不要解释结局。")
 
     scene_levels = ["L1"]
     snippet_levels = ["snippet"]
@@ -639,7 +728,28 @@ def get_rag_bundle_with_trace(
             per_label_sources = {}
             distances_local = []
             fallback_pool = []
-            diagnostics[label] = {"requested": per_k, "min_required": min_items_per_label, "stages": [], "selected": 0}
+            diagnostics[label] = {
+                "requested": per_k,
+                "min_required": min_items_per_label,
+                "stages": [],
+                "selected": 0,
+                "query_text": q,
+                "original_query": q,
+                "query_note": "正文库召回先由梗概库限定相似书来源；召回 query 只保留本章 brief + 当前路由检索目标。",
+                "chapter_query_brief": chapter_brief,
+                "candidate_book_ids": candidate_book_ids,
+                "candidate_source_aliases": candidate_source_aliases,
+                "source_filter_enabled": bool(source_filter),
+                "rewritten_query": rerank_text,
+                "rerank_text": rerank_text,
+                "full_context": {
+                    "chapter_plan": ch or {},
+                    "scene_card": scene_card or {},
+                },
+                "keyword_recall_enabled": False,
+                "keyword_recall_note": "当前生成器未启用独立关键词召回；本轮只记录向量召回 + 质量过滤 + rerank。",
+                "keyword_hits": [],
+            }
 
             stage_plan = build_query_stage_plan(
                 label=label,
@@ -650,10 +760,26 @@ def get_rag_bundle_with_trace(
                 story_phases=target_story_phases,
                 scene_functions=target_scene_functions,
             )
+            if source_filter:
+                stage_plan = [
+                    {
+                        **stage,
+                        "where": _and_where(stage.get("where"), source_filter),
+                        "source_limited": True,
+                    }
+                    for stage in stage_plan
+                ]
 
             for stage in stage_plan:
                 where_filter = stage["where"]
-                stage_info = {"stage": stage["name"], "raw_hits": 0, "quality_hits": 0, "reranked_hits": 0, "selected_before": len(label_items)}
+                stage_info = {
+                    "stage": stage["name"],
+                    "source_limited": bool(stage.get("source_limited")),
+                    "raw_hits": 0,
+                    "quality_hits": 0,
+                    "reranked_hits": 0,
+                    "selected_before": len(label_items),
+                }
                 try:
                     res = col.query(query_texts=[q], n_results=query_fetch_k, where=where_filter)
                 except Exception as exc:
@@ -671,6 +797,13 @@ def get_rag_bundle_with_trace(
                     if style_route_candidate_ok(label, doc, meta_copy):
                         enriched_candidates.append((doc, meta_copy, dists[idx] if idx < len(dists) else None))
 
+                stage_info["_vector_recall_sample"] = _sample_recall_candidates(
+                    enriched_candidates,
+                    normalize_source_name=normalize_source_name,
+                    trim_to_sentence_boundary=trim_to_sentence_boundary,
+                )
+                stage_info["_keyword_recall_sample"] = []
+                stage_info["_pre_rerank_sample"] = list(stage_info["_vector_recall_sample"])
                 candidates = rerank_chunk_candidates(
                     label,
                     rerank_text,
@@ -688,15 +821,11 @@ def get_rag_bundle_with_trace(
                 stage_info["raw_hits"] = len(docs)
                 stage_info["quality_hits"] = len(enriched_candidates)
                 stage_info["reranked_hits"] = len(candidates)
-                # 保留前 5 个 pre-rerank 快照用于可视化
-                stage_info["_pre_rerank_sample"] = [
-                    {"text": str(d)[:120], "score": float(m.get("_query_score", 0) or 0), "source": str(m.get("source", ""))}
-                    for d, m, _ in enriched_candidates[:5]
-                ]
-                stage_info["_post_rerank_sample"] = [
-                    {"text": str(d)[:120], "score": float(dist or 0), "source": str((m or {}).get("source", ""))}
-                    for d, m, dist in candidates[:5]
-                ]
+                stage_info["_post_rerank_sample"] = _sample_recall_candidates(
+                    candidates,
+                    normalize_source_name=normalize_source_name,
+                    trim_to_sentence_boundary=trim_to_sentence_boundary,
+                )
 
                 for d, m, dist in candidates:
                     if len(label_items) >= per_k:
@@ -770,45 +899,7 @@ def get_rag_bundle_with_trace(
         print(f"【RAG】检索失败：{exc}")
         return "", {}
 
-    trace_queries = []
-    for spec in query_specs:
-        trace_queries.append({
-            "label": spec["label"],
-            "query_text": spec["query"],
-            "rerank_text": spec.get("rerank_text", ""),
-            "base_where": {str(k): str(v) for k, v in (spec.get("base_where") or {}).items()},
-            "strict_roles": spec.get("strict_roles"),
-            "story_phases": spec.get("story_phases", [])[:10],
-        })
-    # 拼接最终 RAG context（与 get_rag_bundle 逻辑一致）
-    final_context = ""
-    if groups:
-        max_total = int(rag_cfg.get("max_total_chars", 2500))
-        label_order = [
-            "对话参考片段", "动作描写参考片段", "情绪参考片段", "环境承压参考片段",
-            "章尾钩子参考片段", "冲突/反击参考片段", "叙事推进参考片段", "付费卡点参考片段",
-        ]
-        sections, total = [], 0
-        seen_ctx = set()
-        for label in label_order:
-            chunks = groups.get(label, [])
-            if not chunks:
-                continue
-            block_lines = []
-            for s in chunks:
-                if s in seen_ctx:
-                    continue
-                if total + len(s) > max_total:
-                    break
-                block_lines.append(s)
-                seen_ctx.add(s)
-                total += len(s)
-            if block_lines:
-                sections.append(f"[{label}]\n" + "\n".join(block_lines))
-        final_context = "\n\n".join(sections)
-
     trace = {
-        "queries": trace_queries,
         "query_labels": [spec["label"] for spec in query_specs],
         "groups": groups,
         "group_items": group_items,
@@ -816,8 +907,6 @@ def get_rag_bundle_with_trace(
         "per_source_by_label": per_source_by_label,
         "distances_by_label": distances_by_label,
         "diagnostics": diagnostics,
-        "final_context": final_context,
-        "final_context_chars": len(final_context),
     }
     if not groups:
         return "", trace

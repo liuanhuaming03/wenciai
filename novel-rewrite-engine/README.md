@@ -1,4 +1,4 @@
-# small_system_v2 短篇小说生成系统
+# novel-rewrite-engine 短篇小说生成系统
 
 根据拆解后的梗概，生成 10 章、8k～12k 字的短篇小说。
 
@@ -13,8 +13,8 @@ python3.13 scripts/run_generation.py "data/input/xxx_拆解结果.txt" --humaniz
 # 重建 RAG 向量库
 python3.13 scripts/rebuild_rag.py
 
-# 启动 RAG 可视化工作台
-python3.13 scripts/run_rag_workspace.py
+# 查看当前 RAG 检索链路调试页
+open http://127.0.0.1:5002/rag-debug
 
 # 对生成结果评分
 python3.13 scripts/score_results.py
@@ -34,12 +34,11 @@ python3.13 scripts/clean_runtime_artifacts.py
 ## 目录结构
 
 ```
-small_system_v2/
+novel-rewrite-engine/
 │
 ├── scripts/                    # 对外入口层（日常从这里启动）
 │   ├── run_generation.py       # 生成小说
 │   ├── rebuild_rag.py          # 重建向量库
-│   ├── run_rag_workspace.py    # 启动 RAG 可视化工作台
 │   ├── score_results.py        # 批量评分
 │   ├── freeze_final_version.py # 归档满意结果
 │   ├── validate_config.py      # 配置校验
@@ -81,9 +80,7 @@ small_system_v2/
 │   │   ├── chunk_labeler.py       # chunk 自动标注
 │   │   ├── semantic_chunker.py    # 语义分块
 │   │   ├── vector_store.py   # Qdrant 适配器
-│   │   ├── export_rag_db.py          # 导出 RAG 数据（供工作台用）
-│   │   ├── run_rag_workspace.py      # 启动本地工作台服务
-│   │   ├── rag_workspace.html        # RAG 可视化工作台
+│   │   ├── export_rag_db.py          # 导出 RAG 数据
 │   │   └── runtime/                  # RAG 运行时（召回/rerank/few-shot）
 │   │       ├── retrieval_pipeline.py # 加权多路召回 + 格式化
 │   │       ├── fewshot_builder.py    # few-shot 示例构建
@@ -96,17 +93,23 @@ small_system_v2/
 │       └── trace_writer.py     # 写出 RAG trace 元数据
 │
 ├── config/                     # 配置（改风格/流程先看这里）
-│   ├── novel_config.json       # 主配置：prompt、RAG、质检、路径、字数
-│   ├── format_control.json     # 格式后处理规则
-│   ├── rag_chunk_build.json    # 正文向量库构建参数
-│   ├── rag_outline_build.json  # 梗概向量库构建参数
-│   ├── chunk_labeler.json       # chunk 标注参数
-│   ├── semantic_chunker.json    # 语义分块阈值
-│   ├── outline_schema_taxonomy.json
-│   ├── outline_schema_hints.json
-│   ├── chunk_label_schema_v2.json
-│   ├── system_config.template.json # 路径/模型/评分参数模板
-│   └── model_api_keys.json         # ← 本地保留，不进 Git
+│   ├── generator/              # 生成主配置与格式控制
+│   │   ├── novel_config.json
+│   │   └── format_control.json
+│   ├── taxonomy/               # 梗概/标签枚举与 hint
+│   │   ├── outline_schema_taxonomy.json
+│   │   ├── outline_schema_hints.json
+│   │   └── chunk_tag_taxonomy.md
+│   ├── rag/                    # RAG 建库、切块、标注配置
+│   │   ├── rag_chunk_build.json
+│   │   ├── rag_outline_build.json
+│   │   ├── semantic_chunker.json
+│   │   ├── chunk_labeler.json
+│   │   ├── chunk_label_schema.json
+│   │   └── chunk_label_prompt.md
+│   └── secrets/                # 本地密钥与系统模板
+│       ├── system_config.template.json
+│       └── model_api_keys.json # ← 本地保留，不进 Git
 │
 ├── data/
 │   ├── corpus/                 # 固定参考语料库（给 RAG 建库用，不常动）
@@ -204,13 +207,13 @@ scripts/            ← 用户入口，不含业务逻辑
 
 | 想改的内容 | 配置文件 | 字段 |
 |------------|----------|------|
-| 生成字数范围 | `novel_config.json` | `word_count.total_*` |
-| 模型/温度 | `novel_config.json` | `llm_settings.*` |
-| 各步骤 Prompt | `novel_config.json` | `prompt_blocks.*` |
-| RAG 召回权重 | `novel_config.json` | `rag_settings.*` |
-| 质检触发阈值 | `novel_config.json` | `text_quality_control.*` |
-| 段落格式规则 | `format_control.json` | 各格式字段 |
-| 数据/输出路径 | `novel_config.json` | `paths.*` |
+| 生成字数范围 | `config/generator/novel_config.json` | `word_count.total_*` |
+| 模型/温度 | `config/generator/novel_config.json` | `llm_settings.*` |
+| 各步骤 Prompt | `config/generator/novel_config.json` | `prompt_blocks.*` |
+| RAG 召回权重 | `config/generator/novel_config.json` | `rag_settings.*` |
+| 质检触发阈值 | `config/generator/novel_config.json` | `text_quality_control.*` |
+| 段落格式规则 | `config/generator/format_control.json` | 各格式字段 |
+| 数据/输出路径 | `config/generator/novel_config.json` | `paths.*` |
 
 ---
 
@@ -231,7 +234,7 @@ python3.13 scripts/rebuild_rag.py
 
 ## 维护原则
 
-- `config/model_api_keys.json` 只保留在本地，不进 Git。
+- `config/secrets/model_api_keys.json` 只保留在本地，不进 Git。
 - `data/rag_db/`、`data/output/rag_exports/`、`data/output/chunk_label_cache/` 不作为源码维护。
 - 改风格 → 改 `config/`；改流程 → 改 `generators/generation_pipeline.py`；改某步骤逻辑 → 改对应模块。
 - 新增能力优先放入对应模块目录（`planning/` / `writing/` / `rag/`），避免继续扩大 `novel_generator.py`。

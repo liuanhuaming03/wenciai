@@ -13,26 +13,26 @@
 
 | 文件 | 作用 | 主要被谁读取 |
 | --- | --- | --- |
-| `config/rag_chunk_build.json` | 正文库建库配置 | `generators/rag/build_chunk_rag.py` |
-| `config/chunk_labeler.json` | scene chunk 标注规则配置 | `generators/rag/chunk_labeler.py` |
-| `config/rag_outline_build.json` | 梗概库建库配置 | `generators/rag/build_outline_rag.py` |
-| `config/semantic_chunker.json` | 语义切块阈值配置 | `generators/rag/semantic_chunker.py` |
-| `config/chunk_label_schema_v2.json` | chunk 标注输出 schema | `generators/rag/chunk_labeler.py` |
-| `config/chunk_label_prompt_v2.md` | chunk 标注 prompt 模板 | `generators/rag/chunk_labeler.py` |
+| `config/rag/rag_chunk_build.json` | 正文库建库配置 | `generators/rag/build_chunk_rag.py` |
+| `config/rag/chunk_labeler.json` | scene chunk 标注规则配置 | `generators/rag/chunk_labeler.py` |
+| `config/rag/rag_outline_build.json` | 梗概库建库配置 | `generators/rag/build_outline_rag.py` |
+| `config/rag/semantic_chunker.json` | 语义切块阈值配置 | `generators/rag/semantic_chunker.py` |
+| `config/rag/chunk_label_schema.json` | chunk 标注输出 schema | `generators/rag/chunk_labeler.py` |
+| `config/rag/chunk_label_prompt.md` | chunk 标注 prompt 模板 | `generators/rag/chunk_labeler.py` |
 
 另外还有两份和 RAG 间接相关的配置：
 
 | 文件 | 作用 |
 | --- | --- |
-| `config/novel_config.json` | 运行时 RAG 检索策略、route、few-shot、质检与生成设置 |
-| `config/model_api_keys.json` | 本地模型密钥，RAG 标注器和生成器都会读取 |
+| `config/generator/novel_config.json` | 运行时 RAG 检索策略、route、few-shot、质检与生成设置 |
+| `config/secrets/model_api_keys.json` | 本地模型密钥，RAG 标注器和生成器都会读取 |
 
 ## 2. 每份 RAG 配置控制什么
 
 ### 2.1 `rag_chunk_build.json`
 
 对应脚本：
-- [generators/rag/build_chunk_rag.py](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/rag/build_chunk_rag.py)
+- [generators/rag/build_chunk_rag.py](/Users/xiaoruan/Desktop/wenciai_v3/novel-rewrite-engine/generators/rag/build_chunk_rag.py)
 
 当前主要分成 6 组：
 
@@ -80,7 +80,7 @@
 ### 2.2 `chunk_labeler.json`
 
 对应脚本：
-- [generators/rag/chunk_labeler.py](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/rag/chunk_labeler.py)
+- [generators/rag/chunk_labeler.py](/Users/xiaoruan/Desktop/wenciai_v3/novel-rewrite-engine/generators/rag/chunk_labeler.py)
 
 当前主要分成 4 组：
 
@@ -122,7 +122,7 @@
 ### 2.3 `rag_outline_build.json`
 
 对应脚本：
-- [generators/rag/build_outline_rag.py](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/rag/build_outline_rag.py)
+- [generators/rag/build_outline_rag.py](/Users/xiaoruan/Desktop/wenciai_v3/novel-rewrite-engine/generators/rag/build_outline_rag.py)
 
 当前主要分两组：
 
@@ -142,7 +142,7 @@
 ### 2.4 `semantic_chunker.json`
 
 对应脚本：
-- [generators/rag/semantic_chunker.py](/Users/xiaoruan/Desktop/small_system_v2_final_engineered_export_20260429/generators/rag/semantic_chunker.py)
+- [generators/rag/semantic_chunker.py](/Users/xiaoruan/Desktop/wenciai_v3/novel-rewrite-engine/generators/rag/semantic_chunker.py)
 
 当前主要只有一组：
 
@@ -168,8 +168,8 @@
 
 2. 标注层
    - `chunk_labeler.json`
-   - `chunk_label_schema_v2.json`
-   - `chunk_label_prompt_v2.md`
+   - `chunk_label_schema.json`
+   - `chunk_label_prompt.md`
 
 3. 在线运行层
    - `novel_config.json`
@@ -222,17 +222,17 @@ flowchart TD
     RB --> RL["chunk_labeler.py<br/>scene chunk 标注"]
     RB --> RS["semantic_chunker.py<br/>语义切块"]
 
-    RO --> CFG1["config/rag_outline_build.json"]
-    RC --> CFG2["config/rag_chunk_build.json"]
-    RL --> CFG3["config/chunk_labeler.json<br/>+ schema/prompt"]
-    RS --> CFG4["config/semantic_chunker.json"]
+    RO --> CFG1["config/rag/rag_outline_build.json"]
+    RC --> CFG2["config/rag/rag_chunk_build.json"]
+    RL --> CFG3["config/rag/chunk_labeler.json<br/>+ schema/prompt"]
+    RS --> CFG4["config/rag/semantic_chunker.json"]
 
     R --> Q["data/rag_db/qdrant_db<br/>Qdrant 本地库"]
     RO --> Q
     RC --> Q
 
-    V --> CFGV18["config/novel_config.json<br/>config/format_control.json"]
-    RL --> KEY["config/model_api_keys.json"]
+    V --> CFGV18["config/generator/novel_config.json<br/>config/generator/format_control.json"]
+    RL --> KEY["config/secrets/model_api_keys.json"]
     V --> KEY
 ```
 

@@ -294,7 +294,7 @@
 
 按最稳妥顺序推进：
 
-1. 新增 `chunk_label_schema_v2`
+1. 维护 `config/rag/chunk_label_schema.json`
 2. 改 `chunk_labeler.py`，让 LLM 产出三层标签和 `scene_summary`
 3. 改 `build_chunk_rag.py`，把新字段写入 metadata
 4. 先继续用原文做 embedding，验证标签召回收益
