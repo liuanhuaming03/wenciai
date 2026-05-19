@@ -328,17 +328,23 @@ c = json.load(open('$config_file'))
 print(c.get('outline_rag', {}).get('url', ''))
 " 2>/dev/null)
 
-        if [[ "$rag_url" != "http://127.0.0.1:6333" ]]; then
+        if [[ "$rag_url" != "http://127.0.0.1:6333" || "$outline_url" != "http://127.0.0.1:6333" ]]; then
             info "更新 rag_settings.url → http://127.0.0.1:6333"
-            run "$VENV_DIR/bin/python" -c "
+            if $DRY_RUN; then
+                echo -e "  ${YELLOW}[DRY-RUN]${NC} $VENV_DIR/bin/python - <<PY"
+            else
+                "$VENV_DIR/bin/python" - <<PY
 import json
 f = '$config_file'
-c = json.load(open(f))
+with open(f, encoding='utf-8') as r:
+    c = json.load(r)
 c['rag_settings']['url'] = 'http://127.0.0.1:6333'
 c['outline_rag']['url'] = 'http://127.0.0.1:6333'
-json.dump(c, open(f, 'w'), ensure_ascii=False, indent=2)
+with open(f, 'w', encoding='utf-8') as w:
+    json.dump(c, w, ensure_ascii=False, indent=2)
 print('config updated')
-"
+PY
+            fi
         fi
         ok "novel_config.json: rag_settings.url + outline_rag.url → http://127.0.0.1:6333"
     fi
@@ -387,7 +393,7 @@ build_collections() {
     export RAG_BESTSELLER_DIR="${CORPUS_ROOT}/bestseller"
     export RAG_OUTLINE_DIR="${CORPUS_ROOT}/outline"
     export VOLC_API_KEY="$VOLC_API_KEY"
-    export PYTHONPATH="$NRE_DIR/generators/rag:$NRE_DIR/generators:$PYTHONPATH"
+    export PYTHONPATH="$NRE_DIR/generators/rag:$NRE_DIR/generators:${PYTHONPATH:-}"
 
     info "RAG_BESTSELLER_DIR=$RAG_BESTSELLER_DIR"
     info "RAG_OUTLINE_DIR=$RAG_OUTLINE_DIR"
