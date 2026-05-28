@@ -8,7 +8,7 @@
 
 ```bash
 # 生成小说（主入口）
-python3.13 scripts/run_generation.py "data/input/xxx_拆解结果.txt" --humanized --save-blueprint
+python3.13 scripts/run_generation.py "data/input/xxx_拆解结果.txt"
 
 # 重建 RAG 向量库
 python3.13 scripts/rebuild_rag.py
@@ -16,18 +16,17 @@ python3.13 scripts/rebuild_rag.py
 # 查看当前 RAG 检索链路调试页
 open http://127.0.0.1:5002/rag-debug
 
-# 对生成结果评分
-python3.13 scripts/score_results.py
-
-# 归档满意结果
-python3.13 scripts/freeze_final_version.py
-
 # 验证配置完整性
 python3.13 scripts/validate_config.py
 
 # 清理 __pycache__ 等临时文件
 python3.13 scripts/clean_runtime_artifacts.py
+
+# 审计当前链路与 legacy 归档
+python3.13 scripts/audit_unused_code.py
 ```
+
+旧评分、诊断、满意版本冻结和外部语料格式化脚本已经移动到 `legacy/scripts/`，只作为历史参考。
 
 ---
 
@@ -38,14 +37,14 @@ novel-rewrite-engine/
 │
 ├── scripts/                    # 对外入口层（日常从这里启动）
 │   ├── run_generation.py       # 生成小说
+│   ├── backend_generate.py     # 后端第三步生成桥
 │   ├── rebuild_rag.py          # 重建向量库
-│   ├── score_results.py        # 批量评分
-│   ├── freeze_final_version.py # 归档满意结果
+│   ├── audit_unused_code.py    # 当前链路/legacy 审计
 │   ├── validate_config.py      # 配置校验
 │   └── clean_runtime_artifacts.py
 │
 ├── generators/                 # 核心实现层
-│   ├── generation_pipeline.py             # 主流程编排（蓝图→章节规划→逐章写作）
+│   ├── generation_pipeline.py  # 主流程编排（梗概解析→逐章写作）
 │   ├── runtime_adapter.py       # 运行时适配器（依赖注入桥接）
 │   ├── novel_generator.py  # 兼容层（共享状态、配置、LLM、RAG 初始化）
 │   ├── cli.py                  # CLI 解析，调 generation_pipeline.py
@@ -60,32 +59,33 @@ novel-rewrite-engine/
 │   │   └── budgeting.py        # 章节字数分配、全局裁剪/补写
 │   │
 │   ├── planning/               # 规划层
-│   │   ├── blueprint.py        # 故事蓝图提炼（类型/主角/核心冲突/情感引擎）
-│   │   ├── chapter_plan.py     # 10 章节奏表生成
-│   │   ├── scene_card.py       # 章节场景卡（节拍/对话触发/钩子）
-│   │   ├── outline_schema.py   # 梗概结构工具（薄封装）
-│   │   └── outline_schema_config.py  # 章节功能/冲突类型/节奏等枚举
+│   │   ├── chapter_inputs.py   # 从梗概中读取当前章节字段
+│   │   ├── scene_card.py       # 四轴场景卡（scene + beats）
+│   │   ├── source_progress.py  # 原文/相似正文进度参考
+│   │   └── outline_schema_config.py
 │   │
 │   ├── writing/                # 写作层
 │   │   ├── chapter_writer.py   # 正文生成（RAG 注入 + few-shot + 场景卡约束）
-│   │   ├── polisher.py         # 润色（重润/轻润/低信息修复/文本质检修复）
-│   │   ├── quality_checks.py   # 语言质检（无主语/弱修饰/漂浮肢体/重复词）
-│   │   ├── summary.py          # 章节摘要（续写衔接用）
+│   │   ├── quality_checks.py   # 语言精度规则
+│   │   ├── summary.py          # 章节连续性交接单
 │   │   ├── postprocess.py      # 格式清洗（缩进/分段/标点/占位符）
-│   │   └── prompt_builder.py   # Prompt 模板组装
+│   │   └── README.md
 │   │
 │   ├── rag/                    # RAG 层
-│   │   ├── build_chunk_rag.py    # 构建正文向量库（tomato_novels）
-│   │   ├── build_outline_rag.py  # 构建梗概向量库（splitter_outlines）
-│   │   ├── chunk_labeler.py       # chunk 自动标注
-│   │   ├── semantic_chunker.py    # 语义分块
-│   │   ├── vector_store.py   # Qdrant 适配器
-│   │   ├── export_rag_db.py          # 导出 RAG 数据
-│   │   └── runtime/                  # RAG 运行时（召回/rerank/few-shot）
+│   │   ├── build/                    # RAG 构建期
+│   │   │   ├── build_chunk_rag.py     # 构建正文向量库（tomato_novels）
+│   │   │   ├── build_outline_rag.py   # 构建梗概向量库（splitter_outlines）
+│   │   │   ├── chunk_labeler.py       # chunk 路由标注
+│   │   │   └── semantic_chunker.py    # 语义分块
+│   │   ├── runtime/                  # RAG 运行时（召回/rerank/few-shot）
 │   │       ├── retrieval_pipeline.py # 加权多路召回 + 格式化
 │   │       ├── fewshot_builder.py    # few-shot 示例构建
 │   │       ├── reranker.py           # 按情感/叙事功能/冲突重排
 │   │       └── source_utils.py       # 来源名称归一化
+│   │   ├── export/                   # RAG 导出
+│   │   │   └── export_rag_db.py
+│   │   └── workspace/                # Qdrant 工作区适配
+│   │       └── vector_store.py
 │   │
 │   └── io/                     # IO 层
 │       ├── input_reader.py     # 读取梗概文件
@@ -94,7 +94,11 @@ novel-rewrite-engine/
 │
 ├── config/                     # 配置（改风格/流程先看这里）
 │   ├── generator/              # 生成主配置与格式控制
-│   │   ├── novel_config.json
+│   │   ├── runtime.json
+│   │   ├── prompts/
+│   │   ├── examples/
+│   │   ├── dictionaries/
+│   │   ├── novel_config.json    # 迁移期兼容兜底
 │   │   └── format_control.json
 │   ├── taxonomy/               # 梗概/标签枚举与 hint
 │   │   ├── outline_schema_taxonomy.json
@@ -118,7 +122,6 @@ novel-rewrite-engine/
 │   ├── input/                  # 当次待生成的梗概（来自上游第二步产出）
 │   ├── output/                 # 生成结果（运行时产出，不进 Git）
 │   │   ├── generated_novels/   # 生成小说正文
-│   │   ├── chapter_blueprints/ # 故事蓝图 + 章节规划
 │   │   ├── rag_exports/        # RAG 导出（工作台数据）
 │   │   └── chunk_label_cache/  # chunk 标注缓存
 │   └── rag_db/                 # Qdrant 本地向量库（运行时，不进 Git）
@@ -140,19 +143,24 @@ novel-rewrite-engine/
 data/input/xxx_拆解结果.txt
         │
         ▼
-  [1] 故事蓝图提炼          planning/blueprint.py
-      类型 / 主角 / 核心冲突 / 情感引擎
-      + 梗概 RAG 检索 → few-shot 导语示例
+  [1] 梗概解析              outline_schema.py
+      全书信息 / 人物 / 章节卡
         │
         ▼
-  [2] 10 章节奏表            planning/chapter_plan.py
-      每章：情节摘要 / 情感 / 节奏 / 冲突类型 / 钩子
+  [2] 梗概 RAG              rag/runtime/retrieval_pipeline.py
+      找相似书源，作为后续正文片段召回的 source 约束
         │
         ▼
-  [3] 逐章写作循环（×10）
+  [3] 逐章写作循环
+      │
+      ├─ 当前章节输入        planning/chapter_inputs.py
+      │   只照搬梗概中的 stage / stage_label / plot / article_emotion / reader_emotion / pacing
+      │
+      ├─ 原文进度参考        planning/source_progress.py
+      │   原文或相似正文的事件顺序与场景密度参考
       │
       ├─ 场景卡              planning/scene_card.py
-      │   节拍 / 对话触发 / 物理细节 / 章尾钩子
+      │   四轴 scene / scene 内 beats / 章尾钩子
       │
       ├─ 字数预算            core/budgeting.py
       │
@@ -162,21 +170,16 @@ data/input/xxx_拆解结果.txt
       │
       ├─ 格式清洗            writing/postprocess.py
       │
-      ├─ 低信息块修复        writing/polisher.polish_low_signal
+      ├─ 语言精度规则        writing/quality_checks.py
       │
-      ├─ 润色               writing/polisher.polish / polish_light
-      │
-      ├─ 语言质检修复        writing/quality_checks + polisher.polish_text_quality
-      │
-      └─ 章节摘要            writing/summary.py（衔接下一章）
+      └─ 章节记忆            writing/summary.py（连续性交接单）
         │
         ▼
-  [4] 全局字数控制           core/budgeting.global_trim / global_pad
+  [4] 保存与收尾             io/output_writer.py
         │
         ▼
   data/output/generated_novels/result/xxx_时间戳.txt
-  data/output/chapter_blueprints/（蓝图 + 章节规划）
-  data/output/generated_novels/（参考 JSON + Markdown）
+  data/output/generated_novels/（reference JSON + Markdown + trace）
 ```
 
 ---
@@ -207,13 +210,13 @@ scripts/            ← 用户入口，不含业务逻辑
 
 | 想改的内容 | 配置文件 | 字段 |
 |------------|----------|------|
-| 生成字数范围 | `config/generator/novel_config.json` | `word_count.total_*` |
-| 模型/温度 | `config/generator/novel_config.json` | `llm_settings.*` |
-| 各步骤 Prompt | `config/generator/novel_config.json` | `prompt_blocks.*` |
-| RAG 召回权重 | `config/generator/novel_config.json` | `rag_settings.*` |
-| 质检触发阈值 | `config/generator/novel_config.json` | `text_quality_control.*` |
+| 生成字数范围 | `config/generator/runtime.json` | `word_count.total_*` |
+| 模型/温度 | `config/generator/runtime.json` | `llm_settings.*` |
+| 各步骤 Prompt | `config/generator/prompts/*.md` | `## system` / `## user` / `## blocks.*` |
+| RAG 召回权重 | `config/generator/runtime.json` | `rag_settings.*` |
+| 质检触发阈值 | `config/generator/dictionaries/text_quality.json` | `text_quality_control.*` |
 | 段落格式规则 | `config/generator/format_control.json` | 各格式字段 |
-| 数据/输出路径 | `config/generator/novel_config.json` | `paths.*` |
+| 数据/输出路径 | `config/generator/runtime.json` | `paths.*` |
 
 ---
 

@@ -1,0 +1,27 @@
+{
+  "generation_defaults": {
+    "fallback_plot": "推进剧情",
+    "fallback_emotion": "紧绷压抑",
+    "fallback_scene_opening": "推进本章冲突",
+    "fallback_beat_function": "剧情推进",
+    "fallback_dialogue_template": "我追问：“{subject}？”",
+    "fallback_physical_details": [
+      "我把离婚协议推到桌面中央，要求对方当场给答复。",
+      "我点开证据文件，把关键时间和名字念出来。",
+      "我按下通话键，当着对方的面把下一步安排说清楚。",
+      "我把签字页翻到最后一栏，直接问对方还要不要继续装糊涂。"
+    ],
+    "fallback_hook_final": "新的结果很快就会出现。",
+    "fallback_hook_continue": "这件事还会继续往前推。"
+  },
+  "model_display_labels": {
+    "deepseek": "火山方舟 DeepSeek",
+    "doubao": "火山方舟 豆包",
+    "kimi": "火山方舟 Kimi",
+    "deepseek-v4": "Packy DeepSeek V4",
+    "gemini": "Packy Gemini",
+    "claude": "Packy Claude",
+    "gpt5.4": "Packy GPT-5.4",
+    "volc": "火山方舟 DeepSeek（兼容别名）"
+  }
+}

@@ -11,6 +11,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from generators.core.config_paths import resolve_config_path
+from generators.core.config_loader import load_generator_config
 
 CONFIG_FILE_KEYS = [
     "novel_config",
@@ -35,13 +36,11 @@ REQUIRED_NOVEL_KEYS = [
     "outline_rag",
     "prompt_blocks",
     "generate_prompt",
-    "polish_prompt",
 ]
 
 REQUIRED_GENERATION_DEFAULTS = [
     "fallback_plot",
     "fallback_emotion",
-    "fallback_emotion_arc",
     "fallback_scene_opening",
     "fallback_beat_function",
 ]
@@ -52,6 +51,41 @@ REQUIRED_COMMERCIAL_STRUCTURE = [
     "opening_blast_chapter",
 ]
 
+GENERATOR_SPLIT_FILES = [
+    "runtime.json",
+    "prompts/scene_card.md",
+    "prompts/chapter_writer.md",
+    "prompts/summary.md",
+    "prompts/global_pad.md",
+    "examples/positive_examples.json",
+    "examples/negative_examples.json",
+    "dictionaries/defaults.json",
+    "dictionaries/source_progress.json",
+    "dictionaries/text_quality.json",
+]
+
+PROMPT_REQUIRED_SECTIONS = {
+    "prompts/scene_card.md": [
+        "system",
+        "user",
+        "format",
+        "blocks.scene_card_quality_boost",
+        "repair_system",
+        "repair_user",
+    ],
+    "prompts/chapter_writer.md": [
+        "system",
+        "user",
+        "style_rules",
+        "format_rules",
+        "context_rules",
+        "chapter4_paywall_prompt",
+        "blocks.novel_quality_boost",
+    ],
+    "prompts/summary.md": ["system", "user"],
+    "prompts/global_pad.md": ["user"],
+}
+
 OPTIONAL_RULE_SECTIONS = {
     "outline_schema_hints": [
         "chapter_function_hints",
@@ -59,25 +93,12 @@ OPTIONAL_RULE_SECTIONS = {
         "hook_strength_rules",
         "style_tag_hints",
     ],
-    "rag_chunk_build": [
-        "scene_inference",
-    ],
     "chunk_labeler": [
-        "hint_words",
-        "fallback_scene_function_rules",
+        "route_hints",
     ],
 }
 
-OPTIONAL_SCENE_INFERENCE_KEYS = [
-    "scene_function_to_narrative",
-    "chapter_function_to_narrative",
-    "narrative_to_event_tags",
-    "semantic_focus_display_names",
-    "temporal_mode_hints",
-    "dialogue_pressure_hints",
-    "conflict_tone_hints",
-    "emotion_mode_hints",
-]
+OPTIONAL_SCENE_INFERENCE_KEYS: list[str] = []
 
 
 def load_json(path: Path) -> dict:
@@ -85,6 +106,14 @@ def load_json(path: Path) -> dict:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception as exc:
         raise RuntimeError(f"{path} 不是合法 JSON：{exc}") from exc
+
+
+def read_md_sections(path: Path) -> set[str]:
+    sections: set[str] = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            sections.add(line[3:].strip())
+    return sections
 
 
 def main() -> int:
@@ -103,18 +132,49 @@ def main() -> int:
             ok = False
             continue
         if config_key == "novel_config":
+            generator_dir = path.parent
+            for rel in GENERATOR_SPLIT_FILES:
+                split_path = generator_dir / rel
+                if not split_path.exists():
+                    print(f"[缺失] {split_path.relative_to(ROOT)}")
+                    ok = False
+                    continue
+                if split_path.suffix == ".json":
+                    try:
+                        load_json(split_path)
+                    except RuntimeError as exc:
+                        print(f"[错误] {exc}")
+                        ok = False
+            for rel, sections in PROMPT_REQUIRED_SECTIONS.items():
+                prompt_path = generator_dir / rel
+                if not prompt_path.exists():
+                    continue
+                found = read_md_sections(prompt_path)
+                for section in sections:
+                    if section not in found:
+                        print(f"[缺段落] {prompt_path.relative_to(ROOT)} -> ## {section}")
+                        ok = False
+            data = load_generator_config(path)
             for key in REQUIRED_NOVEL_KEYS:
                 if key not in data:
-                    print(f"[缺字段] {path.relative_to(ROOT)} -> {key}")
+                    print(f"[缺字段] generator split merge -> {key}")
                     ok = False
             for key in REQUIRED_GENERATION_DEFAULTS:
                 if key not in (data.get("generation_defaults") or {}):
-                    print(f"[缺字段] {path.relative_to(ROOT)} -> generation_defaults.{key}")
+                    print(f"[缺字段] generator split merge -> generation_defaults.{key}")
                     ok = False
             for key in REQUIRED_COMMERCIAL_STRUCTURE:
                 if key not in (data.get("commercial_structure") or {}):
-                    print(f"[缺字段] {path.relative_to(ROOT)} -> commercial_structure.{key}")
+                    print(f"[缺字段] generator split merge -> commercial_structure.{key}")
                     ok = False
+            route_specs = data.get("rag_settings", {}).get("route_specs", []) if isinstance(data.get("rag_settings"), dict) else []
+            if not isinstance(route_specs, list) or not route_specs:
+                print("[缺字段] generator split merge -> rag_settings.route_specs")
+                ok = False
+            source_templates = data.get("source_progress", {}).get("prompt_templates", {}) if isinstance(data.get("source_progress"), dict) else {}
+            if not all(key in source_templates for key in ("input_source", "rag_matched_source_first_chapter")):
+                print("[缺字段] generator split merge -> source_progress.prompt_templates.input_source/rag_matched_source_first_chapter")
+                ok = False
         for key in OPTIONAL_RULE_SECTIONS.get(config_key, []):
             if key not in data:
                 print(f"[提示] {path.relative_to(ROOT)} 可补充规则段 -> {key}")

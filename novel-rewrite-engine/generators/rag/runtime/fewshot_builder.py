@@ -104,4 +104,68 @@ def build_bestseller_fewshot_examples(
     return text, used_examples
 
 
-__all__ = ["build_bestseller_fewshot_examples"]
+def build_rag_fewshot_examples_from_trace(
+    trace: dict,
+    *,
+    max_items: int,
+    max_chars: int,
+    per_example_chars: int,
+) -> tuple[str, list[dict]]:
+    """Turn retrieved chapter snippets into few-shot blocks for the current write."""
+    group_items = (trace or {}).get("group_items", {}) or {}
+    if not isinstance(group_items, dict):
+        return "", []
+
+    label_order = [
+        "对话参考片段",
+        "动作描写参考片段",
+        "情绪参考片段",
+        "冲突/反击参考片段",
+        "叙事推进参考片段",
+        "章尾钩子参考片段",
+    ]
+    examples: list[str] = []
+    used_examples: list[dict] = []
+    seen: set[str] = set()
+
+    for label in label_order:
+        items = group_items.get(label, [])
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            raw_text = str(item.get("text", "") or "").strip()
+            excerpt = extract_fewshot_excerpt(raw_text, per_example_chars)
+            if not excerpt:
+                continue
+            signature = str(item.get("chunk_id", "") or "") or re.sub(r"\s+", "", excerpt)[:80]
+            if signature in seen:
+                continue
+            seen.add(signature)
+            source_label = str(item.get("source", "") or "unknown")
+            prompt_block = f"[示例{len(examples)+1} | {label} | 来源:{source_label}]\n{excerpt}"
+            used_examples.append({
+                "source": item.get("source", ""),
+                "title": item.get("title", ""),
+                "chunk_id": item.get("chunk_id", ""),
+                "label": label,
+                "excerpt": excerpt,
+                "prompt_block": prompt_block,
+            })
+            examples.append(prompt_block)
+            if len(examples) >= max_items:
+                text = "\n\n".join(examples).strip()
+                return text[:max_chars].rstrip("，,。.!！?？") + ("。" if len(text) > max_chars else ""), used_examples
+
+    text = "\n\n".join(examples).strip()
+    if len(text) > max_chars:
+        text = text[:max_chars].rstrip("，,。.!！?？") + "。"
+    return text, used_examples
+
+
+__all__ = [
+    "build_bestseller_fewshot_examples",
+    "build_intro_chunk_index",
+    "build_rag_fewshot_examples_from_trace",
+]

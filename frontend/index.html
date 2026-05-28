@@ -94,6 +94,18 @@
             </div>
 
             <div class="workflow-main" id="stages-container">
+            <div class="editor-quickbar" aria-label="编辑快捷操作">
+                <div class="editor-quickbar__group">
+                    <span class="editor-quickbar__label">沉浸编辑台</span>
+                    <button class="editor-toolbtn" type="button" onclick="focusPrimaryEditor()">聚焦编辑</button>
+                    <button class="editor-toolbtn" type="button" onclick="copyActiveEditorText()">复制当前稿</button>
+                    <button class="editor-toolbtn" type="button" onclick="toggleEditorPanelTab('suggestions')">AI建议</button>
+                    <button class="editor-toolbtn" type="button" onclick="toggleEditorPanelTab('references')">参考片段</button>
+                </div>
+                <div class="editor-quickbar__meta">
+                    <span id="editor-current-mode">当前：拆解编辑</span>
+                </div>
+            </div>
             <!-- ====== Stage 1: AI拆解 ====== -->
             <section class="workflow-stage" id="stage-1">
                 <div class="stage-header">
@@ -637,12 +649,6 @@
                                 <option value="volcengine">火山引擎</option>
                             </select>
                         </div>
-                        <div class="structured-field structured-field--full">
-                            <label class="field-label" for="novel-enable-polish">
-                                <input id="novel-enable-polish" type="checkbox" checked style="margin-right:8px;">
-                                生成后自动润色
-                            </label>
-                        </div>
                     </div>
                     <div class="button-group button-group--left">
                         <button class="btn btn-primary" onclick="generateNovelFromFramework()">
@@ -717,7 +723,7 @@
                             </div>
                         </div>
 
-                        <!-- 右侧：参考 / 蓝图面板（可折叠） -->
+                        <!-- 右侧：参考面板（可折叠） -->
                         <aside class="chapter-context-panel" id="chapter-context-panel">
                             <button class="chapter-context-panel__toggle" id="context-panel-toggle" onclick="toggleContextPanel()" title="折叠 / 展开侧边面板">
                                 <span class="chapter-context-panel__toggle-icon">◀</span>
@@ -725,7 +731,6 @@
                             <div class="chapter-context-panel__inner" id="context-panel-inner">
                                 <div class="chapter-context-tabs" role="tablist" aria-label="写作资料">
                                     <button class="chapter-context-tab is-active" type="button" data-context-tab="reference" onclick="setGenerationInfoTab('reference')">参考</button>
-                                    <button class="chapter-context-tab" type="button" data-context-tab="blueprint" onclick="setGenerationInfoTab('blueprint')">蓝图</button>
                                 </div>
                                 <div class="chapter-context-pane is-active" data-context-pane="reference">
                                     <div class="chapter-context-title">当前章参考爆款片段</div>
@@ -738,11 +743,6 @@
                                     <div id="chapter-reference-view" class="reference-card-list">
                                         <div class="context-empty">当前章参考到的爆款小说片段会显示在这里。</div>
                                     </div>
-                                </div>
-                                <div class="chapter-context-pane" data-context-pane="blueprint">
-                                    <div class="chapter-context-title">生成蓝图</div>
-                                    <div class="chapter-editor-card__meta">故事蓝图会跟随生成任务自动更新。</div>
-                                    <div id="novel-blueprint-view" class="blueprint-summary-view"></div>
                                 </div>
                             </div>
                         </aside>
@@ -851,6 +851,62 @@
                 </div>
             </section>
             </div>
+
+            <aside class="editor-assist-panel" id="editor-assist-panel" aria-label="编辑辅助面板">
+                <div class="editor-assist-panel__header">
+                    <div>
+                        <div class="editor-assist-panel__eyebrow">Editor Assist</div>
+                        <div class="editor-assist-panel__title">参考与建议</div>
+                    </div>
+                    <button
+                        type="button"
+                        class="editor-assist-panel__toggle"
+                        id="editor-assist-toggle"
+                        onclick="toggleEditorAssistCollapse()"
+                        aria-label="收起或展开编辑辅助面板"
+                    >›</button>
+                </div>
+                <div class="editor-assist-tabs" role="tablist" aria-label="编辑辅助分类">
+                    <button class="editor-assist-tab is-active" type="button" data-editor-tab="references" onclick="toggleEditorPanelTab('references')">参考片段</button>
+                    <button class="editor-assist-tab" type="button" data-editor-tab="profile" onclick="toggleEditorPanelTab('profile')">人物设定</button>
+                    <button class="editor-assist-tab" type="button" data-editor-tab="suggestions" onclick="toggleEditorPanelTab('suggestions')">生成建议</button>
+                </div>
+                <div class="editor-assist-body">
+                    <section class="editor-assist-section is-active" data-editor-panel="references">
+                        <div class="editor-assist-card editor-assist-card--highlight">
+                            <div class="editor-assist-card__title">当前可用参考</div>
+                            <p>优先从“历史爆款参考”和已生成章节里取片段，减少来回翻找。</p>
+                        </div>
+                        <div class="editor-assist-list">
+                            <button type="button" onclick="toggleHistoryReferencePanel()">打开历史爆款参考</button>
+                            <button type="button" onclick="enterModule('adapt')">查看拆解输入</button>
+                            <button type="button" onclick="enterModule('write')">查看最终框架</button>
+                        </div>
+                    </section>
+                    <section class="editor-assist-section" data-editor-panel="profile">
+                        <div class="editor-assist-card">
+                            <div class="editor-assist-card__title">人物与设定</div>
+                            <p>人物替换、世界观、题材和核心场景集中在这里回看。</p>
+                        </div>
+                        <div class="editor-assist-list">
+                            <button type="button" onclick="switchToStep(4)">改编设定</button>
+                            <button type="button" onclick="switchToStep(5)">人物替换</button>
+                            <button type="button" onclick="switchToStep(6)">新大纲</button>
+                        </div>
+                    </section>
+                    <section class="editor-assist-section" data-editor-panel="suggestions">
+                        <div class="editor-assist-card editor-assist-card--highlight">
+                            <div class="editor-assist-card__title">省时操作</div>
+                            <p>选中文本后可直接用浮动按钮做 AI 改写；章节生成后支持逐章保存和重生成。</p>
+                        </div>
+                        <div class="editor-assist-tips">
+                            <span>先保存，再生成长任务</span>
+                            <span>大纲确认后直接带入正文</span>
+                            <span>右侧面板可随时收起</span>
+                        </div>
+                    </section>
+                </div>
+            </aside>
         </div>
     </div>
 
@@ -910,7 +966,7 @@
         </div>
     </div>
 
-    <script src="js/workflow/common.js?v=20260509-v8"></script>
+    <script src="js/workflow/common.js?v=20260521-scheme-a1"></script>
     <script src="js/workflow/task1-split.js?v=20260509-v8"></script>
     <script src="js/workflow/task2-adapt.js?v=20260509-v8"></script>
     <script src="js/workflow/task3-write.js?v=20260509-v8"></script>

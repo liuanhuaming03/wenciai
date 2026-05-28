@@ -18,7 +18,7 @@ scripts/       标准运行脚本、分析脚本和格式处理脚本
 ## 标准命令
 
 ```bash
-python3.13 scripts/run_generation.py "data/input/508_许你一场流星念_拆解结果.txt" --model gpt5.4 --save-blueprint
+python3.13 scripts/run_generation.py "data/input/508_许你一场流星念_拆解结果.txt" --model gpt5.4
 python3.13 scripts/rebuild_rag.py
 python3.13 scripts/score_results.py
 python3.13 scripts/analyze_bestseller_corpus.py --corpus data/corpus_100 --include-bestsellers
@@ -57,4 +57,4 @@ python3.13 scripts/validate_config.py
 - 配置校验入口：`scripts/validate_config.py`
 - 标准生成入口：`scripts/run_generation.py`
 - 当前生成结果默认写入：`data/output/generated_novels/`
-- 章节蓝图和 reference trace 默认写入：`data/output/chapter_blueprints/`、`data/output/generated_novels/references/`
+- reference trace 默认写入：`data/output/generated_novels/references/` 和 `data/output/generated_novels/traces/`

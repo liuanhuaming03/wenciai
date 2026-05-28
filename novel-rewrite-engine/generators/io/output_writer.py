@@ -25,8 +25,7 @@ def _format_reference_markdown(
     model: str,
     outline_sources: list,
     chapter_refs: list[dict],
-    blueprint: dict | None = None,
-    chapter_plan: list[dict] | None = None,
+    chapter_inputs: list[dict] | None = None,
     fewshot_sources: list[str] | None = None,
     fewshot_examples: list[dict] | None = None,
 ) -> str:
@@ -34,11 +33,8 @@ def _format_reference_markdown(
     lines.append(f"# 参考片段清单：{title}")
     lines.append("")
     lines.append(f"- 模型：`{model}`")
-    if blueprint:
-        lines.append(f"- 蓝图类型：{blueprint.get('genre', '')}")
-        lines.append(f"- 情绪引擎：{blueprint.get('emotional_engine', '')}")
-    if chapter_plan:
-        lines.append(f"- 章节计划：{len(chapter_plan)}章")
+    if chapter_inputs:
+        lines.append(f"- 章节输入字段：{len(chapter_inputs)}章")
     if outline_sources:
         lines.append("- 梗概检索命中：")
         for hit in outline_sources[:8]:
@@ -48,35 +44,42 @@ def _format_reference_markdown(
                 lines.append(f"  - `{src}`  分数 `{score:.3f}`")
             else:
                 lines.append(f"  - `{hit}`")
-    if fewshot_sources:
-        lines.append("- 导语 Few-Shot 来源：")
-        for src in fewshot_sources:
-            lines.append(f"  - `{src}`")
     if fewshot_examples:
-        lines.append("- 导语 Few-Shot 摘录：")
-        for item in fewshot_examples:
-            src = str((item or {}).get("source", "") or "")
-            excerpt = str((item or {}).get("excerpt", "") or "").strip()
-            if not excerpt:
-                continue
-            lines.append(f"  - `{src}`")
-            lines.append(f"    - {excerpt[:220].replace(chr(10), ' / ')}")
+        lines.append("- Few-Shot 示例：")
+        for item in fewshot_examples[:6]:
+            if isinstance(item, dict):
+                source = str(item.get("source", "") or item.get("title", "") or "")
+                chunk_id = str(item.get("chunk_id", "") or "")
+                lines.append(f"  - `{source}`" + (f" / `{chunk_id}`" if chunk_id else ""))
+    elif fewshot_sources:
+        lines.append("- Few-Shot 来源：")
+        for source in fewshot_sources[:6]:
+            lines.append(f"  - `{source}`")
     lines.append("")
 
     for chapter_ref in chapter_refs:
         chapter_no = int(chapter_ref.get("chapter", 0) or 0)
         lines.append(f"## 第{chapter_no}章")
         lines.append("")
+        if chapter_ref.get("stage"):
+            lines.append(f"- 阶段：{chapter_ref.get('stage', '')}")
+        if chapter_ref.get("stage_label"):
+            lines.append(f"- 阶段说明：{chapter_ref.get('stage_label', '')}")
         lines.append(f"- 剧情：{chapter_ref.get('plot', '')}")
-        lines.append(f"- 情绪：{chapter_ref.get('emotion', '')}")
-        if chapter_ref.get("emotion_arc"):
-            lines.append(f"- 情绪弧：{chapter_ref.get('emotion_arc', '')}")
-        if chapter_ref.get("chapter_function") or chapter_ref.get("function"):
-            lines.append(f"- 章节功能：{chapter_ref.get('chapter_function', '') or chapter_ref.get('function', '')}")
-        if chapter_ref.get("beat_count"):
-            lines.append(f"- 拍数：{chapter_ref.get('beat_count', '')}")
-        if chapter_ref.get("hook"):
-            lines.append(f"- 钩子：{chapter_ref.get('hook', '')}")
+        article_emotion = chapter_ref.get("article_emotion") or []
+        if article_emotion:
+            if isinstance(article_emotion, list):
+                lines.append(f"- 文章情绪：{'、'.join(str(item) for item in article_emotion if str(item).strip())}")
+            else:
+                lines.append(f"- 文章情绪：{article_emotion}")
+        reader_emotion = chapter_ref.get("reader_emotion") or []
+        if reader_emotion:
+            if isinstance(reader_emotion, list):
+                lines.append(f"- 读者情绪：{'、'.join(str(item) for item in reader_emotion if str(item).strip())}")
+            else:
+                lines.append(f"- 读者情绪：{reader_emotion}")
+        if chapter_ref.get("pacing"):
+            lines.append(f"- 本章节奏：{chapter_ref.get('pacing', '')}")
         source_progress = chapter_ref.get("source_progress_context") or {}
         if isinstance(source_progress, dict) and source_progress:
             anchors = [
@@ -100,6 +103,15 @@ def _format_reference_markdown(
             lines.append("- 章节来源分布：")
             for src, cnt in top_sources:
                 lines.append(f"  - `{src}` × {cnt}")
+        rag_fewshot_sources = chapter_ref.get("fewshot_sources") or []
+        if rag_fewshot_sources:
+            lines.append("- 本章 RAG Few-Shot：")
+            for item in rag_fewshot_sources[:6]:
+                if isinstance(item, dict):
+                    source = str(item.get("source", "") or "")
+                    label = str(item.get("label", "") or "")
+                    chunk_id = str(item.get("chunk_id", "") or "")
+                    lines.append(f"  - `{label}` / `{source}`" + (f" / `{chunk_id}`" if chunk_id else ""))
         lines.append("")
 
         group_items = chapter_ref.get("group_items") or {}
@@ -114,19 +126,19 @@ def _format_reference_markdown(
                 text = str(item.get("text", "") or "").strip()
                 source = str(item.get("source", "") or "")
                 chunk_id = str(item.get("chunk_id", "") or "")
-                beat = str(item.get("matched_chapter_beat", "") or "")
-                semantic = str(item.get("semantic_tag", "") or item.get("style_tag", "") or "")
+                route = str(item.get("snippet_route", "") or "")
+                stage = str(item.get("stage_label", "") or "")
                 role = str(item.get("content_role", "") or "")
                 lines.append(f"{idx}. 来源：`{source}`")
                 meta_parts = []
                 if chunk_id:
                     meta_parts.append(f"标号 `{chunk_id}`")
-                if semantic:
-                    meta_parts.append(f"语义 `{semantic}`")
+                if route:
+                    meta_parts.append(f"路由 `{route}`")
+                if stage:
+                    meta_parts.append(f"阶段 `{stage}`")
                 if role:
                     meta_parts.append(f"角色 `{role}`")
-                if beat:
-                    meta_parts.append(f"拍点 `{beat}`")
                 if meta_parts:
                     lines.append(f"   - {'；'.join(meta_parts)}")
                 if text:
@@ -144,8 +156,7 @@ def save_reference_files(
     chapter_refs: list[dict],
     *,
     out_dir: Path,
-    blueprint: dict | None = None,
-    chapter_plan: list[dict] | None = None,
+    chapter_inputs: list[dict] | None = None,
     fewshot_sources: list[str] | None = None,
     fewshot_examples: list[dict] | None = None,
 ) -> tuple[str, str]:
@@ -153,34 +164,13 @@ def save_reference_files(
     ref_dir.mkdir(parents=True, exist_ok=True)
     json_path = ref_dir / f"{base_name}_{ts}_references.json"
     md_path = ref_dir / f"{base_name}_{ts}_references.md"
-    fewshot_preview = []
-    for index, item in enumerate(fewshot_examples or [], 1):
-        item = item or {}
-        excerpt = str(item.get("excerpt", "") or item.get("text", "") or "").strip()
-        source = str(item.get("source", "") or "")
-        prompt_block_text = str(item.get("prompt_block", "") or "").strip()
-        if not prompt_block_text and excerpt:
-            prompt_block_text = f"[示例{index} | 来源:{source} | 导语]\n{excerpt}"
-        fewshot_preview.append(
-            {
-                "index": index,
-                "source": source,
-                "title": str(item.get("title", "") or ""),
-                "chunk_id": str(item.get("chunk_id", "") or ""),
-                "content_role": str(item.get("content_role", "") or "intro"),
-                "excerpt": excerpt,
-                "prompt_block": prompt_block_text,
-            }
-        )
     payload = {
         "title": title,
         "model": model,
-        "blueprint": _copy_jsonable(blueprint or {}),
-        "chapter_plan": _copy_jsonable(chapter_plan or []),
+        "chapter_inputs": _copy_jsonable(chapter_inputs or []),
         "outline_sources": _copy_jsonable(outline_sources or []),
         "fewshot_sources": _copy_jsonable(fewshot_sources or []),
         "fewshot_examples": _copy_jsonable(fewshot_examples or []),
-        "fewshot_preview": _copy_jsonable(fewshot_preview),
         "chapters": _copy_jsonable(chapter_refs or []),
     }
     json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -190,8 +180,7 @@ def save_reference_files(
             model,
             outline_sources or [],
             chapter_refs or [],
-            blueprint or {},
-            chapter_plan or [],
+            chapter_inputs or [],
             fewshot_sources or [],
             fewshot_examples or [],
         ),
@@ -199,25 +188,4 @@ def save_reference_files(
     )
     return str(json_path), str(md_path)
 
-
-def save_blueprint_bundle(
-    title: str,
-    base_name: str,
-    ts: str,
-    blueprint: dict,
-    chapters: list[dict],
-    *,
-    blueprint_dir: Path,
-) -> str:
-    blueprint_dir.mkdir(parents=True, exist_ok=True)
-    path = blueprint_dir / f"{base_name}_{ts}_blueprint.json"
-    payload = {
-        "title": title,
-        "blueprint": _copy_jsonable(blueprint or {}),
-        "chapters": _copy_jsonable(chapters or []),
-    }
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    return str(path)
-
-
-__all__ = ["save_blueprint_bundle", "save_ckpt", "save_reference_files"]
+__all__ = ["save_ckpt", "save_reference_files"]

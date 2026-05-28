@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小说生成轨迹</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-soft: #f8fafc;
+  --border: #d9dde5;
+  --grid-head: #f3f5f8;
+  --text: #1f2937;
+  --muted: #667085;
+  --accent: #ff3b30;
+  --ok: #0f9f6e;
+  --warn: #b7791f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 18px 10px;
+}
+.header-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 20px; line-height: 1.2; }
+.controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+label { color: var(--muted); font-size: 12px; }
+select, button {
+  height: 34px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 0 10px;
+  font: inherit;
+}
+select { min-width: 360px; max-width: min(720px, 72vw); }
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); color: var(--accent); }
+.status { margin-left: auto; color: var(--muted); font-size: 12px; }
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: var(--panel-soft);
+  color: #334155;
+  font-size: 12px;
+}
+.badge strong { margin-right: 4px; color: var(--muted); font-weight: 600; }
+.container { padding: 0; display: block; }
+.table-shell {
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  overflow: auto;
+  height: calc(100vh - 132px);
+}
+table {
+  width: 100%;
+  min-width: 1920px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--grid-head);
+  color: #5f6775;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  text-align: left;
+  font-weight: 600;
+}
+th, td {
+  vertical-align: top;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+}
+.corner-cell,
+.row-index {
+  width: 44px;
+  background: var(--grid-head);
+  color: #6b7280;
+  text-align: center;
+  font-weight: 500;
+  padding: 8px 6px;
+}
+.column-letter {
+  text-align: center;
+  padding: 6px 8px;
+  font-weight: 500;
+}
+.field-head {
+  position: sticky;
+  top: 33px;
+  z-index: 3;
+  background: #ffffff;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px;
+}
+.field-head.is-red { color: var(--accent); }
+.chapter-row td {
+  min-height: 760px;
+  height: 760px;
+}
+.cell-content {
+  height: 760px;
+  overflow: auto;
+  padding: 10px 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.75;
+  font-size: 15px;
+}
+.row-index {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  font-size: 16px;
+  background: var(--grid-head);
+}
+.corner-cell {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+.chapter-label {
+  display: block;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.scene-label {
+  color: var(--accent);
+  font-weight: 700;
+  display: block;
+  margin: 0 0 6px;
+}
+.section-gap { margin-top: 16px; }
+col.gutter { width: 44px; }
+col.col-a { width: 24%; }
+col.col-b { width: 17%; }
+col.col-c { width: 21%; }
+col.col-d { width: 18%; }
+col.col-e { width: 20%; }
+.cell-content p { margin: 0 0 12px; }
+.cell-content ul, .cell-content ol { margin: 6px 0 14px 22px; padding: 0; }
+.cell-content b { font-weight: 700; }
+.muted { color: var(--muted); }
+.warn { color: var(--warn); }
+.empty {
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 40px;
+  margin: 16px;
+  text-align: center;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  select { min-width: 240px; }
+  .status { width: 100%; margin-left: 0; }
+  .table-shell { height: calc(100vh - 170px); }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-row">
+    <h1>小说生成轨迹</h1>
+    <span class="badge" id="latest-badge">自动加载最新</span>
+  </div>
+  <div class="controls">
+    <label for="trace-select">生成记录</label>
+    <select id="trace-select"></select>
+    <button type="button" id="refresh-btn">刷新</button>
+    <button type="button" id="open-json-btn">打开 JSON</button>
+    <span class="status" id="status">正在加载...</span>
+  </div>
+  <div class="badge-row" id="meta"></div>
+</header>
+
+<main class="container">
+  <section class="table-shell" id="table-shell"></section>
+</main>
+
+<script>
+let references = [];
+let currentName = "";
+let currentData = null;
+
+const traceSelect = document.getElementById("trace-select");
+const statusEl = document.getElementById("status");
+const metaEl = document.getElementById("meta");
+const tableShell = document.getElementById("table-shell");
+
+document.getElementById("refresh-btn").addEventListener("click", () => loadReferences(currentName));
+document.getElementById("open-json-btn").addEventListener("click", () => {
+  if (!currentName) return;
+  window.open("/api/rag_debug/reference?name=" + encodeURIComponent(currentName), "_blank");
+});
+traceSelect.addEventListener("change", () => loadTrace(traceSelect.value));
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function compact(value, limit = 360) {
+  const text = String(value ?? "").replace(/\s+/g, " ").trim();
+  if (text.length <= limit) return text;
+  return text.slice(0, limit).trimEnd() + "...";
+}
+
+function formatReadingText(value) {
+  const text = String(value ?? "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n[ \t]+/g, "\n")
+    .trim();
+  if (!text) return "";
+
+  return text.split(/\n{2,}/)
+    .map(paragraph => paragraph.replace(/\s*\n\s*/g, "").trim())
+    .filter(Boolean)
+    .map(paragraph => {
+      const sentences = paragraph.match(/[^。！？!?；;]+[。！？!?；;]+[”’」』）】〕》]?|[^。！？!?；;]+$/g) || [paragraph];
+      return sentences.map(sentence => sentence.trim()).filter(Boolean).join("\n");
+    })
+    .join("\n\n");
+}
+
+function formatBytes(size) {
+  const n = Number(size || 0);
+  if (n > 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + " MB";
+  if (n > 1024) return (n / 1024).toFixed(1) + " KB";
+  return n + " B";
+}
+
+function formatTime(seconds) {
+  if (!seconds) return "";
+  try {
+    return new Date(seconds * 1000).toLocaleString("zh-CN", { hour12: false });
+  } catch (_) {
+    return "";
+  }
+}
+
+async function loadReferences(preferredName = "") {
+  statusEl.textContent = "正在加载生成记录...";
+  try {
+    const res = await fetch("/api/rag_debug/references");
+    if (!res.ok) throw new Error("接口返回 " + res.status);
+    const data = await res.json();
+    references = data.references || [];
+    renderReferenceOptions(preferredName);
+    if (!references.length) {
+      currentData = null;
+      renderEmpty("还没有生成轨迹。先完成一次小说生成后刷新。");
+      statusEl.textContent = "未找到生成记录";
+      return;
+    }
+    const target = references.some(item => item.name === preferredName) ? preferredName : references[0].name;
+    traceSelect.value = target;
+    await loadTrace(target);
+  } catch (err) {
+    renderEmpty("加载失败：" + err.message + "。请确认后端服务已启动，并通过 /process-trace 打开。");
+    statusEl.textContent = "加载失败";
+  }
+}
+
+function renderReferenceOptions(preferredName) {
+  traceSelect.innerHTML = references.map((item, index) => {
+    const title = item.name.replace(/_references\.json$/, "");
+    const latest = index === 0 ? " · 最新" : "";
+    const selected = item.name === preferredName ? " selected" : "";
+    return `<option value="${escapeHTML(item.name)}"${selected}>${escapeHTML(title + latest)}</option>`;
+  }).join("");
+}
+
+async function loadTrace(name) {
+  if (!name) return;
+  currentName = name;
+  statusEl.textContent = "正在加载轨迹...";
+  try {
+    const res = await fetch("/api/rag_debug/reference?name=" + encodeURIComponent(name));
+    if (!res.ok) throw new Error("接口返回 " + res.status);
+    currentData = await res.json();
+    renderTrace(currentData);
+    const item = references.find(ref => ref.name === name);
+    const suffix = item ? ` · ${formatBytes(item.size)} · ${formatTime(item.mtime)}` : "";
+    statusEl.textContent = "已加载：" + name + suffix;
+  } catch (err) {
+    renderEmpty("读取轨迹失败：" + err.message);
+    statusEl.textContent = "读取失败";
+  }
+}
+
+function renderEmpty(message) {
+  metaEl.innerHTML = "";
+  tableShell.innerHTML = `<div class="empty">${escapeHTML(message)}</div>`;
+}
+
+function renderTrace(data) {
+  const chapters = Array.isArray(data?.chapters) ? data.chapters : [];
+  const plan = Array.isArray(data?.chapter_inputs) ? data.chapter_inputs : Array.isArray(data?.chapter_plan) ? data.chapter_plan : [];
+  const sourcePlan = Array.isArray(data?.source_chapter_plan) ? data.source_chapter_plan : [];
+  const withSource = chapters.filter(ch => ch.source_progress_context && Object.keys(ch.source_progress_context).length).length;
+  const withBlocks = chapters.filter(ch => (ch.source_progress_context?.source_scene_blocks || []).length).length;
+  const withSourceSummary = sourcePlan.length;
+  const withNewSummary = plan.length;
+  const withText = chapters.filter(ch => String(ch.model_answer || "").trim()).length;
+
+  metaEl.innerHTML = [
+    badge("标题", data?.title || "未命名"),
+    badge("模型", data?.model || ""),
+    badge("章节输入", plan.length ? `${plan.length}章` : ""),
+    badge("原文进度", withSource ? `${withSource}章` : "")
+  ].filter(Boolean).join("");
+
+  document.getElementById("latest-badge").textContent = `章节 ${chapters.length} · 原文 ${withSource} · 原总结 ${withSourceSummary} · 场面块 ${withBlocks} · 新总结 ${withNewSummary} · 正文 ${withText}`;
+
+  tableShell.innerHTML = renderTable(chapters, sourcePlan, plan);
+}
+
+function badge(label, value) {
+  if (!String(value || "").trim()) return "";
+  return `<span class="badge"><strong>${escapeHTML(label)}</strong>${escapeHTML(compact(value, 90))}</span>`;
+}
+
+function renderTable(chapters, sourcePlan, plan) {
+  if (!chapters.length) return '<div class="empty">当前轨迹没有章节数据。</div>';
+  const sourcePlanByChapter = {};
+  sourcePlan.forEach((item, index) => {
+    if (!item || typeof item !== "object") return;
+    sourcePlanByChapter[Number(item.chapter || index + 1)] = item;
+  });
+  const planByChapter = {};
+  plan.forEach((item, index) => {
+    if (!item || typeof item !== "object") return;
+    planByChapter[Number(item.chapter || index + 1)] = item;
+  });
+  const rows = chapters.map((chapter, index) => {
+    const no = Number(chapter.chapter || index + 1);
+    const sourcePlanItem = sourcePlanByChapter[no] || {};
+    const planItem = planByChapter[no] || {};
+    const sourceProgress = chapter.source_progress_context || {};
+    return `<tr class="chapter-row">
+      <th class="row-index">${escapeHTML(no + 1)}</th>
+      <td><div class="cell-content">${renderOriginalChapter(sourceProgress)}</div></td>
+      <td><div class="cell-content">${renderSourceSummary(sourcePlanItem)}</div></td>
+      <td><div class="cell-content">${renderSceneBlocks(sourceProgress)}</div></td>
+      <td><div class="cell-content">${renderNewSummary(planItem)}</div></td>
+      <td><div class="cell-content">${renderGeneratedContent(chapter)}</div></td>
+    </tr>`;
+  }).join("");
+  return `<table>
+    <colgroup>
+      <col class="gutter">
+      <col class="col-a">
+      <col class="col-b">
+      <col class="col-c">
+      <col class="col-d">
+      <col class="col-e">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="corner-cell"></th>
+        <th class="column-letter">A</th>
+        <th class="column-letter">B</th>
+        <th class="column-letter">C</th>
+        <th class="column-letter">D</th>
+        <th class="column-letter">E</th>
+      </tr>
+      <tr>
+        <th class="corner-cell">1</th>
+        <th class="field-head">原文章节</th>
+        <th class="field-head">章节的总结</th>
+        <th class="field-head">拆解的章节输入</th>
+        <th class="field-head is-red">新的章节总结</th>
+        <th class="field-head is-red">生成的章节内容</th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function renderOriginalChapter(sourceProgress) {
+  if (!sourceProgress || !Object.keys(sourceProgress).length) return '<span class="muted">无原文进度数据</span>';
+  const fullText = String(sourceProgress.source_chapter_text || "").trim() || reconstructOriginalChapter(sourceProgress);
+  if (!fullText) {
+    return '<span class="muted">本记录未保存可还原的原文正文。</span>';
+  }
+  const summaryLabelCount = (fullText.match(/(?:^|\n)\s*-?\s*(剧情|文章情绪|读者情绪|本章节奏)\s*[：:]/g) || []).length;
+  if (summaryLabelCount >= 3) {
+    return '<span class="muted">本记录的原文正文字段保存成了拆解总结；请用原文正文重跑。</span>';
+  }
+  return [
+    sourceProgress.source_chapter_range ? `<p><b>原文章节：</b>${escapeHTML(sourceProgress.source_chapter_range)}</p>` : "",
+    escapeHTML(formatReadingText(fullText))
+  ].filter(Boolean).join("\n\n");
+}
+
+function reconstructOriginalChapter(sourceProgress) {
+  const blocks = (sourceProgress?.source_scene_blocks || []).filter(item => item && typeof item === "object");
+  const chunks = [];
+  blocks.forEach(block => {
+    const plotWindow = String(block.plot_window || "").trim();
+    if (plotWindow) {
+      chunks.push(plotWindow);
+      return;
+    }
+    const beats = (block.beats || []).filter(item => item && typeof item === "object");
+    beats.forEach(beat => {
+      const text = String(beat.beat || "").trim();
+      if (text) chunks.push(text);
+    });
+  });
+  if (!chunks.length && sourceProgress.progress_excerpt) {
+    chunks.push(String(sourceProgress.progress_excerpt || "").trim());
+  }
+  const result = [];
+  chunks.forEach(chunk => {
+    const clean = chunk.replace(/\s+/g, " ").trim();
+    if (!clean) return;
+    const last = result[result.length - 1] || "";
+    if (last && (last.includes(clean) || clean.includes(last))) {
+      if (clean.length > last.length) result[result.length - 1] = clean;
+      return;
+    }
+    result.push(clean);
+  });
+  return result.join("\n\n").trim();
+}
+
+function renderSourceSummary(planItem) {
+  if (!planItem || !Object.keys(planItem).length) {
+    return '<span class="muted">旧记录未保存第一步章节总结；重新改编并生成后会显示。</span>';
+  }
+  const rows = [
+    ["剧情", planItem.plot || planItem.summary || planItem.raw_summary],
+    ["文章情绪", planItem.emotion],
+    ["读者情绪", planItem.reader_emotion],
+    ["本章节奏", planItem.rhythm]
+  ].filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== "");
+  if (!rows.length) return '<span class="muted">无章节总结</span>';
+  return rows.map(([label, value]) => `<p><b>${escapeHTML(label)}：</b>${escapeHTML(compact(value, 760))}</p>`).join("");
+}
+
+function renderNewSummary(planItem) {
+  if (!planItem || !Object.keys(planItem).length) {
+    return '<span class="muted">无新的章节总结</span>';
+  }
+  const rows = [
+    ["剧情", planItem.plot],
+    ["文章情绪", planItem.emotion],
+    ["读者情绪", planItem.reader_emotion],
+    ["本章节奏", planItem.rhythm || planItem.pacing]
+  ].filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== "");
+  if (!rows.length) return '<span class="muted">无新的章节总结</span>';
+  return rows.map(([label, value]) => `<p><b>${escapeHTML(label)}：</b>${escapeHTML(compact(value, 520))}</p>`).join("");
+}
+
+function renderGeneratedSummary(summary) {
+  if (!summary || !Object.keys(summary).length) return '<span class="muted">末章或未生成总结</span>';
+  const rows = [
+    ["剧情", summary.plot],
+    ["情绪", summary.emotion],
+    ["承接句", summary.last_lines],
+    ["伏笔", summary.foreshadowing],
+    ["人物状态", summary.character_state]
+  ].filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== "");
+  const fallback = Object.entries(summary)
+    .filter(([key, value]) => !rows.some(([, rowValue]) => rowValue === value) && typeof value !== "object" && String(value || "").trim())
+    .slice(0, 4)
+    .map(([key, value]) => [key, value]);
+  const allRows = rows.concat(fallback);
+  if (!allRows.length) return '<span class="muted">末章或未生成总结</span>';
+  return allRows.map(([label, value]) => `<p><b>${escapeHTML(label)}：</b>${escapeHTML(compact(value, 520))}</p>`).join("");
+}
+
+function renderSceneBlocks(sourceProgress) {
+  const blocks = (sourceProgress?.source_scene_blocks || []).filter(item => item && typeof item === "object");
+  if (!blocks.length) return '<span class="muted">无场景块</span>';
+  return blocks.slice(0, 8).map((block, index) => {
+    const summary = String(block.progress_summary || "").trim();
+    const fallback = summarizeSceneBlock(block);
+    const functionText = String(block.scene_function || "").trim();
+    const titleText = functionText ? `（${functionText}）` : "";
+    return `<span class="scene-label">场面块${index + 1}${escapeHTML(titleText)}:</span>${escapeHTML(summary || fallback || compact(block.plot_window || "", 260))}`;
+  }).join("\n\n");
+}
+
+function summarizeSceneBlock(block) {
+  const anchors = (block.anchors || []).map(item => String(item || "").trim()).filter(Boolean);
+  const result = (block.result_excerpts || []).map(item => String(item || "").trim()).filter(Boolean)[0] || "";
+  const points = anchors.slice(0, 3);
+  if (result && !points.includes(result)) points.push(result);
+  const clean = points.map(item => item.replace(/[“”"'‘’]/g, "").replace(/\s+/g, "").replace(/[。！？!?；;，,]+$/g, ""));
+  if (!clean.length) return "";
+  if (clean.length === 1) return compact(clean[0] + "。", 260);
+  if (clean.length === 2) return compact(`先由${clean[0]}推进，随后落到${clean[1]}。`, 260);
+  return compact(`先由${clean[0]}推进，随后${clean.slice(1, -1).join("，")}，最终落到${clean[clean.length - 1]}。`, 260);
+}
+
+function renderGeneratedContent(chapter) {
+  const body = String(chapter.model_answer || "").trim();
+  return body ? escapeHTML(formatReadingText(body)) : '<span class="muted">暂无生成正文</span>';
+}
+
+loadReferences();
+</script>
+</body>
+</html>

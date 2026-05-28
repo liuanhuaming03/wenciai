@@ -41,10 +41,8 @@ def main() -> int:
     outline = str(payload.get("outline") or "").strip()
     title = str(payload.get("title") or "").strip() or "改编新小说"
     model = str(payload.get("model") or "volc").strip() or "volc"
-    enable_polish = bool(payload.get("enable_polish", True))
     extra_requirement = str(payload.get("extra_requirement") or "").strip()
     humanized = bool(payload.get("humanized", False))
-    save_blueprint = bool(payload.get("save_blueprint", True))
     intro_text = str(payload.get("intro_text") or "").strip()
     source_text = str(payload.get("source_text") or "").strip()
     source_file = str(payload.get("source_file") or "").strip()
@@ -79,12 +77,10 @@ def main() -> int:
                 outline=outline,
                 title=title,
                 model=model,
-                blueprint=payload.get("blueprint") or {},
                 plan=payload.get("plan") or [],
                 chapter_no=int(payload.get("chapter_no") or 0),
                 previous_summary=payload.get("previous_summary") or {},
                 existing_chapters=payload.get("existing_chapters") or [],
-                enable_polish=enable_polish,
                 extra_requirement=extra_requirement,
                 humanized=humanized,
                 progress_callback=on_progress,
@@ -97,10 +93,8 @@ def main() -> int:
             title=title,
             model=model,
             input_filename=title,
-            enable_polish=enable_polish,
             extra_requirement=extra_requirement,
             humanized=humanized,
-            save_blueprint=save_blueprint,
             intro_text=intro_text,
             source_text=source_text,
             max_chapters=max_chapters,

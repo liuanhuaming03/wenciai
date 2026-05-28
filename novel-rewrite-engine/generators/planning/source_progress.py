@@ -6,7 +6,7 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 
 CHAPTER_HEADER_RE = re.compile(
@@ -150,8 +150,8 @@ def split_source_chapters(source_text: str) -> list[dict[str, Any]]:
             if seen_header:
                 flush()
             else:
-                # Text before the first explicit chapter heading is the novel intro/preface.
-                # It should not be merged into chapter 1 scene progression.
+                # Text before the first explicit chapter heading is intro/preface
+                # material; do not feed it as chapter 1 source progression.
                 current_lines = []
             seen_header = True
             current_no = _cn_to_int(match.group(1) or match.group(2) or match.group(3) or "") or (len(chapters) + 1)
@@ -257,6 +257,17 @@ def _unique(items: list[str], limit: int) -> list[str]:
     result: list[str] = []
     for item in items:
         text = _clip(item, 120)
+        if text and text not in result:
+            result.append(text)
+        if len(result) >= limit:
+            break
+    return result
+
+
+def _unique_texts(items: list[str], limit: int) -> list[str]:
+    result: list[str] = []
+    for item in items:
+        text = str(item or "").strip()
         if text and text not in result:
             result.append(text)
         if len(result) >= limit:
@@ -501,6 +512,7 @@ def _build_source_scene_blocks(window: list[dict[str, Any]], *, limit: int = 6, 
             "index": idx,
             "scene_title": scene_group.get("title") or _scene_function(scene_text, cfg),
             "scene_function": scene_group.get("function") or _scene_function(scene_text, cfg),
+            "scene_purpose": scene_group.get("function") or _scene_function(scene_text, cfg),
             "plot_window": _clip(scene_text, 360),
             "anchors": _pick_representative_units(scene_units, limit=4),
             "dialogue_excerpts": _unique([item for item in scene_units if "“" in item or "”" in item or '"' in item], 3),
@@ -601,11 +613,12 @@ def build_source_progress_contexts(
         contexts.append({
             "target_chapter": idx + 1,
             "source_chapter_range": f"{source_chapter_nos[0]}-{source_chapter_nos[-1]}" if len(source_chapter_nos) > 1 else str(source_chapter_nos[0]),
-            "source_chapter_titles": [
+            "source_chapter_titles": _unique_texts([
                 str(item.get("source_chapter_title", "") or "")
                 for item in window
                 if str(item.get("source_chapter_title", "") or "")
-            ][:3],
+            ], limit=3),
+            "source_chapter_text": "\n\n".join(str(item.get("text", "") or "").strip() for item in window if str(item.get("text", "") or "").strip()),
             "background_context": _clip("".join(background_texts), 360) if background_texts else "",
             "anchors": _pick_representative_units(texts, limit=6),
             "dialogue_or_action": _pick_dialogue(texts, limit=3),
@@ -616,64 +629,41 @@ def build_source_progress_contexts(
     return contexts
 
 
-def format_source_progress_for_prompt(context: dict[str, Any] | None) -> str:
+def format_source_progress_for_prompt(context: dict[str, Any] | None, *, get_config: Callable[[str, Any], Any] | None = None) -> str:
     if not isinstance(context, dict) or not context:
         return ""
+    mode = str(context.get("reference_mode", "") or "").strip()
+    templates = get_config("source_progress.prompt_templates", {}) if get_config is not None else {}
+    if not isinstance(templates, dict):
+        templates = {}
+    key = "rag_matched_source_first_chapter" if mode == "rag_matched_source_first_chapter" else "input_source"
+    tpl = templates.get(key, {}) if isinstance(templates.get(key, {}), dict) else {}
+    title = str(tpl.get("title", "") or "").strip()
+    usage = str(tpl.get("usage", "") or "").strip()
+    if not title or not usage:
+        raise ValueError("source_progress.prompt_templates is missing from generator config")
     lines = [
-        "【原文情节发展参考】",
-        "用途：只用于把握原文当前进度、事件顺序和冲突递进；不得照抄原文句子，不得提前使用后续原文情节。",
+        title,
+        usage,
         f"对应生成章：第{context.get('target_chapter', '')}章",
         f"对应原文章节范围：{context.get('source_chapter_range', '')}",
     ]
-    titles = [item for item in context.get("source_chapter_titles", []) or [] if str(item).strip()]
+    sources = [item for item in context.get("reference_sources", []) or [] if isinstance(item, dict)]
+    if sources:
+        source_labels = [str(item.get("source", "") or item.get("path", "") or "").strip() for item in sources]
+        source_labels = [item for item in source_labels if item]
+        if source_labels:
+            lines.append("参考来源：" + " / ".join(source_labels[:3]))
+    titles = _unique_texts([str(item) for item in context.get("source_chapter_titles", []) or [] if str(item).strip()], limit=3)
     if titles:
-        lines.append("原文章节标题：" + " / ".join(titles[:3]))
+        lines.append("原文章节标题：" + " / ".join(titles))
     background = str(context.get("background_context", "") or "").strip()
     if background:
         lines.append("前情/前世背景：" + background)
-    scene_blocks = [
-        item for item in context.get("source_scene_blocks", []) or []
-        if isinstance(item, dict)
-    ]
-    if scene_blocks:
-        lines.append("原文场面块：")
-        for block in scene_blocks[:6]:
-            title = str(block.get("scene_title", "") or "").strip()
-            title_part = f"｜{title}" if title else ""
-            lines.append(f"{block.get('index', '')}. 场面功能：{block.get('scene_function', '')}{title_part}")
-            plot_window = str(block.get("plot_window", "") or "").strip()
-            if plot_window:
-                lines.append(f"   - 场面窗口：{plot_window}")
-            anchors = [item for item in block.get("anchors", []) or [] if str(item).strip()]
-            if anchors:
-                lines.append("   - 场面锚点：" + " / ".join(anchors[:4]))
-            dialogue = [item for item in block.get("dialogue_excerpts", []) or [] if str(item).strip()]
-            action = [item for item in block.get("action_excerpts", []) or [] if str(item).strip()]
-            result = [item for item in block.get("result_excerpts", []) or [] if str(item).strip()]
-            if dialogue:
-                lines.append("   - 关键对白：" + " / ".join(dialogue[:3]))
-            if action:
-                lines.append("   - 关键动作：" + " / ".join(action[:3]))
-            if result:
-                lines.append("   - 结果落点：" + " / ".join(result[:2]))
-            beats = [item for item in block.get("beats", []) or [] if isinstance(item, dict)]
-            if beats:
-                lines.append("   - 场面内拍点：")
-                for beat in beats[:4]:
-                    beat_text = str(beat.get("beat", "") or "").strip()
-                    if beat_text:
-                        lines.append(f"     * {_clip(beat_text, 120)}")
-    anchors = [item for item in context.get("anchors", []) or [] if str(item).strip()]
-    if anchors:
-        lines.append("情节锚点：")
-        lines.extend(f"- {item}" for item in anchors[:6])
-    dialogue = [item for item in context.get("dialogue_or_action", []) or [] if str(item).strip()]
-    if dialogue:
-        lines.append("关键对白/动作摘录：")
-        lines.extend(f"- {item}" for item in dialogue[:3])
-    excerpt = str(context.get("progress_excerpt", "") or "").strip()
-    if excerpt:
-        lines.append("原文进度摘要：" + excerpt)
+    source_text = str(context.get("source_chapter_text", "") or "").strip()
+    if source_text:
+        lines.append("原文正文：")
+        lines.append(source_text)
     return "\n".join(lines)
 
 

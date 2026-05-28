@@ -67,8 +67,7 @@ def global_pad(
             pad_prompt
             .replace("{add}", str(add))
             .replace("{plot}", str((plan[idx] or {}).get("plot", "") or ""))
-            .replace("{chapter_function}", str((plan[idx] or {}).get("chapter_function", "") or (plan[idx] or {}).get("function", "") or ""))
-            .replace("{emotion_arc}", str((plan[idx] or {}).get("emotion_arc", "") or ""))
+            .replace("{emotion}", str((plan[idx] or {}).get("emotion", "") or ""))
             .replace("{hook}", str((plan[idx] or {}).get("hook", "") or ""))
             .replace("{tail}", tail)
         )
@@ -81,7 +80,7 @@ def global_pad(
                 temperature=temperatures.get("global_pad", 0.82),
             )
             extra = remove_placeholder_fragments(extra)
-            chapters[idx] += "\n" + postprocess_text(extra)
+            chapters[idx] += "\n\n" + postprocess_text(extra)
         except Exception:
             break
     return chapters

@@ -871,6 +871,136 @@ JSON 格式如下：
                 },
             }
 
+    @staticmethod
+    def _stringify_text(value) -> str:
+        if value is None:
+            return ""
+        if isinstance(value, str):
+            return value.strip()
+        return json.dumps(value, ensure_ascii=False, indent=2).strip()
+
+    @staticmethod
+    def _normalize_chapter_item(item, index: int) -> dict:
+        item = item if isinstance(item, dict) else {}
+        return {
+            "chapter": item.get("chapter") or item.get("chapter_no") or index,
+            "section": item.get("section") or "",
+            "section_theme": item.get("section_theme") or item.get("stage_theme") or "",
+            "plot": item.get("plot") or item.get("剧情") or "",
+            "article_emotion": item.get("article_emotion") or item.get("emotion") or item.get("文章情绪") or "",
+            "reader_emotion": item.get("reader_emotion") or item.get("reader_effect") or item.get("读者情绪") or "",
+            "pace": item.get("pace") or item.get("chapter_pacing") or item.get("pacing") or item.get("本章节奏") or "",
+        }
+
+    def _build_standard_outline_text(self, result: dict, *, selected_worldview: str = "", selected_genre: str = "", target_audience: str = "") -> str:
+        """Rebuild step-2 output into the same seven-section text schema used by step 1."""
+        story = result.get("story_summary") if isinstance(result.get("story_summary"), dict) else {}
+        chapter_outline = result.get("chapter_outline") or result.get("outline_chapters") or []
+        if not isinstance(chapter_outline, list):
+            chapter_outline = []
+        normalized = [self._normalize_chapter_item(item, i + 1) for i, item in enumerate(chapter_outline)]
+
+        def pick(*keys, default=""):
+            for key in keys:
+                value = result.get(key)
+                if isinstance(value, str) and value.strip():
+                    return value.strip()
+                if value and not isinstance(value, (dict, list)):
+                    return str(value).strip()
+            return default
+
+        worldview = pick("worldview", default=selected_worldview)
+        core_hooks = result.get("core_hooks") or result.get("core_hooks_list") or ""
+        if isinstance(core_hooks, list):
+            core_hooks = "、".join(str(x).strip() for x in core_hooks if str(x).strip())
+        core_conflict = pick("core_conflict")
+        environment = pick("environment", "story_background")
+        selling_point = pick("selling_point")
+        character_biographies = self._stringify_text(result.get("character_biographies") or result.get("characters") or "")
+
+        opening_conflict = self._stringify_text(story.get("opening_conflict") or result.get("opening_conflict") or "")
+        protagonist_profile = self._stringify_text(story.get("protagonist_profile") or result.get("protagonist_profile") or "")
+        main_events = self._stringify_text(story.get("main_events") or result.get("main_events") or "")
+        ending = self._stringify_text(story.get("ending") or result.get("ending") or "")
+
+        if not normalized:
+            # Keep the model text if it refused structured chapters; this still
+            # preserves user data instead of fabricating chapter cards.
+            fallback = self._stringify_text(result.get("final_text") or result.get("outline") or "")
+            return fallback
+
+        sections = [
+            ("起", "第一阶段"),
+            ("承", "第二阶段"),
+            ("转", "第三阶段"),
+            ("合", "第四阶段"),
+        ]
+        grouped = {key: [] for key, _ in sections}
+        for index, chapter in enumerate(normalized, start=1):
+            section = chapter["section"] or ("起" if index <= 3 else "承" if index <= 6 else "转" if index <= 8 else "合")
+            if section not in grouped:
+                section = "起" if index <= 3 else "承" if index <= 6 else "转" if index <= 8 else "合"
+            grouped[section].append(chapter)
+
+        chapter_parts = []
+        for section_key, section_label in sections:
+            items = grouped.get(section_key) or []
+            if not items:
+                continue
+            theme = next((item.get("section_theme") for item in items if item.get("section_theme")), "")
+            chapter_parts.append(f"{section_label}（{section_key}）：{theme or '剧情推进'}")
+            for item in items:
+                chapter_parts.extend([
+                    "",
+                    f"第{item['chapter']}章：",
+                    f"- 剧情：{self._stringify_text(item.get('plot'))}",
+                    f"- 文章情绪：{self._stringify_text(item.get('article_emotion'))}",
+                    f"- 读者情绪：{self._stringify_text(item.get('reader_emotion'))}",
+                    f"- 本章节奏：{self._stringify_text(item.get('pace'))}",
+                ])
+            chapter_parts.append("")
+
+        return "\n".join([
+            "【一、世界观】",
+            worldview,
+            "",
+            "【二、核心梗】",
+            f"【核心梗】：{self._stringify_text(core_hooks)}",
+            f"【核心冲突】：{core_conflict}",
+            "",
+            "【三、故事背景】",
+            environment,
+            "",
+            "【四、故事梗概】",
+            f"【开场冲突】：{opening_conflict}",
+            f"【主角画像】：{protagonist_profile}",
+            f"【主线事件】：{main_events}",
+            f"【结局】：{ending}",
+            "",
+            "【五、一句话卖点】",
+            selling_point,
+            "",
+            "【六、人物小传】",
+            character_biographies,
+            "",
+            "【七、小说大纲】",
+            "\n".join(chapter_parts).strip(),
+        ]).strip()
+
+    def _normalize_new_outline_result(self, result: dict, *, selected_worldview: str = "", selected_genre: str = "", target_audience: str = "") -> dict:
+        if not isinstance(result, dict):
+            return {"final_text": self._stringify_text(result)}
+        result.setdefault("worldview", selected_worldview)
+        result.setdefault("genre", selected_genre)
+        result.setdefault("audience", target_audience)
+        result["final_text"] = self._build_standard_outline_text(
+            result,
+            selected_worldview=selected_worldview,
+            selected_genre=selected_genre,
+            target_audience=target_audience,
+        )
+        return result
+
     def generate_new_outline(
         self,
         original_outline_text: str,
@@ -927,15 +1057,38 @@ JSON 格式如下：
 3. 使用用户选定的题材：{selected_genre}
 4. 使用用户选定的核心场景：{selected_scene}
 5. 章节数固定十章，按起（1-3）承（4-6）转（7-8）合（9-10）
-6. 只输出 JSON
+6. 第二部分生成后的梗概格式必须和第一部分拆解结果完全一致，否则会影响第三部分小说生成器读取
+7. 只输出 JSON
 
 请严格输出 JSON：
 {{
-  "final_text": "（见下方格式模板）",
-  "storyline_summary": "一句话概括新故事主线",
   "worldview": "{selected_worldview}",
+  "core_hooks": "2-4字短标签，顿号分隔",
+  "core_hooks_list": ["短标签1", "短标签2", "短标签3"],
+  "core_conflict": "一句话描述核心冲突",
   "genre": "{selected_genre}",
-  "audience": "{target_audience}"
+  "audience": "{target_audience}",
+  "environment": "故事背景",
+  "story_summary": {{
+    "opening_conflict": "开场冲突",
+    "protagonist_profile": "主角画像：身份+核心特质+成长弧线",
+    "main_events": "事件1 -> 事件2 -> 事件3 -> ...",
+    "ending": "结局描述"
+  }},
+  "selling_point": "第一人称视角的一句话卖点",
+  "character_biographies": "完整人物小传文本",
+  "chapter_outline": [
+    {{
+      "chapter": 1,
+      "section": "起",
+      "section_theme": "阶段主题名",
+      "plot": "本章剧情描述",
+      "article_emotion": "文章情绪",
+      "reader_emotion": "读者情绪",
+      "pace": "本章节奏"
+    }}
+  ],
+  "final_text": "必须按下方七段式模板完整输出"
 }}
 
 ⚠️ final_text 必须严格按照以下模板格式输出：
@@ -971,7 +1124,33 @@ JSON 格式如下：
 - 读者情绪：{{读者情绪}}
 - 本章节奏：{{节奏描述}}
 
+第2章：
+- 剧情：{{剧情描述}}
+- 文章情绪：{{文章情绪}}
+- 读者情绪：{{读者情绪}}
+- 本章节奏：{{节奏描述}}
+
+第3章：
+- 剧情：{{剧情描述}}
+- 文章情绪：{{文章情绪}}
+- 读者情绪：{{读者情绪}}
+- 本章节奏：{{节奏描述}}
+
+第二阶段（承）：{{阶段主题名}}
+
+第4章：
+- 剧情：{{剧情描述}}
+- 文章情绪：{{文章情绪}}
+- 读者情绪：{{读者情绪}}
+- 本章节奏：{{节奏描述}}
+
 （依次到第10章）
+
+⚠️ 格式硬性规则：
+1. 一级标题只能使用【一、世界观】到【七、小说大纲】，不得改成 Markdown 标题、JSON 说明或自由摘要。
+2. 每章必须保留四个字段：- 剧情： / - 文章情绪： / - 读者情绪： / - 本章节奏：。
+3. 不允许新增【导语】、【章节计划】、【分集大纲】、【商业卖点分析】等额外一级模块。
+4. 人物姓名、性别、身份以本次改编后的人物小传和目标读者为准，不得被原始拆解文本带回旧设定。
 
 原始拆解文本：
 {original_outline_text[:6000]}
@@ -1000,6 +1179,12 @@ JSON 格式如下：
                 result = self._llm_fix_json(result_text, str(parse_err), model=model)
 
             result["all_kept_original"] = False
+            result = self._normalize_new_outline_result(
+                result,
+                selected_worldview=selected_worldview,
+                selected_genre=selected_genre,
+                target_audience=target_audience,
+            )
             return result
 
         except Exception as e:

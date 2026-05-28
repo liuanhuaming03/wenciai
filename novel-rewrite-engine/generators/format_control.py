@@ -1,4 +1,41 @@
+"""Config-backed formatting and cleanup for generated chapter text.
+
+This module only performs deterministic postprocessing: punctuation cleanup,
+sentence-per-line formatting, placeholder removal, and configured low-signal
+line cleanup. It does not call an LLM.
+"""
+
 import re
+
+def _config_pattern(cfgv, key: str, default: str = "") -> re.Pattern:
+    """从配置读取正则片段列表；缺失时使用兼容旧逻辑的默认正则。"""
+    try:
+        value = cfgv(key, None)
+    except Exception:
+        value = None
+    if isinstance(value, list):
+        pattern = "|".join(str(item) for item in value if str(item).strip())
+    elif isinstance(value, str) and value.strip():
+        pattern = value.strip()
+    else:
+        pattern = default or r"(?!)"
+    try:
+        return re.compile(pattern)
+    except re.error:
+        return re.compile(default or r"(?!)")
+
+
+def _config_list(cfgv, key: str, default: list) -> list:
+    try:
+        value = cfgv(key, None)
+    except Exception:
+        value = None
+    if isinstance(value, list):
+        return [str(item) for item in value if str(item).strip()]
+    if isinstance(value, str) and value.strip():
+        return [value.strip()]
+    return default
+
 
 def clean_text_whitespace(text: str) -> str:
     """仅做空白与换行规范化，不做词语替换。"""
@@ -20,7 +57,7 @@ def format_text(text: str, cfgv) -> str:
     - 删除分隔符号行
     """
     indent = cfgv("text_format.paragraph_indent", "")
-    blank_between = bool(cfgv("text_format.blank_line_between_paragraphs", False))
+    blank_between = bool(cfgv("text_format.blank_line_between_paragraphs", True))
     text = re.sub(r"(?m)^\s*[\*\-\#\_]{3,}\s*$", "", text)
     text = re.sub(r"\n{2,}", "\n", text)
     lines = []
@@ -62,6 +99,133 @@ def split_line_for_readability(line: str, max_chars: int, punct: str) -> list:
     if s:
         out.append(s)
     return out
+
+
+def split_sentences_per_line(line: str) -> list:
+    """让一个完整句子独立成行；长句再交给 readability 规则处理。"""
+    s = line.strip()
+    if not s:
+        return []
+    if re.match(r"^【[^】\n]{1,220}】$", s):
+        return [s]
+    if (s.count("“") != s.count("”")) or (s.count("\"") % 2 != 0):
+        return [s]
+
+    parts = []
+    start = 0
+    closers = "”’」』】）》〕）)]"
+    sentence_punct = "。！？；"
+    for idx, ch in enumerate(s):
+        if ch not in sentence_punct:
+            continue
+        end = idx + 1
+        while end < len(s) and s[end] in closers:
+            end += 1
+        part = s[start:end].strip()
+        if part:
+            parts.append(part)
+        start = end
+    tail = s[start:].strip()
+    if tail:
+        parts.append(tail)
+    return parts or [s]
+
+
+def split_multisentence_dialogue_block(text: str) -> str:
+    """把一整段多句对白拆成每句独立引号行。"""
+    raw_text = str(text or "").replace("\r\n", "\n").replace("\r", "\n")
+    out: list[str] = []
+    i = 0
+
+    def split_quote_content(content: str) -> list[str]:
+        content = str(content or "").strip()
+        if not content:
+            return []
+        parts: list[str] = []
+        start = 0
+        for idx, ch in enumerate(content):
+            if ch not in "。！？；":
+                continue
+            part = content[start:idx + 1].strip()
+            if part:
+                parts.append(part)
+            start = idx + 1
+        tail = content[start:].strip()
+        if tail:
+            parts.append(tail)
+        return parts
+
+    def split_quoted(raw: str) -> list[str] | None:
+        s = raw.strip()
+        if not (s.startswith("“") and s.endswith("”") and s.count("“") == 1 and s.count("”") == 1):
+            return None
+        parts = split_quote_content(s[1:-1])
+        if not parts:
+            return [s]
+        if len(parts) <= 1:
+            return [s]
+        return [f"“{part}”" for part in parts]
+
+    def split_inline_quote(match: re.Match) -> str:
+        content = match.group(1)
+        parts = split_quote_content(content)
+        if len(parts) <= 1:
+            return match.group(0)
+        return "\n".join(f"“{part}”" for part in parts)
+
+    raw_text = re.sub(r"“([^”]{1,900})”", split_inline_quote, raw_text, flags=re.DOTALL)
+    src_lines = raw_text.split("\n")
+
+    while i < len(src_lines):
+        line = src_lines[i]
+        s = line.strip()
+        if not s:
+            out.append(line)
+            i += 1
+            continue
+
+        if s.startswith("“") and s.count("“") > s.count("”"):
+            block = [s]
+            i += 1
+            while i < len(src_lines):
+                nxt = src_lines[i].strip()
+                if nxt:
+                    block.append(nxt)
+                if "”" in nxt:
+                    i += 1
+                    break
+                i += 1
+            joined = "".join(block)
+            split_lines = split_quoted(joined)
+            out.extend(split_lines or [joined])
+            continue
+
+        split_lines = split_quoted(s)
+        if split_lines:
+            out.extend(split_lines)
+        else:
+            out.append(line)
+        i += 1
+
+    return "\n".join(out)
+
+
+def split_clauses_per_line(line: str, *, max_chars: int) -> list:
+    """把一个句子里连续动作/信息点按逗号拆成短句行。"""
+    s = line.strip()
+    if not s:
+        return []
+    if re.match(r"^【[^】\n]{1,220}】$", s):
+        return [s]
+    if (s.count("“") != s.count("”")) or (s.count("\"") % 2 != 0):
+        return [s]
+    comma_count = s.count("，") + s.count(",")
+    if comma_count <= 0:
+        return [s]
+    if comma_count < 2 and len(s) <= max_chars:
+        return [s]
+    parts = [part.strip() for part in re.split(r"(?<=[，,])", s) if part.strip()]
+    return parts or [s]
 
 
 def fix_orphan_quote_lines(lines: list) -> list:
@@ -135,6 +299,63 @@ def normalize_line_end_comma(lines: list) -> list:
     return out
 
 
+def remove_atmosphere_filler_lines(lines: list, cfgv) -> list:
+    """删除不推进冲突的氛围空镜句，保留带人物/证据/电话等现场压力的环境信息。"""
+    if not lines:
+        return lines
+    atmosphere_re = _config_pattern(
+        cfgv,
+        "bestseller_format_profile.line_cleanup.atmosphere_patterns",
+    )
+    keep_re = _config_pattern(
+        cfgv,
+        "bestseller_format_profile.line_cleanup.atmosphere_keep_patterns",
+    )
+    out = []
+    for line in lines:
+        s = str(line or "").strip()
+        if atmosphere_re.search(s) and not keep_re.search(s):
+            continue
+        out.append(line)
+    return out
+
+
+def remove_idle_staging_lines(lines: list, cfgv) -> list:
+    """删除无推进的入场摆位、家具摆拍和物件状态收束句。"""
+    if not lines:
+        return lines
+    staging_re = _config_pattern(
+        cfgv,
+        "bestseller_format_profile.line_cleanup.idle_staging_patterns",
+    )
+    progress_re = _config_pattern(
+        cfgv,
+        "bestseller_format_profile.line_cleanup.progress_keep_patterns",
+    )
+    opening_drop_max = int(cfgv("bestseller_format_profile.line_cleanup.idle_staging_opening_drop_max_index", 2) or 2)
+    always_drop_patterns = _config_list(
+        cfgv,
+        "bestseller_format_profile.line_cleanup.idle_staging_always_drop_patterns",
+        [],
+    )
+    out = []
+    for idx, line in enumerate(lines):
+        s = str(line or "").strip()
+        if staging_re.search(s) and not progress_re.search(s):
+            prev_s = str(lines[idx - 1]).strip() if idx > 0 else ""
+            next_s = str(lines[idx + 1]).strip() if idx + 1 < len(lines) else ""
+            if not progress_re.search(prev_s + next_s):
+                continue
+            # 开头两行常是摆位铺垫，即使后面有冲突，也删除不影响信息。
+            if idx <= opening_drop_max:
+                continue
+            # 章尾物件状态通常是氛围收束。
+            if any(pat in s for pat in always_drop_patterns):
+                continue
+        out.append(line)
+    return out
+
+
 def normalize_bestseller_format(text: str, cfgv) -> str:
     """
     按爆款格式画像做二次规整：
@@ -145,18 +366,20 @@ def normalize_bestseller_format(text: str, cfgv) -> str:
     if not cfgv("bestseller_format_profile.enabled", True):
         return text
 
+    if bool(cfgv("bestseller_format_profile.split_multisentence_dialogue", True)):
+        text = split_multisentence_dialogue_block(text)
+
     strip_noise = bool(cfgv("bestseller_format_profile.strip_noise_lines", True))
     remove_number_line = bool(cfgv("bestseller_format_profile.remove_pure_number_lines", True))
     split_long = bool(cfgv("bestseller_format_profile.split_long_lines", True))
+    sentence_per_line = bool(cfgv("bestseller_format_profile.sentence_per_line", True))
+    clause_per_line = bool(cfgv("bestseller_format_profile.clause_per_line", True))
     max_chars = int(cfgv("bestseller_format_profile.max_line_chars", 28))
     punct = cfgv("bestseller_format_profile.split_punctuation", "。！？；")
     opening_hook = bool(cfgv("bestseller_format_profile.enforce_opening_hook_short_line", True))
     opening_max = int(cfgv("bestseller_format_profile.opening_hook_max_chars", 34))
 
-    noise_patterns = [
-        r"^\s*[=\-_*#]{4,}\s*$",
-        r"^\s*\*+\s*\d+\.?\s*$",
-    ]
+    noise_patterns = _config_list(cfgv, "bestseller_format_profile.noise_line_patterns", [])
 
     src_lines = [ln.strip() for ln in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
     merged = []
@@ -177,13 +400,19 @@ def normalize_bestseller_format(text: str, cfgv) -> str:
             if re.match(r"^【[^】\n]{1,220}】$", chunk):
                 merged.append(chunk)
                 continue
-            if split_long:
-                merged.extend(split_line_for_readability(chunk, max_chars=max_chars, punct=punct))
-            else:
-                merged.append(chunk)
+            sentence_chunks = split_sentences_per_line(chunk) if sentence_per_line else [chunk]
+            for sentence_chunk in sentence_chunks:
+                clause_chunks = split_clauses_per_line(sentence_chunk, max_chars=max_chars) if clause_per_line else [sentence_chunk]
+                for clause_chunk in clause_chunks:
+                    if split_long:
+                        merged.extend(split_line_for_readability(clause_chunk, max_chars=max_chars, punct=punct))
+                    else:
+                        merged.append(clause_chunk)
 
     merged = fix_orphan_quote_lines(merged)
     merged = fix_orphan_bracket_lines(merged)
+    merged = remove_atmosphere_filler_lines(merged, cfgv)
+    merged = remove_idle_staging_lines(merged, cfgv)
 
     if opening_hook and merged and len(merged[0]) > opening_max:
         first_split = split_line_for_readability(merged[0], max_chars=opening_max, punct=punct)

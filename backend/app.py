@@ -38,8 +38,11 @@ from flask import Flask, current_app, has_app_context, jsonify, redirect, reques
 from flask_cors import CORS
 
 from routes.history_reference import init_history_reference_routes
+from routes.trace_viewer import init_trace_viewer_routes
 from services.adapter.llm_extractor import LLMExtractor
 from services.auth_bridge import oauth_callback_login, resolve_current_user
+from services.rag_library import RagLibraryService
+from services.trace_viewer import TraceViewerService
 from services.workflow_state import (
     FileWorkflowStateRepository,
     Step1DraftService,
@@ -66,7 +69,7 @@ app.permanent_session_lifetime = timedelta(minutes=120)
 
 KANBAN_BASE_URL = os.getenv("KANBAN_BASE_URL", "https://manager.tianzhi8888.com")
 KANBAN_CLIENT_ID = os.getenv("KANBAN_CLIENT_ID", "wenci")
-KANBAN_CLIENT_SECRET = os.getenv("KANBAN_CLIENT_SECRET", "AE9B82B813A98862200998638D98524C")
+KANBAN_CLIENT_SECRET = os.getenv("KANBAN_CLIENT_SECRET", "")
 KANBAN_REDIRECT_URI = os.getenv("KANBAN_REDIRECT_URI", "")
 
 # 是否启用看板 OAuth 登录（开发环境可设为 false 跳过）
@@ -83,6 +86,9 @@ ANALYSIS_FILE = BASE_DIR / "output" / "novel_environment_output" / "novel_analys
 WORLDVIEW_OPTIONS = ["现代", "年代", "古代", "未来", "玄幻"]
 HISTORY_REFERENCE_RUNS_DIR = PROJECT_ROOT / "novel-splitter" / "runs"
 REWRITE_ENGINE_DIR = PROJECT_ROOT / "novel-rewrite-engine"
+RAG_REFERENCE_DIR = REWRITE_ENGINE_DIR / "data" / "output" / "generated_novels" / "references"
+GENERATION_TRACE_DIR = REWRITE_ENGINE_DIR / "data" / "output" / "generated_novels" / "traces"
+RAG_EXPORT_DIR = REWRITE_ENGINE_DIR / "data" / "output" / "rag_exports"
 WORKFLOW_STATE_DATA_DIR = BASE_DIR / "output" / "workflow_state"
 
 # 模块路径（合并后使用本地包）
@@ -95,8 +101,8 @@ WRITE_JOB_OUTPUT_DIR = BASE_DIR / "output" / "write_jobs"
 WRITE_JOB_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 STEP1_SPLITTER_LOG_PATH = BASE_DIR / "output" / "logs" / "step1-splitter.log"
 
-# 初始化 LLM 提取器（默认使用火山引擎 ARK）
-extractor = LLMExtractor()
+# LLM 提取器懒加载。无 key 的测试/部署检查不应在导入 app 时失败。
+_EXTRACTOR = None
 _SPLITTER_MODULE = None
 _WRITER_MODULE = None
 _STEP1_SPLITTER_LOGGER = None
@@ -105,6 +111,20 @@ WRITE_JOBS = {}
 WRITE_JOBS_LOCK = threading.Lock()
 
 init_history_reference_routes(app, runs_dir=HISTORY_REFERENCE_RUNS_DIR)
+init_trace_viewer_routes(
+    app,
+    frontend_dir=FRONTEND_DIR,
+    project_root=PROJECT_ROOT,
+    trace_service=TraceViewerService(GENERATION_TRACE_DIR, RAG_REFERENCE_DIR),
+    rag_library_service=RagLibraryService(RAG_EXPORT_DIR),
+)
+
+
+def get_extractor() -> LLMExtractor:
+    global _EXTRACTOR
+    if _EXTRACTOR is None:
+        _EXTRACTOR = LLMExtractor()
+    return _EXTRACTOR
 
 
 # ========================================
@@ -349,7 +369,7 @@ def get_writer_module():
         if REWRITE_ENGINE_DIR.exists():
             from services.rewrite_engine import bridge as mod
         else:
-            from services.writer import novel_generator as mod
+            from legacy.writer import novel_generator as mod
         _WRITER_MODULE = mod
     return _WRITER_MODULE
 
@@ -680,7 +700,7 @@ def rebuild_blueprint_from_framework(framework_text: str, model: str) -> dict:
     if not text:
         return {}
     try:
-        from services.writer.novel_generator import extract_blueprint
+        from legacy.writer.novel_generator import extract_blueprint
 
         blueprint = extract_blueprint(text, str(model or "volc")) or {}
         if blueprint:
@@ -1756,7 +1776,7 @@ def workflow_parse():
     if len(text) < 80:
         return bad_request("输入内容过短，请至少提供较完整的爆款小说拆解内容")
 
-    result = extractor.parse_and_extract(text=text, model=model)
+    result = get_extractor().parse_and_extract(text=text, model=model)
     parsed_outline = result.get("parsed_outline", {})
 
     if "error" in parsed_outline and not parsed_outline.get("raw_text"):
@@ -1783,7 +1803,7 @@ def workflow_relationships():
     if not outline_text:
         return bad_request("请先提供爆款小说拆解内容")
 
-    result = extractor.extract_relationships_from_outline(outline_text=outline_text, model=model)
+    result = get_extractor().extract_relationships_from_outline(outline_text=outline_text, model=model)
     if "error" in result:
         return jsonify(result), 500
     return jsonify(result)
@@ -1822,7 +1842,7 @@ def workflow_environment():
     if len(selected_genres) > 1:
         return bad_request("题材最多只能选择 1 个")
 
-    result = extractor.replace_environment(
+    result = get_extractor().replace_environment(
         original_outline_text=original_outline_text,
         parsed_outline=parsed_outline,
         relationship_data=relationship_data,
@@ -1884,7 +1904,7 @@ def workflow_environment_bundle():
     if not isinstance(scene_pool, list) or not scene_pool:
         scene_pool = ANALYSIS_METADATA.get("all_scenes") or ANALYSIS_METADATA.get("worldview_scene_mapping", {}).get(selected_worldview, [])[:80]
 
-    result = extractor.generate_environment_characters_bundle(
+    result = get_extractor().generate_environment_characters_bundle(
         original_outline_text=original_outline_text,
         parsed_outline=parsed_outline,
         relationship_data=relationship_data,
@@ -1929,7 +1949,7 @@ def workflow_characters():
     if not environment_result:
         return bad_request("缺少候选小说方向 / 场景数据")
 
-    result = extractor.replace_characters_with_constraints(
+    result = get_extractor().replace_characters_with_constraints(
         parsed_outline=parsed_outline,
         relationship_data=relationship_data,
         environment_result=environment_result,
@@ -1966,7 +1986,7 @@ def workflow_storyline():
     if not character_result:
         return bad_request("缺少人物替换结果")
 
-    result = extractor.generate_new_storyline(
+    result = get_extractor().generate_new_storyline(
         parsed_outline=parsed_outline,
         environment_result=environment_result,
         character_result=character_result,
@@ -2009,7 +2029,7 @@ def workflow_framework_bundle():
     if not character_result:
         return bad_request("缺少人物替换结果")
 
-    result = extractor.generate_full_framework_bundle(
+    result = get_extractor().generate_full_framework_bundle(
         original_outline_text=original_outline_text,
         parsed_outline=parsed_outline,
         relationship_data=relationship_data,
@@ -2057,7 +2077,7 @@ def workflow_framework():
     if not storyline_result:
         return bad_request("缺少新故事主线结果")
 
-    result = extractor.generate_new_framework(
+    result = get_extractor().generate_new_framework(
         original_outline_text=original_outline_text,
         parsed_outline=parsed_outline,
         relationship_data=relationship_data,
@@ -2400,7 +2420,7 @@ def pipeline_write_chapter_rewrite_selection():
     next_context = str(data.get("next_context") or "").strip()
 
     try:
-        from services.writer.novel_generator import llm
+        from legacy.writer.novel_generator import llm
 
         system_prompt = (
             "你是一位专业的小说编辑。请严格根据作者的要求，改写下面的小说段落。"
@@ -2475,7 +2495,7 @@ def generate_worldview():
     if len(extra_info) > 500:
         return bad_request("补充信息不能超过500字")
 
-    result = extractor.generate_worldview(
+    result = get_extractor().generate_worldview(
         model=model,
         prompt_mode=prompt_mode,
         custom_prompt=custom_prompt,
@@ -2520,7 +2540,7 @@ def generate_characters():
     if len(extra_info) > 500:
         return bad_request("补充信息不能超过500字")
 
-    result = extractor.generate_characters(
+    result = get_extractor().generate_characters(
         model=model,
         prompt_mode=prompt_mode,
         custom_prompt=custom_prompt,
@@ -2567,8 +2587,13 @@ def get_demo_split_result():
     relationship_path = next((path for path in relationship_candidates if path.exists()), None)
 
     try:
-        with open(result_path, "r", encoding="utf-8") as f:
-            split_result = f.read()
+        if result_path:
+            with open(result_path, "r", encoding="utf-8") as f:
+                split_result = f.read()
+        else:
+            snapshot = SNAPSHOT_DIR / "step0_split.json"
+            payload = json.loads(snapshot.read_text(encoding="utf-8"))
+            split_result = str((payload.get("output") or {}).get("split_result") or "")
     except (FileNotFoundError, TypeError):
         return jsonify({"error": "示例拆解结果文件不存在"}), 404
 
@@ -2576,6 +2601,14 @@ def get_demo_split_result():
     if relationship_path and relationship_path.exists():
         with open(relationship_path, "r", encoding="utf-8") as f:
             relationship_data = json.load(f)
+    elif (SNAPSHOT_DIR / "step0_split.json").exists():
+        payload = json.loads((SNAPSHOT_DIR / "step0_split.json").read_text(encoding="utf-8"))
+        relationship_data = {
+            "target_audience": "女频",
+            "genre": "豪门恩怨",
+            "relationship_data": {"relationship_summary": "示例拆解快照"},
+            **(payload.get("output") or {}),
+        }
 
     return jsonify(
         {
@@ -2603,7 +2636,7 @@ def analyze_text():
     if len(text) < 50:
         return bad_request("文本内容太短，请提供更多小说内容（至少50个字符）")
 
-    result = extractor.extract_characters(text)
+    result = get_extractor().extract_characters(text)
 
     if "error" in result:
         return jsonify(result), 500
@@ -2661,7 +2694,7 @@ def workflow_analyze_outline():
         return bad_request("输入内容过短，请至少提供较完整的爆款小说拆解内容")
 
     print("[Info] 正在调用大模型进行结构化解析 + 人物关系抽取 + 元信息分析...", flush=True)
-    result = extractor.analyze_outline_metadata(text=text, model=model)
+    result = get_extractor().analyze_outline_metadata(text=text, model=model)
     result = merge_outline_analysis_with_fallback(text, result)
 
     parsed_outline = result.get("parsed_outline", {})
@@ -2769,7 +2802,7 @@ def workflow_generate_characters():
 
     try:
         system_prompt = "你是一个专业的小说创作专家，擅长根据不同的世界观和题材设定来创造生动的人物。"
-        result = extractor._chat(model=model, system_prompt=system_prompt, user_prompt=prompt)
+        result = get_extractor()._chat(model=model, system_prompt=system_prompt, user_prompt=prompt)
         new_bios = result if isinstance(result, str) else str(result)
 
         print("========== [新流程] 候选人物小传生成完成 ==========\n", flush=True)
@@ -2816,7 +2849,7 @@ def workflow_generate_new_outline():
     print(f"[Info] 世界观: {selected_worldview}, 题材: {selected_genre}, 频道: {target_audience}", flush=True)
     print(f"[Info] 核心场景: {selected_scene}", flush=True)
 
-    result = extractor.generate_new_outline(
+    result = get_extractor().generate_new_outline(
         original_outline_text=original_outline_text,
         parsed_outline=parsed_outline,
         relationship_data=relationship_data,
@@ -2854,7 +2887,7 @@ def workflow_match_hooks():
     worldview = data.get("worldview", "")
     model = data.get("model", "volcengine")
 
-    result = extractor.match_hooks_standalone(
+    result = get_extractor().match_hooks_standalone(
         candidate_keywords=candidate_keywords,
         story_summary=story_summary,
         environment=environment,

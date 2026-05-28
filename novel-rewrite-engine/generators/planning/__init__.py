@@ -1,2 +1,1 @@
-"""Planning layer: outline parsing, blueprinting, chapter plans and scene cards."""
-
+"""Planning layer: current-chapter inputs, source progress, and scene cards."""

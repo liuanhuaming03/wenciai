@@ -36,11 +36,9 @@
 ## 当前推荐命令
 
 ```bash
-python3.13 scripts/run_generation.py data/input/508_许你一场流星念_拆解结果.txt --model gpt5.4 --save-blueprint
+python3.13 scripts/run_generation.py data/input/508_许你一场流星念_拆解结果.txt --model gpt5.4
 python3.13 scripts/validate_config.py
 python3.13 scripts/rebuild_rag.py
-python3.13 scripts/analyze_bestseller_corpus.py data/corpus_100
-python3.13 scripts/diagnose_generation.py data/output/generated_novels/result/xxx.txt
-python3.13 scripts/score_results.py data/output/generated_novels/result/xxx.txt
-python3.13 scripts/format_tomato_all_like_model_romantic.py --overwrite
+python3.13 scripts/audit_unused_code.py
+python3.13 scripts/clean_runtime_artifacts.py
 ```

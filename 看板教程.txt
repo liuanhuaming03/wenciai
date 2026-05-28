@@ -84,7 +84,7 @@ app.permanent_session_lifetime = timedelta(minutes=30)  # Session 有效期 30 �
 
 RUOYI_BASE_URL = "https://manager.tianzhi8888.com"  # 看板系统的访问地址
 CLIENT_ID = "wenci"
-CLIENT_SECRET = "AE9B82B813A98862200998638D98524C"
+CLIENT_SECRET = "your-kanban-client-secret"
 REDIRECT_URI = "http://124.174.31.51/auth/callback" # 本系统的回调地址
 
 # --- 2. 全局拦截器 (保安) ---
