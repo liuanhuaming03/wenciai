@@ -103,7 +103,7 @@ FLASK_SECRET_KEY=你自己设定的一个随机长字符串
 # 看板配置（一般不需要改）
 KANBAN_BASE_URL=https://manager.tianzhi8888.com
 KANBAN_CLIENT_ID=wenci
-KANBAN_CLIENT_SECRET=AE9B82B813A98862200998638D98524C
+KANBAN_CLIENT_SECRET=your-kanban-client-secret
 KANBAN_REDIRECT_URI=http://124.174.31.51/auth/callback
 ```
 

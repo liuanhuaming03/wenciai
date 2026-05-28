@@ -5,16 +5,16 @@
 // 文辞AI - 前端主逻辑（合并改编设定页版本）
 // ========================================
 
-// API 基地址：生产环境为空（同域 Nginx 代理），开发环境改为 'http://localhost:5002'
-const API_BASE = 'http://localhost:5002';
+// API 基地址：自动检测环境，本地开发用 localhost，生产环境为空（同域 Nginx 代理）
+const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:5002' : '';
 
 let graphChart = null;
 let originalGraphChart = null;
 let newGraphChart = null;
 
 const GROUP_COLOR_POOL = ["#00d4ff", "#ff006e", "#ffbe0b", "#8892a4", "#00f5d4", "#b24bff", "#39ff14", "#fb5607", "#8338ec", "#3a86ff"];
-const TOTAL_STEPS = 7;
-const TOTAL_PROGRESS_STEPS = 3;
+const TOTAL_STEPS = 8;
+const TOTAL_PROGRESS_STEPS = 4;
 const MAX_GENRE_SELECTION = 1;
 
 const WORLDVIEW_OPTIONS_MAP = {
@@ -143,7 +143,7 @@ function hidePageLoading() {
 }
 
 async function postJSON(url, payload) {
-    const res = await fetch(API_BASE + url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const res = await fetch(API_BASE + appendUserQuery(url), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), credentials: "include" });
     const data = await res.json(); if (!res.ok || data.error) throw new Error(data.error || "请求失败"); return data;
 }
 
@@ -309,7 +309,7 @@ function applyWriteJobStatus(job) {
 async function pollWriteJobStatus(jobId) {
     if (!jobId || workflowState.writePollBusy) return; workflowState.writePollBusy = true;
     try {
-        const res = await fetch(`${API_BASE}/api/pipeline/write/status/${jobId}`); const data = await res.json();
+        const res = await fetch(API_BASE + appendUserQuery(`/api/pipeline/write/status/${jobId}`), { credentials: "include" }); const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || "获取正文生成状态失败");
         applyWriteJobStatus(data);
         if (data.status === "completed" || data.status === "error") stopWriteJobPolling();
@@ -354,13 +354,18 @@ function enterModule(module) {
         syncRewriteFrameworkInput(); switchToStep(7); getEl("rewrite-framework-text")?.focus();
         if (getCurrentFrameworkText()) showSuccess("已进入 AI重写模块，可以直接生成正文");
         else showSuccess("已进入 AI重写模块，请先粘贴或上传最终框架");
+        return;
+    }
+    if (module === "intro") {
+        enterIntroEdit(); showSuccess("已进入 导语优化模块"); return;
     }
 }
 
 function getProgressStepForStage(step) {
     if (step <= 1) return 1;
     if (step <= 6) return 2;
-    return 3;
+    if (step <= 7) return 3;
+    return 4;
 }
 
 function updateAdaptationSubsteps(step) {

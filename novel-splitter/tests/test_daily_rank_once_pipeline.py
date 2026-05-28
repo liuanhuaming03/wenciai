@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path("/Users/anan/PycharmProjects/wenciai/novel-splitter")
 PIPELINE_PATH = PROJECT_ROOT / "scripts" / "daily_rank_once_pipeline.py"
 TIANZHI_PATH = PROJECT_ROOT / "scripts" / "tianzhi" / "scripts" / "fetch_tianzhi_daily_top.py"
 SPLITTER_PATH = PROJECT_ROOT / "novel_splitter1.0.py"
@@ -365,18 +365,17 @@ class DailyRankOncePipelineTests(unittest.TestCase):
         self.assertEqual("傅淮川", relationship_data["relationships"][0]["target"])
 
 
-    def test_splitter_parse_args_supports_fast_history_and_rag_corpus_flags(self):
+    def test_splitter_parse_args_supports_fast_history_flag(self):
         splitter_mod = load_module("novel_splitter_runtime_fast_flag", SPLITTER_PATH)
 
         original_argv = sys.argv[:]
         try:
-            sys.argv = ["novel_splitter1.0.py", "input.txt", "--fast-history", "--rag-corpus-mode"]
+            sys.argv = ["novel_splitter1.0.py", "input.txt", "--fast-history"]
             args = splitter_mod.parse_args()
         finally:
             sys.argv = original_argv
 
         self.assertTrue(args.fast_history)
-        self.assertTrue(args.rag_corpus_mode)
 
     def test_build_splitter_runner_passes_fast_history_flag(self):
         pipeline_mod = load_module("daily_rank_once_pipeline_fast_runner", PIPELINE_PATH)
@@ -414,7 +413,6 @@ class DailyRankOncePipelineTests(unittest.TestCase):
 
         self.assertEqual("success", result.status)
         self.assertIn("--fast-history", captured["command"])
-        self.assertIn("--rag-corpus-mode", captured["command"])
 
 
 if __name__ == "__main__":

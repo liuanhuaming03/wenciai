@@ -134,7 +134,7 @@ def test_post_process_remove_blanks_replaces_placeholder_values(monkeypatch):
 def test_generate_split_result_runs_blank_fill_after_outline_checks(monkeypatch):
     raw_result = "【六、人物小传】\n【最终结局】：无"
 
-    monkeypatch.setattr(novel_splitter, "call_openai_compatible_api", lambda config, novel_text, retry_feedback="", corpus_mode=False: raw_result)
+    monkeypatch.setattr(novel_splitter, "call_openai_compatible_api", lambda config, novel_text, retry_feedback="": raw_result)
     monkeypatch.setattr(novel_splitter, "extract_original_chapters", lambda novel_text: [])
     monkeypatch.setattr(novel_splitter, "detect_chapter_alignment_issues", lambda result, chapters: [])
     monkeypatch.setattr(novel_splitter, "detect_plot_detail_issues", lambda result: [])
@@ -157,26 +157,6 @@ def test_generate_split_result_runs_blank_fill_after_outline_checks(monkeypatch)
     )
 
     assert result == "【六、人物小传】\n【最终结局】：全文未交代明确归宿，于故事尾声淡出。"
-
-
-def test_corpus_mode_prompt_preserves_source_chapter_count(monkeypatch):
-    monkeypatch.setattr(
-        novel_splitter,
-        "extract_original_chapters",
-        lambda novel_text: [
-            {"number": 1, "title": "第一章", "content": "第一章内容"},
-            {"number": 2, "title": "第二章", "content": "第二章内容"},
-            {"number": 3, "title": "第三章", "content": "第三章内容"},
-        ],
-    )
-    monkeypatch.setattr(novel_splitter, "build_chapter_anchor_snippets", lambda text: [text])
-
-    messages = novel_splitter.build_messages("测试正文", corpus_mode=True)
-    joined = "\n".join(item["content"] for item in messages)
-
-    assert "必须输出 3 章" in joined
-    assert "不得补齐为10章" in joined
-    assert "章节数必须等于原文实际章节数" in joined
 
 
 def test_rewrite_outline_chapters_individually_only_rewrites_problem_chapters(monkeypatch):
@@ -252,7 +232,7 @@ def test_rewrite_outline_chapters_individually_only_rewrites_problem_chapters(mo
 
 
 def test_generate_split_result_prints_stats_summary(monkeypatch, capsys):
-    monkeypatch.setattr(novel_splitter, "call_openai_compatible_api", lambda config, novel_text, retry_feedback="", corpus_mode=False: "【七、小说大纲】\nok")
+    monkeypatch.setattr(novel_splitter, "call_openai_compatible_api", lambda config, novel_text, retry_feedback="": "【七、小说大纲】\nok")
     monkeypatch.setattr(novel_splitter, "extract_original_chapters", lambda novel_text: [])
     monkeypatch.setattr(novel_splitter, "detect_chapter_alignment_issues", lambda result, chapters: [])
     monkeypatch.setattr(novel_splitter, "detect_plot_detail_issues", lambda result: [])

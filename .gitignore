@@ -40,3 +40,12 @@ novel-rewrite-engine/config/secrets/model_api_keys.json.bak.local_*
 
 # 后端输出
 backend/output/
+
+# 模型 API 密钥文件（各模块下）
+**/model_api_keys.json
+
+# Baycode
+.baycode/
+
+# macOS
+.DS_Store

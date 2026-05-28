@@ -114,7 +114,9 @@ OUTLINE_RAG = c("outline_rag", {}) or {}
 # ═══════════════════════════════════════════
 def _build_model_cfg() -> dict:
     result = {}
-    for name in [k for k in KC if not k.startswith("_")]:
+    # 优先读取 JSON 配置中的键；若 JSON 为空，则默认至少尝试 volcengine（从环境变量读取）
+    names = [k for k in KC if not k.startswith("_")] or ["volcengine"]
+    for name in names:
         def pick(env, keys, fb=""):
             v = os.getenv(env, "").strip()
             if v: return v
@@ -126,7 +128,7 @@ def _build_model_cfg() -> dict:
         result[name] = {
             "api_key":  pick(f"{name.upper()}_API_KEY",  [name, "api_key"]),
             "base_url": pick(f"{name.upper()}_BASE_URL", [name, "base_url"]),
-            "model_id": pick(f"{name.upper()}_MODEL_ID", [name, "model_id"]),
+            "model_id": pick(f"{name.upper()}_MODEL_ID", [name, "model_id"]) or pick(f"{name.upper()}_MODEL", [name, "model"]),
         }
     return result
 
@@ -143,32 +145,19 @@ def llm(system: str, user: str, model: str = DEF_MOD,
     if not api_key:
         raise RuntimeError(f"[{model}] API Key 未配置")
 
-    is_volc = "volces.com" in conf.get("base_url", "")
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     retry   = c("llm_settings.retry_times", 3)
     sleep   = c("llm_settings.retry_sleep", 2)
 
-    if is_volc:
-        url     = conf["base_url"].rstrip("/") + "/responses"
-        payload = {
-            "model":             conf["model_id"],
-            "stream":            False,
-            "temperature":       temperature,
-            "max_output_tokens": int(max_tokens),
-            "input": [{"role": "user", "content": [
-                {"type": "input_text", "text": f"{system}\n\n{user}"}
-            ]}],
-        }
-    else:
-        url     = conf["base_url"].rstrip("/") + "/chat/completions"
-        payload = {
-            "model":       conf["model_id"],
-            "temperature": temperature,
-            "stream":      False,
-            "messages":    [{"role": "system", "content": system},
-                            {"role": "user",   "content": user}],
-            "max_tokens":  int(max_tokens),
-        }
+    url     = conf["base_url"].rstrip("/") + "/chat/completions"
+    payload = {
+        "model":       conf["model_id"],
+        "temperature": temperature,
+        "stream":      False,
+        "messages":    [{"role": "system", "content": system},
+                        {"role": "user",   "content": user}],
+        "max_tokens":  int(max_tokens),
+    }
 
     last_err = None
     for attempt in range(1, retry + 1):
@@ -176,8 +165,7 @@ def llm(system: str, user: str, model: str = DEF_MOD,
             r = requests.post(url, headers=headers, json=payload, timeout=120)
             r.raise_for_status()
             d = r.json()
-            return (d["output"][0]["content"][0]["text"].strip() if is_volc
-                    else d["choices"][0]["message"]["content"].strip())
+            return d["choices"][0]["message"]["content"].strip()
         except Exception as e:
             last_err = e
             if attempt < retry:

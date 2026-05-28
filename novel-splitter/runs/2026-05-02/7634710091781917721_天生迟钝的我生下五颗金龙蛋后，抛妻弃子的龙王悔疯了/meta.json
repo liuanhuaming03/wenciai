@@ -1,0 +1,11 @@
+{
+  "date": "2026-05-02",
+  "rank": 5,
+  "book_id": "7634710091781917721",
+  "title": "天生迟钝的我生下五颗金龙蛋后，抛妻弃子的龙王悔疯了",
+  "rank_count": 1,
+  "first_rank_time": "2026-05-02T09:10:02",
+  "publish_time": "2026-05-01T08:13:35",
+  "status": "split_failed",
+  "fail_reason": "读取文件:   0%|\u001b[36m          \u001b[0m| 0/100 [00:00<?, ?%/s]\n读取文件: 100%|\u001b[36m██████████\u001b[0m| 100/100 [00:00<00:00, 1889326.13%/s]\n\nAI 分析中:   0%|\u001b[32m          \u001b[0m| 0/100 [00:00<?, ?%/s]\n调用 deepseek-v3-2-251201:   0%|\u001b[32m          \u001b[0m| 0/100 [00:00<?, ?%/s]\n调用 deepseek-v3-2-251201:  50%|\u001b[32m█████     \u001b[0m| 50/100 [01:45<01:45,  2.11s/%]\n调用 deepseek-v3-2-251201: 100%|\u001b[32m██████████\u001b[0m| 100/100 [01:45<00:00,  1.06s/%]\n\nAI 分析中:   0%|\u001b[32m          \u001b[0m| 0/100 [00:00<?, ?%/s]\n调用 deepseek-v3-2-251201:   0%|\u001b[32m          \u001b[0m| 0/100 [00:00<?, ?%/s]\n调用 deepseek-v3-2-251201:  50%|\u001b[32m█████     \u001b[0m| 50/100 [01:44<01:44,  2.10s/%]\n调用 deepseek-v3-2-251201: 100%|\u001b[32m██████████\u001b[0m| 100/100 [01:44<00:00,  1.05s/%]\nTraceback (most recent call last):\n  File \"/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py\", line 2394, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py\", line 2390, in main\n    return run_cli(args)\n           ^^^^^^^^^^^^^\n  File \"/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py\", line 2355, in run_cli\n    result = generate_split_result(\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/anan/PycharmProjects/wenciai/novel-splitter/novel_splitter1.0.py\", line 2251, in generate_split_result\n    raise RuntimeError(\nRuntimeError: 大纲质量校验未通过，已停止保存结果。\n- 拆解第5章剧情过长（约236字），超出建议长度\n- 拆解第6章剧情过长（约221字），超出建议长度\n- 拆解第7章剧情过长（约217字），超出建议长度\n- 拆解第8章剧情过长（约247字），超出建议长度"
+}

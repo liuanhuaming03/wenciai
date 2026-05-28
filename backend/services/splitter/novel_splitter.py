@@ -466,38 +466,6 @@ def build_chapter_alignment_rules(novel_text: str) -> str:
     )
 
 
-def build_corpus_chapter_alignment_rules(novel_text: str) -> str:
-    """Build chapter rules for RAG corpus outlines: preserve source chapter count."""
-    chapters = extract_original_chapters(novel_text)
-    if not chapters:
-        return (
-            "\n\n## 【RAG语料建库章节约束】\n"
-            "本次是 RAG 语料建库拆解，不是生成输入拆解。若原文没有明确章节，请按原文自然段落推进保守拆分，"
-            "但不得强制补齐为10章。\n"
-        )
-
-    chapter_lines = []
-    for chapter in chapters:
-        anchors = build_chapter_anchor_snippets(str(chapter["content"]))
-        line = f"原文第{chapter['number']}章标题：{str(chapter['title']).strip() or '无标题'}"
-        if anchors:
-            line += f"；锚点：{' / '.join(anchors)}"
-        chapter_lines.append(line)
-
-    chapter_count = len(chapters)
-    return (
-        "\n\n## 【RAG语料建库章节约束】\n"
-        f"本次是 RAG 语料建库拆解，不是生成输入拆解。已识别原文共 {chapter_count} 个章节。\n"
-        f"输出【八、小说大纲】时必须输出 {chapter_count} 章，章节数必须等于原文实际章节数；"
-        "不得补齐为10章，不得把原文章节强行合并、拆分或重排。\n"
-        "第X章只能概括原文第X章的内容；若某章信息少，可以写得简洁，但不能跨章借用剧情。\n"
-        "阶段按原文章节进度百分比分配：0%-30%为【起】，30%-60%为【承】，60%-80%为【转】，80%-100%为【合】。\n"
-        "每章仍需保留“剧情、文章情绪、读者情绪、本章节奏”四个字段。\n"
-        "以下仅提供原文章节索引，正文仍以上方完整原文为准：\n\n"
-        + "\n\n".join(chapter_lines)
-    )
-
-
 @dataclass
 class SplitConfig:
     api_key: str = DEFAULT_API_KEY
@@ -653,16 +621,12 @@ def read_input_text(path: Optional[str]) -> str:
     return sys.stdin.read().strip()
 
 
-def build_user_prompt(novel_text: str, force_complete: bool = False, corpus_mode: bool = False) -> str:
+def build_user_prompt(novel_text: str, force_complete: bool = False) -> str:
     """Build the final user prompt sent to the model."""
-    chapter_alignment_rules = (
-        build_corpus_chapter_alignment_rules(novel_text)
-        if corpus_mode
-        else build_chapter_alignment_rules(novel_text)
-    )
+    chapter_alignment_rules = build_chapter_alignment_rules(novel_text)
 
     completion_guard = ""
-    if force_complete and not corpus_mode:
+    if force_complete:
         completion_guard = """
 
 ## 【完整输出强约束】
@@ -673,12 +637,6 @@ def build_user_prompt(novel_text: str, force_complete: bool = False, corpus_mode
 5. 只有在【八、小说大纲】第10章写完后，才允许停止输出。
 6. 若已识别到原文章节，则输出第X章时只能对应原文第X章，不得跨章挪用剧情。
 7. 【八、小说大纲】中的“剧情”必须写成一段完整、细致的剧情摘要，按时间顺序讲清楚本章主要推进，方便后续逐章分析剧情，不得写成一句含混总结；整行建议约100-200字。
-"""
-    elif corpus_mode:
-        completion_guard = """
-
-## 【RAG语料模式覆盖规则】
-若上方通用提示词中出现“固定10章”“第1章到第10章”等要求，本次以这里为准：章节数必须尊重原文实际章节数，不得补齐为10章。
 """
 
     return f"""{PROMPT_RULES}{chapter_alignment_rules}{completion_guard}
@@ -694,35 +652,23 @@ def build_messages(
     novel_text: str,
     force_complete: bool = False,
     retry_feedback: str = "",
-    corpus_mode: bool = False,
 ) -> list[dict[str, str]]:
     """Construct chat messages for an OpenAI-compatible API."""
-    if corpus_mode:
-        system_message = (
-            "你是一个严格遵守格式的短篇小说拆解助手。"
-            "必须只输出最终拆解结果，不要解释，不要分析过程，不要添加任何多余内容。"
-            "任何字段都禁止输出“无”“无信息”“未提及”“不明”等空洞占位词。"
-            "遇到信息不足时，必须基于原文做保守推断，给出最小但有意义的描述。"
-            "必须严格保持八大模块；【八、小说大纲】章节数必须等于原文实际章节数，不得补齐为10章。"
-            "如果原文存在明确章节，输出第X章时必须只概括原文第X章，不得跨章借用事件。"
-            "每章“剧情”尽量写到100-200字，写到只看这一行就能基本看懂本章发生了什么。"
-        )
-    else:
-        system_message = (
-            "你是一个严格遵守格式的短篇小说拆解助手。"
-            "必须只输出最终拆解结果，不要解释，不要分析过程，不要添加任何多余内容。"
-            "任何字段都禁止输出“无”“无信息”“未提及”“不明”等空洞占位词。"
-            "遇到信息不足时，必须基于原文做保守推断，给出最小但有意义的描述。"
-            "必须严格保持八大模块和10章结构。"
-            "如果原文存在明确章节，输出第X章时必须只概括原文第X章，不得跨章借用事件。"
-            "【八、小说大纲】里每章的“剧情”必须写成一段完整、细致的剧情摘要，按时间顺序讲清楚本章主要推进。"
-            "每章“剧情”尽量写到100-200字，写到只看这一行就能基本看懂本章发生了什么。"
-        )
+    system_message = (
+        "你是一个严格遵守格式的短篇小说拆解助手。"
+        "必须只输出最终拆解结果，不要解释，不要分析过程，不要添加任何多余内容。"
+        "任何字段都禁止输出“无”“无信息”“未提及”“不明”等空洞占位词。"
+        "遇到信息不足时，必须基于原文做保守推断，给出最小但有意义的描述。"
+        "必须严格保持八大模块和10章结构。"
+        "如果原文存在明确章节，输出第X章时必须只概括原文第X章，不得跨章借用事件。"
+        "【八、小说大纲】里每章的“剧情”必须写成一段完整、细致的剧情摘要，按时间顺序讲清楚本章主要推进。"
+        "每章“剧情”尽量写到100-200字，写到只看这一行就能基本看懂本章发生了什么。"
+    )
 
-    if force_complete and not corpus_mode:
+    if force_complete:
         system_message += "必须完整写完全部八大模块和10章大纲，禁止提前结束或省略后半部分。"
 
-    user_message = build_user_prompt(novel_text, force_complete, corpus_mode=corpus_mode)
+    user_message = build_user_prompt(novel_text, force_complete)
     if retry_feedback.strip():
         user_message += f"\n\n## 【上次输出纠正要求】\n{retry_feedback.strip()}"
 
@@ -852,14 +798,9 @@ def call_model_with_messages(
         raise RuntimeError(f"无法解析 API 返回内容：{raw}") from exc
 
 
-def call_openai_compatible_api(
-    config: SplitConfig,
-    novel_text: str,
-    retry_feedback: str = "",
-    corpus_mode: bool = False,
-) -> str:
+def call_openai_compatible_api(config: SplitConfig, novel_text: str, retry_feedback: str = "") -> str:
     """Call the configured API for novel splitting."""
-    messages = build_messages(novel_text, retry_feedback=retry_feedback, corpus_mode=corpus_mode)
+    messages = build_messages(novel_text, retry_feedback=retry_feedback)
     return call_model_with_messages(config, messages, use_openai_lib=False, progress_desc="AI 分析中")
 
 
@@ -1105,32 +1046,6 @@ def detect_chapter_alignment_issues(result_text: str, original_chapters: list[di
         plot = plots.get(chapter_num, "")
         issues.extend(detect_plot_alignment_for_chapter(plot, chapter_num, chapter_map))
     return issues
-
-
-def detect_source_chapter_count_issues(result_text: str, original_chapters: list[dict[str, str | int]]) -> list[str]:
-    """In corpus mode, require outline chapter cards to match source chapter count."""
-    if not original_chapters:
-        return []
-    expected = len(original_chapters)
-    plots = extract_outline_chapter_plots(result_text)
-    actual = len(plots)
-    if actual == expected:
-        return []
-    return [f"RAG语料模式章节数不一致：原文{expected}章，但【八、小说大纲】输出了{actual}章"]
-
-
-def build_source_chapter_count_retry_feedback(
-    issues: list[str],
-    original_chapters: Optional[list[dict[str, str | int]]] = None,
-) -> str:
-    if not issues:
-        return ""
-    expected = len(original_chapters or [])
-    return (
-        "你上一次输出不符合 RAG 语料建库章节规则。\n"
-        f"原文实际章节数是 {expected} 章，【八、小说大纲】必须输出同样数量的章节卡。\n"
-        "不得补齐为10章，不得合并原文章节，不得拆分原文章节。请重写整份拆解结果。"
-    )
 
 
 def build_alignment_retry_feedback(
@@ -2664,7 +2579,6 @@ def generate_split_result(
     use_openai_lib: bool = False,
     max_alignment_retries: int = 2,
     fast_history: bool = False,
-    corpus_mode: bool = False,
 ) -> str:
     """Generate result text with strict anti-spoiler chapter-alignment validation."""
     global LAST_SPLIT_STATS_SNAPSHOT
@@ -2675,7 +2589,7 @@ def generate_split_result(
     last_issues: list[str] = []
     previous_issues: list[str] = []
 
-    if fast_history or corpus_mode:
+    if fast_history:
         max_alignment_retries = min(max_alignment_retries, 1)
         enable_chapter_rewrite = False
     else:
@@ -2684,12 +2598,7 @@ def generate_split_result(
 
     try:
         for attempt in range(max_alignment_retries + 1):
-            result = call_openai_compatible_api(
-                config,
-                novel_text,
-                retry_feedback=retry_feedback,
-                corpus_mode=corpus_mode,
-            )
+            result = call_openai_compatible_api(config, novel_text, retry_feedback=retry_feedback)
 
             # 只在明确启用时才进行逐章重写
             if enable_chapter_rewrite and len(original_chapters) == 10:
@@ -2702,9 +2611,8 @@ def generate_split_result(
                 )
 
             alignment_issues = detect_chapter_alignment_issues(result, original_chapters)
-            source_count_issues = detect_source_chapter_count_issues(result, original_chapters) if corpus_mode else []
             detail_issues = detect_plot_detail_issues(result)
-            last_issues = alignment_issues + source_count_issues + detail_issues
+            last_issues = alignment_issues + detail_issues
             if not last_issues:
                 return post_process_remove_blanks(
                     config,
@@ -2731,8 +2639,6 @@ def generate_split_result(
                 feedback_parts: list[str] = []
                 if alignment_issues:
                     feedback_parts.append(build_alignment_retry_feedback(alignment_issues, original_chapters))
-                if source_count_issues:
-                    feedback_parts.append(build_source_chapter_count_retry_feedback(source_count_issues, original_chapters))
                 if detail_issues:
                     feedback_parts.append(build_plot_detail_retry_feedback(detail_issues))
                 retry_feedback = "\n\n".join(part for part in feedback_parts if part.strip())
@@ -2785,13 +2691,6 @@ def parse_args() -> argparse.Namespace:
         "--fast-history",
         action="store_true",
         help="历史爆款批处理快速模式：减少重试并跳过逐章重写",
-    )
-    parser.add_argument(
-        "--rag-corpus-mode",
-        "--preserve-source-chapters",
-        dest="rag_corpus_mode",
-        action="store_true",
-        help="RAG语料建库模式：小说大纲尊重原文章节数，不强制拆成10章",
     )
     return parser.parse_args()
 
@@ -2858,14 +2757,12 @@ def run_cli(args: argparse.Namespace) -> int:
     print(f"  模型：{config.model}")
     print(f"  接口：{config.base_url}")
     print(f"  Temperature：{config.temperature}")
-    print(f"  拆解模式：{'RAG语料建库（尊重原文章节）' if args.rag_corpus_mode else '生成输入（固定10章）'}")
 
     result = generate_split_result(
         config,
         novel_text,
         use_openai_lib=False,
         fast_history=args.fast_history,
-        corpus_mode=args.rag_corpus_mode,
     )
 
     hook_tags = load_hook_tags()

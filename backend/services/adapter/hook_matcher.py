@@ -28,7 +28,10 @@ class HookMatcher:
     def _load(self):
         """加载并构建索引"""
         if not os.path.exists(self.hook_tags_path):
-            print(f"  [HookMatcher] 警告：找不到核心梗素材库 {self.hook_tags_path}", flush=True)
+            try:
+                print(f"  [HookMatcher] 警告：找不到核心梗素材库 {self.hook_tags_path}", flush=True)
+            except OSError:
+                pass
             return
 
         with open(self.hook_tags_path, "r", encoding="utf-8") as f:
@@ -54,9 +57,12 @@ class HookMatcher:
                     self.category_index[category] = []
                 self.category_index[category].append(entry)
 
-        print(f"  [HookMatcher] 已加载 {len(self.entries)} 个核心梗标签，"
-              f"tag 索引 {len(self.tag_index)} 条，alias 索引 {len(self.alias_index)} 条，"
-              f"分类 {len(self.category_index)} 个", flush=True)
+        try:
+            print(f"  [HookMatcher] 已加载 {len(self.entries)} 个核心梗标签，"
+                  f"tag 索引 {len(self.tag_index)} 条，alias 索引 {len(self.alias_index)} 条，"
+                  f"分类 {len(self.category_index)} 个", flush=True)
+        except OSError:
+            pass
 
     def match_single(self, keyword: str) -> list[dict]:
         """

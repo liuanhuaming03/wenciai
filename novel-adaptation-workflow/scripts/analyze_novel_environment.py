@@ -34,17 +34,17 @@ OUTPUT_DIR = Path(__file__).resolve().parent.parent / "output" / "novel_environm
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "volcengine")
 
 # DeepSeek 配置（原有）
-DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "sk-8e7e4dc397124f259a6d42578da7dde3")
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
 
 # Kimi (Moonshot) 配置（原有）
-KIMI_API_KEY = os.getenv("KIMI_API_KEY", "sk-saNsevUptju96ODQOZeFfVPrK20lrmrL3Jv4JV1kNWj1b95T")
+KIMI_API_KEY = os.getenv("KIMI_API_KEY", "")
 KIMI_BASE_URL = os.getenv("KIMI_BASE_URL", "https://api.moonshot.cn/v1")
 KIMI_MODEL = os.getenv("KIMI_MODEL", "kimi-k2.5")
 
 # 火山引擎 ARK 配置
-VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "65b936d0-321e-4e2c-ae07-56bf76586734")
+VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "")
 VOLCENGINE_BASE_URL = os.getenv("VOLCENGINE_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
 VOLCENGINE_MODEL = os.getenv("VOLCENGINE_MODEL", "deepseek-v3-2-251201")
 

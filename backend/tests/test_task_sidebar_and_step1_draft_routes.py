@@ -1,0 +1,401 @@
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+import app as backend_app
+
+
+@pytest.fixture()
+def client(tmp_path: Path):
+    backend_app.app.config["TESTING"] = True
+    backend_app.app.config["WORKFLOW_STATE_BACKEND"] = "file"
+    backend_app.app.config["WORKFLOW_STATE_DATA_DIR"] = tmp_path / "workflow_state"
+    backend_app.app.config["MOCK_USER_ID"] = "demo_user"
+    backend_app.app.config["MOCK_USER_NICKNAME"] = "演示用户"
+    backend_app.app.config["STEP1_SPLITTER_LOG_PATH"] = tmp_path / "logs" / "step1-splitter.log"
+    return backend_app.app.test_client()
+
+
+def test_me_returns_mock_user(client):
+    response = client.get("/api/me")
+
+    assert response.status_code == 200
+    assert response.get_json()["user_id"] == "demo_user"
+    assert response.get_json()["nickname"] == "演示用户"
+
+
+def test_me_prefers_header_user_over_mock(client):
+    response = client.get(
+        "/api/me",
+        headers={
+            "X-User-Id": "board_user_1",
+            "X-User-Nickname": "看板用户",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.get_json()["user_id"] == "board_user_1"
+    assert response.get_json()["nickname"] == "看板用户"
+    assert response.get_json()["source"] == "header"
+
+
+def test_me_supports_query_user_when_iframe_passes_params(client):
+    response = client.get("/api/me", query_string={"user_id": "query_user_1", "nickname": "参数用户"})
+
+    assert response.status_code == 200
+    assert response.get_json()["user_id"] == "query_user_1"
+    assert response.get_json()["nickname"] == "参数用户"
+    assert response.get_json()["source"] == "query"
+
+
+def test_demo_text_reads_from_demo_directory(client):
+    response = client.get("/api/demo_text")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert "结婚五年" in payload["text"]
+    assert "妈妈！" in payload["text"]
+
+
+def test_demo_split_result_returns_prebuilt_payload(client):
+    response = client.get("/api/demo_split_result")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert "【一、世界观】" in payload["split_result"]
+    assert payload["target_audience"] == "女频"
+    assert payload["genre"] == "豪门恩怨"
+    assert "relationship_summary" in payload["relationship_data"]
+
+
+def test_infer_outline_analysis_prefers_explicit_splitter_fields():
+    split_text = """
+【一、世界观】
+现代都市
+【男/女频】：女频
+【题材】：豪门恩怨
+
+【二、核心梗】
+【核心梗】：追妻火葬场、豪门误会
+【核心冲突】：陆沉误会许薇背叛，在离婚后疯狂挽回
+【核心冲突场景】：陆家老宅宴会厅
+
+【三、故事背景】
+现代城市 + 豪门家族权力场
+""".strip()
+
+    result = backend_app.infer_outline_analysis_from_text(split_text, parsed_outline={})
+
+    assert result["original_audience"] == "女频"
+    assert result["original_genre"] == "豪门恩怨"
+    assert result["original_core_scene"] == "陆家老宅宴会厅"
+
+
+def test_oauth_callback_creates_session_user(client, monkeypatch: pytest.MonkeyPatch):
+    backend_app.app.config["OAUTH_TOKEN_URL"] = "https://oauth.example.com/token"
+    backend_app.app.config["OAUTH_USERINFO_URL"] = "https://oauth.example.com/userinfo"
+    backend_app.app.config["OAUTH_CLIENT_ID"] = "cid"
+    backend_app.app.config["OAUTH_CLIENT_SECRET"] = "secret"
+    backend_app.app.config["OAUTH_REDIRECT_URI"] = "http://127.0.0.1:5002/callback"
+
+    class _MockResponse:
+        def __init__(self, payload: dict):
+            self._payload = payload
+
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return self._payload
+
+    def fake_post(url, data=None, timeout=None):
+        assert url == "https://oauth.example.com/token"
+        assert data["code"] == "oauth_code_123"
+        return _MockResponse({"access_token": "token_abc"})
+
+    def fake_get(url, headers=None, timeout=None):
+        assert url == "https://oauth.example.com/userinfo"
+        assert headers["Authorization"] == "Bearer token_abc"
+        return _MockResponse({"user_id": "oauth_user_1", "nickname": "OAuth用户"})
+
+    monkeypatch.setattr("services.auth_bridge.requests.post", fake_post)
+    monkeypatch.setattr("services.auth_bridge.requests.get", fake_get)
+
+    callback_response = client.get("/callback", query_string={"code": "oauth_code_123"})
+    assert callback_response.status_code == 302
+
+    me_response = client.get("/api/me")
+    assert me_response.status_code == 200
+    assert me_response.get_json()["user_id"] == "oauth_user_1"
+    assert me_response.get_json()["nickname"] == "OAuth用户"
+    assert me_response.get_json()["source"] == "session"
+
+
+def test_step1_save_then_load_roundtrip(client):
+    payload = {
+        "task_id": "task_demo_1",
+        "title": "测试任务",
+        "current_step": "step1_parse_done",
+        "input_mode": "raw_text",
+        "raw_source_text": "原文",
+        "outline_source_text": "拆解稿",
+        "split_result_text": "拆解结果",
+        "parsed_outline_json": {"title": "结构化"},
+        "relationship_data_json": {"characters": []},
+        "outline_analysis_json": {"original_worldview": "现代"},
+        "reference_date": "2026-04-29",
+        "reference_book_id": "1001",
+        "reference_title": "测试书A",
+        "reference_meta_json": {"source": "history"},
+    }
+
+    save_response = client.post("/api/workflow/step1/save", json=payload)
+    assert save_response.status_code == 200
+    assert save_response.get_json()["task_id"] == "task_demo_1"
+
+    load_response = client.get("/api/workflow/step1/load", query_string={"task_id": "task_demo_1"})
+    assert load_response.status_code == 200
+    loaded = load_response.get_json()
+    assert loaded["title"] == "测试任务"
+    assert loaded["raw_source_text"] == "原文"
+    assert loaded["outline_analysis_json"]["original_worldview"] == "现代"
+    assert loaded["reference_title"] == "测试书A"
+
+
+def test_tasks_returns_saved_task_summary(client):
+    response = client.post(
+        "/api/workflow/step1/save",
+        json={
+            "task_id": "task_demo_2",
+            "title": "摘要任务",
+            "current_step": "step1_split_done",
+            "outline_source_text": "已有拆解稿",
+        },
+    )
+    assert response.status_code == 200
+
+    task_response = client.get("/api/tasks")
+
+    assert task_response.status_code == 200
+    item = task_response.get_json()["items"][0]
+    assert item["task_id"] == "task_demo_2"
+    assert item["title"] == "摘要任务"
+    assert item["current_step"] == "step1_split_done"
+    assert item["last_summary"] == "已完成拆解，待解析"
+
+
+def test_step1_load_preserves_reference_and_parse_payload(client):
+    save_response = client.post(
+        "/api/workflow/step1/save",
+        json={
+            "task_id": "task_demo_5",
+            "title": "完整第一页任务",
+            "current_step": "step1_parse_done",
+            "reference_title": "历史爆款",
+            "parsed_outline_json": {"genre": "恋爱婚姻"},
+            "relationship_data_json": {"characters": [{"name": "韩桃"}]},
+        },
+    )
+    assert save_response.status_code == 200
+
+    load_response = client.get("/api/workflow/step1/load", query_string={"task_id": "task_demo_5"})
+
+    assert load_response.status_code == 200
+    payload = load_response.get_json()
+    assert payload["reference_title"] == "历史爆款"
+    assert payload["parsed_outline_json"]["genre"] == "恋爱婚姻"
+    assert payload["relationship_data_json"]["characters"][0]["name"] == "韩桃"
+
+
+def test_step2_save_then_load_roundtrip(client):
+    payload = {
+        "task_id": "task_demo_step2",
+        "title": "第二阶段任务",
+        "current_step": "step2_characters",
+        "selected_worldview": "现代",
+        "selected_genre": "豪门恩怨",
+        "selected_core_scene": "总裁办公室",
+        "target_audience": "女频",
+        "kept_original_worldview": False,
+        "kept_original_genre": True,
+        "kept_original_scene": False,
+        "kept_original_characters": True,
+        "input_outline_text": "拆解输入文本",
+        "parsed_outline_json": {"title": "原书标题"},
+        "relationship_data_json": {"characters": [{"name": "韩桃"}]},
+        "outline_analysis_json": {"original_worldview": "现代"},
+        "matched_scenes_json": {"items": ["总裁办公室"]},
+        "original_characters_text": "原始人物",
+        "ai_generated_characters_text": "候选人物",
+        "new_outline_draft_text": "新大纲草稿",
+        "output_outline_text": "",
+    }
+
+    save_response = client.post("/api/workflow/step2/save", json=payload)
+    assert save_response.status_code == 200
+    assert save_response.get_json()["task_id"] == "task_demo_step2"
+
+    load_response = client.get("/api/workflow/step2/load", query_string={"task_id": "task_demo_step2"})
+    assert load_response.status_code == 200
+    loaded = load_response.get_json()
+    assert loaded["title"] == "第二阶段任务"
+    assert loaded["selected_worldview"] == "现代"
+    assert loaded["selected_genre"] == "豪门恩怨"
+    assert loaded["selected_core_scene"] == "总裁办公室"
+    assert loaded["target_audience"] == "女频"
+    assert loaded["ai_generated_characters_text"] == "候选人物"
+
+
+def test_pipeline_write_start_reuses_canonical_job_id_for_task(client, monkeypatch: pytest.MonkeyPatch):
+    class _DummyThread:
+        def __init__(self, target=None, args=None, daemon=None):
+            self.target = target
+            self.args = args or ()
+            self.daemon = daemon
+
+        def start(self):
+            return None
+
+    monkeypatch.setattr(backend_app.threading, "Thread", _DummyThread)
+    monkeypatch.setattr(backend_app, "persist_write_job_state", lambda _record: None)
+    monkeypatch.setattr(backend_app, "persist_write_job_snapshot", lambda _record: None)
+    backend_app.WRITE_JOBS.clear()
+
+    response = client.post(
+        "/api/pipeline/write/start",
+        json={
+            "task_id": "task_demo_step3_start",
+            "title": "第三阶段启动任务",
+            "enable_polish": True,
+            "framework_text": ("这是一段足够长的最终框架文本。" * 12),
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["job_id"] == "job_task_demo_step3_start"
+    assert payload["task_id"] == "task_demo_step3_start"
+    assert "job_task_demo_step3_start" in backend_app.WRITE_JOBS
+
+
+def test_pipeline_split_writes_step1_splitter_log(client, monkeypatch: pytest.MonkeyPatch):
+    class _DummySplitter:
+        API_PRESETS = {
+            "volcengine": {
+                "url": "https://example.com/v1",
+                "model": "demo-model",
+                "api_key_env": "DEMO_SPLIT_API_KEY",
+                "default_api_key": "demo-key",
+                "temperature": 0.2,
+            }
+        }
+        HOOK_TAG_RETRIEVAL_TOP_K = 12
+
+        class SplitConfig:
+            def __init__(self, api_key, base_url, model, temperature, max_tokens):
+                self.api_key = api_key
+                self.base_url = base_url
+                self.model = model
+                self.temperature = temperature
+                self.max_tokens = max_tokens
+
+        @staticmethod
+        def generate_split_result(config, novel_text, use_openai_lib=False):
+            return "【七、小说大纲】\n第1章：\n- 剧情：测试剧情"
+
+        @staticmethod
+        def get_last_split_stats_snapshot():
+            return {
+                "total_api_calls": 3,
+                "chapter_rewrite_calls": 1,
+                "rewritten_chapters": [2],
+                "alignment_retries": 0,
+                "fill_triggered": False,
+                "elapsed_seconds": 1.2,
+            }
+
+        @staticmethod
+        def load_hook_tags():
+            return []
+
+    monkeypatch.setattr(backend_app, "get_splitter_module", lambda: _DummySplitter)
+    monkeypatch.setattr(backend_app, "save_snapshot", lambda *_args, **_kwargs: None)
+
+    response = client.post(
+        "/api/pipeline/split",
+        headers={"X-User-Id": "board_user_1", "X-User-Nickname": "看板用户"},
+        json={
+            "task_id": "task_split_log_1",
+            "text": "这是一段用于测试拆解日志写入的原始小说正文。" * 20,
+        },
+    )
+
+    assert response.status_code == 200
+    log_path = Path(backend_app.app.config["STEP1_SPLITTER_LOG_PATH"])
+    assert log_path.exists()
+
+    lines = log_path.read_text(encoding="utf-8").strip().splitlines()
+    assert lines
+    payload = json.loads(lines[-1])
+    assert payload["task_id"] == "task_split_log_1"
+    assert payload["user_id"] == "board_user_1"
+    assert payload["nickname"] == "看板用户"
+    assert payload["success"] is True
+    assert payload["api_preset"] == "volcengine"
+    assert payload["model"] == "demo-model"
+    assert payload["chapter_count"] == 1
+    assert payload["input_chars"] > 200
+    assert payload["total_api_calls"] == 3
+    assert payload["chapter_rewrite_calls"] == 1
+    assert payload["rewritten_chapters"] == [2]
+
+
+def test_step3_save_then_load_roundtrip(client):
+    payload = {
+        "task_id": "task_demo_step3",
+        "title": "第三阶段任务",
+        "current_step": "step3_writing",
+        "framework_text": "最终框架内容",
+        "novel_title": "改编新小说",
+        "enable_polish": True,
+        "write_job_id": "job_demo_1",
+        "write_job_status": "running",
+        "current_stage": "正在生成第 2 章",
+        "current_chapter": 2,
+        "chapter_count": 10,
+        "completed_chapters": 1,
+        "selected_draft_chapter": 2,
+        "auto_follow_draft_chapter": False,
+        "chapter_plan": [{"chapter": 1, "plot": "开场"}],
+        "blueprint": {"summary": "蓝图摘要"},
+        "generated_novel": {"title": "改编新小说"},
+        "chapter_drafts": [
+            {"chapter": 1, "text": "第一章正文", "generated_text": "第一章正文", "status": "completed", "word_count": 1000},
+            {"chapter": 2, "text": "第二章草稿", "generated_text": "", "status": "editing", "word_count": 800},
+        ],
+        "novel_text": "合并后的正文",
+        "output_path": "/tmp/demo.txt",
+    }
+
+    save_response = client.post("/api/workflow/step3/save", json=payload)
+    assert save_response.status_code == 200
+    assert save_response.get_json()["task_id"] == "task_demo_step3"
+
+    load_response = client.get("/api/workflow/step3/load", query_string={"task_id": "task_demo_step3"})
+    assert load_response.status_code == 200
+    loaded = load_response.get_json()
+    assert loaded["title"] == "第三阶段任务"
+    assert loaded["write_job_id"] == "job_demo_1"
+    assert loaded["current_chapter"] == 2
+    assert loaded["selected_draft_chapter"] == 2
+    assert loaded["auto_follow_draft_chapter"] is False
+    assert loaded["chapter_drafts"][1]["text"] == "第二章草稿"

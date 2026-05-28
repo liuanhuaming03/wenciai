@@ -604,7 +604,38 @@ def get_rag_bundle(outline: str, ch: dict,
         get_config=c,
     )
     _LAST_RAG_TRACE = trace or {}
+    # 保存 trace 到磁盘供 HTML 可视化
+    try:
+        import json as _json, time as _time
+        _trace_dir = Path(__file__).resolve().parents[1] / "outputs" / "rag_traces"
+        _trace_dir.mkdir(parents=True, exist_ok=True)
+        _ts = _time.strftime("%Y%m%d_%H%M%S")
+        _ch = ch.get("chapter", ch.get("chapter_no", "unknown")) if isinstance(ch, dict) else "unknown"
+        _trace_path = _trace_dir / f"trace_ch{_ch}_{_ts}.json"
+        _serializable = _json.loads(_json.dumps(_LAST_RAG_TRACE, default=str, ensure_ascii=False))
+        _trace_path.write_text(_json.dumps(_serializable, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
     return ctx
+
+
+def _update_last_rag_trace(extra: dict, ch: dict = None) -> None:
+    """由 generation_pipeline 调用来追加 few-shot / prompt 等额外信息，并覆写 trace 文件"""
+    global _LAST_RAG_TRACE
+    if isinstance(_LAST_RAG_TRACE, dict) and isinstance(extra, dict):
+        _LAST_RAG_TRACE.update(extra)
+    # 覆写已存在的 trace 文件，补入 fewshot/prompt 等额外字段
+    try:
+        import json as _json
+        _trace_dir = Path(__file__).resolve().parents[1] / "outputs" / "rag_traces"
+        if _trace_dir.is_dir():
+            _files = [str(_trace_dir / f) for f in os.listdir(str(_trace_dir)) if f.startswith("trace_ch") and f.endswith(".json")]
+            if _files:
+                _latest = max(_files, key=os.path.getmtime)
+                _serializable = _json.loads(_json.dumps(_LAST_RAG_TRACE, default=str, ensure_ascii=False))
+                Path(_latest).write_text(_json.dumps(_serializable, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
 
 
 # ═══════════════════════════════════════════

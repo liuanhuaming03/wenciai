@@ -376,14 +376,11 @@ def build_splitter_runner(
     splitter_script: Path,
     python_bin: str,
     fast_history: bool = False,
-    rag_corpus_mode: bool = True,
 ) -> Callable[[Path, Path], SplitResult]:
     def split_source(source_path: Path, output_path: Path) -> SplitResult:
         command = [python_bin, str(splitter_script), str(source_path), "-o", str(output_path)]
         if fast_history:
             command.append("--fast-history")
-        if rag_corpus_mode:
-            command.append("--rag-corpus-mode")
         completed = subprocess.run(command, capture_output=True, text=True)
         if completed.returncode != 0:
             message = (completed.stderr or completed.stdout or "拆解脚本执行失败").strip()
@@ -604,7 +601,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--python-bin", default=sys.executable, help="Python 解释器路径")
     parser.add_argument("--no-browser", action="store_true", help="禁用 Playwright 兜底抓取")
     parser.add_argument("--high-quality-split", action="store_true", help="对历史任务禁用 fast_history，改走高质量拆解")
-    parser.add_argument("--fixed-10-outline", action="store_true", help="历史拆解也强制输出10章；默认用于RAG语料建库并尊重原文章节")
     return parser.parse_args()
 
 
@@ -726,7 +722,6 @@ def main() -> int:
             Path(args.splitter_script).resolve(),
             args.python_bin,
             fast_history=not args.high_quality_split,
-            rag_corpus_mode=not args.fixed_10_outline,
         )
         orchestrator.fetch_source = fetch_source
         orchestrator.split_source = split_source

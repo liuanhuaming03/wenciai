@@ -4,6 +4,8 @@ flask-cors>=4.0.0
 gunicorn>=21.2.0
 requests>=2.31.0
 python-dotenv>=1.0.0
+sqlalchemy>=2.0.30
+pymysql>=1.1.0
 
 # ===== 可选依赖 =====
 # openai SDK（splitter 模块可选使用）
