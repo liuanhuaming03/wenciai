@@ -24,14 +24,13 @@ def main() -> int:
 
     py = sys.executable
     if not args.skip_chunks:
-        run_step([py, "generators/rag/build_chunk_rag.py"])
+        run_step([py, "generators/rag/build/build_chunk_rag.py"])
     if not args.skip_outlines:
-        run_step([py, "generators/rag/build_outline_rag.py"])
+        run_step([py, "generators/rag/build/build_outline_rag.py"])
     if not args.skip_export:
-        run_step([py, "generators/rag/export_rag_db.py"])
+        run_step([py, "generators/rag/export/export_rag_db.py"])
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

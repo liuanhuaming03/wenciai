@@ -681,7 +681,7 @@ def save_pipeline_outputs(
     write_text(OUTPUT_PATH, best_candidate["text"])
 
 
-def generate_novel_intro(novel_text: str, force_rebuild_corpus: bool = False) -> str:
+def generate_novel_intro_with_trace(novel_text: str, force_rebuild_corpus: bool = False) -> dict[str, Any]:
     preference_guide = load_preference_guide()
     corpus = load_or_build_intro_corpus(
         CORPUS_DIR,
@@ -714,7 +714,36 @@ def generate_novel_intro(novel_text: str, force_rebuild_corpus: bool = False) ->
         best_candidate=best_candidate,
     )
 
-    return best_candidate["text"]
+    return {
+        "intro_text": best_candidate["text"],
+        "analysis": analysis,
+        "retrieved_examples": [
+            {
+                "title": item.get("title"),
+                "retrieval_score": item.get("_retrieval_score"),
+                "genres": item.get("genres", []),
+                "conflict_types": item.get("conflict_types", []),
+                "scene_type": item.get("scene_type", ""),
+                "intro_text": item.get("intro_text", ""),
+            }
+            for item in retrieved_examples
+        ],
+        "candidates": candidates,
+        "reviewed_candidates": reviewed_candidates,
+        "best_candidate": best_candidate,
+        "output_files": {
+            "analysis": str(OUTPUTS_DIR / "01_analysis.txt"),
+            "retrieved_examples": str(OUTPUTS_DIR / "02_retrieved_examples.txt"),
+            "candidates": str(OUTPUTS_DIR / "03_candidates.txt"),
+            "review": str(OUTPUTS_DIR / "04_review.txt"),
+            "final": str(OUTPUTS_DIR / "05_final.txt"),
+            "legacy_output": str(OUTPUT_PATH),
+        },
+    }
+
+
+def generate_novel_intro(novel_text: str, force_rebuild_corpus: bool = False) -> str:
+    return str(generate_novel_intro_with_trace(novel_text, force_rebuild_corpus).get("intro_text", ""))
 
 
 if __name__ == "__main__":

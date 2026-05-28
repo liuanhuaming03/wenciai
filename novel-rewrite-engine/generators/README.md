@@ -18,10 +18,10 @@ python3.13 generators/novel_generator.py
 ## 当前已开始拆分的模块
 
 - `core/`：已经承载配置加载、模型客户端、JSON 工具、文本工具。
-- `planning/`：提供蓝图、章节规划、场景卡、梗概 schema 的标准入口。
-- `writing/`：提供 prompt、正文生成、润色、质量检测的标准入口。
+- `planning/`：提供当前章节输入、原文进度参考和场景卡的标准入口。
+- `writing/`：提供 prompt、正文生成、格式后处理、语言精度规则和章节记忆的标准入口。
 - `io/`：提供输入读取、输出保存、trace 写出的标准入口。
-- `rag/runtime/`：提供 RAG 召回、rerank、few-shot、source 工具标准入口。
+- `rag/runtime/`：提供 RAG 召回、rerank、source 工具标准入口。
 - `generation_pipeline.py`：主生成流程标准入口。
 - `cli.py`：命令行标准入口。
 - `runtime_adapter.py`：集中承接运行时适配访问，优先调用标准模块，只在配置和状态层面触达 `novel_generator.py`。
@@ -37,10 +37,10 @@ python3.13 generators/novel_generator.py
 
 `novel_generator.py` 仍是当前完整兼容入口，但核心实现已经大部分迁入对应子模块：
 
-- `planning/`：蓝图、章节规划、场景卡
-- `writing/`：prompt、生成、润色、质检
+- `planning/`：当前章节输入、原文进度参考、场景卡
+- `writing/`：prompt、正文生成、格式后处理、章节记忆
 - `io/`：输入输出与引用追踪
-- `rag/runtime/`：few-shot、source 归一化、检索、rerank
+- `rag/runtime/`：source 归一化、检索、rerank
 
 当前结构已经进一步收口成：
 

@@ -35,8 +35,11 @@ from flask import Flask, jsonify, redirect, request, send_from_directory, sessio
 from flask_cors import CORS
 
 from routes.history_reference import init_history_reference_routes
+from routes.trace_viewer import init_trace_viewer_routes
 from services.adapter.llm_extractor import LLMExtractor
 from services.intro_editor import editor as intro_editor
+from services.rag_library import RagLibraryService
+from services.trace_viewer import TraceViewerService
 from services.workflow_state import (
     FileWorkflowStateRepository,
     Step1DraftService,
@@ -73,6 +76,7 @@ WORLDVIEW_OPTIONS = ["现代", "年代", "古代", "未来", "玄幻"]
 HISTORY_REFERENCE_RUNS_DIR = PROJECT_ROOT / "novel-splitter" / "runs"
 REWRITE_ENGINE_DIR = PROJECT_ROOT / "novel-rewrite-engine"
 RAG_REFERENCE_DIR = REWRITE_ENGINE_DIR / "data" / "output" / "generated_novels" / "references"
+GENERATION_TRACE_DIR = REWRITE_ENGINE_DIR / "data" / "output" / "generated_novels" / "traces"
 RAG_EXPORT_DIR = REWRITE_ENGINE_DIR / "outputs" / "rag_exports"
 WORKFLOW_STATE_DATA_DIR = BASE_DIR / "output" / "workflow_state"
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
@@ -92,10 +96,15 @@ _SPLITTER_MODULE = None
 _WRITER_MODULE = None
 WRITE_JOBS = {}
 WRITE_JOBS_LOCK = threading.Lock()
-RAG_LIBRARY_CACHE = {}
-RAG_LIBRARY_CACHE_LOCK = threading.Lock()
 
 init_history_reference_routes(app, runs_dir=HISTORY_REFERENCE_RUNS_DIR)
+init_trace_viewer_routes(
+    app,
+    frontend_dir=FRONTEND_DIR,
+    project_root=PROJECT_ROOT,
+    trace_service=TraceViewerService(GENERATION_TRACE_DIR, RAG_REFERENCE_DIR),
+    rag_library_service=RagLibraryService(RAG_EXPORT_DIR),
+)
 
 
 @app.route("/", methods=["GET"])
@@ -119,446 +128,9 @@ def frontend_assets(filename: str):
     return send_from_directory(FRONTEND_DIR / "assets", filename)
 
 
-@app.route("/rag-debug", methods=["GET"])
-def rag_debug_page():
-    return send_from_directory(PROJECT_ROOT / "frontend", "rag_debug.html")
-
-
-@app.route("/rag-library", methods=["GET"])
-def rag_library_page():
-    return send_from_directory(PROJECT_ROOT / "frontend", "rag_library.html")
-
-
-@app.route("/api/rag_debug/references", methods=["GET"])
-def rag_debug_references():
-    files = []
-    if RAG_REFERENCE_DIR.exists():
-        for path in sorted(RAG_REFERENCE_DIR.glob("*_references.json"), key=lambda p: p.stat().st_mtime, reverse=True):
-            files.append({
-                "name": path.name,
-                "path": str(path),
-                "mtime": path.stat().st_mtime,
-                "size": path.stat().st_size,
-            })
-    return jsonify({"references": files})
-
-
-@app.route("/api/rag_debug/reference", methods=["GET"])
-def rag_debug_reference():
-    name = (request.args.get("name") or "").strip()
-    if not name:
-        return bad_request("缺少参考文件名")
-    path = (RAG_REFERENCE_DIR / name).resolve()
-    if RAG_REFERENCE_DIR.resolve() not in path.parents or not path.exists() or path.suffix != ".json":
-        return jsonify({"error": "参考文件不存在"}), 404
-    try:
-        return jsonify(json.loads(path.read_text(encoding="utf-8")))
-    except Exception as exc:
-        return jsonify({"error": f"参考文件读取失败: {exc}"}), 500
-
-
-def _rag_export_path(name: str) -> Path:
-    return RAG_EXPORT_DIR / name
-
-
-def _read_rag_export_json(name: str):
-    path = _rag_export_path(name)
-    if not path.exists():
-        raise FileNotFoundError(str(path))
-    stat = path.stat()
-    cache_key = str(path.resolve())
-    with RAG_LIBRARY_CACHE_LOCK:
-        cached = RAG_LIBRARY_CACHE.get(cache_key)
-        if cached and cached.get("mtime") == stat.st_mtime and cached.get("size") == stat.st_size:
-            return cached["data"]
-        data = json.loads(path.read_text(encoding="utf-8"))
-        RAG_LIBRARY_CACHE[cache_key] = {"mtime": stat.st_mtime, "size": stat.st_size, "data": data}
-        return data
-
-
-def _safe_text(value, max_chars: int = 0) -> str:
-    if value is None:
-        text = ""
-    elif isinstance(value, str):
-        text = value
-    else:
-        text = str(value)
-    return text[:max_chars] if max_chars and len(text) > max_chars else text
-
-
-def _record_meta(record: dict) -> dict:
-    return record.get("metadata") if isinstance(record.get("metadata"), dict) else {}
-
-
-def _book_id(record: dict) -> str:
-    meta = _record_meta(record)
-    return _safe_text(meta.get("book_id") or meta.get("source") or meta.get("title") or "unknown")
-
-
-def _chapter_no(record: dict):
-    meta = _record_meta(record)
-    value = meta.get("chapter_no")
-    try:
-        return int(value)
-    except (TypeError, ValueError):
-        return value if value not in (None, "") else "未分章"
-
-
-def _inc(counter: dict, key):
-    key = _safe_text(key or "空")
-    counter[key] = counter.get(key, 0) + 1
-
-
-def _top_items(counter: dict, limit: int = 80) -> list[dict]:
-    return [{"label": k, "count": v} for k, v in sorted(counter.items(), key=lambda item: item[1], reverse=True)[:limit]]
-
-
-def _distribution(records: list[dict], meta_key: str, limit: int = 80) -> list[dict]:
-    counter = {}
-    for record in records:
-        _inc(counter, _record_meta(record).get(meta_key))
-    return _top_items(counter, limit)
-
-
-def _chunk_order_number(value) -> int:
-    text = _safe_text(value)
-    if not text:
-        return 999999
-    patterns = [
-        r"_l1_(\d+)",
-        r"_s(\d+)",
-        r"_ch\d+_(\d+)",
-        r"(\d+)$",
-    ]
-    for pattern in patterns:
-        match = re.search(pattern, text)
-        if match:
-            try:
-                return int(match.group(1))
-            except ValueError:
-                continue
-    return 999999
-
-
-def _record_order_key(record: dict):
-    meta = _record_meta(record)
-    record_type = _safe_text(meta.get("record_type"))
-    record_rank = {
-        "outline_book": 0,
-        "character_profile": 1,
-        "chapter_card": 2,
-        "body_chunk": 0,
-        "style_snippet": 1,
-    }.get(record_type, 9)
-    chunk_id = meta.get("chunk_id") or record.get("id")
-    parent_id = meta.get("parent_chunk_id") or chunk_id
-    parent_order = _chunk_order_number(parent_id)
-    own_order = _chunk_order_number(chunk_id)
-    section_index = meta.get("section_index")
-    try:
-        section_order = int(section_index)
-    except (TypeError, ValueError):
-        section_order = 999999
-    index = record.get("index")
-    try:
-        export_index = int(index)
-    except (TypeError, ValueError):
-        export_index = 999999
-    return (parent_order, record_rank, own_order, section_order, export_index)
-
-
-def _normalize_rag_record(record: dict, *, include_full_text: bool = True) -> dict:
-    meta = _record_meta(record)
-    document = _safe_text(record.get("document") or record.get("preview") or "")
-    payload = {
-        "id": record.get("id"),
-        "index": record.get("index"),
-        "book_id": _book_id(record),
-        "chapter_no": _chapter_no(record),
-        "title": _safe_text(meta.get("title")),
-        "source": _safe_text(meta.get("source")),
-        "preview": _safe_text(record.get("preview") or document, 360),
-        "document": document if include_full_text else _safe_text(document, 800),
-        "retrieval_text": _safe_text(meta.get("retrieval_text") or ""),
-        "search_text": _safe_text(meta.get("_search_text") or ""),
-        "metadata": meta,
-    }
-    return payload
-
-
-def _load_rag_library():
-    chunks = _read_rag_export_json("chunks_export.json")
-    outlines = _read_rag_export_json("outlines_export.json")
-    manifest = {}
-    try:
-        manifest = _read_rag_export_json("rag_workspace_manifest.json")
-    except FileNotFoundError:
-        manifest = {}
-    return {
-        "manifest": manifest,
-        "chunks": chunks,
-        "outlines": outlines,
-        "chunk_records": chunks.get("records") or [],
-        "outline_records": outlines.get("records") or [],
-    }
-
-
-def _book_matches(record: dict, book_id: str) -> bool:
-    return _book_id(record) == book_id
-
-
-def _aggregate_books(chunk_records: list[dict], outline_records: list[dict]) -> list[dict]:
-    books = {}
-
-    def ensure(record: dict) -> dict:
-        meta = _record_meta(record)
-        bid = _book_id(record)
-        item = books.setdefault(bid, {
-            "book_id": bid,
-            "title": "",
-            "source": "",
-            "chunk_records": 0,
-            "outline_records": 0,
-            "body_chunks": 0,
-            "style_snippets": 0,
-            "chapter_cards": 0,
-            "chapters": set(),
-            "outline_chapters": set(),
-            "snippet_types": {},
-            "scene_functions": {},
-            "story_phases": {},
-            "label_sources": {},
-        })
-        if not item["title"] and meta.get("title"):
-            item["title"] = _safe_text(meta.get("title"))
-        if not item["source"] and meta.get("source"):
-            item["source"] = _safe_text(meta.get("source"))
-        return item
-
-    for record in chunk_records:
-        meta = _record_meta(record)
-        item = ensure(record)
-        item["chunk_records"] += 1
-        ch = _chapter_no(record)
-        if ch != "未分章" and ch != 0:
-            item["chapters"].add(ch)
-        if meta.get("record_type") == "body_chunk":
-            item["body_chunks"] += 1
-        if meta.get("record_type") == "style_snippet":
-            item["style_snippets"] += 1
-        _inc(item["snippet_types"], meta.get("snippet_type"))
-        _inc(item["scene_functions"], meta.get("scene_function_tag"))
-        _inc(item["story_phases"], meta.get("story_phase_tag"))
-        _inc(item["label_sources"], meta.get("label_source"))
-
-    for record in outline_records:
-        meta = _record_meta(record)
-        item = ensure(record)
-        item["outline_records"] += 1
-        ch = _chapter_no(record)
-        if ch != "未分章":
-            item["outline_chapters"].add(ch)
-        if meta.get("record_type") == "chapter_card":
-            item["chapter_cards"] += 1
-
-    out = []
-    for item in books.values():
-        chapters = sorted(item["chapters"], key=lambda x: (isinstance(x, str), x))
-        outline_chapters = sorted(item["outline_chapters"], key=lambda x: (isinstance(x, str), x))
-        out.append({
-            **{k: v for k, v in item.items() if k not in {"chapters", "outline_chapters", "snippet_types", "scene_functions", "story_phases", "label_sources"}},
-            "chapters": chapters,
-            "outline_chapters": outline_chapters,
-            "chapter_count": len(chapters),
-            "outline_chapter_count": len(outline_chapters),
-            "snippet_types": _top_items(item["snippet_types"], 20),
-            "scene_functions": _top_items(item["scene_functions"], 20),
-            "story_phases": _top_items(item["story_phases"], 20),
-            "label_sources": _top_items(item["label_sources"], 20),
-        })
-    return sorted(out, key=lambda x: (x["source"] or x["title"] or x["book_id"]))
-
-
-def _chapter_group(records: list[dict]) -> list[dict]:
-    groups = {}
-    for record in sorted(records, key=_record_order_key):
-        ch = _chapter_no(record)
-        group = groups.setdefault(ch, {"chapter_no": ch, "records": [], "stats": {}})
-        group["records"].append(_normalize_rag_record(record))
-    out = []
-    for ch, group in groups.items():
-        raw = [r for r in records if _chapter_no(r) == ch]
-        group["stats"] = {
-            "record_type": _distribution(raw, "record_type", 20),
-            "snippet_type": _distribution(raw, "snippet_type", 20),
-            "scene_function": _distribution(raw, "scene_function_tag", 20),
-            "story_phase": _distribution(raw, "story_phase_tag", 20),
-        }
-        out.append(group)
-    return sorted(out, key=lambda x: (isinstance(x["chapter_no"], str), x["chapter_no"]))
-
-
-def _book_diagnostics(chunk_records: list[dict], outline_records: list[dict]) -> dict:
-    chunk_chapters = { _chapter_no(r) for r in chunk_records if _chapter_no(r) not in ("未分章", 0) }
-    outline_chapters = { _chapter_no(r) for r in outline_records if _record_meta(r).get("record_type") == "chapter_card" and _chapter_no(r) != "未分章" }
-    by_chapter = {}
-    empty_scene = 0
-    empty_phase = 0
-    for record in chunk_records:
-        meta = _record_meta(record)
-        ch = _chapter_no(record)
-        bucket = by_chapter.setdefault(ch, {"chapter_no": ch, "action": 0, "hook": 0, "emotion": 0, "dialogue": 0, "records": 0})
-        bucket["records"] += 1
-        snippet = meta.get("snippet_type") or ""
-        if snippet in bucket:
-            bucket[snippet] += 1
-        if not meta.get("scene_function_tag"):
-            empty_scene += 1
-        if not meta.get("story_phase_tag"):
-            empty_phase += 1
-    low_signal = [
-        item for item in by_chapter.values()
-        if item["records"] and (item["action"] < 2 or item["hook"] < 1 or item["emotion"] < 2)
-    ]
-    return {
-        "missing_outline_chapters": sorted(chunk_chapters - outline_chapters, key=lambda x: (isinstance(x, str), x)),
-        "outline_without_chunks": sorted(outline_chapters - chunk_chapters, key=lambda x: (isinstance(x, str), x)),
-        "empty_scene_function_records": empty_scene,
-        "empty_story_phase_records": empty_phase,
-        "low_signal_chapters": sorted(low_signal, key=lambda x: (isinstance(x["chapter_no"], str), x["chapter_no"])),
-    }
-
-
-@app.route("/api/rag_library/manifest", methods=["GET"])
-def rag_library_manifest():
-    try:
-        lib = _load_rag_library()
-        chunk_records = lib["chunk_records"]
-        outline_records = lib["outline_records"]
-        books = _aggregate_books(chunk_records, outline_records)
-        return jsonify({
-            "manifest": lib["manifest"],
-            "exports": {
-                "chunks": {
-                    "collection": lib["chunks"].get("collection"),
-                    "count": lib["chunks"].get("count") or len(chunk_records),
-                    "schema_version": lib["chunks"].get("schema_version"),
-                },
-                "outlines": {
-                    "collection": lib["outlines"].get("collection"),
-                    "count": lib["outlines"].get("count") or len(outline_records),
-                    "schema_version": lib["outlines"].get("schema_version"),
-                },
-            },
-            "summary": {
-                "book_count": len(books),
-                "chunk_records": len(chunk_records),
-                "outline_records": len(outline_records),
-                "record_type": _distribution(chunk_records + outline_records, "record_type"),
-                "snippet_type": _distribution(chunk_records, "snippet_type"),
-                "scene_function": _distribution(chunk_records, "scene_function_tag"),
-                "story_phase": _distribution(chunk_records, "story_phase_tag"),
-                "label_source": _distribution(chunk_records, "label_source"),
-            },
-        })
-    except FileNotFoundError as exc:
-        return jsonify({"error": f"RAG 导出文件不存在: {exc}"}), 404
-    except Exception as exc:
-        return jsonify({"error": f"RAG 库读取失败: {exc}"}), 500
-
-
-@app.route("/api/rag_library/books", methods=["GET"])
-def rag_library_books():
-    try:
-        lib = _load_rag_library()
-        books = _aggregate_books(lib["chunk_records"], lib["outline_records"])
-        q = (request.args.get("q") or "").strip().lower()
-        if q:
-            books = [
-                item for item in books
-                if q in (item.get("book_id") or "").lower()
-                or q in (item.get("title") or "").lower()
-                or q in (item.get("source") or "").lower()
-            ]
-        return jsonify({"books": books})
-    except Exception as exc:
-        return jsonify({"error": f"小说列表读取失败: {exc}"}), 500
-
-
-@app.route("/api/rag_library/book", methods=["GET"])
-def rag_library_book():
-    book_id = (request.args.get("book_id") or "").strip()
-    if not book_id:
-        return bad_request("缺少 book_id")
-    try:
-        lib = _load_rag_library()
-        chunks = [record for record in lib["chunk_records"] if _book_matches(record, book_id)]
-        outlines = [record for record in lib["outline_records"] if _book_matches(record, book_id)]
-        if not chunks and not outlines:
-            return jsonify({"error": "未找到对应小说"}), 404
-        books = [item for item in _aggregate_books(chunks, outlines) if item["book_id"] == book_id]
-        outline_by_type = {}
-        for record in outlines:
-            outline_by_type.setdefault(_record_meta(record).get("record_type") or "unknown", []).append(_normalize_rag_record(record))
-        return jsonify({
-            "book": books[0] if books else {"book_id": book_id},
-            "chapters": _chapter_group(chunks),
-            "outline_records": outline_by_type,
-            "diagnostics": _book_diagnostics(chunks, outlines),
-        })
-    except Exception as exc:
-        return jsonify({"error": f"小说详情读取失败: {exc}"}), 500
-
-
-@app.route("/api/rag_library/search", methods=["GET"])
-def rag_library_search():
-    try:
-        lib = _load_rag_library()
-        records = list(lib["chunk_records"]) + list(lib["outline_records"])
-        q = (request.args.get("q") or "").strip().lower()
-        book_id = (request.args.get("book_id") or "").strip()
-        chapter_no = (request.args.get("chapter_no") or "").strip()
-        filters = {
-            "record_type": (request.args.get("record_type") or "").strip(),
-            "snippet_type": (request.args.get("snippet_type") or "").strip(),
-            "scene_function_tag": (request.args.get("scene_function_tag") or "").strip(),
-            "story_phase_tag": (request.args.get("story_phase_tag") or "").strip(),
-            "semantic_tag": (request.args.get("semantic_tag") or "").strip(),
-            "label_source": (request.args.get("label_source") or "").strip(),
-        }
-        limit = max(1, min(int(request.args.get("limit") or 80), 300))
-        offset = max(0, int(request.args.get("offset") or 0))
-        matched = []
-        for record in records:
-            meta = _record_meta(record)
-            if book_id and _book_id(record) != book_id:
-                continue
-            if chapter_no and str(_chapter_no(record)) != chapter_no:
-                continue
-            if any(value and _safe_text(meta.get(key)) != value for key, value in filters.items()):
-                continue
-            haystack = "\n".join([
-                _safe_text(record.get("document")),
-                _safe_text(record.get("preview")),
-                _safe_text(meta.get("retrieval_text")),
-                _safe_text(meta.get("_search_text")),
-                _safe_text(meta.get("plot_summary")),
-                _safe_text(meta.get("title")),
-                _safe_text(meta.get("source")),
-                _safe_text(meta.get("book_id")),
-            ]).lower()
-            if q and q not in haystack:
-                continue
-            matched.append(record)
-        page = matched[offset:offset + limit]
-        return jsonify({
-            "total": len(matched),
-            "offset": offset,
-            "limit": limit,
-            "records": [_normalize_rag_record(record, include_full_text=False) for record in page],
-        })
-    except Exception as exc:
-        return jsonify({"error": f"搜索失败: {exc}"}), 500
+@app.route("/favicon.ico", methods=["GET"])
+def favicon():
+    return "", 204
 
 
 # ========================================
@@ -593,6 +165,8 @@ def check_login():
         '/api/me',
         '/api/rag_debug/references',
         '/api/rag_debug/reference',
+        '/api/generation_trace/runs',
+        '/api/generation_trace/run',
         '/api/rag_library/manifest',
         '/api/rag_library/books',
         '/api/rag_library/book',
@@ -733,10 +307,9 @@ def get_writer_module():
     """懒加载写作模块"""
     global _WRITER_MODULE
     if _WRITER_MODULE is None:
-        if REWRITE_ENGINE_DIR.exists():
-            from services.rewrite_engine import bridge as mod
-        else:
-            from services.writer import novel_generator as mod
+        if not REWRITE_ENGINE_DIR.exists():
+            raise RuntimeError(f"第三部分引擎目录不存在: {REWRITE_ENGINE_DIR}")
+        from services.rewrite_engine import bridge as mod
         _WRITER_MODULE = mod
     return _WRITER_MODULE
 
@@ -883,7 +456,7 @@ def get_current_user_payload() -> dict:
     return {"user_id": "anonymous", "nickname": "匿名用户", "source": "default"}
 
 
-def create_write_job_record(job_id: str, title: str, model: str, enable_polish: bool) -> dict:
+def create_write_job_record(job_id: str, title: str, model: str) -> dict:
     now = time.time()
     job_dir = WRITE_JOB_OUTPUT_DIR / job_id
     job_dir.mkdir(parents=True, exist_ok=True)
@@ -892,7 +465,6 @@ def create_write_job_record(job_id: str, title: str, model: str, enable_polish: 
         "status": "queued",
         "title": title,
         "model": model,
-        "enable_polish": enable_polish,
         "created_at": now,
         "updated_at": now,
         "current_stage": "排队中",
@@ -901,14 +473,11 @@ def create_write_job_record(job_id: str, title: str, model: str, enable_polish: 
         "completed_chapters": 0,
         "framework_text": "",
         "source_text": "",
-        "blueprint": {},
         "chapter_plan": [],
         "outline_sources": [],
-        "fewshot_sources": [],
-        "fewshot_examples": [],
-        "blueprint_path": "",
         "reference_json_path": "",
         "reference_md_path": "",
+        "generation_trace_path": "",
         "job_dir": str(job_dir),
         "chapters": [],
         "output_path": "",
@@ -1018,7 +587,6 @@ def run_write_job(
     framework_text: str,
     title: str,
     model: str,
-    enable_polish: bool,
     source_text: str = "",
 ):
     try:
@@ -1036,19 +604,16 @@ def run_write_job(
 
                 if event_name == "started":
                     job["status"] = "running"
-                    job["current_stage"] = "正在准备蓝图与章节规划"
+                    job["current_stage"] = "正在准备参考源与章节规划"
                     job["title"] = event.get("title", final_title) or final_title
                     job["framework_text"] = framework_text
                     job["source_text"] = source_text
                     persist_write_job_state(job)
                     return
 
-                if event_name == "blueprint_ready":
-                    job["current_stage"] = "蓝图完成，正在构建章节规划"
-                    job["blueprint"] = event.get("blueprint") or {}
+                if event_name == "outline_sources_ready":
+                    job["current_stage"] = "参考源匹配完成，正在构建章节规划"
                     job["outline_sources"] = event.get("outline_sources") or []
-                    job["fewshot_sources"] = event.get("fewshot_sources") or []
-                    job["fewshot_examples"] = event.get("fewshot_examples") or []
                     persist_write_job_state(job)
                     return
 
@@ -1116,11 +681,10 @@ def run_write_job(
                     job["novel_text"] = str(event.get("novel_text", "") or "")
                     job["word_count"] = int(event.get("word_count", 0) or 0)
                     job["intro_text"] = normalize_intro_text(event.get("intro_text") or job.get("intro_text") or "")
-                    job["blueprint"] = event.get("blueprint") or job.get("blueprint") or {}
                     job["chapter_plan"] = event.get("plan") or job.get("chapter_plan") or []
-                    job["blueprint_path"] = str(event.get("blueprint_path", "") or "")
                     job["reference_json_path"] = str(event.get("reference_json_path", "") or "")
                     job["reference_md_path"] = str(event.get("reference_md_path", "") or "")
+                    job["generation_trace_path"] = str(event.get("generation_trace_path", "") or "")
                     chapters = event.get("chapters") or []
                     for item in chapters:
                         chapter = upsert_job_chapter(job, int(item.get("chapter", 0) or 0))
@@ -1143,7 +707,6 @@ def run_write_job(
             title=final_title,
             model=model,
             input_filename=final_title,
-            enable_polish=enable_polish,
             intro_text=intro_text,
             source_text=source_text,
             progress_callback=on_progress,
@@ -1187,10 +750,9 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
             framework_text = str(job.get("framework_text") or "").strip()
             if not framework_text:
                 raise RuntimeError("缺少任务框架文本，无法单章重生成")
-            blueprint = deepcopy(job.get("blueprint") or {})
             plan = deepcopy(job.get("chapter_plan") or [])
-            if not blueprint or not plan:
-                raise RuntimeError("缺少蓝图或章节规划，无法单章重生成")
+            if not plan:
+                raise RuntimeError("缺少章节规划，无法单章重生成")
             existing_prefix = []
             for prefix_no in range(1, chapter_no):
                 prefix_chapter = upsert_job_chapter(job, prefix_no)
@@ -1271,13 +833,11 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
         result = writer_mod.regenerate_chapter(
             outline=framework_text,
             title=str(job.get("title") or infer_title_from_framework(framework_text)),
-            blueprint=blueprint,
             plan=plan,
             chapter_no=chapter_no,
             previous_summary=previous_summary,
             existing_chapters=existing_prefix,
             model=str(job.get("model") or "volc"),
-            enable_polish=bool(job.get("enable_polish", True)),
             progress_callback=on_progress,
         )
 
@@ -1947,7 +1507,13 @@ def pipeline_split():
             return bad_request("无效的拆解模型预设")
 
         config = splitter_mod.SplitConfig(
-            api_key=os.getenv(preset["api_key_env"], "").strip() or str(preset.get("default_api_key", "")).strip(),
+            api_key=(
+                os.getenv(preset["api_key_env"], "").strip()
+                or os.getenv("NOVEL_SPLIT_API_KEY", "").strip()
+                or os.getenv("ARK_API_KEY", "").strip()
+                or os.getenv("VOLC_API_KEY", "").strip()
+                or str(preset.get("default_api_key", "")).strip()
+            ),
             base_url=preset["url"],
             model=preset["model"],
             temperature=float(preset.get("temperature", 0.2)),
@@ -2005,7 +1571,6 @@ def pipeline_write():
     title = (data.get("title") or "").strip()
     source_text = (data.get("source_text") or "").strip()
     model = "volc" if REWRITE_ENGINE_DIR.exists() else "volcengine"
-    enable_polish = bool(data.get("enable_polish", True))
 
     if not framework_text:
         return bad_request("缺少最终框架文本")
@@ -2020,7 +1585,6 @@ def pipeline_write():
             title=final_title,
             model=model,
             input_filename=final_title,
-            enable_polish=enable_polish,
             source_text=source_text,
         )
         output_file = Path(output_path)
@@ -2030,7 +1594,6 @@ def pipeline_write():
         payload = {
             "title": final_title,
             "model": model,
-            "enable_polish": enable_polish,
             "output_path": str(output_file),
             "novel_text": novel_text,
             "word_count": word_count,
@@ -2057,7 +1620,6 @@ def pipeline_write_start():
     title = (data.get("title") or "").strip()
     source_text = (data.get("source_text") or "").strip()
     model = "volc" if REWRITE_ENGINE_DIR.exists() else "volcengine"
-    enable_polish = bool(data.get("enable_polish", True))
 
     if not framework_text:
         return bad_request("缺少最终框架文本")
@@ -2066,7 +1628,7 @@ def pipeline_write_start():
 
     final_title = title or infer_title_from_framework(framework_text)
     job_id = uuid.uuid4().hex
-    record = create_write_job_record(job_id, final_title, model, enable_polish)
+    record = create_write_job_record(job_id, final_title, model)
     record["framework_text"] = framework_text
     record["source_text"] = source_text
 
@@ -2076,7 +1638,7 @@ def pipeline_write_start():
 
     worker = threading.Thread(
         target=run_write_job,
-        args=(job_id, framework_text, final_title, model, enable_polish, source_text),
+        args=(job_id, framework_text, final_title, model, source_text),
         daemon=True,
     )
     worker.start()
@@ -2086,7 +1648,6 @@ def pipeline_write_start():
         "status": "queued",
         "title": final_title,
         "model": model,
-        "enable_polish": enable_polish,
         "chapter_count": record["chapter_count"],
     })
 
@@ -2101,7 +1662,6 @@ def pipeline_write_status(job_id: str):
         payload = apply_intro_to_job_payload(job)
         payload.pop("framework_text", None)
         payload.pop("source_text", None)
-        payload.pop("fewshot_examples", None)
         return jsonify(payload)
 
 

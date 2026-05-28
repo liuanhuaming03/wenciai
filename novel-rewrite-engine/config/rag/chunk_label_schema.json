@@ -1,61 +1,16 @@
 {
-  "version": "chunk_label_v5_proposed",
-  "task": "根据原文章节切片和对应梗概，对每个 scene chunk 生成用于写作检索的三层标签，并保留章节拍点对齐结果。outline_tag 继续由系统规则生成。",
-  "label_design": {
-    "story_phase_tag_enum": {
-      "opening_hook": "开局抓手：开篇异常、羞辱、撞破、威胁、核心问题首次抛出",
-      "status_lock": "困局坐实：主角处境、关系失衡、资源劣势被明确坐实",
-      "pressure_build": "压力抬高：误会扩大、压迫升级、代价提高、困局加深",
-      "truth_assembly": "真相拼装：找证据、补线索、做推理、验证猜测、布局",
-      "first_counter": "首次反击：主角第一次明确出手反制",
-      "paywall_turn": "卡点转折：章尾或阶段尾的信息炸弹、重大揭露、转折悬停",
-      "public_reversal": "公开翻盘：当众揭穿、舆论反转、多人见证的打脸",
-      "harvest_payoff": "爽点兑现：资源回收、反派倒霉、关系或利益兑现",
-      "ending_release": "收尾释放：尾声安顿、情绪收束、新生活开启"
-    },
-    "scene_function_tag_enum": {
-      "trigger_abnormal": "异常触发：新异常、新羞辱、新威胁、新发现第一次进入场面",
-      "status_confirmation": "处境确认：用具体事件坐实主角被压制或受损状态",
-      "lie_coverup": "谎言掩饰：编借口、转移焦点、试图掩盖真相",
-      "probe_questioning": "试探追问：盘问、逼问、拆话术，但尚未出实锤",
-      "evidence_drop": "抛出证据：截图、录音、监控、转账、现场物证等被拿出",
-      "truth_reveal": "真相揭露：关键事实被明确说破或隐藏关系被揭开",
-      "pressure_escalation": "冲突升级：场面更激烈、威胁升级、角色翻脸、局面失控",
-      "decision_commit": "决策落定：主角决定行动路线并明确站位",
-      "counterattack_execute": "反击执行：开始设局、回击、借力或实际出手",
-      "public_face_slap": "当众打脸：在多人面前完成揭穿或翻盘",
-      "relationship_shift": "关系转向：联盟形成、立场变化、关系破裂或升温",
-      "hook_suspend": "章尾悬停：重点是制造然后呢的悬念停顿",
-      "payoff_settlement": "清算兑现：追回、结算、定责、报应落地",
-      "ending_release": "尾声安置：收尾、情绪落点、状态稳定"
-    },
-    "semantic_focus_tag_enum": {
-      "dialogue_conflict": "高压对话：主要参考价值在于台词攻防",
-      "evidence_logic": "证据推理：主要参考价值在于证据链与逻辑拆解",
-      "emotion_pressure": "情绪压迫：主要参考价值在于羞辱、愤怒、恐惧等高压情绪推进",
-      "identity_status": "身份落差：主要参考价值在于阶层、身份、资源、地位反差",
-      "action_reaction": "动作反应：主要参考价值在于动作触发即时反应，节奏快",
-      "relationship_tension": "关系拉扯：主要参考价值在于人物关系张力",
-      "setting_support": "场景承压：主要参考价值在于场景、环境、物件支撑冲突",
-      "hook_signal": "钩子悬停：主要参考价值在于句尾戛然而止和悬念信号",
-      "payoff_emotion": "爽点释放：主要参考价值在于清算后的痛快感和回收感",
-      "transition_bridge": "过桥推进：主要参考价值在于承上启下和转场推进"
-    }
-  },
-  "system_owned_fields": [
-    "primary_outline_tag",
-    "secondary_outline_tags",
-    "content_role",
-    "is_paywall_candidate"
-  ],
+  "version": "chunk_route_only_v1",
+  "task": "为正文 chunk 生成唯一保留的 RAG 路由标签。",
   "llm_owned_fields": [
-    "scene_summary",
-    "story_phase_tag",
-    "scene_function_tag",
-    "semantic_focus_tags",
-    "matched_chapter_beat_index",
-    "confidence",
-    "evidence"
+    "snippet_routes"
+  ],
+  "snippet_routes_enum": [
+    "dialogue",
+    "action",
+    "emotion",
+    "conflict",
+    "progression",
+    "hook"
   ],
   "output_schema": {
     "type": "object",
@@ -69,108 +24,24 @@
           "type": "object",
           "required": [
             "chunk_id",
-            "scene_summary",
-            "story_phase_tag",
-            "scene_function_tag",
-            "semantic_focus_tags",
-            "matched_chapter_beat_index",
-            "confidence",
-            "evidence"
+            "snippet_routes"
           ],
           "properties": {
             "chunk_id": {
-              "type": "string",
-              "description": "必须与输入 chunk_id 完全一致"
+              "type": "string"
             },
-            "scene_summary": {
-              "type": "string",
-              "description": "一句话概括该 scene 的动作结果，建议 18 到 38 字"
-            },
-            "story_phase_tag": {
-              "type": "string",
-              "enum": [
-                "opening_hook",
-                "status_lock",
-                "pressure_build",
-                "truth_assembly",
-                "first_counter",
-                "paywall_turn",
-                "public_reversal",
-                "harvest_payoff",
-                "ending_release"
-              ]
-            },
-            "scene_function_tag": {
-              "type": "string",
-              "enum": [
-                "trigger_abnormal",
-                "status_confirmation",
-                "lie_coverup",
-                "probe_questioning",
-                "evidence_drop",
-                "truth_reveal",
-                "pressure_escalation",
-                "decision_commit",
-                "counterattack_execute",
-                "public_face_slap",
-                "relationship_shift",
-                "hook_suspend",
-                "payoff_settlement",
-                "ending_release"
-              ]
-            },
-            "semantic_focus_tags": {
+            "snippet_routes": {
               "type": "array",
               "minItems": 1,
-              "maxItems": 2,
+              "maxItems": 4,
               "items": {
-                "type": "string",
-                "enum": [
-                  "dialogue_conflict",
-                  "evidence_logic",
-                  "emotion_pressure",
-                  "identity_status",
-                  "action_reaction",
-                  "relationship_tension",
-                  "setting_support",
-                  "hook_signal",
-                  "payoff_emotion",
-                  "transition_bridge"
-                ]
+                "type": "string"
               },
-              "description": "按主次排序，第一个是最值得借鉴的写法侧重"
-            },
-            "matched_chapter_beat_index": {
-              "type": "integer",
-              "description": "必须从提供的候选拍点序号中选择；只有导语可填 0，正文 scene 必须填写 1..N 中最接近的一项"
-            },
-            "confidence": {
-              "type": "number",
-              "description": "0 到 1 的小数，表示整体标签判断与拍点对齐的综合把握"
-            },
-            "evidence": {
-              "type": "string",
-              "description": "从 chunk 本身摘一小段证据，不超过 48 字"
+              "description": "只能从 dialogue/action/emotion/conflict/progression/hook 中选择；禁止 setting。"
             }
           }
         }
       }
     }
-  },
-  "metadata_writeback_plan": {
-    "keep_existing": [
-      "primary_outline_tag",
-      "secondary_outline_tags_text",
-      "matched_chapter_beat_index",
-      "matched_chapter_beat",
-      "semantic_tag"
-    ],
-    "add_new": [
-      "scene_summary",
-      "story_phase_tag",
-      "scene_function_tag",
-      "semantic_focus_tags_text",
-      "retrieval_text"
-    ]
   }
 }

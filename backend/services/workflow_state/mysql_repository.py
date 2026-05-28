@@ -257,7 +257,6 @@ class MysqlWorkflowStateRepository:
             write_job.task_id = task.id
             write_job.user_id = user.id
             write_job.title = str(draft_data.get("novel_title") or draft_data.get("title") or write_job.title).strip() or write_job.title
-            write_job.enable_polish = 1 if draft_data.get("enable_polish", True) else 0
             write_job.status = str(draft_data.get("write_job_status") or draft_data.get("status") or write_job.status or "init")
             write_job.current_stage = self._nullable_str(draft_data.get("current_stage"))
             write_job.current_chapter = self._nullable_int(draft_data.get("current_chapter"))
@@ -266,7 +265,6 @@ class MysqlWorkflowStateRepository:
             write_job.selected_draft_chapter = self._nullable_int(draft_data.get("selected_draft_chapter"))
             write_job.auto_follow_draft_chapter = 1 if draft_data.get("auto_follow_draft_chapter", True) else 0
             write_job.framework_text = self._nullable_str(draft_data.get("framework_text"))
-            write_job.blueprint_json = draft_data.get("blueprint") or {}
             write_job.chapter_plan_json = draft_data.get("chapter_plan") or []
             write_job.generated_novel_json = draft_data.get("generated_novel") or {}
             write_job.output_path = self._nullable_str(draft_data.get("output_path"))
@@ -466,9 +464,6 @@ class MysqlWorkflowStateRepository:
         chapter_plan = extra.get("chapter_plan")
         if chapter_plan is None:
             chapter_plan = write_job.chapter_plan_json or []
-        blueprint = extra.get("blueprint")
-        if blueprint is None:
-            blueprint = write_job.blueprint_json or {}
         framework_text = extra.get("framework_text")
         if framework_text is None:
             framework_text = write_job.framework_text or ""
@@ -488,7 +483,6 @@ class MysqlWorkflowStateRepository:
             "current_step": "step3_writing",
             "framework_text": str(framework_text or ""),
             "novel_title": write_job.title or "",
-            "enable_polish": bool(write_job.enable_polish),
             "write_job_id": write_job.id,
             "write_job_status": write_job.status or "",
             "current_stage": write_job.current_stage or "",
@@ -498,7 +492,6 @@ class MysqlWorkflowStateRepository:
             "selected_draft_chapter": selected_draft_chapter,
             "auto_follow_draft_chapter": auto_follow_draft_chapter,
             "chapter_plan": chapter_plan,
-            "blueprint": blueprint,
             "generated_novel": generated_novel,
             "chapter_drafts": chapter_drafts,
             "novel_text": write_job.novel_text or "",

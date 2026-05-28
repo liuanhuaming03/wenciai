@@ -7,8 +7,21 @@
 ```text
 config/
   generator/
-    novel_config.json
+    runtime.json
+    prompts/
+      scene_card.md
+      chapter_writer.md
+      summary.md
+      global_pad.md
+    examples/
+      positive_examples.json
+      negative_examples.json
+    dictionaries/
+      defaults.json
+      source_progress.json
+      text_quality.json
     format_control.json
+    novel_config.json
   taxonomy/
     outline_schema_taxonomy.json
     outline_schema_hints.json
@@ -27,8 +40,12 @@ config/
 
 ## 分工
 
-- `generator/novel_config.json`：小说生成主配置，包含字数、模型、RAG 运行时策略、文本质检和 prompt。
+- `generator/runtime.json`：小说生成运行参数，包含字数、模型、路径、RAG 运行时策略和全书补写 token 等。
+- `generator/prompts/*.md`：按阶段拆分的 prompt。运行时会解析 `## system`、`## user`、`## blocks.xxx` 等 section 并合并为旧配置键。
+- `generator/examples/*.json`：正向例子和负样本禁令，按阶段分组，方便后续逐步接入 prompt。
+- `generator/dictionaries/*.json`：默认值、原文进度规则、文本质量词表等硬规则/词典映射。
 - `generator/format_control.json`：格式控制配置，包含段落、对话、推送、弹幕等后处理规则。
+- `generator/novel_config.json`：迁移期兼容入口和兜底。运行时优先读取拆分文件，再叠加到旧结构上，现有 `c("...")` 调用不需要改。
 - `taxonomy/outline_schema_taxonomy.json`：梗概解析使用的标准标签枚举。
 - `taxonomy/outline_schema_hints.json`：梗概解析使用的关键词、hook、章节功能和风格提示映射。
 - `taxonomy/chunk_tag_taxonomy.md`：chunk 标签口径说明。

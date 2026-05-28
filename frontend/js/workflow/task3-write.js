@@ -30,7 +30,6 @@ function collectStep3DraftPayload() {
         current_step: "step3_writing",
         framework_text: frameworkText,
         novel_title: novelTitle,
-        enable_polish: getEl("novel-enable-polish")?.checked ?? true,
         write_job_id: workflowState.writeJobId || "",
         write_job_status: workflowState.writeJobStatus || "idle",
         current_stage: getEl("novel-job-status")?.textContent || workflowState.generatedNovel?.current_stage || "",
@@ -40,7 +39,6 @@ function collectStep3DraftPayload() {
         selected_draft_chapter: workflowState.selectedDraftChapter || 1,
         auto_follow_draft_chapter: workflowState.autoFollowDraftChapter,
         chapter_plan: workflowState.chapterPlan || [],
-        blueprint: workflowState.blueprint || {},
         generated_novel: workflowState.generatedNovel || {},
         chapter_drafts: workflowState.chapterDrafts || [],
         novel_text: generatedText,
@@ -90,7 +88,6 @@ function applyStep3DraftPayload(payload) {
     workflowState.writeJobId = payload.write_job_id || "";
     workflowState.writeJobStatus = payload.write_job_status || "idle";
     workflowState.writeLastNotifiedStatus = "";
-    workflowState.blueprint = payload.blueprint || {};
     workflowState.chapterPlan = payload.chapter_plan || [];
     workflowState.generatedNovel = payload.generated_novel || {};
     workflowState.generatedNovel = {
@@ -102,7 +99,6 @@ function applyStep3DraftPayload(payload) {
         chapter_count: payload.chapter_count || workflowState.generatedNovel.chapter_count || 0,
         completed_chapters: payload.completed_chapters || workflowState.generatedNovel.completed_chapters || 0,
         output_path: payload.output_path || workflowState.generatedNovel.output_path || "",
-        blueprint: payload.blueprint || workflowState.generatedNovel.blueprint || {},
         chapter_plan: payload.chapter_plan || workflowState.generatedNovel.chapter_plan || [],
     };
     workflowState.chapterDrafts = (payload.chapter_drafts || []).map(normalizeSavedChapterDraft);
@@ -113,7 +109,6 @@ function applyStep3DraftPayload(payload) {
 
     if (getEl("rewrite-framework-text")) getEl("rewrite-framework-text").value = payload.framework_text || "";
     if (getEl("novel-title-input")) getEl("novel-title-input").value = payload.novel_title || "";
-    if (getEl("novel-enable-polish")) getEl("novel-enable-polish").checked = Boolean(payload.enable_polish ?? true);
     if (getEl("novel-job-status")) getEl("novel-job-status").textContent = payload.current_stage || payload.write_job_status || "等待开始";
     if (getEl("novel-job-progress")) getEl("novel-job-progress").textContent = `${payload.completed_chapters || 0} / ${payload.chapter_count || workflowState.chapterDrafts.length || 0}`;
     if (getEl("novel-job-current-chapter")) getEl("novel-job-current-chapter").textContent = payload.current_chapter ? `第 ${payload.current_chapter} 章` : "—";
@@ -170,20 +165,17 @@ async function generateNovelFromFramework() {
     const frameworkText = getEl("rewrite-framework-text")?.value?.trim() || "";
     if (!frameworkText) return showError("请先粘贴或带入最终框架");
     const title = getEl("novel-title-input")?.value?.trim() || inferNovelTitle() || "";
-    const enablePolish = getEl("novel-enable-polish")?.checked ?? true;
     const sourceText = (workflowState.rawNovelText || getEl("raw-novel-text")?.value || "").trim();
     showPageLoading("正在启动逐章小说生成...");
     try {
         const data = await postJSON("/api/pipeline/write/start", {
             framework_text: frameworkText,
             title,
-            enable_polish: enablePolish,
             source_text: sourceText,
             task_id: workflowState.currentTaskId || "",
         });
         const jobId = data.job_id; if (!jobId) throw new Error("未返回 job_id");
         workflowState.writeJobId = jobId; workflowState.writeJobStatus = "running"; workflowState.writeLastNotifiedStatus = "";
-        workflowState.blueprint = {};
         workflowState.chapterPlan = [];
         ensureChapterDrafts(data.chapter_count || 10); renderChapterDraftList(); renderChapterEditor();
         getEl("novel-generation-card").style.display = "block";
@@ -477,7 +469,7 @@ function toggleChapterSidebar() {
 }
 
 // ========================================
-// 右侧参考 / 蓝图面板折叠
+// 右侧参考面板折叠
 // ========================================
 let _contextPanelCollapsed = false;
 

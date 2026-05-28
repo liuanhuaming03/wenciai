@@ -1,4 +1,4 @@
-"""Text quality detection helpers."""
+"""Deterministic language-precision helpers used by format postprocess."""
 
 from __future__ import annotations
 

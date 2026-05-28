@@ -5,21 +5,8 @@ import re
 from pathlib import Path
 from typing import Any
 
-from generators.planning.outline_schema_config import CHAPTER_FUNCTION_ENUM
-from generators.planning.outline_schema_config import CHAPTER_FUNCTION_HINTS as _CHAPTER_FUNCTION_HINTS
-from generators.planning.outline_schema_config import CONFLICT_HINTS as _CONFLICT_HINTS
-from generators.planning.outline_schema_config import CONFLICT_TYPE_ENUM
-from generators.planning.outline_schema_config import EVIDENCE_HINTS as _EVIDENCE_HINTS
-from generators.planning.outline_schema_config import EVIDENCE_TAG_ENUM
 from generators.planning.outline_schema_config import GENRE_TAG_HINTS as _GENRE_TAG_HINTS
-from generators.planning.outline_schema_config import HOOK_STRENGTH_RULES as _HOOK_STRENGTH_RULES
-from generators.planning.outline_schema_config import HOOK_TYPE_HINTS as _HOOK_TYPE_HINTS
-from generators.planning.outline_schema_config import HOOK_TYPE_ENUM
-from generators.planning.outline_schema_config import HOOK_TYPE_PACING_RULES as _HOOK_TYPE_PACING_RULES
-from generators.planning.outline_schema_config import PACING_ENUM
 from generators.planning.outline_schema_config import ROLE_TYPE_ENUM
-from generators.planning.outline_schema_config import SCENE_HINTS as _SCENE_HINTS
-from generators.planning.outline_schema_config import SCENE_TAG_ENUM
 from generators.planning.outline_schema_config import STYLE_TAG_HINTS as _STYLE_TAG_HINTS
 
 
@@ -260,85 +247,6 @@ def _detect_tags(text: str, mapping: dict[str, tuple[str, ...]], limit: int = 4)
     return tags
 
 
-def _pick_label_by_hints(text: str, rules: list[tuple[str, tuple[str, ...]]], default: str = "") -> str:
-    hay = str(text or "")
-    for label, hints in rules:
-        if any(hint in hay for hint in hints):
-            return label
-    return default
-
-
-def _pick_label_by_pacing(pacing: str, rules: list[dict[str, Any]], default: str = "") -> str:
-    current = str(pacing or "").strip()
-    for rule in rules:
-        label = str(rule.get("label", "") or "").strip()
-        pacing_values = [str(item).strip() for item in (rule.get("pacing", []) or []) if str(item).strip()]
-        if label and current in pacing_values:
-            return label
-    return default
-
-
-def _pick_strength_by_rules(text: str, pacing: str, rules: dict[str, dict[str, list[str]]], default: str = "低") -> str:
-    hay = str(text or "")
-    current = str(pacing or "").strip()
-    for label, rule in rules.items():
-        pacing_values = [str(item).strip() for item in (rule.get("pacing", []) or []) if str(item).strip()]
-        hints = [str(item).strip() for item in (rule.get("hints", []) or []) if str(item).strip()]
-        if current in pacing_values or any(hint in hay for hint in hints):
-            return str(label)
-    return default
-
-
-def detect_conflict_types(text: str, limit: int = 4) -> list[str]:
-    return _detect_tags(text, _CONFLICT_HINTS, limit=limit)
-
-
-def detect_scene_tags(text: str, limit: int = 4) -> list[str]:
-    return _detect_tags(text, _SCENE_HINTS, limit=limit)
-
-
-def detect_evidence_tags(text: str, limit: int = 4) -> list[str]:
-    return _detect_tags(text, _EVIDENCE_HINTS, limit=limit)
-
-
-def _normalize_pacing(text: str) -> str:
-    raw = str(text or "").strip()
-    for item in PACING_ENUM:
-        if item in raw:
-            return item
-    if "加快" in raw:
-        return "中快"
-    if "平稳" in raw:
-        return "中速"
-    return "中速"
-
-
-def _pick_hook_type(plot_summary: str, pacing: str) -> str:
-    return (
-        _pick_label_by_hints(plot_summary, _HOOK_TYPE_HINTS)
-        or _pick_label_by_pacing(pacing, _HOOK_TYPE_PACING_RULES)
-        or "悬念钩子"
-    )
-
-
-def _pick_hook_strength(plot_summary: str, pacing: str) -> str:
-    return _pick_strength_by_rules(plot_summary, pacing, _HOOK_STRENGTH_RULES, default="低")
-
-
-def _pick_chapter_function(plot_summary: str, stage: str) -> str:
-    text = str(plot_summary or "")
-    for label, hints in _CHAPTER_FUNCTION_HINTS:
-        if any(hint in text for hint in hints):
-            return label
-    if stage == "起":
-        return "初步怀疑"
-    if stage == "承":
-        return "调查推进"
-    if stage == "转":
-        return "真相揭露"
-    return "结局收束"
-
-
 def _pick_role_type(name: str, position: str, raw_block: str) -> str:
     text = "\n".join([str(name or ""), str(position or ""), str(raw_block or "")])
     if "主角" in text:
@@ -399,7 +307,7 @@ def parse_character_profiles(text: str, book_id: str) -> list[dict[str, Any]]:
             if not value:
                 continue
             extra_attributes[key] = value
-        emotion_arc = _split_event_clauses(attrs.get("情感变化", ""), limit=8)
+        emotional_change = _split_event_clauses(attrs.get("情感变化", ""), limit=8)
         final_outcome = attrs.get("最终结局", "")
         profile = {
             "character_id": f"{book_id}_char_{idx:02d}",
@@ -411,7 +319,7 @@ def parse_character_profiles(text: str, book_id: str) -> list[dict[str, Any]]:
             "image_desc": attrs.get("形象", ""),
             "personality": attrs.get("性格", "") or attrs.get("标签", ""),
             "key_experiences": _split_event_clauses(attrs.get("关键经历", "")),
-            "emotion_arc": emotion_arc,
+            "emotional_change": emotional_change,
             "final_outcome": final_outcome,
             "extra_attributes": extra_attributes,
         }
@@ -420,8 +328,6 @@ def parse_character_profiles(text: str, book_id: str) -> list[dict[str, Any]]:
 
 
 def parse_chapter_cards(text: str, book_id: str, character_profiles: list[dict[str, Any]] | None = None, core_conflict: str = "") -> list[dict[str, Any]]:
-    character_profiles = character_profiles or []
-    character_names = [_clean_character_name(str(item.get("name", "")).strip()) for item in character_profiles if str(item.get("name", "")).strip()]
     cards: list[dict[str, Any]] = []
     used_card_ids: dict[str, int] = {}
     stage = "起"
@@ -440,17 +346,9 @@ def parse_chapter_cards(text: str, book_id: str, character_profiles: list[dict[s
             if match:
                 attrs[match.group(1).strip()] = match.group(2).strip()
         plot_summary = attrs.get("剧情", "")
-        article_emotion = split_tag_values(attrs.get("文章情绪", ""))
-        reader_emotion = split_tag_values(attrs.get("读者情绪", ""))
-        pacing = _normalize_pacing(attrs.get("本章节奏", ""))
-        chapter_function = _pick_chapter_function(plot_summary, stage)
-        conflict_type = _detect_tags("\n".join([plot_summary, core_conflict]), _CONFLICT_HINTS, limit=4)
-        key_events = _split_event_clauses(plot_summary, limit=6)
-        key_characters = [name for name in character_names if name in plot_summary][:4]
-        scene_list = _detect_tags(plot_summary, _SCENE_HINTS, limit=4)
-        evidence_list = _detect_tags(plot_summary, _EVIDENCE_HINTS, limit=4)
-        hook_type = _pick_hook_type(plot_summary, pacing)
-        hook_strength = _pick_hook_strength(plot_summary, pacing)
+        article_emotion = attrs.get("文章情绪", "").strip()
+        reader_emotion = attrs.get("读者情绪", "").strip()
+        pacing = attrs.get("本章节奏", "").strip()
         base_card_id = f"{book_id}_ch{current_no:02d}"
         used_card_ids[base_card_id] = used_card_ids.get(base_card_id, 0) + 1
         chapter_card_id = base_card_id if used_card_ids[base_card_id] == 1 else f"{base_card_id}_dup{used_card_ids[base_card_id]:02d}"
@@ -460,19 +358,12 @@ def parse_chapter_cards(text: str, book_id: str, character_profiles: list[dict[s
             "chapter_no": current_no,
             "stage": stage,
             "stage_index": stage_index,
+            "stage_label": stage_label,
             "title_hint": _first_clause(plot_summary, 14) or f"第{current_no}章",
             "plot_summary": plot_summary,
             "article_emotion": article_emotion,
             "reader_emotion": reader_emotion,
             "pacing": pacing,
-            "chapter_function": chapter_function,
-            "conflict_type": conflict_type,
-            "key_events": key_events,
-            "key_characters": key_characters,
-            "scene_list": scene_list,
-            "evidence_list": evidence_list,
-            "hook_type": hook_type,
-            "hook_strength": hook_strength,
             "input_status": "unmapped",
             "mapped_chunk_ids": [],
             "notes": stage_label,
@@ -514,7 +405,11 @@ def build_stage_outline(chapter_cards: list[dict[str, Any]]) -> list[dict[str, A
             "stage": stage,
             "stage_index": idx,
             "chapter_range": "" if not chapter_numbers else f"{min(chapter_numbers)}-{max(chapter_numbers)}",
-            "summary": "；".join([str(card.get("chapter_function", "")).strip() for card in cards[:4] if str(card.get("chapter_function", "")).strip()]),
+            "summary": "；".join([
+                str(card.get("stage_label", "") or card.get("notes", "")).strip()
+                for card in cards[:1]
+                if str(card.get("stage_label", "") or card.get("notes", "")).strip()
+            ]),
         })
     return items
 
@@ -672,7 +567,7 @@ def build_character_retrieval_text(profile: dict[str, Any]) -> str:
         _line("关系标签", profile.get("relationship_tags", []) or []),
         _line("性格", profile.get("personality", "")),
         _line("经历", profile.get("key_experiences", []) or []),
-        _line("情感变化", profile.get("emotion_arc", []) or []),
+        _line("情感变化", profile.get("emotional_change", []) or []),
         _line("最终结局", profile.get("final_outcome", "")),
         f"扩展:{str(extra_attributes)}" if extra_attributes else "",
     ]
@@ -683,17 +578,10 @@ def build_chapter_card_retrieval_text(card: dict[str, Any]) -> str:
     parts = [
         _line("章节", card.get("chapter_no", "")),
         _line("阶段", card.get("stage", "")),
-        _line("阶段序号", card.get("stage_index", "")),
-        _line("章节功能", card.get("chapter_function", "")),
+        _line("阶段说明", card.get("stage_label", "") or card.get("notes", "")),
         _line("剧情", card.get("plot_summary", "")),
         _line("文章情绪", card.get("article_emotion", []) or []),
         _line("读者情绪", card.get("reader_emotion", []) or []),
         _line("节奏", card.get("pacing", "")),
-        _line("冲突", card.get("conflict_type", []) or []),
-        _line("关键事件", card.get("key_events", []) or []),
-        _line("关键人物", card.get("key_characters", []) or []),
-        _line("场景", card.get("scene_list", []) or []),
-        _line("证据", card.get("evidence_list", []) or []),
-        _line("钩子", "/".join([str(card.get("hook_type", "") or ""), str(card.get("hook_strength", "") or "")]).strip("/")),
     ]
     return "\n".join([part for part in parts if str(part).strip()])

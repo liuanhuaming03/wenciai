@@ -4,113 +4,20 @@
     "section_text_max": 1600,
     "chapter_context_max": 1000
   },
-  "outline_mapping": {
-    "primary_outline_tags": {
-      "世界观": "worldview",
-      "故事背景": "background",
-      "人物小传": "characters",
-      "核心梗": "core_hook",
-      "故事梗概": "synopsis",
-      "一句话卖点": "selling_point",
-      "小说大纲": "chapter_outline"
-    },
-    "valid_primary_outline_tags": [
-      "worldview",
-      "background",
-      "characters",
-      "core_hook",
-      "synopsis",
-      "selling_point",
-      "chapter_outline"
-    ],
-    "legacy_semantic_map": {
-      "Hook": "Conflict",
-      "Conflict": "Conflict",
-      "Reveal": "Plot",
-      "Plot": "Plot",
-      "Emotion": "Emotion",
-      "Character": "Character",
-      "Setting": "Setting",
-      "Transition": "Setting",
-      "Payoff": "Plot",
-      "Paywall": "Plot"
-    },
-    "section_outline_rule_map": {
-      "worldview": ["worldview", []],
-      "background": ["background", []],
-      "characters": ["characters", []],
-      "core_hook": ["core_hook", ["selling_point"]],
-      "synopsis": ["synopsis", []],
-      "selling_point": ["selling_point", []],
-      "chapter_outline": ["chapter_outline", ["synopsis"]],
-      "chapter": ["chapter_outline", ["synopsis"]]
-    }
-  },
-  "tag_sets": {
-    "story_phase_tags": [
-      "opening_hook",
-      "status_lock",
-      "pressure_build",
-      "truth_assembly",
-      "first_counter",
-      "paywall_turn",
-      "public_reversal",
-      "harvest_payoff",
-      "ending_release"
-    ],
-    "scene_function_tags": [
-      "trigger_abnormal",
-      "status_confirmation",
-      "lie_coverup",
-      "probe_questioning",
-      "evidence_drop",
-      "truth_reveal",
-      "pressure_escalation",
-      "decision_commit",
-      "counterattack_execute",
-      "public_face_slap",
-      "relationship_shift",
-      "hook_suspend",
-      "payoff_settlement",
-      "ending_release"
-    ],
-    "semantic_focus_tags": [
-      "dialogue_conflict",
-      "evidence_logic",
-      "emotion_pressure",
-      "identity_status",
-      "action_reaction",
-      "relationship_tension",
-      "setting_support",
-      "hook_signal",
-      "payoff_emotion",
-      "transition_bridge"
-    ]
-  },
-  "hint_words": {
-    "question_hints": ["？", "?", "凭什么", "为什么", "怎么", "谁", "是不是", "到底"],
-    "lie_hints": ["误会", "只是", "开玩笑", "别多想", "你听我解释", "帮忙", "同学", "朋友", "顺路", "没什么"],
-    "evidence_hints": ["证据", "截图", "录音", "监控", "转账", "合同", "报告", "记录", "聊天", "视频", "照片", "亲子鉴定", "名片", "u盘", "U盘"],
-    "truth_hints": ["原来", "竟然", "真相", "就是", "承认", "揭穿", "戳穿", "摊牌", "暴露", "曝光"],
-    "decision_hints": ["决定", "我要", "我得", "必须", "准备", "打算", "报警", "报案", "起诉", "离婚", "赴约", "回去", "反击"],
-    "execute_hints": ["发出", "拨通", "拿出", "甩出", "安排", "设局", "走进", "冲进", "直播", "发帖", "报警", "报案", "递过去", "当场"],
-    "public_hints": ["当众", "全场", "所有人", "众人", "围观", "直播", "群里", "会议室", "宴会", "台上"],
-    "relationship_hints": ["离婚", "分手", "结婚", "母亲", "婆婆", "老公", "老婆", "前夫", "前妻", "父亲", "儿子", "女儿", "站队", "合作"],
-    "hook_hints": ["门开了", "手机震了", "电话响了", "下一秒", "就在这时", "递过来", "我看见", "名字", "声音", "突然"],
-    "payoff_hints": ["追回", "赔偿", "判决", "坐牢", "开除", "辞退", "封杀", "升职", "卖房", "还钱", "报应", "道歉", "终于"],
-    "ending_hints": ["后来", "从那以后", "几个月后", "一年后", "如今", "那天之后", "故事到这里", "尘埃落定", "新生活"]
-  },
-  "fallback_scene_function_rules": [
-    { "tag": "ending_release", "hint_group": "ending_hints" },
-    { "tag": "hook_suspend", "hint_group": "hook_hints", "requires_paywall_candidate": true },
-    { "tag": "public_face_slap", "all_hint_groups": ["public_hints", "evidence_hints"] },
-    { "tag": "evidence_drop", "hint_group": "evidence_hints" },
-    { "tag": "truth_reveal", "hint_group": "truth_hints" },
-    { "tag": "payoff_settlement", "hint_group": "payoff_hints" },
-    { "tag": "lie_coverup", "hint_group": "lie_hints" },
-    { "tag": "probe_questioning", "hint_group": "question_hints" },
-    { "tag": "decision_commit", "hint_group": "decision_hints" },
-    { "tag": "counterattack_execute", "hint_group": "execute_hints" },
-    { "tag": "relationship_shift", "hint_group": "relationship_hints" }
-  ]
+  "snippet_routes": [
+    "dialogue",
+    "action",
+    "emotion",
+    "conflict",
+    "progression",
+    "hook"
+  ],
+  "route_hints": {
+    "dialogue": ["“", "”", "？", "质问", "反问", "解释"],
+    "action": ["签字", "取证", "离开", "拨号", "拿出", "递过来", "报警", "发出"],
+    "emotion": ["冷笑", "沉默", "哽咽", "难堪", "讽刺", "发白"],
+    "conflict": ["离婚", "退婚", "背叛", "羞辱", "怀孕", "小三", "揭穿", "反击"],
+    "progression": ["决定", "准备", "继续", "回到", "赶到", "接通"],
+    "hook": ["电话响", "来电", "消息", "下一秒", "突然", "屏幕", "照片"]
+  }
 }

@@ -1,0 +1,627 @@
+{
+  "_comment": "小说生成器 v16 配置文件 — 番茄热榜短篇风格（已移除AI词语替换）",
+  "word_count": {
+    "total_min": 8000,
+    "total_target": 9000,
+    "total_max": 12000,
+    "total_chapters": 10,
+    "chapter_min": 800,
+    "chapter_max": 1000,
+    "chapter_hard_cap": 1000,
+    "boosted_indices": [],
+    "boosted_extra": 0
+  },
+  "llm_settings": {
+    "default_model": "deepseek",
+    "retry_times": 3,
+    "retry_sleep": 2,
+    "supported_models": [
+      "deepseek",
+      "doubao",
+      "kimi",
+      "deepseek-v4",
+      "gemini",
+      "claude",
+      "gpt5.4"
+    ],
+    "temperatures": {
+      "scene_card": 0.35,
+      "generate": 0.68,
+      "summary": 0.3,
+      "json_repair": 0.1,
+      "global_pad": 0.6
+    }
+  },
+  "paths": {
+    "input_dir": "data/input",
+    "outline_dir": "data/corpus/outline",
+    "bestseller_dir": "data/corpus/bestseller",
+    "chunk_db_dir": "data/rag_db/qdrant_db",
+    "outline_db_dir": "data/rag_db/qdrant_db",
+    "generated_output_dir": "data/output/generated_novels",
+    "rag_export_output_dir": "data/output/rag_exports",
+    "chunk_label_cache_dir": "data/output/chunk_label_cache"
+  },
+  "commercial_structure": {
+    "paywall_chapter": 4,
+    "paywall_next_chapter": 5,
+    "opening_blast_chapter": 1
+  },
+  "rag_settings": {
+    "_comment": "可选：检索番茄言情语料库，作为风格参考，不直接照抄",
+    "enabled": true,
+    "db_dir": "data/rag_db/qdrant_db",
+    "url": "",
+    "api_key": "",
+    "collection_name": "tomato_novels",
+    "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "per_query_top_k": 4,
+    "max_candidate_sources": 12,
+    "max_per_source": 3,
+    "max_per_source_per_label": 2,
+    "min_items_per_label": 1,
+    "query_fetch_multiplier": 8,
+    "query_fetch_min": 24,
+    "max_query_chars": 600,
+    "max_chunk_chars": 600,
+    "max_total_chars": 2500,
+    "route_target_defaults": {
+      "_comment": "RAG 精准召回路由的目标标签与轻量规则。代码只读取这里，避免把各路由偏好硬编码在生成器里。",
+      "emotion_tags": {
+        "对话参考片段": [
+          "紧张",
+          "压抑",
+          "冷静",
+          "决绝"
+        ],
+        "动作描写参考片段": [
+          "紧张",
+          "冷静",
+          "压抑",
+          "决绝"
+        ],
+        "叙事推进参考片段": [
+          "紧张",
+          "冷静",
+          "压抑"
+        ],
+        "情绪参考片段": [
+          "压抑",
+          "心酸",
+          "委屈",
+          "决绝"
+        ],
+        "环境承压参考片段": [
+          "压抑",
+          "紧张",
+          "冰冷",
+          "不安"
+        ],
+        "章尾钩子参考片段": [
+          "紧张",
+          "震惊",
+          "不安",
+          "决绝"
+        ],
+        "冲突/反击参考片段": [
+          "愤怒",
+          "压迫",
+          "决绝",
+          "冷冽"
+        ],
+        "付费卡点参考片段": [
+          "紧张",
+          "震惊",
+          "压迫",
+          "决绝"
+        ]
+      },
+      "reader_effect_tags": {
+        "对话参考片段": [
+          "代入",
+          "紧张",
+          "压迫",
+          "好奇"
+        ],
+        "动作描写参考片段": [
+          "代入",
+          "紧张",
+          "压迫"
+        ],
+        "叙事推进参考片段": [
+          "好奇",
+          "期待",
+          "代入"
+        ],
+        "情绪参考片段": [
+          "心酸",
+          "揪心",
+          "压迫",
+          "代入"
+        ],
+        "环境承压参考片段": [
+          "压迫",
+          "代入",
+          "紧张",
+          "揪心"
+        ],
+        "章尾钩子参考片段": [
+          "好奇",
+          "悬念",
+          "紧张",
+          "期待"
+        ],
+        "冲突/反击参考片段": [
+          "爽感",
+          "解气",
+          "紧张",
+          "期待"
+        ],
+        "付费卡点参考片段": [
+          "好奇",
+          "震惊",
+          "期待",
+          "悬念"
+        ]
+      },
+      "reader_effect_ch4_extra": [
+        "悬念"
+      ],
+      "pacing_tags": {
+        "情绪参考片段": [
+          "中速"
+        ],
+        "环境承压参考片段": [
+          "中速",
+          "快速"
+        ],
+        "动作描写参考片段": [
+          "快速",
+          "中速"
+        ],
+        "冲突/反击参考片段": [
+          "快速",
+          "中速"
+        ],
+        "付费卡点参考片段": [
+          "快速",
+          "中速"
+        ],
+        "章尾钩子参考片段": [
+          "快速",
+          "中速"
+        ],
+        "__ch4__": [
+          "快速",
+          "中速"
+        ],
+        "__default__": [
+          "中速",
+          "快速"
+        ]
+      },
+      "body_reaction_rules": {
+        "enabled_labels": [
+          "动作描写参考片段"
+        ],
+        "limit": 4,
+        "fallback": [
+          "攥紧",
+          "抬眼",
+          "转身"
+        ],
+        "mapping": {
+          "攥紧": [
+            "忍",
+            "压着",
+            "忍住",
+            "紧张",
+            "攥"
+          ],
+          "后退": [
+            "后退",
+            "退开",
+            "退后"
+          ],
+          "避开": [
+            "躲",
+            "避开",
+            "侧身"
+          ],
+          "发僵": [
+            "僵",
+            "愣",
+            "怔"
+          ],
+          "抬眼": [
+            "看向",
+            "抬眼",
+            "盯"
+          ],
+          "压声": [
+            "压低声音",
+            "低声",
+            "压着嗓子"
+          ],
+          "发抖": [
+            "怕",
+            "抖",
+            "发颤"
+          ],
+          "抽回": [
+            "抽回",
+            "甩开",
+            "挣开"
+          ],
+          "转身": [
+            "转身",
+            "离开",
+            "没回头"
+          ]
+        }
+      },
+      "action_pattern_rules": {
+        "enabled_labels": [
+          "动作描写参考片段"
+        ],
+        "limit": 3,
+        "fallback": [
+          "逼近压迫",
+          "后撤防御",
+          "动作反击"
+        ],
+        "mapping": {
+          "逼近压迫": [
+            "逼",
+            "抓",
+            "扯",
+            "压住",
+            "堵"
+          ],
+          "后撤防御": [
+            "后退",
+            "躲",
+            "避开",
+            "抽回",
+            "挣开"
+          ],
+          "冷处理离场": [
+            "转身",
+            "离开",
+            "没回头",
+            "放下"
+          ],
+          "动作反击": [
+            "甩",
+            "推开",
+            "砸",
+            "按回去",
+            "撞"
+          ],
+          "取证操作": [
+            "截图",
+            "录音",
+            "调监控",
+            "翻出",
+            "保存"
+          ]
+        }
+      }
+    },
+    "style_profile_metrics": {
+      "_comment": "从 命中片段中提取风格画像用的统计词表。只影响提示词里的风格约束描述，不直接改正文。",
+      "constraint_sample_chars": 1200,
+      "short_sentence_max_chars": 8,
+      "short_paragraph_max_chars": 40,
+      "short_paragraph_sentence_max": 2,
+      "short_paragraph_streak_min": 3,
+      "rhetorical_words": [
+        "难道",
+        "怎么",
+        "凭什么",
+        "为什么",
+        "谁给你的"
+      ],
+      "exclamation_question_marks": [
+        "！",
+        "!",
+        "？",
+        "?"
+      ],
+      "oral_particles": [
+        "吧",
+        "呢",
+        "啊",
+        "嘛",
+        "呀",
+        "哎",
+        "哦",
+        "呗",
+        "哈"
+      ],
+      "action_verbs": [
+        "推",
+        "拽",
+        "扯",
+        "抓",
+        "攥",
+        "掐",
+        "压",
+        "逼",
+        "退",
+        "靠",
+        "砸",
+        "扔",
+        "撞",
+        "扑",
+        "跪",
+        "抬",
+        "掀",
+        "甩",
+        "拍",
+        "冲",
+        "盯",
+        "钉",
+        "按"
+      ],
+      "paragraph_start_pronouns": "我你他她它咱您",
+      "paragraph_start_verb_heads": "说问看盯推拽扯抓攥掐压逼退靠砸扔撞扑跪抬掀甩拍冲笑哭骂",
+      "dialogue_markers": [
+        "“",
+        "”",
+        "【",
+        "】"
+      ],
+      "direct_psy_words": [
+        "感到",
+        "觉得",
+        "心里想",
+        "内心",
+        "意识到",
+        "不禁",
+        "涌上",
+        "莫名",
+        "蓦然",
+        "情不自禁",
+        "难以言喻"
+      ],
+      "body_feel_words": [
+        "手心",
+        "手指",
+        "心跳",
+        "心脏",
+        "喉咙",
+        "背脊",
+        "脸",
+        "眼眶",
+        "腿",
+        "发抖",
+        "颤",
+        "汗",
+        "沉甸甸",
+        "紧缩"
+      ],
+      "negation_strong_words": [
+        "什么都没",
+        "什么也没",
+        "从没有",
+        "从来没",
+        "一次都没",
+        "根本没",
+        "根本不",
+        "完全没",
+        "根本不可能",
+        "一点都不"
+      ],
+      "pure_action_verbs": "走站坐推拽转抬压扯抓打关拿放翻找按扔塞掀甩拍砸开冲退靠扑跪",
+      "pure_action_info_words": [
+        "发现",
+        "知道",
+        "原来",
+        "竟然",
+        "显示",
+        "记录",
+        "转账",
+        "证据",
+        "监控",
+        "合同",
+        "报告"
+      ],
+      "pure_action_emotion_words": [
+        "疼",
+        "痛",
+        "怕",
+        "慌",
+        "汗",
+        "抖",
+        "颤",
+        "冷",
+        "麻",
+        "酸"
+      ],
+      "pure_action_dialogue_markers": [
+        "\"",
+        "“",
+        "”",
+        "说",
+        "问",
+        "道"
+      ],
+      "top_action_verbs_fallback": "推/盯/扯"
+    },
+    "style_snippet_quality": {
+      "_comment": "用于判定 style_snippet 是否真的像对应路由片段，避免动作库混入纯信息说明、对话库混入非对白。",
+      "route_snippet_types": {
+        "对话参考片段": "dialogue",
+        "动作描写参考片段": "action",
+        "情绪参考片段": "emotion",
+        "环境承压参考片段": "setting",
+        "章尾钩子参考片段": "hook"
+      },
+      "min_snippet_chars": 6,
+      "dialogue_markers": [
+        "“",
+        "”",
+        "\"",
+        "：",
+        ":",
+        "说",
+        "问",
+        "道",
+        "开口",
+        "回",
+        "喊",
+        "叫",
+        "低声",
+        "冷声",
+        "笑道"
+      ],
+      "dialogue_required_markers": [
+        "：",
+        ":",
+        "说",
+        "问",
+        "道",
+        "开口"
+      ],
+      "concrete_action_verbs": [
+        "走",
+        "站",
+        "坐",
+        "退",
+        "冲",
+        "跑",
+        "跪",
+        "扑",
+        "靠",
+        "躲",
+        "转",
+        "回头",
+        "抬",
+        "低",
+        "盯",
+        "看",
+        "扫",
+        "瞥",
+        "伸",
+        "抓",
+        "拽",
+        "攥",
+        "捏",
+        "掐",
+        "推",
+        "拉",
+        "扯",
+        "按",
+        "拍",
+        "砸",
+        "撞",
+        "踹",
+        "甩",
+        "扔",
+        "递",
+        "接",
+        "拿",
+        "放",
+        "塞",
+        "抽",
+        "翻",
+        "掀",
+        "关",
+        "开",
+        "抱",
+        "扶",
+        "拎",
+        "拖",
+        "咬",
+        "抿",
+        "笑",
+        "哭",
+        "哆嗦",
+        "发抖",
+        "颤",
+        "僵",
+        "缩"
+      ],
+      "abstract_action_noise": [
+        "存款",
+        "生活费",
+        "工资",
+        "工作",
+        "辞职",
+        "辞了工作",
+        "备孕",
+        "财产",
+        "转账",
+        "首付",
+        "每月",
+        "开始给",
+        "发现家庭",
+        "一点点被",
+        "由"
+      ],
+      "allowed_action_strength_buckets": [
+        "mid",
+        "high"
+      ],
+      "rejected_action_candidate_values": [
+        "false",
+        "0"
+      ],
+      "abstract_noise_min_verb_hits": 2
+    },
+    "route_specs": [
+      {
+        "label": "对话参考片段",
+        "route": "dialogue",
+        "intent": "找高压对白、质问、狡辩、电话攻防。"
+      },
+      {
+        "label": "动作描写参考片段",
+        "route": "action",
+        "intent": "找会改变局势的动作，动作必须带结果。"
+      },
+      {
+        "label": "情绪参考片段",
+        "route": "emotion",
+        "intent": "找用对话和可见反应推进情绪的片段。"
+      },
+      {
+        "label": "冲突/反击参考片段",
+        "route": "conflict",
+        "intent": "找冲突升级、揭穿、反击和公开对峙。"
+      },
+      {
+        "label": "叙事推进参考片段",
+        "route": "progression",
+        "intent": "找事件承接、信息揭露和局势推进。"
+      },
+      {
+        "label": "章尾钩子参考片段",
+        "route": "hook",
+        "intent": "找章尾悬念、突然消息、反转前停顿。"
+      }
+    ]
+  },
+  "outline_rag": {
+    "_comment": "Splitter 梗概向量库（v19 分段入库，用于先筛选 Top-N 相似小说）",
+    "enabled": true,
+    "db_dir": "data/rag_db/qdrant_db",
+    "url": "",
+    "api_key": "",
+    "collection_name": "splitter_outlines",
+    "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "top_n_sources": 8,
+    "max_query_chars": 800,
+    "query_section_keys": [
+      "outline_book",
+      "chapter_card",
+      "character_profile"
+    ]
+  },
+  "summary_max_tokens": 1600,
+  "writing_runtime_text": {
+    "first_chapter_last_lines": "（第一章，直接从开头写起）",
+    "continue_last_lines_template": "（必须自然衔接这两句后继续）：{last_lines}"
+  }
+}

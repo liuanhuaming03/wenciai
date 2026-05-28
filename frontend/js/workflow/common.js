@@ -7,7 +7,10 @@
 // API 基地址：部署环境为空（同域 Nginx 代理），本地开发改为 'http://localhost:5002'
 // API 基地址：本地 OAuth 测试时设为空（Flask 同时提供前端静态文件，同域访问）
 // 如需前后端分离开发（不测OAuth），改为 'http://localhost:5002'
-const API_BASE = '';
+const API_BASE = (
+    window.location.protocol === "file:" ||
+    (["localhost", "127.0.0.1"].includes(window.location.hostname) && window.location.port && window.location.port !== "5002")
+) ? "http://127.0.0.1:5002" : "";
 const SIDEBAR_WIDTH_STORAGE_KEY = "wenciai_task_sidebar_width";
 
 // 从当前页面 URL 提取看板注入的用户信息，确保后续 AJAX 请求都带上身份
@@ -66,7 +69,6 @@ const workflowState = {
     storylineResult: null,
     finalFramework: null,
     generatedNovel: null,
-    blueprint: {},
     chapterPlan: [],
     chapterDrafts: [],
     selectedDraftChapter: 1,
@@ -354,9 +356,89 @@ function toggleTaskSidebarCollapse() {
     persistSidebarPreference();
 }
 
+function applyEditorAssistLayout() {
+    const shell = document.querySelector(".workflow-shell");
+    const toggle = getEl("editor-assist-toggle");
+    if (!shell) return;
+    shell.classList.toggle("is-editor-assist-collapsed", !!workflowState.editorAssistCollapsed);
+    if (toggle) toggle.textContent = workflowState.editorAssistCollapsed ? "‹" : "›";
+}
+
+function toggleEditorAssistCollapse() {
+    workflowState.editorAssistCollapsed = !workflowState.editorAssistCollapsed;
+    applyEditorAssistLayout();
+}
+
+function toggleEditorPanelTab(tabName) {
+    const normalized = tabName || "references";
+    workflowState.editorAssistCollapsed = false;
+    applyEditorAssistLayout();
+    document.querySelectorAll("[data-editor-tab]").forEach((node) => {
+        node.classList.toggle("is-active", node.dataset.editorTab === normalized);
+    });
+    document.querySelectorAll("[data-editor-panel]").forEach((node) => {
+        node.classList.toggle("is-active", node.dataset.editorPanel === normalized);
+    });
+}
+
+function getVisibleEditor() {
+    const selectors = [
+        "#raw-novel-text",
+        "#input-outline-text",
+        "#new-character-bios",
+        "#new-outline-text",
+        "#rewrite-framework-text",
+        "#chapter-editor-text",
+        "#generated-novel-text",
+        "#intro-edit-source",
+        "#intro-edit-step3-text",
+    ];
+    return selectors
+        .map((selector) => document.querySelector(selector))
+        .find((el) => el && el.offsetParent !== null);
+}
+
+function focusPrimaryEditor() {
+    const editor = getVisibleEditor();
+    if (!editor) return showError("当前步骤没有可聚焦的编辑区");
+    editor.focus();
+    if (typeof editor.setSelectionRange === "function") {
+        const len = String(editor.value || "").length;
+        editor.setSelectionRange(len, len);
+    }
+    showSuccess("已聚焦当前编辑区");
+}
+
+function copyActiveEditorText() {
+    const editor = getVisibleEditor();
+    const text = editor?.value || "";
+    if (!text.trim()) return showError("当前编辑区还没有内容可复制");
+    navigator.clipboard.writeText(text).then(
+        () => showSuccess("已复制当前编辑区内容"),
+        () => showError("复制失败，请手动复制")
+    );
+}
+
+function updateEditorWorkbenchMode(step) {
+    const modeEl = getEl("editor-current-mode");
+    if (!modeEl) return;
+    const labelMap = {
+        1: "当前：原文拆解",
+        2: "当前：拆解稿编辑",
+        3: "当前：人物关系",
+        4: "当前：改编设定",
+        5: "当前：人物替换",
+        6: "当前：新大纲编辑",
+        7: "当前：正文重写",
+        8: "当前：导语优化",
+    };
+    modeEl.textContent = labelMap[step] || "当前：编辑";
+}
+
 function initTaskSidebarInteractions() {
     loadSidebarPreference();
     applySidebarLayout();
+    applyEditorAssistLayout();
     const divider = getEl("task-sidebar-divider");
     const handle = getEl("task-sidebar-toggle");
     if (!divider || !handle || window.innerWidth <= 1024) return;
@@ -723,46 +805,7 @@ function renderChapterEditor() {
     if (draft.hook) metaParts.push(`钩子：${draft.hook}`); if (draft.edited) metaParts.push("当前章节已手动修改");
     if (getEl("chapter-editor-meta")) getEl("chapter-editor-meta").textContent = metaParts.join(" · ") || "";
     if (getEl("write-toolbar-plot")) getEl("write-toolbar-plot").textContent = draft.plot || "";
-    renderBlueprintPreview();
     renderChapterReferencePreview();
-}
-
-function renderBlueprintPreview() {
-    const blueprintView = getEl("novel-blueprint-view");
-    const blueprint = workflowState.generatedNovel?.blueprint || workflowState.blueprint || {};
-    if (blueprintView) blueprintView.innerHTML = formatBlueprintSummary(blueprint);
-}
-
-function pickBlueprintValue(blueprint, keys) {
-    for (const key of keys) {
-        const value = blueprint && blueprint[key];
-        if (Array.isArray(value) && value.length) return value.join("、");
-        if (value && typeof value === "object") return JSON.stringify(value, null, 2);
-        if (String(value || "").trim()) return String(value).trim();
-    }
-    return "";
-}
-
-function formatBlueprintSummary(blueprint) {
-    if (!blueprint || typeof blueprint !== "object" || !Object.keys(blueprint).length) {
-        return '<div class="context-empty">蓝图生成后会显示核心冲突、反转和人物动力。</div>';
-    }
-    const items = [
-        ["类型", ["genre", "story_type", "category"]],
-        ["主角", ["protagonist", "heroine", "hero"]],
-        ["反派", ["antagonist", "villain"]],
-        ["核心冲突", ["core_conflict", "conflict"]],
-        ["核心反转", ["core_reversal", "reversal"]],
-        ["情绪引擎", ["emotional_engine", "emotion_engine"]],
-        ["爽点承诺", ["payoff_promise", "reader_payoff", "payoff"]],
-        ["章线功能", ["chapter_functions"]],
-    ];
-    const cards = items.map(([label, keys]) => {
-        const value = pickBlueprintValue(blueprint, keys);
-        if (!value) return "";
-        return `<div class="blueprint-summary-item"><span>${escapeHTML(label)}</span><p>${escapeHTML(value)}</p></div>`;
-    }).filter(Boolean);
-    return cards.length ? cards.join("") : '<div class="context-empty">当前蓝图暂时没有可摘要展示的字段。</div>';
 }
 
 function formatReferencePayload(reference) {
@@ -942,7 +985,6 @@ function copyCurrentChapterDraft() {
 }
 function applyWriteJobStatus(job) {
     workflowState.writeJobStatus = job.status || "running"; workflowState.generatedNovel = job;
-    workflowState.blueprint = job.blueprint || workflowState.blueprint || {};
     workflowState.chapterPlan = job.chapter_plan || workflowState.chapterPlan || [];
     if (job.intro_text) workflowState.introText = job.intro_text;
     ensureChapterDrafts(job.chapter_count || (job.chapters || []).length || 10);
@@ -1067,6 +1109,7 @@ function updateAdaptationSubsteps(step) {
 
 function switchToStep(step) {
     workflowState.currentStep = step;
+    updateEditorWorkbenchMode(step);
     const progressStep = getProgressStepForStage(step);
     document.querySelectorAll(".progress-step").forEach((node) => {
         const n = Number(node.dataset.step);

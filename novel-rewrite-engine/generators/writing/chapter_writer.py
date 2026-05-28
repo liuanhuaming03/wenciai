@@ -1,11 +1,16 @@
-"""Chapter drafting helpers."""
+"""Chapter drafting helpers.
+
+Builds the final writing prompt from the outline, current chapter fields,
+scene card, RAG context, and continuity summary, then calls the selected LLM.
+"""
 
 from __future__ import annotations
 
 import json
+import re
 from typing import Callable
 
-from generators.planning.source_progress import format_source_progress_for_prompt
+from generators.outline_schema import parse_outline_book
 
 
 def build_style_rules(*, get_config: Callable[[str, object], object]) -> str:
@@ -13,38 +18,97 @@ def build_style_rules(*, get_config: Callable[[str, object], object]) -> str:
     return "\n".join(f"{i+1}. {r}" for i, r in enumerate(rules))
 
 
-def build_format_rules(*, get_format_value: Callable[[str, object], object]) -> str:
-    rules = get_format_value("bestseller_format_profile.prompt_rules", []) or []
+def build_format_rules(
+    *,
+    get_config: Callable[[str, object], object],
+    get_format_value: Callable[[str, object], object] | None = None,
+) -> str:
+    rules = get_config("format_rules", None)
+    if rules is None and get_format_value is not None:
+        rules = get_format_value("bestseller_format_profile.prompt_rules", [])
+    rules = rules or []
     return "\n".join(f"{i+1}. {r}" for i, r in enumerate(rules))
 
 
-def build_context_rules(*, get_format_value: Callable[[str, object], object]) -> str:
-    rules = get_format_value("context_format_rules.prompt_rules", []) or []
+def build_context_rules(
+    *,
+    get_config: Callable[[str, object], object],
+    get_format_value: Callable[[str, object], object] | None = None,
+) -> str:
+    rules = get_config("context_rules", None)
+    if rules is None and get_format_value is not None:
+        rules = get_format_value("context_format_rules.prompt_rules", [])
+    rules = rules or []
     if rules:
         return "\n".join(f"{i+1}. {r}" for i, r in enumerate(rules))
+    return ""
+
+
+def _clean_text(value: object) -> str:
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def _chapter_emotion(ch: dict) -> str:
+    explicit = _clean_text((ch or {}).get("emotion"))
+    if explicit:
+        return explicit
+    article_emotion = (ch or {}).get("article_emotion", [])
+    if isinstance(article_emotion, list):
+        return "|".join(str(item).strip() for item in article_emotion if str(item).strip())
+    return _clean_text(article_emotion)
+
+
+def _looks_incomplete_text(text: str) -> bool:
+    tail = str(text or "").rstrip()
+    if not tail:
+        return True
+    if tail.endswith(("，", ",", "、", "：", ":", "；", ";", "——")):
+        return True
+    balanced_tail = tail
+    if tail.endswith(("”", "’", "」", "』", "】")):
+        tail = tail[:-1].rstrip()
+    if not tail.endswith(("。", "！", "？", "!", "?")):
+        return True
+    for left, right in (("“", "”"), ("‘", "’"), ("「", "」"), ("『", "』"), ("【", "】")):
+        if balanced_tail.count(left) != balanced_tail.count(right):
+            return True
+    return False
+
+
+def build_outline_guardrails(outline: str, *, max_chars: int = 700) -> str:
+    """Keep only global constraints for drafting; the chapter card owns chapter scope."""
+    try:
+        payload = parse_outline_book(outline or "", "runtime_outline.txt")
+    except Exception:
+        payload = {}
     lines = []
-    if get_format_value("context_format_rules.contexts.chat.enabled", True):
-        lines.append('聊天/短信文本用【...】；电话通话对白保持"..."。')
-    return "\n".join(f"{i+1}. {r}" for i, r in enumerate(lines))
+    if isinstance(payload, dict):
+        for label, key in [
+            ("题材", "original_genre"),
+            ("核心冲突", "core_conflict"),
+            ("主角画像", "protagonist_profile"),
+            ("结局方向", "ending"),
+        ]:
+            value = _clean_text(payload.get(key, ""))
+            if value:
+                lines.append(f"{label}：{value}")
+        relationships = []
+        for item in (payload.get("core_relationships", []) or [])[:4]:
+            if not isinstance(item, dict):
+                continue
+            source = _clean_text(item.get("source", ""))
+            target = _clean_text(item.get("target", ""))
+            relation = _clean_text(item.get("relation", ""))
+            if source and target and relation:
+                relationships.append(f"{source}×{target}：{relation}")
+        if relationships:
+            lines.append("核心关系：" + "；".join(relationships))
+    text = "\n".join(lines).strip() or _clean_text(outline)
+    return text[:max_chars] or "（无）"
 
 
 def compact_scene_card_for_generation(scene_card: dict, ch: dict) -> dict:
-    beats = []
     scenes = []
-    source_blocks = (
-        ((ch or {}).get("source_progress_context") or {}).get("source_scene_blocks", [])
-        if isinstance((ch or {}).get("source_progress_context"), dict)
-        else []
-    )
-    source_beat_count = sum(
-        len([beat for beat in (block.get("beats") or []) if isinstance(beat, dict)]) or 1
-        for block in source_blocks
-        if isinstance(block, dict)
-    )
-    if source_blocks:
-        max_beats = max(3, min(6, source_beat_count or len(source_blocks)))
-    else:
-        max_beats = max(2, min(4, int((ch or {}).get("beat_count", 3) or 3)))
     for scene in (scene_card or {}).get("scenes", []) or []:
         if not isinstance(scene, dict):
             continue
@@ -63,51 +127,24 @@ def compact_scene_card_for_generation(scene_card: dict, ch: dict) -> dict:
             if any(beat.values()):
                 scene_beats.append(beat)
         scenes.append({
+            "scene_id": str(scene.get("scene_id", "") or "").strip(),
             "scene": str(scene.get("scene", "") or "").strip(),
-            "scene_function": str(scene.get("scene_function", "") or "").strip(),
-            "scene_goal": str(scene.get("scene_goal", "") or "").strip(),
+            "reality_layer": str(scene.get("reality_layer", "") or "").strip(),
+            "time_anchor": str(scene.get("time_anchor", "") or "").strip(),
+            "space": str(scene.get("space", "") or "").strip(),
+            "medium": str(scene.get("medium", "") or "").strip(),
+            "split_reason": str(scene.get("split_reason", "") or "").strip(),
+            "scene_purpose": str(scene.get("scene_purpose", "") or "").strip(),
+            "entry": str(scene.get("entry", "") or "").strip(),
+            "exit": str(scene.get("exit", "") or "").strip(),
             "scene_window": str(scene.get("scene_window", "") or "").strip(),
             "beats": scene_beats[:4],
             "scene_hook": str(scene.get("scene_hook", "") or "").strip(),
         })
-    for item in (scene_card or {}).get("beats", []) or []:
-        if not isinstance(item, dict):
-            continue
-        beat = {
-            "beat": str(item.get("beat", "") or "").strip(),
-            "dialogue_trigger": str(item.get("dialogue_trigger", "") or "").strip(),
-            "physical_detail": str(item.get("physical_detail", "") or "").strip(),
-            "consequence": str(item.get("consequence", "") or "").strip(),
-            "hook": str(item.get("hook", "") or "").strip(),
-            "beat_budget": str(item.get("beat_budget", "") or "").strip(),
-            "beat_function": str(item.get("beat_function", "") or "").strip(),
-        }
-        if any(beat.values()):
-            beats.append(beat)
-        if len(beats) >= max_beats:
-            break
     return {
         "opening": str((scene_card or {}).get("opening", "") or "").strip(),
         "scenes": scenes,
-        "beats": beats,
         "chapter_end_hook": str((scene_card or {}).get("chapter_end_hook", "") or "").strip(),
-    }
-
-
-def compact_blueprint_for_generation(blueprint: dict) -> dict:
-    allowed_keys = (
-        "genre",
-        "protagonist",
-        "antagonist",
-        "opening_hook",
-        "core_conflict",
-        "emotional_engine",
-        "taboo_phrases",
-    )
-    return {
-        key: blueprint.get(key)
-        for key in allowed_keys
-        if isinstance(blueprint, dict) and blueprint.get(key) not in (None, "", [])
     }
 
 
@@ -120,7 +157,6 @@ def _configured_chapter(get_config: Callable[[str, object], object], key: str) -
 
 def generate_chapter(
     outline: str,
-    blueprint: dict,
     ch: dict,
     scene_card: dict,
     prev_summary: dict,
@@ -138,32 +174,25 @@ def generate_chapter(
     temperatures: dict,
     outline_sources: list | None = None,
     is_ch4: bool = False,
-    fewshot_examples: str = "",
     extra_requirement: str = "",
     humanized: bool = False,
+    fewshot_examples: str = "",
+    build_fewshot_examples: Callable[[], tuple[str, list[dict]]] | None = None,
     reference_callback: Callable[[dict], None] | None = None,
+    chapter_contract: dict | None = None,
+    recent_handoff: dict | None = None,
 ) -> str:
     last_lines = prev_summary.get("last_lines", "")
-    last_block = f"（必须自然衔接这两句后继续）：{last_lines}" if last_lines else "（第一章，直接从开头写起）"
+    if last_lines:
+        last_template = str(get_config("writing_runtime_text.continue_last_lines_template", "{last_lines}") or "{last_lines}")
+        last_block = last_template.replace("{last_lines}", last_lines)
+    else:
+        last_block = str(get_config("writing_runtime_text.first_chapter_last_lines", "") or "")
     paywall = get_config("chapter4_paywall_prompt", "") if is_ch4 else ""
-    opening_blast_chapter = _configured_chapter(get_config, "opening_blast_chapter")
-
-    sys_prompt = "\n\n".join(
-        part
-        for part in [
-            get_config("generate_system_prompt", "") or "",
-            build_framework_guidance(extra_requirement, humanized),
-            prompt_block("blueprint_execution_prompt", ""),
-            prompt_block("novel_quality_boost", ""),
-            prompt_block("opening_blast_prompt", "") if int((ch or {}).get("chapter", 0) or 0) == opening_blast_chapter else "",
-            "写作时模仿参考片段和 few-shot 示例的冲突推进、节奏密度、情绪卡点与章尾钩子组织方式，但内容必须完全原创，不得照抄任何片段。",
-        ]
-        if str(part or "").strip()
-    )
+    sys_prompt = str(get_config("generate_system_prompt", "") or "")
     template = get_config("generate_prompt", "") or ""
     rag_context = get_rag_bundle(
         outline,
-        blueprint,
         ch,
         scene_card,
         prev_summary,
@@ -172,35 +201,40 @@ def generate_chapter(
     )
     if not rag_context:
         rag_context = "（无）"
+    final_fewshot_examples = fewshot_examples.strip()
+    final_fewshot_items: list[dict] = []
+    if build_fewshot_examples:
+        try:
+            built_examples, built_items = build_fewshot_examples()
+            if str(built_examples or "").strip():
+                final_fewshot_examples = str(built_examples or "").strip()
+                final_fewshot_items = list(built_items or [])
+        except Exception:
+            final_fewshot_items = []
     scene_card_payload = compact_scene_card_for_generation(scene_card, ch)
-    blueprint_payload = compact_blueprint_for_generation(blueprint)
-    source_progress_prompt = format_source_progress_for_prompt((ch or {}).get("source_progress_context"))
+    chapter_min = get_config("word_count.chapter_min", 800)
+    chapter_max = get_config("word_count.chapter_max", 1000)
+    recent_handoff_payload = recent_handoff if isinstance(recent_handoff, dict) else prev_summary
+    chapter_contract_payload = chapter_contract if isinstance(chapter_contract, dict) else {}
     prompt = (
-        template.replace("{outline}", outline[:1200])
-        .replace("{blueprint}", json.dumps(blueprint_payload, ensure_ascii=False))
+        template.replace("{outline}", str(outline or "").strip())
         .replace("{plot}", ch["plot"])
-        .replace("{emotion}", ch["emotion"])
-        .replace("{chapter_function}", str(ch.get("chapter_function", "") or ch.get("function", "") or ""))
-        .replace("{emotion_arc}", str(ch.get("emotion_arc", "") or ""))
-        .replace("{beat_count}", str(ch.get("beat_count", 3) or 3))
+        .replace("{emotion}", _chapter_emotion(ch))
         .replace("{scene_card}", json.dumps(scene_card_payload, ensure_ascii=False))
         .replace("{prev_summary}", json.dumps(prev_summary, ensure_ascii=False))
+        .replace("{recent_handoff}", json.dumps(recent_handoff_payload, ensure_ascii=False))
+        .replace("{chapter_contract}", json.dumps(chapter_contract_payload, ensure_ascii=False))
         .replace("{rag_context}", rag_context)
-        .replace("{fewshot_examples}", fewshot_examples.strip() or "（无）")
-        .replace("{source_progress_context}", source_progress_prompt or "（无）")
+        .replace("{fewshot_examples}", final_fewshot_examples or "（无）")
         .replace("{style_rules}", build_style_rules())
         .replace("{format_rules}", build_format_rules())
         .replace("{context_rules}", build_context_rules())
         .replace("{budget}", str(budget))
+        .replace("{chapter_min}", str(chapter_min))
+        .replace("{chapter_max}", str(chapter_max))
         .replace("{paywall_note}", paywall)
         .replace("{last_lines}", last_block)
     )
-    if source_progress_prompt and "{source_progress_context}" not in template:
-        prompt = "\n\n".join([
-            prompt,
-            source_progress_prompt,
-            "写作约束：本章只能吸收以上原文进度里的事件顺序和冲突递进，不得提前写后续原文情节，不得照抄原文句子。",
-        ])
     if reference_callback:
         reference_callback({
             "rag_context": rag_context,
@@ -208,16 +242,44 @@ def generate_chapter(
             "sys_prompt": sys_prompt,
             "system_prompt": sys_prompt,
             "user_prompt": prompt,
+            "fewshot_examples": final_fewshot_examples,
+            "fewshot_sources": final_fewshot_items,
+            "chapter_contract": chapter_contract_payload,
+            "recent_handoff": recent_handoff_payload,
         })
 
-    max_tokens = min(int(budget * 2.5), 2800)
-    return llm(
+    max_tokens = int(get_config("writing_runtime.max_tokens", 0) or 0)
+    if max_tokens <= 0:
+        max_tokens = min(max(int(budget * 1.8), 1200), 1800)
+    text = llm(
         sys_prompt,
         prompt,
         model=model,
         max_tokens=max_tokens,
         temperature=temperatures.get("generate", 0.92),
     )
+    if _looks_incomplete_text(text):
+        continuation_prompt = (
+            "下面是一章小说正文，末尾可能被输出上限截断。\n"
+            "请只续写被截断的最后一句，并补一个很短的完整收束；不要重复前文，不要重写整章，不要输出标题。\n"
+            "续写必须从断点后直接接上，最多120字，最后必须以。！？之一结尾。\n\n"
+            f"【当前正文末尾】\n{text[-900:]}\n\n"
+            "直接输出续写："
+        )
+        try:
+            extra = llm(
+                sys_prompt,
+                continuation_prompt,
+                model=model,
+                max_tokens=260,
+                temperature=min(temperatures.get("generate", 0.92), 0.75),
+            )
+            extra = str(extra or "").strip()
+            if extra:
+                text = text.rstrip() + extra
+        except Exception:
+            pass
+    return text
 
 
-__all__ = ["build_context_rules", "build_format_rules", "build_style_rules", "generate_chapter"]
+__all__ = ["build_context_rules", "build_format_rules", "build_outline_guardrails", "build_style_rules", "generate_chapter"]

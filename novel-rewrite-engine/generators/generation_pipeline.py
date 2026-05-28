@@ -1,4 +1,9 @@
-"""Public pipeline entry points."""
+"""Public orchestration entry points for the third-stage novel writer.
+
+This module owns the end-to-end generation flow:
+outline parse -> source recall -> per-chapter scene card -> RAG -> writing ->
+format postprocess -> continuity summary -> persistence.
+"""
 
 from __future__ import annotations
 
@@ -9,8 +14,17 @@ from datetime import datetime
 from typing import Callable
 
 from generators import runtime_adapter as runtime
-from generators.planning.source_progress import build_source_progress_contexts
+from generators.io.generation_trace import GenerationTraceRecorder, safe_base_name
+from generators.planning.source_progress import build_source_progress_contexts, split_source_chapters
 from generators.writing.postprocess import fallback_summary_from_text
+from generators.writing.story_memory import (
+    build_chapter_contract,
+    compact_recent_handoff,
+    empty_story_memory,
+    memory_path_for_run,
+    merge_story_memory,
+    save_story_memory,
+)
 
 __all__ = ["generate_novel", "regenerate_chapter"]
 
@@ -20,20 +34,44 @@ def _emit_progress(progress_callback: Callable[[dict], None] | None, payload: di
         progress_callback(payload)
 
 
-def _normalize_plan_item(ch: dict) -> dict:
-    item = {
-        "chapter": ch.get("chapter", 0),
-        "plot": ch.get("plot", ""),
-        "emotion": ch.get("emotion", ""),
-        "hook": ch.get("hook", ""),
-        "chapter_function": ch.get("chapter_function", "") or ch.get("function", ""),
-        "emotion_arc": ch.get("emotion_arc", ""),
-        "beat_count": ch.get("beat_count", 0),
+def _count_delta(before: str, after: str) -> dict:
+    before_count = runtime.count_chars(before)
+    after_count = runtime.count_chars(after)
+    return {
+        "before_chars": before_count,
+        "after_chars": after_count,
+        "delta_chars": after_count - before_count,
+        "delta_ratio": round(abs(after_count - before_count) / max(before_count, 1), 4),
     }
-    source_progress = ch.get("source_progress_context") if isinstance(ch, dict) else None
-    if isinstance(source_progress, dict) and source_progress:
-        item["source_progress_context"] = source_progress
-    return item
+
+
+def _looks_incomplete_text(text: str) -> bool:
+    tail = str(text or "").rstrip()
+    if not tail:
+        return True
+    if tail.endswith(("；", ";", "，", ",", "、", "：", ":", "——")):
+        return True
+    balanced_tail = tail
+    if tail.endswith(("”", "’", "」", "』", "】")):
+        tail = tail[:-1].rstrip()
+    if not tail.endswith(("。", "！", "？", "!", "?")):
+        return True
+    for left, right in (("“", "”"), ("‘", "’"), ("「", "」"), ("『", "』"), ("【", "】")):
+        if balanced_tail.count(left) != balanced_tail.count(right):
+            return True
+    return False
+
+
+def _normalize_plan_item(ch: dict) -> dict:
+    return {
+        "chapter": ch.get("chapter", 0),
+        "stage": ch.get("stage", ""),
+        "stage_label": ch.get("stage_label", ""),
+        "plot": ch.get("plot", ""),
+        "article_emotion": ch.get("article_emotion", []),
+        "reader_emotion": ch.get("reader_emotion", []),
+        "pacing": ch.get("pacing", ""),
+    }
 
 
 def _normalize_intro_text(text: str) -> str:
@@ -58,55 +96,89 @@ def _prepend_intro_to_first_chapter(chapters: list[str], intro_text: str) -> lis
     return chapters
 
 
+def _trim_chapters_for_reserved_chars(chapters: list[str], reserved_chars: int, total_max: int) -> list[str]:
+    """Trim chapter text to leave room for non-chapter blocks such as intro."""
+    res = list(chapters)
+    for i in range(len(res) - 2, -1, -1):
+        over = sum(runtime.count_chars(t) for t in res) + reserved_chars - total_max
+        if over <= 0:
+            break
+        cc = runtime.count_chars(res[i])
+        res[i] = runtime.hard_trim(res[i], max(cc - min(over, int(cc * 0.35)), 500))
+    return res
+
+
 def _intro_generation_enabled() -> bool:
     raw = os.getenv("NOVEL_INTRO_ENABLED", "1").strip().lower()
     return raw not in {"0", "false", "no", "off"}
 
 
-def _generate_intro_after_full_text(novel_text: str) -> str:
+def _generate_intro_after_full_text(novel_text: str) -> dict:
     if not _intro_generation_enabled():
-        return ""
+        return {"intro_text": "", "disabled": True}
     try:
-        from novel_introduction.generate_intro import generate_novel_intro
+        from novel_introduction.generate_intro import generate_novel_intro_with_trace
     except Exception as exc:
         print(f"  【导语】跳过（导语模块不可用: {exc}）")
-        return ""
+        return {"intro_text": "", "error": f"导语模块不可用: {exc}"}
 
     print("  【导语】根据完整正文生成...", end=" ", flush=True)
     try:
-        intro = _normalize_intro_text(generate_novel_intro(novel_text, force_rebuild_corpus=False))
+        payload = generate_novel_intro_with_trace(novel_text, force_rebuild_corpus=False)
+        intro = _normalize_intro_text(payload.get("intro_text", ""))
+        payload["intro_text"] = intro
         if intro:
             print(f"完成（{runtime.count_chars(intro)}字）")
         else:
             print("跳过（空结果）")
-        return intro
+        return payload
     except Exception as exc:
         print(f"跳过（{exc}）")
-        return ""
+        return {"intro_text": "", "error": str(exc)}
+
+
+def _first_source_chapter_text(source_text: str) -> str:
+    raw_text = str(source_text or "").strip()
+    chapters = split_source_chapters(raw_text)
+    if not chapters:
+        return raw_text
+    first = chapters[0]
+    title = str(first.get("title", "") or "").strip()
+    body = str(first.get("content", "") or "").strip()
+    return "\n\n".join(part for part in [title, body] if part).strip()
+
+
+def _source_reference_context_count(source_text: str, target_chapter_count: int) -> int:
+    chapters = split_source_chapters(str(source_text or ""))
+    if len(chapters) <= 1:
+        return 1
+    configured_chapters = int(getattr(runtime, "N_CH", 10) or 10)
+    return max(1, min(len(chapters), configured_chapters, max(int(target_chapter_count or 1), configured_chapters)))
 
 
 def _generate_single_chapter(
     *,
     title: str,
     outline: str,
-    blueprint: dict,
     plan: list[dict],
     index: int,
     prev_summary: dict,
     model: str,
-    enable_polish: bool,
     outline_sources: list,
     fewshot_examples: str,
     fewshot_items: list[dict] | None,
     extra_requirement: str,
     humanized: bool,
     completed_texts: list[str],
+    story_memory: dict | None = None,
+    memory_path: str | None = None,
     progress_callback: Callable[[dict], None] | None = None,
+    trace_recorder: GenerationTraceRecorder | None = None,
 ) -> dict:
     ch = plan[index]
     num = int(ch["chapter"])
     done_chars = sum(runtime.count_chars(text) for text in completed_texts)
-    budget = runtime.calc_budget(index, done_chars, runtime.total_chapters() - index)
+    budget = runtime.calc_budget(index, done_chars, len(plan) - index)
 
     _emit_progress(
         progress_callback,
@@ -114,30 +186,134 @@ def _generate_single_chapter(
             "event": "chapter_started",
             "chapter": num,
             "plot": ch.get("plot", ""),
-            "emotion": ch.get("emotion", ""),
-            "hook": ch.get("hook", ""),
+            "stage": ch.get("stage", ""),
+            "stage_label": ch.get("stage_label", ""),
+            "article_emotion": ch.get("article_emotion", []),
+            "reader_emotion": ch.get("reader_emotion", []),
+            "pacing": ch.get("pacing", ""),
             "budget": budget,
         },
     )
+    if trace_recorder:
+        trace_recorder.update_chapter(
+            num,
+            status="generating",
+            plan_item=_normalize_plan_item(ch),
+            budget=budget,
+            previous_summary=prev_summary,
+            completed_prefix_chars=done_chars,
+        )
+        trace_recorder.add_stage(
+            "chapter_started",
+            label="章节开始",
+            chapter=num,
+            inputs={
+                "current_chapter": _normalize_plan_item(ch),
+                "previous_summary": prev_summary,
+                "completed_prefix_chars": done_chars,
+            },
+            outputs={"budget": budget},
+        )
+
+    chapter_contract = build_chapter_contract(
+        story_memory=story_memory or {},
+        previous_summary=prev_summary,
+        chapter=ch,
+        paywall_chapter=runtime.paywall_chapter(),
+        paywall_next_chapter=int(runtime.c("commercial_structure.paywall_next_chapter", runtime.paywall_chapter() + 1) or (runtime.paywall_chapter() + 1)),
+    )
+    recent_handoff = compact_recent_handoff(prev_summary)
+    if trace_recorder:
+        trace_recorder.update_chapter(
+            num,
+            story_memory_before=story_memory or {},
+            chapter_contract=chapter_contract,
+            recent_handoff=recent_handoff,
+        )
+        trace_recorder.add_stage(
+            "story_memory_contract",
+            label="章节记忆合约",
+            chapter=num,
+            inputs={
+                "story_memory_before": story_memory or {},
+                "previous_summary": prev_summary,
+                "current_chapter": _normalize_plan_item(ch),
+            },
+            outputs={
+                "chapter_contract": chapter_contract,
+                "recent_handoff": recent_handoff,
+            },
+            metadata={"memory_path": memory_path or ""},
+        )
 
     print(f"【第{num}章】{ch['plot'][:28]}")
     print("  场景卡...", end=" ", flush=True)
+    scene_started = time.perf_counter()
+    scene_trace: dict = {}
     try:
         sc = runtime.build_scene_card(
             outline,
-            blueprint,
             ch,
             prev_summary,
             model,
-            fewshot_examples=fewshot_examples,
             extra_requirement=extra_requirement,
             humanized=humanized,
             source_progress_context=ch.get("source_progress_context") if isinstance(ch, dict) else None,
+            fewshot_examples="",
+            target_words=budget,
+            trace_callback=lambda data: scene_trace.update(data or {}),
         )
         print("完成")
+        if trace_recorder:
+            quality = (sc or {}).get("_scene_card_quality", {}) if isinstance(sc, dict) else {}
+            trace_recorder.update_chapter(num, scene_card=sc, scene_card_quality=quality)
+            trace_recorder.add_stage(
+                "scene_card",
+                label="场景卡",
+                chapter=num,
+                status="completed",
+                started_at=scene_started,
+                inputs={
+                    "outline": outline,
+                    "current_chapter": _normalize_plan_item(ch),
+                    "previous_summary": prev_summary,
+                    "source_progress_context": ch.get("source_progress_context") if isinstance(ch, dict) else None,
+                    "system_prompt": scene_trace.get("system_prompt", ""),
+                    "user_prompt": scene_trace.get("user_prompt", ""),
+                },
+                outputs={
+                    "scene_card": sc,
+                    "raw_response": scene_trace.get("raw_response", ""),
+                    "parsed": scene_trace.get("parsed", {}),
+                    "quality": quality,
+                },
+                metadata={
+                    "mode": scene_trace.get("mode", "llm"),
+                    "json_repair_triggered": bool(scene_trace.get("json_repair_triggered")),
+                    "field_repair_triggered": bool(scene_trace.get("field_repair_triggered")),
+                },
+            )
     except Exception as exc:
         sc = runtime.build_fallback_scene_card(ch)
         print(f"兜底({exc})")
+        if trace_recorder:
+            trace_recorder.update_chapter(num, scene_card=sc, scene_card_quality=(sc or {}).get("_scene_card_quality", {}))
+            trace_recorder.add_stage(
+                "scene_card",
+                label="场景卡",
+                chapter=num,
+                status="fallback",
+                started_at=scene_started,
+                inputs={
+                    "outline": outline,
+                    "current_chapter": _normalize_plan_item(ch),
+                    "previous_summary": prev_summary,
+                    "source_progress_context": ch.get("source_progress_context") if isinstance(ch, dict) else None,
+                },
+                outputs={"scene_card": sc},
+                error=str(exc),
+                metadata={"mode": "fallback_scene_card"},
+            )
 
     reference_sent = False
 
@@ -145,6 +321,53 @@ def _generate_single_chapter(
         nonlocal reference_sent
         rag_payload = (payload or {}).get("rag_payload") or {}
         reference = runtime.chapter_reference_payload(ch, sc, rag_payload)
+        if trace_recorder:
+            trace_recorder.update_chapter(
+                num,
+                reference=reference,
+                rag_context=str((payload or {}).get("rag_context") or ""),
+                final_context=str(rag_payload.get("final_context", "") or rag_payload.get("rag_context", "") or ""),
+                system_prompt=str(rag_payload.get("system_prompt", "") or rag_payload.get("sys_prompt", "") or ""),
+                user_prompt=str(rag_payload.get("user_prompt", "") or ""),
+            )
+            trace_recorder.add_stage(
+                "rag_retrieval",
+                label="RAG 检索",
+                chapter=num,
+                inputs={
+                    "outline": outline,
+                    "current_chapter": _normalize_plan_item(ch),
+                    "scene_card": sc,
+                    "previous_summary": prev_summary,
+                    "outline_sources": outline_sources,
+                },
+                outputs={
+                    "query_labels": rag_payload.get("query_labels", []),
+                    "groups": rag_payload.get("groups", {}),
+                    "group_items": rag_payload.get("group_items", {}),
+                    "diagnostics": rag_payload.get("diagnostics", {}),
+                    "per_source": rag_payload.get("per_source", {}),
+                    "outline_source_recall": rag_payload.get("outline_source_recall", {}),
+                    "field_roles": rag_payload.get("field_roles", {}),
+                    "final_context": rag_payload.get("final_context", "") or rag_payload.get("rag_context", ""),
+                    "fewshot_examples": rag_payload.get("fewshot_examples", "") or fewshot_examples or "",
+                },
+            )
+            trace_recorder.add_stage(
+                "writing_prompt",
+                label="写作提示词",
+                chapter=num,
+                inputs={
+                    "system_prompt": rag_payload.get("system_prompt", "") or rag_payload.get("sys_prompt", ""),
+                    "user_prompt": rag_payload.get("user_prompt", ""),
+                    "budget": budget,
+                    "previous_summary": prev_summary,
+                    "final_context": rag_payload.get("final_context", "") or rag_payload.get("rag_context", ""),
+                    "fewshot_examples": rag_payload.get("fewshot_examples", ""),
+                    "fewshot_sources": rag_payload.get("fewshot_sources", []),
+                },
+                outputs={"prompt_ready": True},
+            )
         _emit_progress(
             progress_callback,
             {
@@ -158,10 +381,10 @@ def _generate_single_chapter(
         reference_sent = True
 
     print(f"  写作({budget}字)...", end=" ", flush=True)
+    writing_started = time.perf_counter()
     try:
         raw = runtime.generate_chapter(
             outline,
-            blueprint,
             ch,
             sc,
             prev_summary,
@@ -169,17 +392,56 @@ def _generate_single_chapter(
             model,
             outline_sources=outline_sources,
             is_ch4=(num == runtime.paywall_chapter()),
-            fewshot_examples=fewshot_examples,
             extra_requirement=extra_requirement,
             humanized=humanized,
+            fewshot_examples=fewshot_examples,
+            chapter_contract=chapter_contract,
+            recent_handoff=recent_handoff,
             reference_callback=on_reference_ready,
         )
         rag_payload = runtime.last_rag_trace()
         reference = runtime.chapter_reference_payload(ch, sc, rag_payload)
+        raw_chars = runtime.count_chars(raw)
+        chapter_min = int(runtime.c("word_count.chapter_min", 800) or 800)
+        chapter_max = int(runtime.c("word_count.chapter_max", 1000) or 1000)
+        incomplete_output = _looks_incomplete_text(raw)
+        if trace_recorder:
+            trace_recorder.add_stage(
+                "writing_raw_output",
+                label="写作原始输出",
+                chapter=num,
+                status="completed",
+                started_at=writing_started,
+                outputs=raw,
+                metadata={
+                    "chars": raw_chars,
+                    "actual_chars": raw_chars,
+                    "chapter_min": chapter_min,
+                    "chapter_max": chapter_max,
+                    "word_count_status": (
+                        "under_limit" if raw_chars < chapter_min else
+                        "over_limit" if raw_chars > chapter_max else
+                        "ok"
+                    ),
+                    "output_complete": not incomplete_output,
+                    "output_status": "incomplete_or_truncated" if incomplete_output else "complete",
+                },
+            )
     except Exception as exc:
         print(f"\n  【错误】{exc}")
         raw = f"（第{num}章生成失败）"
         reference = runtime.chapter_reference_payload(ch, sc, {})
+        if trace_recorder:
+            trace_recorder.add_stage(
+                "writing_raw_output",
+                label="写作原始输出",
+                chapter=num,
+                status="error",
+                started_at=writing_started,
+                outputs=raw,
+                error=str(exc),
+                metadata={"chars": runtime.count_chars(raw)},
+            )
 
     if not reference_sent:
         _emit_progress(
@@ -193,96 +455,189 @@ def _generate_single_chapter(
             },
         )
 
-    if runtime.count_chars(raw) > int(budget * 1.35):
-        raw = runtime.hard_trim(raw, int(budget * 1.35))
-
+    before_postprocess = raw
     raw = runtime.postprocess_chapter_text(raw)
-
-    if runtime.has_low_signal_block(raw):
-        print("  去空转...", end=" ", flush=True)
-        try:
-            tightened = runtime.polish_low_signal(raw, model)
-            tightened = runtime.postprocess_chapter_text(tightened)
-            tightened_delta = abs(runtime.count_chars(tightened) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
-            if tightened and tightened_delta <= 0.25:
-                raw = tightened
-                print("完成", end=" ", flush=True)
-            else:
-                print("跳过", end=" ", flush=True)
-        except Exception as exc:
-            print(f"失败({exc})", end=" ", flush=True)
-
-    if enable_polish:
-        print("  润色...", end=" ", flush=True)
-        try:
-            polished = runtime.polish(raw, model)
-            polished = runtime.postprocess_chapter_text(polished)
-            delta_ratio = abs(runtime.count_chars(polished) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
-            if delta_ratio <= 0.25:
-                raw = polished
-                print("完成", end=" ", flush=True)
-            else:
-                light = runtime.polish_light(raw, model)
-                light = runtime.postprocess_chapter_text(light)
-                light_delta = abs(runtime.count_chars(light) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
-                if light and light_delta <= 0.25:
-                    raw = light
-                    print("轻量完成", end=" ", flush=True)
-                else:
-                    print("跳过(偏移)", end=" ", flush=True)
-        except Exception as exc:
-            print(f"失败({exc})", end=" ", flush=True)
-
-    quality_issues = runtime.collect_text_quality_issues(raw)
-    reference["quality_issues"] = quality_issues
-    quality_threshold = runtime.text_quality_threshold()
-    if len(quality_issues) >= max(1, quality_threshold):
-        print("  文本质检...", end=" ", flush=True)
-        try:
-            repaired = runtime.polish_text_quality(raw, model, quality_issues)
-            repaired = runtime.postprocess_chapter_text(repaired)
-            max_delta = runtime.text_quality_max_delta()
-            repaired_delta = abs(runtime.count_chars(repaired) - runtime.count_chars(raw)) / max(runtime.count_chars(raw), 1)
-            if repaired and repaired_delta <= max_delta:
-                raw = repaired
-                print("完成", end=" ", flush=True)
-            else:
-                print("跳过(偏移)", end=" ", flush=True)
-        except Exception as exc:
-            print(f"失败({exc})", end=" ", flush=True)
+    if trace_recorder:
+        trace_recorder.add_stage(
+            "format_postprocess",
+            label="格式处理",
+            chapter=num,
+            inputs=before_postprocess,
+            outputs=raw,
+            metadata=_count_delta(before_postprocess, raw),
+        )
 
     reference["model_answer"] = raw
+    if trace_recorder:
+        trace_recorder.update_chapter(
+            num,
+            status="generated",
+            final_text=raw,
+            reference=reference,
+        )
+        trace_recorder.add_stage(
+            "chapter_final_text",
+            label="章节最终正文",
+            chapter=num,
+            inputs={"text_before_final_save": raw},
+            outputs=raw,
+            metadata={"chars": runtime.count_chars(raw)},
+        )
 
     cc = runtime.count_chars(raw)
     cumulative = done_chars + cc
-    print(f"→ {cc}字（累计{cumulative}字）")
+    chapter_min = int(runtime.c("word_count.chapter_min", 800) or 800)
+    chapter_max = int(runtime.c("word_count.chapter_max", 1000) or 1000)
+    if cc > chapter_max:
+        status_note = "，超字未裁剪"
+    elif cc < chapter_min:
+        status_note = "，低于目标未补写"
+    else:
+        status_note = ""
+    print(f"→ {cc}字（累计{cumulative}字{status_note}）")
 
+    print("  摘要...", end=" ", flush=True)
     next_summary = {}
-    if index < len(plan) - 1:
-        print("  摘要...", end=" ", flush=True)
-        try:
-            next_summary = runtime.gen_summary(raw, model)
-            print(f"✓  钩={next_summary.get('hook','')[:20]}")
-        except Exception as exc:
-            next_summary = fallback_summary_from_text(raw)
-            print(f"降级({exc})")
+    summary_trace: dict = {}
+    summary_started = time.perf_counter()
+    try:
+        next_summary = runtime.gen_summary(
+            raw,
+            model,
+            outline=outline,
+            chapter=ch,
+            trace_callback=lambda data: summary_trace.update(data or {}),
+        )
+        print(f"✓  交接={str(next_summary.get('ending_style') or next_summary.get('who_won') or '')[:20]}")
+        if trace_recorder:
+            trace_recorder.add_stage(
+                "chapter_summary",
+                label="章节总结",
+                chapter=num,
+                status="completed",
+                started_at=summary_started,
+                inputs={
+                    "text": raw,
+                    "outline": outline,
+                    "chapter": ch,
+                    "system_prompt": summary_trace.get("system_prompt", ""),
+                    "user_prompt": summary_trace.get("user_prompt", ""),
+                },
+                outputs={
+                    "raw_response": summary_trace.get("raw_response", ""),
+                    "summary": next_summary,
+                },
+            )
+    except Exception as exc:
+        next_summary = fallback_summary_from_text(raw)
+        print(f"降级({exc})")
+        if trace_recorder:
+            trace_recorder.add_stage(
+                "chapter_summary",
+                label="章节总结",
+                chapter=num,
+                status="fallback",
+                started_at=summary_started,
+                inputs={
+                    "text": raw,
+                    "outline": outline,
+                    "chapter": ch,
+                    "system_prompt": summary_trace.get("system_prompt", ""),
+                    "user_prompt": summary_trace.get("user_prompt", ""),
+                },
+                outputs={"summary": next_summary},
+                error=str(exc),
+            )
+
+    updated_story_memory = story_memory or {}
+    memory_merge_report = {}
+    try:
+        updated_story_memory, memory_merge_report = merge_story_memory(
+            story_memory=story_memory or {},
+            chapter_summary=next_summary,
+            chapter=ch,
+            scene_card=sc,
+            paywall_chapter=runtime.paywall_chapter(),
+            paywall_next_chapter=int(runtime.c("commercial_structure.paywall_next_chapter", runtime.paywall_chapter() + 1) or (runtime.paywall_chapter() + 1)),
+        )
+        if memory_path:
+            save_story_memory(memory_path, updated_story_memory)
+        if trace_recorder:
+            trace_recorder.update_chapter(
+                num,
+                story_memory_after=updated_story_memory,
+                memory_merge_report=memory_merge_report,
+                story_memory_path=memory_path or "",
+            )
+            trace_recorder.add_stage(
+                "story_memory_merge",
+                label="全书记忆合并",
+                chapter=num,
+                inputs={
+                    "story_memory_before": story_memory or {},
+                    "chapter_summary": next_summary,
+                    "scene_card": sc,
+                },
+                outputs={
+                    "story_memory_after": updated_story_memory,
+                    "merge_report": memory_merge_report,
+                },
+                metadata={"memory_path": memory_path or ""},
+            )
+    except Exception as exc:
+        if trace_recorder:
+            trace_recorder.add_stage(
+                "story_memory_merge",
+                label="全书记忆合并",
+                chapter=num,
+                status="fallback",
+                inputs={
+                    "story_memory_before": story_memory or {},
+                    "chapter_summary": next_summary,
+                },
+                outputs={"story_memory_after": updated_story_memory},
+                error=str(exc),
+                metadata={"memory_path": memory_path or ""},
+            )
 
     checkpoint_path = runtime.save_ckpt(title, completed_texts + [raw])
     print(f"  断点: {checkpoint_path}")
+    if trace_recorder:
+        trace_recorder.add_stage(
+            "checkpoint_saved",
+            label="断点保存",
+            chapter=num,
+            outputs={"checkpoint_path": checkpoint_path},
+        )
 
     payload = {
         "chapter": num,
+        "stage": ch.get("stage", ""),
+        "stage_label": ch.get("stage_label", ""),
         "plot": ch.get("plot", ""),
-        "emotion": ch.get("emotion", ""),
-        "hook": ch.get("hook", ""),
+        "article_emotion": ch.get("article_emotion", []),
+        "reader_emotion": ch.get("reader_emotion", []),
+        "pacing": ch.get("pacing", ""),
         "text": raw,
         "word_count": cc,
         "checkpoint_path": checkpoint_path,
-        "summary": next_summary if index < len(plan) - 1 else {},
+        "summary": next_summary,
+        "story_memory": updated_story_memory,
+        "chapter_contract": chapter_contract,
+        "recent_handoff": recent_handoff,
+        "memory_merge_report": memory_merge_report,
         "scene_card": sc,
         "reference": reference,
     }
     _emit_progress(progress_callback, {"event": "chapter_completed", **payload})
+    if trace_recorder:
+        trace_recorder.update_chapter(
+            num,
+            status="completed",
+            word_count=cc,
+            checkpoint_path=checkpoint_path,
+            summary_for_next_chapter=next_summary,
+        )
     return payload
 
 
@@ -291,19 +646,41 @@ def generate_novel(
     title: str,
     model: str,
     input_filename: str | None = None,
-    enable_polish: bool = True,
     progress_callback: Callable[[dict], None] | None = None,
     extra_requirement: str = "",
     humanized: bool = False,
-    save_blueprint: bool = False,
     intro_text: str = "",
     source_text: str = "",
     max_chapters: int | None = None,
 ) -> str:
     w_min, w_max = runtime.target_word_range()
+    configured_chapters = int(getattr(runtime, "N_CH", 10) or 10)
+    target_chapter_count = max(1, int(max_chapters or configured_chapters))
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    base = input_filename or safe_base_name(title)
+    output_root = runtime.result_dir().parent
+    trace_recorder = GenerationTraceRecorder(
+        title=title,
+        model=model,
+        base_name=base,
+        ts=ts,
+        out_dir=output_root,
+        config_path=str(runtime.config_path()),
+        input_payload={
+            "outline": outline,
+            "title": title,
+            "model": model,
+            "input_filename": input_filename,
+            "extra_requirement": extra_requirement,
+            "humanized": humanized,
+            "intro_text": intro_text,
+            "source_text": source_text,
+            "max_chapters": max_chapters,
+        },
+    )
     print(f"\n{'='*55}")
     print(f"【小说】{title}")
-    print(f"【模型】{model}  【目标】{w_min}~{w_max}字  【润色】{'开' if enable_polish else '关'}")
+    print(f"【模型】{model}  【目标】{w_min}~{w_max}字")
     if humanized:
         print("【生活气】开启")
     if extra_requirement.strip():
@@ -311,57 +688,101 @@ def generate_novel(
     print(f"【配置】{runtime.config_path()}")
     print(f"{'='*55}\n")
     _emit_progress(progress_callback, {"event": "started", "title": title})
-
-    print("【1/3】提炼故事蓝图...")
-    blueprint = runtime.extract_blueprint(
-        outline,
-        model,
-        extra_requirement=extra_requirement,
-        humanized=humanized,
+    trace_recorder.add_stage(
+        "run_input",
+        label="运行输入",
+        inputs=trace_recorder.payload.get("run", {}).get("input", {}),
+        outputs={"trace_path": str(trace_recorder.path)},
     )
-    print(f"  类型={blueprint.get('genre','')}  引擎={blueprint.get('emotional_engine','')}")
-    outline_sources = runtime.get_top_sources_from_outline(outline, blueprint)
+
+    print("【1/3】梗概解析与相似文源...")
+    outline_book = runtime.parse_outline_book(outline)
+    chapter_inputs = runtime.extract_chapter_inputs(outline_book, total_chapters=target_chapter_count)
+    missing_outline_chapters = [
+        int(ch.get("chapter", 0) or 0)
+        for ch in chapter_inputs
+        if ch.get("source") == "missing_outline_chapter"
+    ]
+    outline_sources = runtime.get_top_sources_from_outline(outline, outline_book=outline_book)
     if outline_sources:
         preview = []
         for hit in outline_sources[:5]:
             if isinstance(hit, dict):
-                preview.append(f"{hit.get('source')}({hit.get('score', 0):.3f})")
+                preview.append(f"{hit.get('source')}({float(hit.get('score', 0) or 0):.3f})")
             else:
                 preview.append(str(hit))
-        print(f"  【梗概检索】Top来源: {', '.join(preview)}")
+        print(f"  【相似文源】{', '.join(preview)}")
     else:
-        print("  【梗概检索】未命中，使用全库检索")
-    fewshot_examples, fewshot_items = runtime.build_bestseller_fewshot_examples(outline_sources)
-    fewshot_sources = [
-        str(item.get("source", "") or "")
-        for item in fewshot_items
-        if str(item.get("source", "") or "").strip()
-    ]
-    if fewshot_sources:
-        print(f"  【导语 Few-Shot】来源: {', '.join(fewshot_sources)}")
-    else:
-        print("  【导语 Few-Shot】未命中导语示例")
-    _emit_progress(
-        progress_callback,
-        {
-            "event": "blueprint_ready",
-            "blueprint": blueprint,
-            "outline_sources": outline_sources,
-            "fewshot_sources": fewshot_sources,
-            "fewshot_examples": fewshot_items,
+        print("  【相似文源】未命中，场景卡不注入相似原文章节参考。")
+    fewshot_examples = ""
+    fewshot_items: list[dict] = []
+    trace_recorder.add_stage(
+        "outline_parse",
+        label="梗概解析",
+        inputs={
+            "outline": outline,
+            "title": title,
         },
+        outputs={
+            "target_chapter_count": target_chapter_count,
+            "current_chapters": [_normalize_plan_item(ch) for ch in chapter_inputs],
+            "outline_sources": outline_sources,
+        },
+        metadata={
+            "mode": "direct_from_outline",
+            "missing_outline_chapters": missing_outline_chapters,
+            "chapter_count": len(chapter_inputs),
+        },
+        status="warning" if missing_outline_chapters else "completed",
     )
+    plan = chapter_inputs
+    if len(plan) > target_chapter_count:
+        plan = plan[:target_chapter_count]
+    scene_reference_text = ""
+    scene_reference_sources: list[dict] = []
+    scene_reference_mode = "none"
+    source_context_count = target_chapter_count
+    if str(source_text or "").strip():
+        source_chapters = split_source_chapters(source_text)
+        if len(source_chapters) > 1:
+            scene_reference_text = str(source_text or "").strip()
+            scene_reference_mode = "input_source_full"
+            scene_reference_sources = [{"source": "input_source", "chapters": len(source_chapters)}]
+        else:
+            scene_reference_text = _first_source_chapter_text(source_text)
+            scene_reference_mode = "input_source_first_chapter"
+            scene_reference_sources = [{"source": "input_source", "chapter": 1}]
+        source_context_count = _source_reference_context_count(source_text, target_chapter_count)
+    else:
+        scene_reference_text, scene_reference_sources = runtime.load_reference_source_text(outline_sources, max_sources=1)
+        if scene_reference_text:
+            scene_reference_text = _first_source_chapter_text(scene_reference_text)
+            scene_reference_mode = "rag_matched_source_first_chapter"
+            source_context_count = 1
 
-    print(f"\n【2/3】构建{runtime.total_chapters()}章节奏表...")
-    plan = runtime.plan_chapters(outline, blueprint, model)
     source_progress_contexts = (
         build_source_progress_contexts(
-            source_text,
-            runtime.total_chapters(),
+            scene_reference_text,
+            source_context_count,
             config=runtime.c("source_progress", {}) or {},
         )
-        if str(source_text or "").strip()
+        if scene_reference_text.strip()
         else []
+    )
+    trace_recorder.add_stage(
+        "scene_card_reference",
+        label="场景卡参考",
+        inputs={
+            "has_input_source": bool(str(source_text or "").strip()),
+            "outline_sources": outline_sources,
+        },
+        outputs={
+            "mode": scene_reference_mode,
+            "sources": scene_reference_sources,
+            "source_progress_contexts": source_progress_contexts,
+        },
+        metadata={"context_count": len(source_progress_contexts)},
+        status="completed" if source_progress_contexts else "skipped",
     )
     if source_progress_contexts:
         for ch in plan:
@@ -370,23 +791,28 @@ def generate_novel(
             except Exception:
                 chapter_no = 0
             if 1 <= chapter_no <= len(source_progress_contexts):
-                ch["source_progress_context"] = source_progress_contexts[chapter_no - 1]
-        print(f"  【原文进度】已注入{len(source_progress_contexts)}章情节发展参考。")
-    if max_chapters is not None:
-        try:
-            limit = max(1, min(len(plan), int(max_chapters)))
-        except Exception:
-            limit = len(plan)
-        if limit < len(plan):
-            print(f"  【实验模式】只生成前{limit}章。")
-            plan = plan[:limit]
+                context = dict(source_progress_contexts[chapter_no - 1])
+                context["reference_mode"] = scene_reference_mode
+                context["reference_sources"] = scene_reference_sources
+                ch["source_progress_context"] = context
+                ch["scene_reference_mode"] = scene_reference_mode
+                trace_recorder.update_chapter(chapter_no, source_progress_context=context)
+        print(f"  【场景卡参考】{scene_reference_mode}，已建立{len(source_progress_contexts)}个原文进度上下文，按生成章节注入。")
+    print(f"\n【2/3】读取{len(plan)}章当前章节字段...")
     for ch in plan:
-        print(f"  第{ch['chapter']}章 [{ch['emotion']}] {ch['plot'][:28]}")
+        article_emotion = ch.get("article_emotion", [])
+        if isinstance(article_emotion, list):
+            emotion_label = "|".join(str(item).strip() for item in article_emotion if str(item).strip())
+        else:
+            emotion_label = str(article_emotion or "").strip()
+        print(f"  第{ch['chapter']}章 [{emotion_label}] {ch['plot'][:28]}")
+        trace_recorder.update_chapter(int(ch.get("chapter", 0) or 0), plan_item=_normalize_plan_item(ch))
     _emit_progress(
         progress_callback,
         {
-            "event": "plan_ready",
+            "event": "chapter_inputs_ready",
             "chapter_count": len(plan),
+            "current_chapters": [_normalize_plan_item(ch) for ch in plan],
             "plan": [_normalize_plan_item(ch) for ch in plan],
         },
     )
@@ -394,71 +820,180 @@ def generate_novel(
     chapters_text: list[str] = []
     chapter_refs: list[dict] = []
     prev_summary: dict = {}
+    story_memory = empty_story_memory(title=title, base_name=base, ts=ts)
+    story_memory_path = memory_path_for_run(output_root, base, ts, safe_base_name)
+    save_story_memory(story_memory_path, story_memory)
+    trace_recorder.update_run(story_memory_path=str(story_memory_path))
+    trace_recorder.add_stage(
+        "story_memory_init",
+        label="全书记忆初始化",
+        inputs={
+            "title": title,
+            "base_name": base,
+            "timestamp": ts,
+        },
+        outputs={
+            "story_memory": story_memory,
+            "story_memory_path": str(story_memory_path),
+        },
+    )
     total_done = 0
 
-    print("\n【3/3】逐章写作...\n")
+    print("\n【3/3】单章写作...\n")
 
     for i in range(len(plan)):
         chapter_result = _generate_single_chapter(
             title=title,
             outline=outline,
-            blueprint=blueprint,
             plan=plan,
             index=i,
             prev_summary=prev_summary,
             model=model,
-            enable_polish=enable_polish,
             outline_sources=outline_sources,
             fewshot_examples=fewshot_examples,
             fewshot_items=fewshot_items,
             extra_requirement=extra_requirement,
             humanized=humanized,
             completed_texts=chapters_text,
+            story_memory=story_memory,
+            memory_path=str(story_memory_path),
             progress_callback=progress_callback,
+            trace_recorder=trace_recorder,
         )
         total_done += int(chapter_result["word_count"])
         chapters_text.append(chapter_result["text"])
         chapter_refs.append(chapter_result["reference"])
         prev_summary = chapter_result["summary"] or {}
+        story_memory = chapter_result.get("story_memory") or story_memory
         time.sleep(1)
 
     total = sum(runtime.count_chars(t) for t in chapters_text)
     print(f"\n【统计】初稿 {total} 字")
-    limited_run = max_chapters is not None and len(plan) < runtime.total_chapters()
-    if limited_run:
-        print("  【实验模式】跳过全书字数补裁。")
-    elif total > w_max:
-        print(f"  裁剪（>{w_max}）...")
+    total_min, total_max = runtime.target_word_range()
+    before_adjustment = list(chapters_text)
+    adjustment_actions: list[str] = []
+    if total > total_max:
         chapters_text = runtime.global_trim(chapters_text)
-    elif total < w_min:
-        print(f"  补写（<{w_min}）...")
+        adjustment_actions.append("trim_to_total_max")
+    adjusted_total = sum(runtime.count_chars(t) for t in chapters_text)
+    if adjusted_total < total_min:
         chapters_text = runtime.global_pad(chapters_text, plan, model)
+        adjustment_actions.append("pad_to_total_min")
+    final_total = sum(runtime.count_chars(t) for t in chapters_text)
+    if final_total > total_max:
+        chapters_text = runtime.global_trim(chapters_text)
+        adjustment_actions.append("trim_after_pad")
+        final_total = sum(runtime.count_chars(t) for t in chapters_text)
+    for idx, text in enumerate(chapters_text):
+        if idx < len(chapter_refs):
+            chapter_refs[idx]["model_answer"] = text
+        if trace_recorder and idx < len(before_adjustment) and text != before_adjustment[idx]:
+            trace_recorder.update_chapter(
+                idx + 1,
+                final_text=text,
+                reference=chapter_refs[idx] if idx < len(chapter_refs) else None,
+            )
+    trace_recorder.add_stage(
+        "global_length_adjustment",
+        label="全书字数补裁",
+        status="completed" if adjustment_actions else "skipped",
+        inputs={"chapters": before_adjustment, "initial_chars": total},
+        outputs={"chapters": chapters_text, "final_chars": final_total},
+        metadata={
+            "decision": "adjusted" if adjustment_actions else "within_limits",
+            "actions": adjustment_actions,
+            "total_min": total_min,
+            "total_max": total_max,
+            "initial_chars": total,
+            "final_chars": final_total,
+            "within_range": total_min <= final_total <= total_max,
+        },
+    )
 
     sep = "\n\n" + "─" * 20 + "\n\n"
     blocks = [f"第{i+1}章\n\n{chapters_text[i]}" for i in range(len(chapters_text))]
     body_without_intro = sep.join(blocks)
     novel_without_intro = f"{title}\n\n{body_without_intro}"
 
+    intro_started = time.perf_counter()
     normalized_intro = _normalize_intro_text(intro_text)
-    if normalized_intro:
-        print(f"  【导语】使用外部传入导语（{runtime.count_chars(normalized_intro)}字）")
-    elif limited_run:
-        normalized_intro = ""
-        print("  【实验模式】跳过完整正文导语生成。")
+    intro_source = "provided" if normalized_intro else "generated"
+    intro_trace_payload: dict = {}
+    if not normalized_intro:
+        intro_trace_payload = _generate_intro_after_full_text(novel_without_intro)
+        normalized_intro = _normalize_intro_text(intro_trace_payload.get("intro_text", ""))
     else:
-        normalized_intro = _generate_intro_after_full_text(novel_without_intro)
-
+        intro_trace_payload = {"intro_text": normalized_intro}
+    intro_chars = runtime.count_chars(normalized_intro)
+    if normalized_intro and sum(runtime.count_chars(t) for t in chapters_text) + intro_chars > total_max:
+        before_intro_trim = list(chapters_text)
+        chapters_text = _trim_chapters_for_reserved_chars(chapters_text, intro_chars, total_max)
+        for idx, text in enumerate(chapters_text):
+            if idx < len(chapter_refs):
+                chapter_refs[idx]["model_answer"] = text
+            if trace_recorder and idx < len(before_intro_trim) and text != before_intro_trim[idx]:
+                trace_recorder.update_chapter(
+                    idx + 1,
+                    final_text=text,
+                    reference=chapter_refs[idx] if idx < len(chapter_refs) else None,
+                )
+        blocks = [f"第{i+1}章\n\n{chapters_text[i]}" for i in range(len(chapters_text))]
+        body_without_intro = sep.join(blocks)
+        novel_without_intro = f"{title}\n\n{body_without_intro}"
     if normalized_intro:
-        novel = f"{title}\n\n{normalized_intro}\n\n{body_without_intro}"
+        novel = f"{title}\n\n导语\n\n{normalized_intro}\n\n{sep}{body_without_intro}"
     else:
         novel = novel_without_intro
+    intro_adjustment_actions: list[str] = []
+    if runtime.count_chars(novel) > total_max:
+        reserved_chars = runtime.count_chars(novel) - sum(runtime.count_chars(t) for t in chapters_text)
+        before_intro_final_trim = list(chapters_text)
+        chapters_text = _trim_chapters_for_reserved_chars(chapters_text, reserved_chars, total_max)
+        intro_adjustment_actions.append("trim_chapters_after_intro")
+        for idx, text in enumerate(chapters_text):
+            if idx < len(chapter_refs):
+                chapter_refs[idx]["model_answer"] = text
+            if trace_recorder and idx < len(before_intro_final_trim) and text != before_intro_final_trim[idx]:
+                trace_recorder.update_chapter(
+                    idx + 1,
+                    final_text=text,
+                    reference=chapter_refs[idx] if idx < len(chapter_refs) else None,
+                )
+        blocks = [f"第{i+1}章\n\n{chapters_text[i]}" for i in range(len(chapters_text))]
+        body_without_intro = sep.join(blocks)
+        novel_without_intro = f"{title}\n\n{body_without_intro}"
+        if normalized_intro:
+            novel = f"{title}\n\n导语\n\n{normalized_intro}\n\n{sep}{body_without_intro}"
+        else:
+            novel = novel_without_intro
+    trace_recorder.add_stage(
+        "intro",
+        label="导语",
+        status="completed" if normalized_intro else "skipped",
+        started_at=intro_started,
+        inputs={"intro_text": intro_text, "novel_without_intro": novel_without_intro},
+        outputs={
+            "intro_text": normalized_intro,
+            "analysis": intro_trace_payload.get("analysis"),
+            "retrieved_examples": intro_trace_payload.get("retrieved_examples"),
+            "candidates": intro_trace_payload.get("candidates"),
+            "reviewed_candidates": intro_trace_payload.get("reviewed_candidates"),
+            "best_candidate": intro_trace_payload.get("best_candidate"),
+            "output_files": intro_trace_payload.get("output_files"),
+        },
+        metadata={
+            "decision": "enabled" if normalized_intro else "empty_or_disabled",
+            "source": intro_source,
+            "intro_chars": intro_chars,
+            "final_chars_with_intro": runtime.count_chars(novel),
+            "within_range": total_min <= runtime.count_chars(novel) <= total_max,
+            "actions": intro_adjustment_actions,
+            "error": intro_trace_payload.get("error", ""),
+            "disabled": bool(intro_trace_payload.get("disabled", False)),
+        },
+    )
 
-    final = sum(runtime.count_chars(t) for t in chapters_text) + runtime.count_chars(normalized_intro)
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    base = input_filename or re.sub(r'[\\/:" *?<>|]', "_", title).strip("_") or "novel"
-    blueprint_path = ""
-    if save_blueprint:
-        blueprint_path = runtime.save_blueprint_bundle(title, base, ts, blueprint, plan)
+    final = runtime.count_chars(novel)
     result_dir = runtime.result_dir()
     result_dir.mkdir(parents=True, exist_ok=True)
     out = result_dir / f"{base}_{ts}.txt"
@@ -474,24 +1009,49 @@ def generate_novel(
         base_name=base,
         ts=ts,
         outline_sources=outline_sources,
-        chapter_refs=chapter_refs,
-        blueprint=blueprint,
-        chapter_plan=[_normalize_plan_item(ch) for ch in plan],
-        fewshot_sources=fewshot_sources,
+        fewshot_sources=[item.get("source", "") for item in fewshot_items if isinstance(item, dict)],
         fewshot_examples=fewshot_items,
+        chapter_refs=chapter_refs,
+        chapter_inputs=[_normalize_plan_item(ch) for ch in plan],
+    )
+    trace_recorder.add_stage(
+        "final_save",
+        label="最终保存",
+        outputs={
+            "output_path": str(out),
+            "intro_path": intro_path,
+            "reference_json_path": ref_json,
+            "reference_md_path": ref_md,
+            "trace_path": str(trace_recorder.path),
+            "story_memory_path": str(story_memory_path),
+            "word_count": final,
+        },
+        metadata={
+            "single_chapter_pipeline": True,
+            "word_count_ok": total_min <= final <= total_max,
+            "total_min": total_min,
+            "total_max": total_max,
+        },
+    )
+    trace_path = trace_recorder.finalize(
+        status="completed",
+        output_path=str(out),
+        intro_path=intro_path,
+        reference_json_path=ref_json,
+        reference_md_path=ref_md,
+        story_memory_path=str(story_memory_path),
+        word_count=final,
     )
 
-    ok = w_min <= final <= w_max
     print(f"\n{'='*55}")
-    print(f"{'【完成】' if ok else '【完成，字数略偏】'}")
-    if blueprint_path:
-        print(f"【蓝图】{blueprint_path}")
+    print("【完成】")
     print(f"【输出】{out}")
     if intro_path:
         print(f"【导语】{intro_path}")
     print(f"【参考JSON】{ref_json}")
     print(f"【参考Markdown】{ref_md}")
-    print(f"【字数】{final}字（目标{w_min}~{w_max}）")
+    print(f"【生成Trace】{trace_path}")
+    print(f"【字数】{final}字")
     print(f"{'='*55}\n")
     _emit_progress(
         progress_callback,
@@ -500,11 +1060,12 @@ def generate_novel(
             "output_path": str(out),
             "novel_text": novel,
             "word_count": final,
-            "blueprint": blueprint,
+            "current_chapters": [_normalize_plan_item(ch) for ch in plan],
             "plan": [_normalize_plan_item(ch) for ch in plan],
-            "blueprint_path": blueprint_path,
             "reference_json_path": ref_json,
             "reference_md_path": ref_md,
+            "generation_trace_path": trace_path,
+            "story_memory_path": str(story_memory_path),
             "intro_text": normalized_intro,
             "intro_path": intro_path,
             "chapters": [
@@ -526,35 +1087,31 @@ def regenerate_chapter(
     outline: str,
     title: str,
     model: str,
-    blueprint: dict,
     plan: list[dict],
     chapter_no: int,
     previous_summary: dict | None = None,
     existing_chapters: list[str] | None = None,
-    enable_polish: bool = True,
     progress_callback: Callable[[dict], None] | None = None,
     extra_requirement: str = "",
     humanized: bool = False,
 ) -> dict:
     if not plan:
-        raise ValueError("缺少章节规划，无法单章重生成")
+        raise ValueError("缺少当前章节输入，无法单章重生成")
 
     chapter_index = max(0, int(chapter_no) - 1)
     if chapter_index >= len(plan):
         raise ValueError(f"章节 {chapter_no} 不存在")
 
-    outline_sources = runtime.get_top_sources_from_outline(outline, blueprint)
+    outline_sources = runtime.get_top_sources_from_outline(outline)
     fewshot_examples, fewshot_items = runtime.build_bestseller_fewshot_examples(outline_sources)
     completed_texts = list(existing_chapters or [])[:chapter_index]
     result = _generate_single_chapter(
         title=title,
         outline=outline,
-        blueprint=blueprint,
         plan=plan,
         index=chapter_index,
         prev_summary=previous_summary or {},
         model=model,
-        enable_polish=enable_polish,
         outline_sources=outline_sources,
         fewshot_examples=fewshot_examples,
         fewshot_items=fewshot_items,
@@ -565,13 +1122,19 @@ def regenerate_chapter(
     )
     return {
         "chapter": result["chapter"],
+        "stage": result.get("stage", ""),
+        "stage_label": result.get("stage_label", ""),
         "plot": result["plot"],
-        "emotion": result["emotion"],
-        "hook": result["hook"],
+        "article_emotion": result.get("article_emotion", []),
+        "reader_emotion": result.get("reader_emotion", []),
+        "pacing": result.get("pacing", ""),
         "text": result["text"],
         "word_count": result["word_count"],
         "checkpoint_path": result["checkpoint_path"],
         "summary": result["summary"],
+        "story_memory": result.get("story_memory", {}),
+        "chapter_contract": result.get("chapter_contract", {}),
+        "memory_merge_report": result.get("memory_merge_report", {}),
         "scene_card": result["scene_card"],
         "reference": result["reference"],
     }

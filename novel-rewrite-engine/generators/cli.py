@@ -21,13 +21,11 @@ def main() -> int:
     parser.add_argument("--title", "-t", default="", help="小说标题")
     parser.add_argument("--model", default="", help="模型别名：deepseek / doubao / kimi / deepseek-v4 / gemini / claude / gpt5.4")
     parser.add_argument("--target", type=int, default=runtime.W_TARGET)
-    parser.add_argument("--no-polish", action="store_true")
     parser.add_argument("--config", "-c", default="", help="配置文件路径")
     parser.add_argument("--format-config", default="", help="格式控制配置路径")
     parser.add_argument("--outline-dir", default="", help="梗概目录路径")
     parser.add_argument("--humanized", action="store_true", help="强化生活气与人味要求")
     parser.add_argument("--extra-requirement", default="", help="追加本次写作要求")
-    parser.add_argument("--save-blueprint", action="store_true", help="额外导出本次蓝图与10章规划")
     parser.add_argument("--intro-text", default="", help="要并入第一章前面的导语文本")
     parser.add_argument("--intro-file", default="", help="要并入第一章前面的导语文本文件")
     parser.add_argument("--source-file", default="", help="原文文件路径，用于构建每章原文情节发展参考")
@@ -37,7 +35,7 @@ def main() -> int:
 
     if args.config and os.path.isfile(args.config):
         runtime.CFG_PATH = Path(args.config)
-        runtime.C = runtime.load_json_config(runtime.CFG_PATH)
+        runtime.C = runtime.load_generator_config(runtime.CFG_PATH)
         runtime._refresh_runtime_paths()
         runtime.MODEL_CFG = runtime.build_volc_model_cfg(runtime.KC)
         print(f"【配置】{runtime.CFG_PATH}")
@@ -108,10 +106,8 @@ def main() -> int:
         title=title,
         model=args.model,
         input_filename=input_filename,
-        enable_polish=not args.no_polish,
         extra_requirement=args.extra_requirement,
         humanized=args.humanized,
-        save_blueprint=args.save_blueprint,
         intro_text=intro_text,
         source_text=source_text,
         max_chapters=args.max_chapters if args.max_chapters > 0 else None,

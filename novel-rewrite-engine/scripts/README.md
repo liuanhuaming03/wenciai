@@ -13,18 +13,21 @@
 - `clean_runtime_artifacts.py`：清理 `.DS_Store`、`__pycache__`、`*.pyc` 等运行垃圾。
 - `run_generation.py`：统一小说生成入口，调用 `generators.cli`。
 - `rebuild_rag.py`：一键重建 chunk/outline RAG 并导出工作台数据。
-- `analyze_bestseller_corpus.py`：分析爆款语料库，输出轻量基线报告，不改 RAG。
-- `score_results.py`：批量评分入口。
-- `diagnose_generation.py`：结合正文、reference trace 和爆款基线，定位生成结果弱项。
-- `freeze_final_version.py`：把满意结果复制到 `data/output/final_versions/`。
+- `backend_generate.py`：后端第三步写作桥接入口，读取 stdin JSON 并输出 JSONL 进度事件。
+- `audit_unused_code.py`：生成当前链路代码审计清单，输出到 `docs/operations/unused_code_audit.md`。
+- `start_qdrant_server.sh`：启动本地 Qdrant server 模式。
+
+已归档脚本：
+
+- 旧分析、诊断、评分、冻结满意版本、外部 tomato_all 格式化脚本已移动到 `../legacy/scripts/`。
+- legacy 脚本仅供人工参考和恢复，不属于当前主阅读链路。
 
 日常建议：
 
 - 跑生成：`python3.13 scripts/run_generation.py`
-- 生成爆款基线：`python3.13 scripts/analyze_bestseller_corpus.py data/corpus_100`
-- 诊断生成结果：`python3.13 scripts/diagnose_generation.py data/output/generated_novels/result/xxx.txt`
 - 查看 RAG 检索链路：启动主服务后打开 `http://127.0.0.1:5002/rag-debug`
 - 重建 RAG：`python3.13 scripts/rebuild_rag.py`
 - 校验配置：`python3.13 scripts/validate_config.py`
+- 审计未使用代码：`python3.13 scripts/audit_unused_code.py`
 
 如果需要改生成逻辑，不在 `scripts/` 里改，而是去 `generators/` 对应模块修改。

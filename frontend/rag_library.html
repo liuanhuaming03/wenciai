@@ -212,9 +212,11 @@ function renderOverview() {
     `) : ''}
     <div class="dist-grid">
       ${distPanel('record_type', s.record_type)}
-      ${distPanel('snippet_type', s.snippet_type)}
-      ${distPanel('scene_function', s.scene_function)}
-      ${distPanel('story_phase', s.story_phase)}
+      ${distPanel('snippet_route', s.snippet_route)}
+      ${distPanel('stage_label', s.stage_label)}
+      ${distPanel('article_emotion', s.article_emotion)}
+      ${distPanel('reader_emotion', s.reader_emotion)}
+      ${distPanel('pacing', s.pacing)}
       ${distPanel('label_source', s.label_source)}
     </div>
   `;
@@ -231,8 +233,8 @@ function renderChunks() {
         ${chapters.map(ch => `<option value="${escapeAttr(ch.chapter_no)}" ${String(ch.chapter_no) === oldChapter ? 'selected' : ''}>${escapeHTML(chapterOptionLabel(ch))}</option>`).join('')}
       </select>
       <select class="select" id="snippetFilter" onchange="renderChunks()">
-        <option value="">全部 snippet_type</option>
-        ${['dialogue','action','emotion','hook','setting'].map(v => `<option ${v === oldSnippet ? 'selected' : ''}>${v}</option>`).join('')}
+        <option value="">全部 snippet_route</option>
+        ${['dialogue','action','emotion','conflict','progression','hook'].map(v => `<option ${v === oldSnippet ? 'selected' : ''}>${v}</option>`).join('')}
       </select>
     </div>
     ${renderChapterList(chapters, oldChapter, oldSnippet)}
@@ -243,7 +245,7 @@ function renderChapterList(chapters, oldChapter, oldSnippet) {
   let shown = chapters;
   if (oldChapter) shown = shown.filter(ch => String(ch.chapter_no) === oldChapter);
   return shown.map((ch, idx) => {
-    let records = oldSnippet ? ch.records.filter(r => (r.metadata.snippet_type || '') === oldSnippet) : ch.records;
+    let records = oldSnippet ? ch.records.filter(r => (r.metadata.snippet_route || '') === oldSnippet) : ch.records;
     if (isIntroChapter(ch.chapter_no) && !oldSnippet) {
       records = records.filter(r => (r.metadata.record_type || '') === 'body_chunk');
     }
@@ -253,7 +255,7 @@ function renderChapterList(chapters, oldChapter, oldSnippet) {
         <div class="chapter-head" onclick="this.parentElement.classList.toggle('open')">
           <span class="chapter-title">${escapeHTML(chapterLabel(ch.chapter_no))}</span>
           <span class="muted">${records.length} 条</span>
-          <span class="chips">${smallDist(ch.stats.snippet_type)}</span>
+          <span class="chips">${smallDist(ch.stats.snippet_route)}</span>
         </div>
         <div class="chapter-body">
           ${records.map(recordCard).join('')}
@@ -283,12 +285,6 @@ function renderDiagnostics() {
         <span class="chip ${d.outline_without_chunks?.length ? 'warn' : 'hot'}">梗概有但正文缺: ${(d.outline_without_chunks || []).join(', ') || '无'}</span>
       </div>
     `)}
-    ${panel('空标签统计', `
-      <div class="summary-grid">
-        ${stat(d.empty_scene_function_records || 0, 'scene_function 为空')}
-        ${stat(d.empty_story_phase_records || 0, 'story_phase 为空')}
-      </div>
-    `)}
     ${panel('低信号章节', `
       ${(d.low_signal_chapters || []).map(ch => `
         <div class="bar-row">
@@ -307,9 +303,9 @@ function renderSearch() {
       <input class="input" id="globalBook" placeholder="book_id，可留空" value="${escapeAttr(selectedBook || '')}">
       <input class="input" id="globalChapter" placeholder="chapter_no">
       <select class="select" id="globalRecordType"><option value="">record_type</option><option>body_chunk</option><option>style_snippet</option><option>chapter_card</option><option>outline_book</option><option>character_profile</option></select>
-      <select class="select" id="globalSnippet"><option value="">snippet_type</option><option>dialogue</option><option>action</option><option>emotion</option><option>hook</option><option>setting</option></select>
-      <input class="input" id="globalScene" placeholder="scene_function_tag">
-      <input class="input" id="globalPhase" placeholder="story_phase_tag">
+      <select class="select" id="globalSnippet"><option value="">snippet_route</option><option>dialogue</option><option>action</option><option>emotion</option><option>conflict</option><option>progression</option><option>hook</option></select>
+      <input class="input" id="globalStage" placeholder="stage_label">
+      <input class="input" id="globalPacing" placeholder="pacing">
       <button class="tab active" onclick="runSearch()">搜索</button>
     </div>
     <div id="searchResult" class="muted">输入条件后搜索。留空时默认展示前 80 条。</div>
@@ -352,18 +348,11 @@ function outlineRecordCard(r) {
   if (type === 'chapter_card') {
     return structuredCard('章节卡', [
       ['章节', chapterLabel(m.chapter_no || r.chapter_no)],
-      ['阶段', extractLine(r.document, '阶段')],
-      ['章节功能', extractLine(r.document, '章节功能')],
-      ['剧情', extractLine(r.document, '剧情')],
-      ['文章情绪', extractLine(r.document, '文章情绪')],
-      ['读者情绪', extractLine(r.document, '读者情绪')],
-      ['节奏', extractLine(r.document, '节奏')],
-      ['冲突', extractLine(r.document, '冲突')],
-      ['关键事件', extractLine(r.document, '关键事件')],
-      ['关键人物', extractLine(r.document, '关键人物')],
-      ['场景', extractLine(r.document, '场景')],
-      ['证据', extractLine(r.document, '证据')],
-      ['钩子', extractLine(r.document, '钩子')],
+      ['阶段', m.stage_label || extractLine(r.document, '阶段')],
+      ['剧情', m.plot || extractLine(r.document, '剧情')],
+      ['文章情绪', m.article_emotion || extractLine(r.document, '文章情绪')],
+      ['读者情绪', m.reader_emotion || extractLine(r.document, '读者情绪')],
+      ['节奏', m.pacing || extractLine(r.document, '节奏')],
     ], r);
   }
   return recordCard(r);
@@ -409,8 +398,8 @@ async function runSearch() {
   const params = new URLSearchParams();
   const fields = [
     ['q', 'globalQ'], ['book_id', 'globalBook'], ['chapter_no', 'globalChapter'],
-    ['record_type', 'globalRecordType'], ['snippet_type', 'globalSnippet'],
-    ['scene_function_tag', 'globalScene'], ['story_phase_tag', 'globalPhase']
+    ['record_type', 'globalRecordType'], ['snippet_route', 'globalSnippet'],
+    ['stage_label', 'globalStage'], ['pacing', 'globalPacing']
   ];
   fields.forEach(([key, id]) => {
     const value = document.getElementById(id).value.trim();
@@ -430,16 +419,12 @@ function recordCard(r) {
     ['章', chapterLabel(r.chapter_no)],
     ['record', m.record_type],
     ['level', m.chunk_level],
-    ['snippet', m.snippet_type],
-    ['场景', m.scene_function_tag],
-    ['阶段', m.story_phase_tag],
-    ['功能', m.narrative_function || m.chapter_function],
-    ['语义', m.semantic_tag],
-    ['情绪', m.emotion_tag_text],
-    ['读者', m.reader_effect_tag_text],
-    ['动作', m.action_pattern_tag],
-    ['label', m.label_source],
-    ['conf', m.label_confidence]
+    ['route', m.snippet_route],
+    ['阶段', m.stage_label],
+    ['情绪', m.article_emotion],
+    ['读者', m.reader_emotion],
+    ['节奏', m.pacing],
+    ['label', m.label_source]
   ].filter(item => item[1] !== undefined && item[1] !== null && String(item[1]) !== '');
   const retrieval = [m.retrieval_text || r.retrieval_text, m._search_text || r.search_text].filter(Boolean).join('\n\n--- search text ---\n');
   return `

@@ -129,7 +129,6 @@ const LABELS = [
   '动作描写参考片段',
   '叙事推进参考片段',
   '情绪参考片段',
-  '环境承压参考片段',
   '冲突/反击参考片段',
   '章尾钩子参考片段'
 ];
@@ -367,8 +366,8 @@ function buildFinalContext(groupItems) {
       const source = item.source || item.title || 'unknown';
       const text = item.text || item.excerpt || item.document || '';
       lines.push((idx + 1) + '. 来源：' + source);
-      if (item.chunk_id || item.semantic_tag || item.content_role) {
-        lines.push('   - 标记：' + [item.chunk_id, item.semantic_tag, item.content_role].filter(Boolean).join(' / '));
+      if (item.chunk_id || item.snippet_route || item.content_role) {
+        lines.push('   - 标记：' + [item.chunk_id, item.snippet_route, item.content_role].filter(Boolean).join(' / '));
       }
       lines.push('   - 片段：' + text);
     });
@@ -394,8 +393,8 @@ function renderRecallRows(rows, emptyText) {
     html += '<span>#' + (idx + 1) + '</span>';
     html += '<span>来源: ' + escapeHTML((r.source || r.title || 'unknown').slice(0, 28)) + '</span>';
     if (r.chunk_id) html += '<span>chunk: ' + escapeHTML(String(r.chunk_id).slice(0, 18)) + '</span>';
-    if (r.record_type || r.snippet_type) html += '<span>类型: ' + escapeHTML([r.record_type, r.snippet_type].filter(Boolean).join('/')) + '</span>';
-    if (r.semantic_tag) html += '<span>语义: ' + escapeHTML(String(r.semantic_tag).slice(0, 16)) + '</span>';
+    if (r.record_type || r.snippet_route) html += '<span>类型: ' + escapeHTML([r.record_type, r.snippet_route].filter(Boolean).join('/')) + '</span>';
+    if (r.stage_label) html += '<span>阶段: ' + escapeHTML(String(r.stage_label).slice(0, 16)) + '</span>';
     if (r.distance != null) html += '<span>距离: ' + Number(r.distance).toFixed(3) + '</span>';
     if (r.score != null) html += '<span>分数: ' + Number(r.score).toFixed(3) + '</span>';
     html += '</div></div>';
@@ -487,12 +486,13 @@ function renderSceneOverview(scene, idx) {
   html += '<div class="overview-section__head">';
   html += '<span class="overview-section__title">' + escapeHTML(title) + '</span>';
   html += renderOverviewChips([
-    scene.scene_function || scene.function || scene.scene_type || '',
+    scene.reality_layer || '',
+    scene.medium || '',
     beats.length ? ('子项 ' + beats.length) : ''
   ]);
   html += '</div><div class="overview-section__body">';
-  html += renderOverviewRow('场面目标', scene.scene_goal || scene.goal || scene.intent);
-  html += renderOverviewRow('原文窗口', scene.source_window || scene.source_range || scene.chapter_range);
+  html += renderOverviewRow('场面目标', scene.scene_purpose || scene.goal || scene.intent);
+  html += renderOverviewRow('原文窗口', scene.source_window || scene.chapter_range);
   html += renderOverviewRow('情节锚点', scene.anchors || scene.plot_anchors);
   html += renderOverviewRow('关键摘录', scene.excerpts || scene.key_excerpts);
   html += renderOverviewRow('开场', scene.opening);
@@ -657,17 +657,15 @@ function render() {
         html += '<div class="final-item__meta">';
         html += '<span>来源: ' + escapeHTML(source.slice(0, 25)) + '</span>';
         html += '<span>距离: ' + Number((dist[idx] || (item && item.distance) || 0)).toFixed(3) + '</span>';
-        const phaseTag = item && typeof item === 'object' ? (item.story_phase_tag || '') : '';
-        const funcTag = item && typeof item === 'object' ? (item.scene_function_tag || '') : '';
-        if (phaseTag) html += '<span>场景: ' + escapeHTML(phaseTag.slice(0,15)) + '</span>';
-        if (funcTag) html += '<span>功能: ' + escapeHTML(funcTag.slice(0,15)) + '</span>';
-        if (!phaseTag && !funcTag) {
+        const phaseTag = item && typeof item === 'object' ? (item.stage_label || '') : '';
+        if (phaseTag) html += '<span>阶段: ' + escapeHTML(phaseTag.slice(0,15)) + '</span>';
+        if (!phaseTag) {
           const recordType = item && typeof item === 'object' ? (item.record_type || '?') : '?';
-          const snippetType = item && typeof item === 'object' && item.snippet_type ? '/' + item.snippet_type : '';
+          const snippetType = item && typeof item === 'object' && item.snippet_route ? '/' + item.snippet_route : '';
           html += '<span>类型: ' + escapeHTML(recordType + snippetType) + '</span>';
         }
-        if (item && item.semantic_focus_tags_text) html += '<span>焦点: ' + escapeHTML((item.semantic_focus_tags_text || '').slice(0,20)) + '</span>';
-        if (item && item.semantic_tag) html += '<span>语义: ' + escapeHTML((item.semantic_tag || '').slice(0,10)) + '</span>';
+        if (item && item.article_emotion) html += '<span>文章情绪: ' + escapeHTML((item.article_emotion || '').slice(0,20)) + '</span>';
+        if (item && item.reader_emotion) html += '<span>读者情绪: ' + escapeHTML((item.reader_emotion || '').slice(0,20)) + '</span>';
         html += '</div></div>';
       });
       html += '</div>';
@@ -725,7 +723,7 @@ function render() {
           item.source || item.title || 'unknown',
           item.chunk_id || '',
           item.record_type || '',
-          item.semantic_tag || item.style_tag || ''
+          item.snippet_route || ''
         ].filter(Boolean).join(' | '));
       });
     });

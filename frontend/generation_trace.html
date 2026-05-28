@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三部分生成全过程</title>
+<style>
+:root {
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --panel-soft: #f9fbff;
+  --border: #d8dee9;
+  --text: #172033;
+  --muted: #697586;
+  --accent: #1264d8;
+  --accent-soft: #eef5ff;
+  --ok: #0f8f62;
+  --warn: #b7791f;
+  --danger: #d92d20;
+  --legacy: #6b7280;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+}
+.topbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+}
+.title-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+h1 { margin: 0; font-size: 20px; line-height: 1.2; }
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.controls {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(360px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+label { color: var(--muted); font-size: 12px; }
+select, button {
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--text);
+  padding: 0 10px;
+  font: inherit;
+}
+select { min-width: 260px; max-width: 100%; }
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); color: var(--accent); }
+.status {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.run-meta-panel {
+  display: none;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+.app-header.meta-open .run-meta-panel { display: flex; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-soft);
+  color: #334155;
+  padding: 2px 9px;
+  font-size: 12px;
+}
+.badge strong { color: var(--muted); margin-right: 4px; }
+.trace-tools { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+.trace-path {
+  max-width: min(760px, 74vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trace-path.expanded { white-space: normal; word-break: break-all; }
+.ghost-btn { height: 26px; padding: 0 8px; font-size: 12px; }
+.run-meta-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  height: calc(100vh - 76px);
+}
+.layout.nav-compact { grid-template-columns: 96px minmax(0, 1fr); }
+.layout.nav-hidden { grid-template-columns: minmax(0, 1fr); }
+.layout.nav-hidden .nav-shell { display: none; }
+.nav-restore {
+  display: none;
+  position: fixed;
+  left: 12px;
+  bottom: 16px;
+  z-index: 30;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, .18);
+}
+.layout.nav-hidden .nav-restore { display: inline-flex; }
+.pane {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+.nav-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+}
+.nav-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-soft);
+}
+.nav-toolbar__title {
+  font-weight: 800;
+  color: #334155;
+  white-space: nowrap;
+}
+.nav-mode-buttons {
+  display: inline-flex;
+  gap: 4px;
+}
+.nav-mode-buttons button {
+  height: 26px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+.nav-mode-buttons button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.nav-section {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.nav-section + .nav-section { border-top: 1px solid var(--border); }
+.nav-section.collapsed { grid-template-rows: auto; }
+.nav-section.collapsed .pane-body { display: none; }
+.pane-head {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-soft);
+  font-weight: 700;
+}
+.pane-head button { height: 26px; padding: 0 8px; font-size: 12px; }
+.pane-body { height: calc(100% - 38px); overflow: auto; padding: 8px; }
+.timeline-list, .chapter-list { display: grid; gap: 7px; }
+.nav-shell .item-meta { display: none; }
+.layout.nav-compact .pane-head { padding: 0 8px; font-size: 12px; }
+.layout.nav-compact .pane-head span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.layout.nav-compact .pane-body { padding: 7px; }
+.layout.nav-compact .item-btn { padding: 7px 6px; text-align: center; }
+.layout.nav-compact .item-main { justify-content: center; }
+.layout.nav-compact .item-title { max-width: 100%; }
+.layout.nav-compact .item-main .pill { display: none; }
+.item-btn {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  padding: 7px 8px;
+  text-align: left;
+  cursor: pointer;
+}
+.item-btn:hover { border-color: var(--accent); }
+.item-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+.item-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.item-title { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-meta { margin-top: 4px; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill {
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 11px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: #fff;
+}
+.pill.completed { color: var(--ok); border-color: rgba(15,143,98,.35); }
+.pill.running { color: var(--accent); border-color: rgba(18,100,216,.35); }
+.pill.skipped, .pill.fallback { color: var(--warn); border-color: rgba(183,121,31,.35); }
+.pill.error { color: var(--danger); border-color: rgba(217,45,32,.35); }
+.pill.legacy { color: var(--legacy); border-color: rgba(107,114,128,.35); }
+.detail {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-height: 0;
+}
+.detail-title {
+  padding: 14px 16px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.detail-title h2 { margin: 0 0 6px; font-size: 18px; }
+.detail-sub { color: var(--muted); font-size: 12px; display: flex; gap: 12px; flex-wrap: wrap; }
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.breadcrumb strong { color: var(--text); font-size: 18px; }
+.substage-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  overflow: auto;
+}
+.substage-tab {
+  height: 30px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.substage-tab.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.overview-toggle {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.overview-toggle summary {
+  cursor: pointer;
+  padding: 9px 11px;
+  background: var(--panel-soft);
+  font-weight: 700;
+}
+.overview-toggle .section-inner { border-top: 1px solid var(--border); }
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+  overflow: auto;
+}
+.tab {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.tab.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.content { min-height: 0; overflow: auto; padding: 14px; }
+.grid-two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+.box {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.box-title {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-soft);
+  color: #334155;
+  font-weight: 700;
+}
+.box-body { padding: 10px; }
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.reading {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.readable-stack { display: grid; gap: 12px; }
+.readable-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+.field {
+  border: 1px solid var(--border);
+  background: var(--panel-soft);
+  border-radius: 7px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+.field-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+.field-value { word-break: break-word; }
+.section-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.section-card > h3 {
+  margin: 0;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-soft);
+  font-size: 15px;
+}
+.section-inner { padding: 10px 11px; display: grid; gap: 10px; }
+.prose {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.chapter-card, .scene-card, .beat-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px 11px;
+}
+.chapter-card h3, .scene-card h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--accent);
+}
+.beat-card {
+  background: var(--panel-soft);
+}
+.beat-card h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #334155;
+}
+.nested-beats {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+.nested-beats-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.bullet-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.bullet-list li { margin: 4px 0; }
+.muted { color: var(--muted); }
+.path-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+.empty {
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  text-align: center;
+  background: #fff;
+}
+.kv { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 8px 12px; }
+.kv-key { color: var(--muted); }
+.rag-label { border-top: 1px solid var(--border); padding: 12px 0; }
+.rag-label:first-child { border-top: none; padding-top: 0; }
+.rag-label h3 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
+.rag-chain { display: grid; gap: 12px; }
+.rag-workspace {
+  display: grid;
+  gap: 12px;
+}
+.rag-sticky-nav {
+  position: sticky;
+  top: -14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 0 10px;
+  background: linear-gradient(#fff, rgba(255,255,255,.92));
+  border-bottom: 1px solid var(--border);
+}
+.rag-sticky-nav a {
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.rag-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rag-search {
+  width: min(420px, 100%);
+  min-width: 240px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--text);
+  padding: 0 10px;
+  font: inherit;
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+.metric-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-soft);
+  padding: 10px 11px;
+}
+.metric-card strong {
+  display: block;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--accent);
+}
+.metric-card span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.outline-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+  gap: 12px;
+}
+.matrix-scroll {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+.hit-matrix {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.hit-matrix th,
+.hit-matrix td {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 6px 7px;
+  text-align: center;
+  white-space: nowrap;
+}
+.hit-matrix th:first-child,
+.hit-matrix td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 220px;
+  max-width: 220px;
+  text-align: left;
+  background: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hit-matrix th { background: var(--panel-soft); color: #334155; font-weight: 700; }
+.hit-cell { background: #fff; color: var(--muted); }
+.hit-cell.level-1 { background: #eef5ff; color: #1d4ed8; }
+.hit-cell.level-2 { background: #cfe3ff; color: #174ea6; font-weight: 700; }
+.hit-cell.level-3 { background: #8ab8ff; color: #0f2f6e; font-weight: 800; }
+.keyword-cloud,
+.source-rank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.source-rank {
+  display: grid;
+}
+.filter-chip,
+.source-chip,
+.route-toggle {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: #475569;
+  padding: 5px 9px;
+  font-size: 12px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.filter-chip.active,
+.source-chip.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.source-chip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border-radius: 7px;
+  text-align: left;
+}
+.source-chip span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+}
+.evidence-card {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel-soft);
+  padding: 8px 10px;
+  min-width: 0;
+}
+.evidence-card__title {
+  font-weight: 700;
+  color: #334155;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.evidence-card__text {
+  margin-top: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.65;
+  font-size: 13px;
+}
+.evidence-more summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 13px;
+}
+.chain-route {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.chain-route__head {
+  padding: 10px 12px;
+  background: var(--panel-soft);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chain-route__title { font-weight: 800; color: var(--accent); }
+.chain-route__body { padding: 11px 12px; display: grid; gap: 10px; }
+.chain-route.collapsed .chain-route__body { display: none; }
+.route-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+.route-funnel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  padding: 3px 8px;
+}
+.route-toggle {
+  margin-left: auto;
+  color: var(--accent);
+}
+.chain-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+.chain-step {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  padding: 8px 9px;
+  min-width: 0;
+}
+.chain-step strong { display: block; font-size: 12px; color: #334155; margin-bottom: 3px; }
+.chain-step span { color: var(--muted); font-size: 12px; word-break: break-word; }
+.candidate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+}
+.candidate-card {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel-soft);
+  padding: 8px 10px;
+}
+.candidate-card__text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.65;
+  font-size: 13px;
+}
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tag-chip {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: #475569;
+  padding: 2px 7px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.tag-chip.filter { border-color: rgba(37,99,235,.35); color: #1d4ed8; background: #eff6ff; }
+.tag-chip.rerank { border-color: rgba(124,58,237,.35); color: #6d28d9; background: #f5f3ff; }
+.tag-chip.vector { border-color: rgba(5,150,105,.35); color: #047857; background: #ecfdf5; }
+.tag-chip.trace { border-color: rgba(100,116,139,.28); color: #64748b; }
+.substage-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+.substage-list .item-btn { min-height: 72px; }
+.group-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+.audit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+.audit-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px 11px;
+}
+.audit-card h4 { margin: 0 0 7px; font-size: 13px; color: #334155; }
+.snippet {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  margin-top: 7px;
+  background: var(--panel-soft);
+}
+.snippet-meta { color: var(--muted); font-size: 12px; margin-top: 5px; }
+.links { display: flex; gap: 8px; flex-wrap: wrap; }
+.links a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; background: #fff; }
+.links a:hover { border-color: var(--accent); }
+@media (max-width: 1100px) {
+  .topbar { grid-template-columns: 1fr; }
+  .header-actions { justify-content: flex-start; flex-wrap: wrap; }
+  .controls { grid-template-columns: 1fr; }
+  .status { text-align: left; min-width: 0; }
+  .layout,
+  .layout.nav-compact,
+  .layout.nav-hidden { grid-template-columns: 1fr; height: auto; }
+  .pane { min-height: 260px; }
+  .nav-shell {
+    display: grid !important;
+    grid-template-rows: auto auto auto;
+    min-height: 0;
+  }
+  .layout.nav-hidden .nav-shell { display: grid !important; }
+  .nav-section { min-height: 0; }
+  .nav-section .pane-body { overflow-x: auto; overflow-y: hidden; }
+  .timeline-list, .chapter-list { display: flex; min-width: max-content; }
+  .timeline-list .item-btn, .chapter-list .item-btn { width: 190px; }
+  .nav-restore { display: none !important; }
+  .grid-two { grid-template-columns: 1fr; }
+  .outline-dashboard { grid-template-columns: 1fr; }
+  .rag-sticky-nav { top: 0; }
+}
+</style>
+</head>
+<body>
+<header class="app-header" id="app-header">
+  <div class="topbar">
+    <div class="title-row">
+      <h1>第三部分生成全过程</h1>
+      <span class="badge" id="latest-badge">自动加载最新</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="ghost-btn" id="toggle-meta-btn">运行信息</button>
+      <button type="button" id="refresh-btn">刷新</button>
+      <button type="button" id="open-json-btn">打开原始 Trace</button>
+    </div>
+    <div class="controls">
+      <label for="run-select">生成记录</label>
+      <select id="run-select"></select>
+      <span class="status" id="status">正在加载...</span>
+    </div>
+  </div>
+  <div class="run-meta-panel" id="run-meta-panel">
+    <div class="run-meta-actions links">
+      <a id="rag-debug-link" href="/rag-debug" target="_blank">RAG 调试</a>
+      <a id="rag-library-link" href="/rag-library" target="_blank">RAG 库</a>
+    </div>
+    <div class="badges" id="meta"></div>
+  </div>
+</header>
+
+<main class="layout" id="app-layout">
+  <button type="button" class="nav-restore" id="restore-nav-btn">展开导航</button>
+  <aside class="pane nav-shell" id="nav-shell">
+    <div class="nav-toolbar">
+      <span class="nav-toolbar__title">链路导航</span>
+      <div class="nav-mode-buttons">
+        <button type="button" data-nav-mode="expanded">展开</button>
+        <button type="button" data-nav-mode="compact">窄</button>
+        <button type="button" data-nav-mode="hidden">隐藏</button>
+      </div>
+    </div>
+    <section class="nav-section" id="timeline-section">
+      <div class="pane-head">
+        <span id="timeline-heading">链路时间线</span>
+        <span><span id="stage-count">0</span> <button type="button" id="toggle-timeline-btn">收起</button></span>
+      </div>
+      <div class="pane-body"><div class="timeline-list" id="timeline"></div></div>
+    </section>
+    <section class="nav-section" id="chapters-section">
+      <div class="pane-head">
+        <span id="chapters-heading">章节</span>
+        <span><span id="chapter-count">0</span> <button type="button" id="toggle-chapters-btn">收起</button></span>
+      </div>
+      <div class="pane-body"><div class="chapter-list" id="chapters"></div></div>
+    </section>
+  </aside>
+  <section class="pane detail">
+    <div class="detail-title" id="detail-title"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="content" id="content"></div>
+  </section>
+</main>
+
+<script>
+let runs = [];
+let currentName = "";
+let current = null;
+let selectedChapter = "run";
+let selectedStageId = "";
+let selectedGroupId = "";
+let activeTab = "input";
+let ragSearchText = "";
+let ragKeywordFilter = "";
+let ragSourceFilter = "";
+const expandedRagRoutes = new Set();
+const API_ORIGIN = window.location.protocol === "file:" ? "http://127.0.0.1:5002" : "";
+const UI_STORAGE_KEY = "wenciai_generation_trace_ui";
+
+const uiState = loadUiState();
+
+function loadUiState() {
+  const defaults = {
+    headerExpanded: false,
+    navMode: "expanded",
+    timelineCollapsed: false,
+    chaptersCollapsed: false,
+    groupOverviewExpanded: false,
+    tracePathExpanded: false,
+  };
+  try {
+    return { ...defaults, ...(JSON.parse(localStorage.getItem(UI_STORAGE_KEY) || "{}") || {}) };
+  } catch {
+    return defaults;
+  }
+}
+
+function saveUiState() {
+  localStorage.setItem(UI_STORAGE_KEY, JSON.stringify(uiState));
+}
+
+function updateUiState(patch) {
+  Object.assign(uiState, patch);
+  saveUiState();
+  applyShellState();
+}
+
+function resetRagViewState() {
+  ragSearchText = "";
+  ragKeywordFilter = "";
+  ragSourceFilter = "";
+  expandedRagRoutes.clear();
+}
+
+const TRACE_STAGE_GROUPS = [
+  {
+    id: "input_reference",
+    label: "输入与参考",
+    description: "运行输入、梗概解析、场景卡参考",
+    stages: ["run_input", "outline_parse", "scene_card_reference", "legacy_reference"],
+  },
+  {
+    id: "chapter_inputs",
+    label: "章节输入",
+    description: "当前章字段、上章摘要、已完成字数",
+    stages: ["chapter_started", "legacy_chapter_inputs"],
+  },
+  {
+    id: "story_memory",
+    label: "全书记忆",
+    description: "StoryMemory、章节合约、合并决策与持久化文件",
+    stages: ["story_memory_init", "story_memory_contract", "story_memory_merge"],
+    defaultStage: "story_memory_contract",
+  },
+  {
+    id: "scene_card",
+    label: "场景卡",
+    description: "场景/节拍结构蓝图与原文参考",
+    stages: ["scene_card", "source_progress"],
+    defaultStage: "scene_card",
+  },
+  {
+    id: "rag_retrieval",
+    label: "RAG 检索",
+    description: "梗概相似书源、正文片段召回、Prompt 注入",
+    stages: ["rag_retrieval"],
+    defaultStage: "rag_retrieval",
+    defaultTab: "rag_chain",
+  },
+  {
+    id: "writing",
+    label: "正文生成",
+    description: "写作提示词、原始输出、格式处理、最终正文",
+    stages: ["writing_prompt", "writing_raw_output", "format_postprocess", "chapter_final_text"],
+    defaultStage: "chapter_final_text",
+    defaultTab: "output",
+  },
+  {
+    id: "chapter_memory",
+    label: "章节记忆",
+    description: "章节总结、最后两句与下一章承接信息",
+    stages: ["chapter_summary", "quality_check"],
+  },
+  {
+    id: "intro_generation",
+    label: "导语生成",
+    description: "完整正文生成导语、候选结果、评审记录与导语文件",
+    stages: ["intro"],
+    defaultStage: "intro",
+    defaultTab: "output",
+  },
+  {
+    id: "finalization",
+    label: "保存与收尾",
+    description: "断点保存、全书字数补裁、最终保存",
+    stages: ["checkpoint_saved", "global_length_adjustment", "final_save"],
+  },
+];
+
+const TRACE_STAGE_LABELS = {
+  run_input: "运行输入",
+  outline_parse: "梗概解析",
+  scene_card_reference: "场景卡参考",
+  chapter_started: "章节输入",
+  story_memory_init: "StoryMemory before",
+  story_memory_contract: "章节合约",
+  story_memory_merge: "StoryMemory after",
+  source_progress: "原文进度",
+  scene_card: "场景卡",
+  rag_retrieval: "RAG 检索",
+  writing_prompt: "写作提示词",
+  writing_raw_output: "写作原始输出",
+  format_postprocess: "格式处理",
+  chapter_final_text: "章节最终正文",
+  chapter_summary: "章节总结",
+  quality_check: "文本质检",
+  checkpoint_saved: "断点保存",
+  global_length_adjustment: "全书字数补裁",
+  intro: "导语生成",
+  final_save: "最终保存",
+};
+
+const TRACE_GROUP_BY_STAGE = TRACE_STAGE_GROUPS.reduce((acc, group) => {
+  group.stages.forEach(stage => { acc[stage] = group; });
+  return acc;
+}, {});
+
+const runSelect = document.getElementById("run-select");
+const statusEl = document.getElementById("status");
+const metaEl = document.getElementById("meta");
+const timelineEl = document.getElementById("timeline");
+const chaptersEl = document.getElementById("chapters");
+const contentEl = document.getElementById("content");
+const tabsEl = document.getElementById("tabs");
+const titleEl = document.getElementById("detail-title");
+const ragDebugLink = document.getElementById("rag-debug-link");
+const ragLibraryLink = document.getElementById("rag-library-link");
+const appHeaderEl = document.getElementById("app-header");
+const appLayoutEl = document.getElementById("app-layout");
+const timelineSectionEl = document.getElementById("timeline-section");
+const chaptersSectionEl = document.getElementById("chapters-section");
+const toggleMetaBtn = document.getElementById("toggle-meta-btn");
+const toggleTimelineBtn = document.getElementById("toggle-timeline-btn");
+const toggleChaptersBtn = document.getElementById("toggle-chapters-btn");
+const restoreNavBtn = document.getElementById("restore-nav-btn");
+
+function apiUrl(path) {
+  return API_ORIGIN + path;
+}
+
+function appUrl(path) {
+  return API_ORIGIN + path;
+}
+
+if (ragDebugLink) ragDebugLink.href = appUrl("/rag-debug");
+if (ragLibraryLink) ragLibraryLink.href = appUrl("/rag-library");
+
+function applyShellState() {
+  appHeaderEl.classList.toggle("meta-open", !!uiState.headerExpanded);
+  toggleMetaBtn.textContent = uiState.headerExpanded ? "收起运行信息" : "运行信息";
+  appLayoutEl.classList.remove("nav-expanded", "nav-compact", "nav-hidden");
+  appLayoutEl.classList.add(`nav-${uiState.navMode || "expanded"}`);
+  timelineSectionEl.classList.toggle("collapsed", !!uiState.timelineCollapsed);
+  chaptersSectionEl.classList.toggle("collapsed", !!uiState.chaptersCollapsed);
+  toggleTimelineBtn.textContent = uiState.timelineCollapsed ? "展开" : "收起";
+  toggleChaptersBtn.textContent = uiState.chaptersCollapsed ? "展开" : "收起";
+  document.querySelectorAll("[data-nav-mode]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-nav-mode") === uiState.navMode);
+  });
+  renderNavHeadings();
+}
+
+function renderNavHeadings() {
+  if (!current) return;
+  const group = currentGroup();
+  document.getElementById("timeline-heading").textContent = uiState.timelineCollapsed && group ? `链路 · ${group.label}` : "链路时间线";
+  document.getElementById("chapters-heading").textContent = uiState.chaptersCollapsed ? `章节 · ${selectedChapter === "run" ? "全局" : selectedChapter}` : "章节";
+}
+
+document.getElementById("refresh-btn").addEventListener("click", () => loadRuns(currentName));
+document.getElementById("open-json-btn").addEventListener("click", () => {
+  if (!currentName) return;
+  window.open(apiUrl("/api/generation_trace/run?name=" + encodeURIComponent(currentName)), "_blank");
+});
+runSelect.addEventListener("change", () => loadRun(runSelect.value));
+toggleMetaBtn.addEventListener("click", () => updateUiState({ headerExpanded: !uiState.headerExpanded }));
+toggleTimelineBtn.addEventListener("click", () => updateUiState({ timelineCollapsed: !uiState.timelineCollapsed }));
+toggleChaptersBtn.addEventListener("click", () => updateUiState({ chaptersCollapsed: !uiState.chaptersCollapsed }));
+restoreNavBtn.addEventListener("click", () => updateUiState({ navMode: "expanded" }));
+document.querySelectorAll("[data-nav-mode]").forEach(btn => {
+  btn.addEventListener("click", () => updateUiState({ navMode: btn.getAttribute("data-nav-mode") || "expanded" }));
+});
+applyShellState();
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function compact(value, limit = 120) {
+  const text = String(value ?? "").replace(/\s+/g, " ").trim();
+  if (text.length <= limit) return text;
+  return text.slice(0, limit).trimEnd() + "...";
+}
+
+function formatBytes(size) {
+  const n = Number(size || 0);
+  if (n > 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + " MB";
+  if (n > 1024) return (n / 1024).toFixed(1) + " KB";
+  return n + " B";
+}
+
+function formatTime(seconds) {
+  if (!seconds) return "";
+  return new Date(seconds * 1000).toLocaleString("zh-CN", { hour12: false });
+}
+
+function statusClass(status) {
+  const s = String(status || "completed");
+  if (["completed", "ok"].includes(s)) return "completed";
+  if (["running"].includes(s)) return "running";
+  if (["skipped", "fallback"].includes(s)) return s;
+  if (["error", "failed"].includes(s)) return "error";
+  if (["legacy"].includes(s)) return "legacy";
+  return "";
+}
+
+function badge(label, value) {
+  if (!String(value || "").trim()) return "";
+  return `<span class="badge"><strong>${escapeHTML(label)}</strong>${escapeHTML(compact(value, 120))}</span>`;
+}
+
+function pretty(value) {
+  if (value === undefined || value === null || value === "") return "";
+  if (typeof value === "string") return value;
+  return JSON.stringify(value, null, 2);
+}
+
+function renderPre(value, title = "") {
+  const text = pretty(value);
+  if (!text) return `<div class="empty">无${escapeHTML(title || "内容")}</div>`;
+  const cls = typeof value === "string" ? "reading" : "";
+  return `<div class="box"><div class="box-title">${escapeHTML(title || "内容")}</div><div class="box-body"><pre class="${cls}">${escapeHTML(text)}</pre></div></div>`;
+}
+
+const FIELD_LABELS = {
+  outline: "梗概 / 第三部分输入",
+  title: "标题",
+  model: "模型",
+  input_filename: "输入文件名",
+  extra_requirement: "额外要求",
+  humanized: "人味化",
+  intro_text: "导语",
+  source_text: "原文正文",
+  max_chapters: "最大章节数",
+  trace_path: "Trace 路径",
+  plan: "章节输入字段",
+  current_chapters: "章节输入字段",
+  current_chapter: "本章输入字段",
+  chapter_plan_item: "本章输入字段",
+  chapter_blueprint: "本章输入字段",
+  previous_summary: "上章总结",
+  recent_handoff: "上章交接单",
+  story_memory: "全书记忆账本",
+  story_memory_before: "合并前全书记忆",
+  story_memory_after: "合并后全书记忆",
+  story_memory_path: "全书记忆路径",
+  chapter_contract: "章节合约",
+  memory_merge_report: "记忆合并报告",
+  merge_report: "合并报告",
+  decisions: "合并决策",
+  locked_facts: "锁定事实",
+  character_states: "人物状态账本",
+  relationship_states: "关系状态账本",
+  timeline: "剧情时间线",
+  knowledge_state: "知情状态",
+  known_by_others: "他人已知",
+  known_only_by_protagonist: "仅主角知道",
+  planted_seeds: "伏笔账本",
+  paywall_contracts: "付费卡点合约",
+  ending_patterns: "章尾模式",
+  style_failures: "风格问题",
+  must_continue_from: "必须接续",
+  must_include: "必须包含",
+  must_not_reveal: "不得揭露",
+  seeds_to_plant: "本章可埋",
+  seeds_to_payoff: "本章应兑现",
+  opening_requirement: "开头要求",
+  ending_requirement: "结尾要求",
+  continuity_checks: "连续性检查",
+  completed_prefix_chars: "已完成前文字数",
+  budget: "预算字数",
+  source_progress_context: "原文进度",
+  source_progress_contexts: "原文进度",
+  source_chapter_text: "原文章节",
+  source_scene_blocks: "原文场面块",
+  source_scene_block_summary: "场面块剧情推进总结",
+  scene_card: "场景卡",
+  opening: "开场依据",
+  scenes: "场面块",
+  beats: "节拍",
+  index: "序号",
+  scene: "场景",
+  name: "名称",
+  scene_id: "场景 ID",
+  scene_title: "场面块标题",
+  reality_layer: "现实层级轴",
+  time_anchor: "时间轴",
+  space: "空间轴",
+  medium: "媒介轴",
+  scene_purpose: "场景目的",
+  scene_hook: "场景钩子",
+  split_reason: "切分原因",
+  entry: "进入点",
+  exit: "离开点",
+  summary: "摘要",
+  plot_window: "场面块原文窗口",
+  anchors: "锚点",
+  dialogue_excerpts: "对话摘录",
+  action_excerpts: "动作摘录",
+  result_excerpts: "结果摘录",
+  beat: "节拍事件",
+  beat_function: "节拍功能",
+  beat_budget: "节拍预算",
+  dialogue_trigger: "对话触发",
+  physical_detail: "动作功能",
+  consequence: "局势变化",
+  hook: "钩子",
+  raw_response: "模型原始返回",
+  parsed: "解析结果",
+  quality: "场景卡质量",
+  text: "正文",
+  model_answer: "模型输出",
+  accepted_text: "采纳正文",
+  issues: "质检问题",
+  summary: "章节总结",
+  word_count: "字数",
+  output_path: "正文路径",
+  intro_path: "导语路径",
+  reference_json_path: "参考 JSON 路径",
+  reference_md_path: "参考 Markdown 路径",
+};
+
+const CHAPTER_FIELD_LABELS = {
+  plot: "剧情",
+  emotion: "文章情绪",
+  article_emotion: "文章情绪",
+  reader_emotion: "读者情绪",
+  pace: "本章节奏",
+  pacing: "本章节奏",
+  stage: "阶段",
+  stage_label: "阶段说明",
+  hook: "钩子",
+  chapter: "章节",
+  what: "剧情",
+  who_won: "胜负关系",
+  char_state: "人物状态",
+  open_threads: "未完线索",
+  entities_locked: "锁定事实",
+  relations_changed: "关系变化",
+  known_by_others: "他人已知",
+  known_only_by_protagonist: "仅主角知道",
+  seeds_planted: "本章伏笔",
+  style_failures: "风格问题",
+  last_lines: "章尾句",
+};
+
+const HIDDEN_READABLE_KEYS = new Set([
+  "system_prompt",
+  "user_prompt",
+  "raw_response",
+  "parsed",
+  "final_context",
+  "rag_context",
+]);
+
+function shouldHideReadableField(key, value) {
+  if (HIDDEN_READABLE_KEYS.has(key)) return true;
+  if (key === "enable_polish") return true;
+  if (key === "humanized" && value === false) return true;
+  return false;
+}
+
+const RAG_FIELD_ROLES = {
+  filter: new Set(["record_type", "snippet_route", "chunk_level", "content_role", "source"]),
+  rerank: new Set(["stage_label", "article_emotion", "reader_emotion", "pacing"]),
+  vector: new Set(["plot"]),
+};
+
+const RAG_REDUNDANCY_GROUPS = [
+  {
+    title: "关键词字段",
+    fields: ["stage_label", "article_emotion", "reader_emotion", "pacing", "snippet_route"],
+    note: "负责类型准和路由准，不作为剧情相似度主轴。"
+  },
+  {
+    title: "向量字段",
+    fields: ["plot", "scene_card.opening", "scene_card.scenes.entry", "scene_card.scenes.exit", "scene_card.scenes.scene_purpose", "scene_card.scenes.beats.beat", "chapter_end_hook"],
+    note: "负责剧情相似、场景边界和节拍语义贴合。"
+  },
+  {
+    title: "路由字段",
+    fields: ["snippet_route"],
+    note: "决定进入 dialogue/action/emotion/conflict/progression/hook 哪一路。"
+  },
+  {
+    title: "debug 字段",
+    fields: [],
+    note: "正文片段库不再保留 LLM 调试标签。"
+  },
+];
+
+function labelFor(key) {
+  return FIELD_LABELS[key] || CHAPTER_FIELD_LABELS[key] || key;
+}
+
+function normalizeText(value) {
+  const text = String(value ?? "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\\n/g, "\n")
+    .replace(/\\t/g, "\t");
+  return text.trim();
+}
+
+function isEmptyValue(value) {
+  if (value === undefined || value === null) return true;
+  if (typeof value === "string") return !normalizeText(value);
+  if (Array.isArray(value)) return value.length === 0;
+  if (typeof value === "object") return Object.keys(value).length === 0;
+  return false;
+}
+
+function isScalar(value) {
+  return value === null || ["string", "number", "boolean"].includes(typeof value);
+}
+
+function scalarText(value) {
+  if (typeof value === "boolean") return value ? "是" : "否";
+  return normalizeText(value);
+}
+
+function fieldText(value) {
+  if (Array.isArray(value)) return value.map(item => scalarText(item)).filter(Boolean).join("\n");
+  if (value && typeof value === "object") return JSON.stringify(value, null, 2);
+  return scalarText(value);
+}
+
+function shouldRenderAsLongText(value) {
+  if (typeof value !== "string") return false;
+  const text = normalizeText(value);
+  return text.length > 80 || text.includes("\n");
+}
+
+function renderTextCard(title, text, note = "") {
+  const normalized = normalizeText(text);
+  if (!normalized) return "";
+  return `<section class="section-card">
+    <h3>${escapeHTML(title)}</h3>
+    <div class="section-inner">
+      ${note ? `<div class="readable-note">${escapeHTML(note)}</div>` : ""}
+      <div class="prose">${escapeHTML(normalized)}</div>
+    </div>
+  </section>`;
+}
+
+function renderFields(fields, title = "基础信息") {
+  const rows = Object.entries(fields || {}).filter(([, value]) => !isEmptyValue(value));
+  if (!rows.length) return "";
+  return `<section class="section-card">
+    <h3>${escapeHTML(title)}</h3>
+    <div class="section-inner"><div class="field-grid">
+      ${rows.map(([key, value]) => `<div class="field">
+        <div class="field-label">${escapeHTML(labelFor(key))}</div>
+        <div class="field-value ${String(key).includes("path") ? "path-text" : ""}">${escapeHTML(fieldText(value))}</div>
+      </div>`).join("")}
+    </div></div>
+  </section>`;
+}
+
+function renderBulletList(title, items) {
+  const valid = (items || []).filter(item => !isEmptyValue(item));
+  if (!valid.length) return "";
+  return `<section class="section-card">
+    <h3>${escapeHTML(title)}</h3>
+    <div class="section-inner">
+      <ul class="bullet-list">${valid.map(item => `<li>${escapeHTML(scalarText(item))}</li>`).join("")}</ul>
+    </div>
+  </section>`;
+}
+
+function renderChapterItem(item, fallbackIndex = 0) {
+  const no = item.chapter || item.target_chapter || fallbackIndex + 1;
+  const scalar = {};
+  const textBlocks = [];
+  Object.entries(item || {}).forEach(([key, value]) => {
+    if (isEmptyValue(value) || key === "chapter" || key === "target_chapter") return;
+    if (isScalar(value) && !shouldRenderAsLongText(value)) scalar[key] = value;
+    else if (typeof value === "string") textBlocks.push(renderTextCard(labelFor(key), value));
+  });
+  const main = item.plot || item.what || "";
+  return `<article class="chapter-card">
+    <h3>第${escapeHTML(no)}章</h3>
+    ${main ? `<div class="prose">${escapeHTML(normalizeText(main))}</div>` : ""}
+    ${renderFields(scalar, "章节字段")}
+    ${textBlocks.join("")}
+  </article>`;
+}
+
+function renderChapterPlan(items, title = "章节输入字段") {
+  if (!Array.isArray(items) || !items.length) return "";
+  return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">
+    ${items.map((item, index) => typeof item === "object" ? renderChapterItem(item, index) : `<div class="chapter-card">${escapeHTML(scalarText(item))}</div>`).join("")}
+  </div></section>`;
+}
+
+function renderSummary(value, title = "章节总结") {
+  if (typeof value === "string") return renderTextCard(title, value);
+  if (!value || typeof value !== "object") return "";
+  const order = [
+    "what", "end_state", "who_won", "relations_changed", "entities_locked",
+    "known_by_others", "known_only_by_protagonist", "seeds_planted",
+    "open_threads", "style_failures", "char_state", "ending_style", "last_lines"
+  ];
+  const fields = {};
+  order.forEach(key => {
+    if (!isEmptyValue(value[key])) fields[key] = Array.isArray(value[key]) ? value[key].join("\n") : value[key];
+  });
+  Object.entries(value).forEach(([key, val]) => {
+    if (!(key in fields) && !isEmptyValue(val) && isScalar(val)) fields[key] = val;
+  });
+  return renderFields(fields, title);
+}
+
+function renderStoryMemory(value, title = "全书记忆账本") {
+  if (!value || typeof value !== "object") return renderReadable(value, title);
+  const blocks = [];
+  const baseFields = {};
+  ["version", "title", "base_name", "timestamp"].forEach(key => {
+    if (!isEmptyValue(value[key])) baseFields[key] = value[key];
+  });
+  blocks.push(renderFields(baseFields, "账本信息"));
+  blocks.push(renderBulletList("锁定事实", value.locked_facts || []));
+  blocks.push(renderReadable(value.character_states || {}, "人物状态账本"));
+  blocks.push(renderReadable(value.relationship_states || {}, "关系状态账本"));
+  blocks.push(renderReadableArray(value.timeline || [], "剧情时间线"));
+  blocks.push(renderReadable(value.knowledge_state || {}, "知情状态"));
+  blocks.push(renderReadableArray(value.planted_seeds || [], "伏笔账本"));
+  blocks.push(renderReadableArray(value.open_threads || [], "未完线索"));
+  blocks.push(renderReadableArray(value.paywall_contracts || [], "付费卡点合约"));
+  blocks.push(renderReadableArray(value.ending_patterns || [], "章尾模式"));
+  blocks.push(renderBulletList("风格问题", value.style_failures || []));
+  return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">${blocks.filter(Boolean).join("")}</div></section>`;
+}
+
+function renderChapterContract(value, title = "章节合约") {
+  if (!value || typeof value !== "object") return renderReadable(value, title);
+  const blocks = [];
+  if (!isEmptyValue(value.must_continue_from)) blocks.push(renderReadable(value.must_continue_from, "必须接续"));
+  blocks.push(renderBulletList("必须包含", value.must_include || []));
+  blocks.push(renderBulletList("不得揭露", value.must_not_reveal || []));
+  blocks.push(renderBulletList("本章可埋", value.seeds_to_plant || []));
+  blocks.push(renderBulletList("本章应兑现", value.seeds_to_payoff || []));
+  blocks.push(renderFields({
+    opening_requirement: value.opening_requirement,
+    ending_requirement: value.ending_requirement,
+  }, "开头与结尾要求"));
+  blocks.push(renderBulletList("连续性检查", value.continuity_checks || []));
+  return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">${blocks.filter(Boolean).join("")}</div></section>`;
+}
+
+function renderMemoryMerge(value, title = "记忆合并报告") {
+  if (!value || typeof value !== "object") return renderReadable(value, title);
+  return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">
+    ${renderFields({ chapter: value.chapter }, "合并章节")}
+    ${renderReadableArray(value.decisions || [], "合并决策")}
+    ${renderReadable(value.counts || {}, "账本计数")}
+  </div></section>`;
+}
+
+function renderSourceProgress(value, title = "原文进度") {
+  if (Array.isArray(value)) {
+    return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">
+      ${value.map((item, index) => renderSourceProgress(item, `第${item.target_chapter || index + 1}章原文进度`)).join("")}
+    </div></section>`;
+  }
+  if (!value || typeof value !== "object") return renderReadable(value, title);
+  const fields = {};
+  ["target_chapter", "source_chapter_range", "source_chapter_titles", "source_scene_count", "source_scene_block_count"].forEach(key => {
+    if (!isEmptyValue(value[key])) fields[key] = Array.isArray(value[key]) ? value[key].join("、") : value[key];
+  });
+  const blocks = [];
+  if (value.chapter_summary) blocks.push(renderSummary(value.chapter_summary, "原文章节总结"));
+  if (value.source_chapter_text) blocks.push(renderTextCard("原文章节", value.source_chapter_text));
+  if (value.source_scene_block_summary) blocks.push(renderTextCard("场面块剧情推进总结", value.source_scene_block_summary));
+  if (value.source_scene_blocks) blocks.push(renderSceneBlocks(value.source_scene_blocks, "原文场面块"));
+  return `<article class="chapter-card">
+    <h3>${escapeHTML(title)}</h3>
+    ${renderFields(fields, "来源信息")}
+    ${blocks.join("")}
+  </article>`;
+}
+
+function renderSceneBlocks(blocks, title = "场面块") {
+  if (!Array.isArray(blocks) || !blocks.length) return "";
+  return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">
+    ${blocks.map((block, index) => {
+      if (typeof block === "string") return `<div class="scene-card"><h3>场面块${index + 1}</h3><div class="prose">${escapeHTML(normalizeText(block))}</div></div>`;
+      const fields = {};
+      [
+        "scene", "name", "scene_id", "scene_title", "reality_layer", "time_anchor",
+        "space", "medium", "scene_purpose", "split_reason",
+        "entry", "exit", "summary", "scene_hook", "anchors",
+        "dialogue_excerpts", "action_excerpts", "result_excerpts"
+      ].forEach(key => {
+        if (!isEmptyValue(block[key])) fields[key] = block[key];
+      });
+      const text = block.plot_window || block.scene_window || block.text || block.content || "";
+      const nestedBeats = renderNestedBeats(block.beats || [], "场面块节拍");
+      return `<div class="scene-card">
+        <h3>场面块${index + 1}${block.scene ? `：${escapeHTML(block.scene)}` : block.scene_title ? `：${escapeHTML(block.scene_title)}` : ""}</h3>
+        ${renderFields(fields, "场面块字段")}
+        ${text ? `<div class="prose">${escapeHTML(normalizeText(text))}</div>` : ""}
+        ${nestedBeats}
+      </div>`;
+    }).join("")}
+  </div></section>`;
+}
+
+function renderSceneCard(value, title = "场景卡") {
+  if (!value || typeof value !== "object") return renderReadable(value, title);
+  const fields = {};
+  ["chapter_end_hook", "scene_hook"].forEach(key => {
+    if (!isEmptyValue(value[key])) fields[key] = value[key];
+  });
+  return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">
+    ${value.opening ? renderTextCard("开场依据", value.opening) : ""}
+    ${renderFields(fields, "卡片字段")}
+    ${renderSceneBlocks(value.scenes || [], "场面块")}
+  </div></section>`;
+}
+
+function renderBeats(beats, title = "节拍") {
+  if (!Array.isArray(beats) || !beats.length) return "";
+  return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">
+    ${renderBeatCards(beats)}
+  </div></section>`;
+}
+
+function renderNestedBeats(beats, title = "节拍") {
+  if (!Array.isArray(beats) || !beats.length) return "";
+  return `<div class="nested-beats">
+    <h4 class="nested-beats-title">${escapeHTML(title)}</h4>
+    ${renderBeatCards(beats)}
+  </div>`;
+}
+
+function renderBeatCards(beats) {
+  return `
+    ${beats.map((beat, index) => {
+      if (typeof beat === "string") return `<div class="beat-card"><h4>节拍${index + 1}</h4><div class="prose">${escapeHTML(normalizeText(beat))}</div></div>`;
+      const fields = {};
+      ["index", "beat_function", "beat_budget", "dialogue_trigger", "physical_detail", "consequence", "hook", "anchors", "dialogue_excerpts", "action_excerpts", "result_excerpts"].forEach(key => {
+        if (!isEmptyValue(beat[key])) fields[key] = beat[key];
+      });
+      return `<div class="beat-card">
+        <h4>节拍${index + 1}</h4>
+        ${beat.beat ? `<div class="prose">${escapeHTML(normalizeText(beat.beat))}</div>` : ""}
+        ${renderFields(fields, "节拍字段")}
+      </div>`;
+    }).join("")}`;
+}
+
+function renderIssues(items, title = "质检问题") {
+  if (!Array.isArray(items) || !items.length) return `<div class="empty">没有记录到质检问题。</div>`;
+  return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">
+    ${items.map((item, index) => `<div class="beat-card">
+      <h4>问题${index + 1}${item.kind ? `：${escapeHTML(item.kind)}` : ""}</h4>
+      ${item.sample ? `<div class="prose">${escapeHTML(normalizeText(item.sample))}</div>` : ""}
+      ${renderFields({ reason: item.reason }, "原因")}
+    </div>`).join("")}
+  </div></section>`;
+}
+
+function renderReadableArray(value, title = "列表") {
+  if (!Array.isArray(value)) return "";
+  if (!value.length) return `<div class="empty">无${escapeHTML(title)}</div>`;
+  if (value.every(isScalar)) {
+    if (value.some(shouldRenderAsLongText)) {
+      return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">
+        ${value.map((item, index) => `<div class="chapter-card">
+          <h3>${escapeHTML(title)} ${index + 1}</h3>
+          <div class="prose">${escapeHTML(normalizeText(item))}</div>
+        </div>`).join("")}
+      </div></section>`;
+    }
+    return renderBulletList(title, value);
+  }
+  if (value.every(item => item && typeof item === "object" && ("chapter" in item || "plot" in item || "what" in item))) {
+    return renderChapterPlan(value, title);
+  }
+  return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">
+    ${value.map((item, index) => `<div class="chapter-card"><h3>${escapeHTML(title)} ${index + 1}</h3>${renderReadable(item, "")}</div>`).join("")}
+  </div></section>`;
+}
+
+function renderReadableObject(value, title = "内容", stage = null) {
+  if (!value || typeof value !== "object") return "";
+  if (value.plan && Array.isArray(value.plan)) {
+    const extras = {};
+    const extraBlocks = [];
+    Object.entries(value).forEach(([key, val]) => {
+      if (["plan", "parsed", "raw_response"].includes(key) || isEmptyValue(val)) return;
+      if (isScalar(val) && !shouldRenderAsLongText(val)) extras[key] = val;
+      else if (typeof val === "string") extraBlocks.push(renderTextCard(labelFor(key), val));
+    });
+    return `<div class="readable-stack">${renderFields(extras, "阶段信息")}${extraBlocks.join("")}${renderChapterPlan(value.plan, "章节输入字段")}</div>`;
+  }
+  if (value.source_progress_contexts) return renderSourceProgress(value.source_progress_contexts, "原文进度");
+  if (value.source_progress_context) return renderSourceProgress(value.source_progress_context, "原文进度");
+  if (value.story_memory) return renderStoryMemory(value.story_memory, "全书记忆账本");
+  if (value.story_memory_before || value.story_memory_after || value.chapter_contract || value.recent_handoff || value.memory_merge_report || value.merge_report) {
+    return `<div class="readable-stack">
+      ${value.story_memory_before ? renderStoryMemory(value.story_memory_before, "合并前全书记忆") : ""}
+      ${value.chapter_contract ? renderChapterContract(value.chapter_contract, "章节合约") : ""}
+      ${value.recent_handoff ? renderSummary(value.recent_handoff, "上章交接单") : ""}
+      ${value.memory_merge_report ? renderMemoryMerge(value.memory_merge_report, "记忆合并报告") : ""}
+      ${value.merge_report ? renderMemoryMerge(value.merge_report, "记忆合并报告") : ""}
+      ${value.story_memory_after ? renderStoryMemory(value.story_memory_after, "合并后全书记忆") : ""}
+    </div>`;
+  }
+  if (value.must_continue_from || value.must_include || value.must_not_reveal) return renderChapterContract(value, title || "章节合约");
+  if (value.scene_card) return `<div class="readable-stack">${renderSceneCard(value.scene_card, "场景卡")}${value.quality ? renderReadable(value.quality, "质量记录") : ""}</div>`;
+  if (value.summary) return renderSummary(value.summary, "章节总结");
+  if (value.issues) return renderIssues(value.issues, "质检问题");
+
+  const scalarFields = {};
+  const blocks = [];
+  Object.entries(value).forEach(([key, val]) => {
+    if (isEmptyValue(val) || shouldHideReadableField(key, val)) return;
+    if (key === "source_progress_config") return;
+    if (key === "source_chapter_text") {
+      blocks.push(renderTextCard(labelFor(key), val));
+    } else if (key === "source_scene_blocks") {
+      blocks.push(renderSceneBlocks(val, labelFor(key)));
+    } else if (key === "source_scene_block_summary") {
+      blocks.push(renderTextCard(labelFor(key), val));
+    } else if (key === "current_chapter" || key === "chapter_plan_item" || key === "chapter_blueprint") {
+      blocks.push(renderChapterItem(val, Number(stage?.chapter || 0) - 1));
+    } else if (key === "previous_summary") {
+      blocks.push(renderSummary(val, labelFor(key)));
+    } else if (key === "outline" || key === "source_text" || key === "text" || key === "model_answer" || key === "accepted_text") {
+      blocks.push(renderTextCard(labelFor(key), val));
+    } else if (key === "output_path" || key.endsWith("_path") || key === "trace_path") {
+      scalarFields[key] = val;
+    } else if (isScalar(val) && !shouldRenderAsLongText(val)) {
+      scalarFields[key] = val;
+    } else if (typeof val === "string") {
+      blocks.push(renderTextCard(labelFor(key), val));
+    } else if (Array.isArray(val)) {
+      blocks.push(renderReadableArray(val, labelFor(key)));
+    } else if (typeof val === "object") {
+      blocks.push(renderReadableObject(val, labelFor(key), stage));
+    }
+  });
+  const rendered = [renderFields(scalarFields, title || "基础信息"), ...blocks].filter(Boolean).join("");
+  return rendered || `<div class="empty">没有可读字段，可在“原始 JSON”中查看。</div>`;
+}
+
+function renderReadable(value, title = "内容", stage = null) {
+  if (isEmptyValue(value)) return `<div class="empty">无${escapeHTML(title || "内容")}</div>`;
+  if (typeof value === "string") return renderTextCard(title || "文本", value);
+  if (Array.isArray(value)) return renderReadableArray(value, title || "列表");
+  if (typeof value === "object") return renderReadableObject(value, title || "内容", stage);
+  return renderFields({ value }, title || "内容");
+}
+
+function normalizeLegacy(payload, name) {
+  const ref = payload.reference || {};
+  const stages = [];
+  const chapters = [];
+  let seq = 0;
+  const addStage = (stage) => {
+    seq += 1;
+    stages.push({ id: "legacy-" + seq, status: "legacy", ...stage });
+    return stages[stages.length - 1];
+  };
+  addStage({
+    stage: "legacy_reference",
+    label: "旧 references 记录",
+    input: { source_file: name },
+    output: ref,
+    metadata: { note: "旧记录没有完整阶段输入输出，只能从 references.json 反推。" },
+  });
+  addStage({
+    stage: "legacy_chapter_inputs",
+    label: "章节输入字段",
+    input: { outline_sources: ref.outline_sources || [] },
+    output: { plan: ref.chapter_inputs || ref.chapter_plan || [] },
+  });
+  (ref.chapters || []).forEach((ch, index) => {
+    const no = Number(ch.chapter || index + 1);
+    const chapter = {
+      chapter: no,
+      status: "legacy",
+      plan_item: (ref.chapter_inputs || ref.chapter_plan || [])[index] || {},
+      source_progress_context: ch.source_progress_context || {},
+      scene_card: ch.scene_card || {},
+      reference: ch,
+      final_text: ch.model_answer || "",
+      quality_issues: ch.quality_issues || [],
+      stage_ids: [],
+    };
+    chapters.push(chapter);
+    ["source_progress", "scene_card", "rag_retrieval", "writing_raw_output", "quality_check"].forEach((stageName) => {
+      const map = {
+        source_progress: ["原文进度", ch.source_progress_context || {}],
+        scene_card: ["场景卡", ch.scene_card || {}],
+        rag_retrieval: ["RAG 检索", {
+          query_labels: ch.query_labels || [],
+          groups: ch.groups || {},
+          group_items: ch.group_items || {},
+          diagnostics: ch.diagnostics || {},
+          outline_source_recall: ch.outline_source_recall || {},
+          field_roles: ch.field_roles || {},
+          final_context: ch.final_context || ch.rag_context || "",
+          fewshot_examples: ch.fewshot_examples || "",
+        }],
+        writing_raw_output: ["写作输出", ch.model_answer || ""],
+        quality_check: ["文本质检", ch.quality_issues || []],
+      };
+      const [label, output] = map[stageName];
+      const stage = addStage({
+        stage: stageName,
+        label,
+        chapter: no,
+        input: { legacy_note: "旧记录缺少该阶段完整输入。" },
+        output,
+      });
+      chapter.stage_ids.push(stage.id);
+    });
+  });
+  return {
+    legacy: true,
+    run: {
+      title: ref.title || name.replace(/_references\.json$/, ""),
+      model: ref.model || "",
+      status: "legacy",
+      trace_path: name,
+      input: {},
+    },
+    stages,
+    chapters,
+  };
+}
+
+function normalizeTrace(payload, name) {
+  if (payload && payload.trace_version === 1) {
+    const stages = Array.isArray(payload.stages) ? payload.stages.map(stage => ({
+      ...stage,
+      label: stage.label || TRACE_STAGE_LABELS[stage.stage] || stage.stage,
+    })) : [];
+    return {
+      legacy: false,
+      run: payload.run || {},
+      stages,
+      chapters: Array.isArray(payload.chapters) ? payload.chapters : [],
+    };
+  }
+  return normalizeLegacy(payload || {}, name);
+}
+
+async function loadRuns(preferredName = "") {
+  statusEl.textContent = "正在加载生成记录...";
+  try {
+    const res = await fetch(apiUrl("/api/generation_trace/runs"));
+    if (!res.ok) throw new Error("接口返回 " + res.status);
+    const data = await res.json();
+    runs = data.runs || [];
+    runSelect.innerHTML = runs.map((item, index) => {
+      const kind = item.kind === "legacy_reference" ? " · 旧记录" : "";
+      const latest = index === 0 ? " · 最新" : "";
+      return `<option value="${escapeHTML(item.name)}">${escapeHTML(item.name.replace(/\.json$/, "") + kind + latest)}</option>`;
+    }).join("");
+    if (!runs.length) {
+      current = null;
+      renderEmpty("还没有生成 trace。完成一次第三部分小说生成后刷新。");
+      statusEl.textContent = "未找到记录";
+      return;
+    }
+    const target = runs.some(item => item.name === preferredName) ? preferredName : runs[0].name;
+    runSelect.value = target;
+    await loadRun(target);
+  } catch (err) {
+    renderEmpty("加载失败：" + err.message);
+    statusEl.textContent = "加载失败";
+  }
+}
+
+async function loadRun(name) {
+  currentName = name;
+  statusEl.textContent = "正在读取 trace...";
+  try {
+    const res = await fetch(apiUrl("/api/generation_trace/run?name=" + encodeURIComponent(name)));
+    if (!res.ok) throw new Error("接口返回 " + res.status);
+    const raw = await res.json();
+    current = normalizeTrace(raw, name);
+    selectedChapter = current.chapters?.[0]?.chapter ? String(current.chapters[0].chapter) : "run";
+    resetRagViewState();
+    selectInitialGroup();
+    renderAll();
+    const item = runs.find(row => row.name === name);
+    statusEl.textContent = "已加载：" + name + (item ? ` · ${formatBytes(item.size)} · ${formatTime(item.mtime)}` : "");
+  } catch (err) {
+    renderEmpty("读取失败：" + err.message);
+    statusEl.textContent = "读取失败";
+  }
+}
+
+function visibleStages() {
+  if (!current) return [];
+  if (selectedChapter === "run") {
+    return current.stages.filter(stage => stage.chapter === null || stage.chapter === undefined);
+  }
+  const no = Number(selectedChapter);
+  return current.stages.filter(stage => stage.chapter === null || stage.chapter === undefined || Number(stage.chapter) === no);
+}
+
+function stageGroupDefinition(stage) {
+  return TRACE_GROUP_BY_STAGE[stage.stage] || {
+    id: "other",
+    label: "其他阶段",
+    description: "未归入主链路的兼容阶段",
+    stages: [],
+  };
+}
+
+function groupStatus(stages) {
+  if (!stages.length) return "";
+  const statuses = stages.map(stage => String(stage.status || "completed"));
+  if (statuses.some(status => ["error", "failed"].includes(status))) return "error";
+  if (statuses.includes("running")) return "running";
+  if (statuses.includes("fallback")) return "fallback";
+  if (statuses.every(status => status === "skipped")) return "skipped";
+  if (statuses.every(status => status === "legacy")) return "legacy";
+  return "completed";
+}
+
+function stageCounts(stages) {
+  const counts = {};
+  stages.forEach(stage => {
+    const key = String(stage.status || "completed");
+    counts[key] = (counts[key] || 0) + 1;
+  });
+  return counts;
+}
+
+function stageCountsText(stages) {
+  const counts = stageCounts(stages);
+  return Object.entries(counts).map(([key, value]) => `${value} ${key}`).join(" / ");
+}
+
+function visibleStageGroups() {
+  const map = new Map();
+  visibleStages().forEach(stage => {
+    const def = stageGroupDefinition(stage);
+    if (!map.has(def.id)) {
+      map.set(def.id, { ...def, stages: [] });
+    }
+    map.get(def.id).stages.push(stage);
+  });
+  const ordered = TRACE_STAGE_GROUPS.map(def => map.get(def.id)).filter(Boolean);
+  if (map.has("other")) ordered.push(map.get("other"));
+  return ordered;
+}
+
+function defaultTabForStage(stage, group) {
+  if (!stage) return "input";
+  if (stage.stage === "rag_retrieval") return "rag_chain";
+  if (stage.stage === "format_postprocess") return "diff";
+  if (stage.stage === "intro") return "output";
+  if (["writing_raw_output", "chapter_final_text"].includes(stage.stage)) return "output";
+  return group?.defaultTab || "input";
+}
+
+function defaultStageForGroup(group) {
+  if (!group?.stages?.length) return null;
+  if (group.defaultStage) {
+    const exact = group.stages.find(stage => stage.stage === group.defaultStage);
+    if (exact) return exact;
+  }
+  if (group.id === "writing") {
+    return group.stages.find(stage => stage.stage === "chapter_final_text")
+      || group.stages.find(stage => stage.stage === "format_postprocess")
+      || group.stages[0];
+  }
+  return group.stages[0];
+}
+
+function currentGroup() {
+  const groups = visibleStageGroups();
+  return groups.find(group => group.id === selectedGroupId) || groups[0] || null;
+}
+
+function currentStage() {
+  const group = currentGroup();
+  if (!group) return null;
+  return group.stages.find(stage => stage.id === selectedStageId) || defaultStageForGroup(group);
+}
+
+function selectGroup(groupId) {
+  const groups = visibleStageGroups();
+  const group = groups.find(item => item.id === groupId) || groups[0] || null;
+  selectedGroupId = group?.id || "";
+  const stage = defaultStageForGroup(group);
+  selectedStageId = stage?.id || "";
+  activeTab = defaultTabForStage(stage, group);
+}
+
+function selectInitialGroup() {
+  const groups = visibleStageGroups();
+  const group = groups[0] || null;
+  selectedGroupId = group?.id || "";
+  const stage = defaultStageForGroup(group);
+  selectedStageId = stage?.id || "";
+  activeTab = defaultTabForStage(stage, group);
+}
+
+function renderAll() {
+  if (!current) return;
+  renderMeta();
+  renderChapters();
+  renderTimeline();
+  renderDetail();
+}
+
+function renderMeta() {
+  const run = current.run || {};
+  document.getElementById("latest-badge").textContent = current.legacy ? "旧 references 兼容模式" : "完整 trace";
+  const tracePath = String(run.trace_path || "");
+  const traceBadge = tracePath ? `<span class="badge trace-tools">
+    <strong>Trace</strong>
+    <span class="trace-path ${uiState.tracePathExpanded ? "expanded" : ""}" title="${escapeHTML(tracePath)}">${escapeHTML(tracePath)}</span>
+    <button type="button" class="ghost-btn" data-trace-path-toggle>${uiState.tracePathExpanded ? "收起" : "展开"}</button>
+    <button type="button" class="ghost-btn" data-trace-path-copy>复制</button>
+  </span>` : "";
+  const badges = [
+    badge("标题", run.title),
+    badge("模型", run.model),
+    badge("状态", run.status),
+    badge("字数", run.word_count ? String(run.word_count) : ""),
+    traceBadge,
+  ];
+  if (run.humanized === true) badges.splice(3, 0, badge("人味化", "开"));
+  metaEl.innerHTML = badges.filter(Boolean).join("");
+  const pathToggle = metaEl.querySelector("[data-trace-path-toggle]");
+  const pathCopy = metaEl.querySelector("[data-trace-path-copy]");
+  if (pathToggle) pathToggle.addEventListener("click", () => {
+    updateUiState({ tracePathExpanded: !uiState.tracePathExpanded });
+    renderMeta();
+  });
+  if (pathCopy) pathCopy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(tracePath);
+      pathCopy.textContent = "已复制";
+    } catch {
+      pathCopy.textContent = "复制失败";
+    }
+  });
+  const visibleGroups = visibleStageGroups();
+  document.getElementById("stage-count").textContent = `${visibleGroups.length}/${current.stages.length}`;
+  document.getElementById("chapter-count").textContent = String(current.chapters.length);
+  applyShellState();
+}
+
+function renderChapters() {
+  const rows = [
+    `<button class="item-btn ${selectedChapter === "run" ? "active" : ""}" data-chapter="run">
+      <div class="item-main"><span class="item-title">全局链路</span><span class="pill ${statusClass(current.run?.status)}">${escapeHTML(current.run?.status || "run")}</span></div>
+      <div class="item-meta">运行输入、梗概解析、原文进度、最终保存</div>
+    </button>`
+  ];
+  (current.chapters || []).forEach(ch => {
+    const no = Number(ch.chapter || 0);
+    const issues = (ch.quality_issues || []).length;
+    rows.push(`<button class="item-btn ${String(selectedChapter) === String(no) ? "active" : ""}" data-chapter="${no}">
+      <div class="item-main"><span class="item-title">第${no}章</span><span class="pill ${statusClass(ch.status)}">${escapeHTML(ch.status || "pending")}</span></div>
+      <div class="item-meta">${escapeHTML(compact(ch.plan_item?.plot || ch.reference?.plot || "", 72))}${issues ? ` · 质检 ${issues}` : ""}</div>
+    </button>`);
+  });
+  chaptersEl.innerHTML = rows.join("");
+  chaptersEl.querySelectorAll("[data-chapter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedChapter = btn.getAttribute("data-chapter");
+      resetRagViewState();
+      selectInitialGroup();
+      renderAll();
+    });
+  });
+}
+
+function renderTimeline() {
+  const groups = visibleStageGroups();
+  timelineEl.innerHTML = groups.map(group => `<button class="item-btn ${group.id === selectedGroupId ? "active" : ""}" data-group="${escapeHTML(group.id)}">
+    <div class="item-main"><span class="item-title">${escapeHTML(group.label)}</span><span class="pill ${statusClass(groupStatus(group.stages))}">${escapeHTML(groupStatus(group.stages) || "completed")}</span></div>
+    <div class="item-meta">${escapeHTML(stageCountsText(group.stages) || "无子阶段")} · ${escapeHTML(group.description || "")}</div>
+  </button>`).join("") || `<div class="empty">当前范围没有阶段记录。</div>`;
+  timelineEl.querySelectorAll("[data-group]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectGroup(btn.getAttribute("data-group") || "");
+      renderAll();
+    });
+  });
+}
+
+function renderGroupOverview(group, selectedStage) {
+  const counts = stageCounts(group.stages || []);
+  const countFields = Object.entries(counts).map(([status, count]) => `<div class="field">
+    <div class="field-label">${escapeHTML(status)}</div>
+    <div class="field-value">${escapeHTML(count)}</div>
+  </div>`).join("");
+  const totalDuration = (group.stages || []).reduce((sum, stage) => sum + Number(stage.duration_ms || 0), 0);
+  const overview = `<section class="section-card"><h3>链路组概览</h3><div class="section-inner">
+    <div class="group-summary">
+      <div class="field"><div class="field-label">子阶段数</div><div class="field-value">${escapeHTML(group.stages.length)}</div></div>
+      <div class="field"><div class="field-label">组状态</div><div class="field-value">${escapeHTML(groupStatus(group.stages) || "completed")}</div></div>
+      <div class="field"><div class="field-label">累计耗时</div><div class="field-value">${totalDuration ? escapeHTML(totalDuration + "ms") : "未记录"}</div></div>
+      ${countFields}
+    </div>
+    <div class="readable-note">${escapeHTML(group.description || "")}</div>
+  </div></section>`;
+  return `<details class="overview-toggle" ${uiState.groupOverviewExpanded ? "open" : ""}>
+    <summary>链路组概览 · ${escapeHTML(groupStatus(group.stages) || "completed")} · ${escapeHTML(group.stages.length)} 个子阶段</summary>
+    ${overview}
+  </details>`;
+}
+
+function renderDetail() {
+  const group = currentGroup();
+  const stage = currentStage();
+  if (!group || !stage) {
+    titleEl.innerHTML = `<h2>无阶段</h2><div class="detail-sub">请选择一个生成记录。</div>`;
+    tabsEl.innerHTML = "";
+    contentEl.innerHTML = `<div class="empty">无内容</div>`;
+    return;
+  }
+  const chapterLabel = stage.chapter ? `第${stage.chapter}章` : selectedChapter === "run" ? "全局链路" : `第${selectedChapter}章`;
+  titleEl.innerHTML = `<div class="breadcrumb">
+      <span>${escapeHTML(chapterLabel)}</span><span>/</span><strong>${escapeHTML(group.label)}</strong><span>/</span><span>${escapeHTML(activeTabName(activeTab))}</span>
+    </div>
+    <div class="detail-sub">
+      <span>当前子阶段 ${escapeHTML(stage.label || stage.stage)}</span>
+      <span>ID ${escapeHTML(stage.id)}</span>
+      <span>${stage.chapter ? `第${stage.chapter}章` : "全局"}</span>
+      <span>组状态 ${escapeHTML(groupStatus(group.stages) || "completed")}</span>
+      <span>子阶段状态 ${escapeHTML(stage.status || "completed")}</span>
+      ${stage.duration_ms ? `<span>耗时 ${stage.duration_ms}ms</span>` : ""}
+      ${stage.error ? `<span style="color:var(--danger)">错误 ${escapeHTML(compact(stage.error, 160))}</span>` : ""}
+    </div>
+    <div class="substage-tabs">${(group.stages || []).map(item => `<button type="button" class="substage-tab ${item.id === stage.id ? "active" : ""}" data-substage="${escapeHTML(item.id)}">
+      ${escapeHTML(item.label || item.stage)}
+    </button>`).join("")}</div>`;
+  const tabs = [
+    ["input", "输入"],
+    ["output", "输出"],
+    ["prompt", "提示词"],
+    ["rag_chain", "RAG链路"],
+    ["rag", "RAG"],
+    ["diff", "前后对比"],
+    ["raw", "原始数据"],
+  ];
+  tabsEl.innerHTML = tabs.map(([id, name]) => `<button class="tab ${activeTab === id ? "active" : ""}" data-tab="${id}">${name}</button>`).join("");
+  tabsEl.querySelectorAll("[data-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.getAttribute("data-tab") || "input";
+      renderDetail();
+    });
+  });
+  contentEl.innerHTML = renderGroupOverview(group, stage) + renderTab(stage, activeTab);
+  contentEl.querySelectorAll("[data-substage]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-substage") || "";
+      const nextStage = group.stages.find(item => item.id === id);
+      selectedStageId = id;
+      activeTab = defaultTabForStage(nextStage, group);
+      renderDetail();
+    });
+  });
+  titleEl.querySelectorAll("[data-substage]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-substage") || "";
+      const nextStage = group.stages.find(item => item.id === id);
+      selectedStageId = id;
+      activeTab = defaultTabForStage(nextStage, group);
+      renderDetail();
+    });
+  });
+  const overview = contentEl.querySelector(".overview-toggle");
+  if (overview) {
+    overview.addEventListener("toggle", () => updateUiState({ groupOverviewExpanded: overview.open }));
+  }
+  bindRagInteractions();
+}
+
+function activeTabName(tab) {
+  return ({
+    input: "输入",
+    output: "输出",
+    prompt: "提示词",
+    rag_chain: "RAG链路",
+    rag: "RAG",
+    diff: "前后对比",
+    raw: "原始数据",
+  })[tab] || tab;
+}
+
+function bindRagInteractions() {
+  const search = contentEl.querySelector("[data-rag-search]");
+  if (search) {
+    search.addEventListener("input", () => {
+      const cursor = search.selectionStart || 0;
+      ragSearchText = search.value;
+      renderDetail();
+      const next = contentEl.querySelector("[data-rag-search]");
+      if (next) {
+        next.focus();
+        next.setSelectionRange(Math.min(cursor, next.value.length), Math.min(cursor, next.value.length));
+      }
+    });
+  }
+  contentEl.querySelectorAll("[data-rag-keyword]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const keyword = btn.getAttribute("data-rag-keyword") || "";
+      ragKeywordFilter = ragKeywordFilter === keyword ? "" : keyword;
+      renderDetail();
+    });
+  });
+  contentEl.querySelectorAll("[data-rag-source]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const source = btn.getAttribute("data-rag-source") || "";
+      ragSourceFilter = ragSourceFilter === source ? "" : source;
+      renderDetail();
+    });
+  });
+  contentEl.querySelectorAll("[data-rag-clear]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      ragSearchText = "";
+      ragKeywordFilter = "";
+      ragSourceFilter = "";
+      renderDetail();
+    });
+  });
+  contentEl.querySelectorAll("[data-route-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const route = btn.getAttribute("data-route-toggle") || "";
+      if (expandedRagRoutes.has(route)) expandedRagRoutes.delete(route);
+      else expandedRagRoutes.add(route);
+      renderDetail();
+    });
+  });
+}
+
+function renderTab(stage, tab) {
+  if (tab === "input") return renderReadable(stage.input, "阶段输入", stage);
+  if (tab === "output") return renderReadable(stage.output, "阶段输出", stage);
+  if (tab === "raw") return renderPre(stage, "完整阶段 JSON");
+  if (tab === "prompt") return renderPrompt(stage);
+  if (tab === "rag_chain") return renderRagChain(stage);
+  if (tab === "rag") return renderRag(stage);
+  if (tab === "diff") return renderDiff(stage);
+  return "";
+}
+
+function renderPrompt(stage) {
+  const input = stage.input || {};
+  const output = stage.output || {};
+  const sys = input.system_prompt || output.system_prompt || "";
+  const user = input.user_prompt || output.user_prompt || "";
+  if (!sys && !user) return `<div class="empty">这个阶段没有保存 Prompt。旧 references 记录或非 LLM 阶段会出现这种情况。</div>`;
+  return `<div class="grid-two">${renderPre(sys, "System Prompt")}${renderPre(user, "User Prompt")}</div>`;
+}
+
+function uniqueValues(items, key, limit = 6) {
+  const out = [];
+  (items || []).forEach(item => {
+    const value = String((item || {})[key] ?? "").trim();
+    if (value && !out.includes(value)) out.push(value);
+  });
+  return out.slice(0, limit);
+}
+
+function tagChip(key, value, role = "") {
+  if (!String(value || "").trim()) return "";
+  const cls = role || (RAG_FIELD_ROLES.filter.has(key) ? "filter" : RAG_FIELD_ROLES.rerank.has(key) ? "rerank" : RAG_FIELD_ROLES.vector.has(key) ? "vector" : "trace");
+  return `<span class="tag-chip ${cls}">${escapeHTML(key)}=${escapeHTML(compact(value, 48))}</span>`;
+}
+
+function renderCandidateCards(items, title, emptyText) {
+  const valid = (items || []).filter(Boolean).slice(0, 6);
+  if (!valid.length) return `<div class="empty">${escapeHTML(emptyText || "没有记录样本")}</div>`;
+  return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">
+    <div class="candidate-grid">${valid.map(item => {
+      const tags = [
+        tagChip("record_type", item.record_type),
+        tagChip("snippet_route", item.snippet_route),
+        tagChip("content_role", item.content_role),
+        tagChip("stage_label", item.stage_label),
+        tagChip("article_emotion", item.article_emotion),
+        tagChip("reader_emotion", item.reader_emotion),
+        tagChip("pacing", item.pacing),
+        tagChip("query_score", item.query_score, "trace"),
+        tagChip("distance", item.distance, "trace"),
+      ].filter(Boolean).join("");
+      return `<div class="candidate-card">
+        <div class="candidate-card__text">${escapeHTML(item.text || "")}</div>
+        <div class="snippet-meta">${escapeHTML([item.source, item.title, item.chunk_id].filter(Boolean).join(" · "))}</div>
+        <div class="tag-row">${tags || `<span class="muted">无标签</span>`}</div>
+      </div>`;
+    }).join("")}</div>
+  </div></section>`;
+}
+
+function normalizeCandidate(item) {
+  if (!item || typeof item !== "object") return {};
+  const meta = item.metadata || {};
+  return { ...meta, ...item };
+}
+
+function outlineSourceKey(raw) {
+  const item = normalizeCandidate(raw);
+  return String(item.source || item.source_alias || item.book_id || item.title || item.chunk_id || "未知来源").trim();
+}
+
+function outlineSourceTitle(raw) {
+  const item = normalizeCandidate(raw);
+  return String(item.title || item.source_alias || item.source || item.book_id || "未知来源").trim();
+}
+
+function outlineScoreValue(raw) {
+  const item = normalizeCandidate(raw);
+  const value = item.score ?? item.keyword_score ?? item.vector_score ?? item.query_score ?? 0;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function sourceMatchesQuery(source, query) {
+  const q = normalizeText(query).toLowerCase();
+  if (!q) return true;
+  const haystack = [
+    source.key,
+    source.title,
+    source.scoreRow ? JSON.stringify(source.scoreRow) : "",
+    ...source.keywordHits.map(item => JSON.stringify(item)),
+    ...source.vectorHits.map(item => JSON.stringify(item)),
+  ].join(" ").toLowerCase();
+  return haystack.includes(q);
+}
+
+function buildOutlineRecallModel(recall) {
+  const keywordHits = recall.keyword_hits || [];
+  const vectorHits = recall.vector_hits || [];
+  const sourceScores = recall.merged_source_scores || [];
+  const sourceMap = new Map();
+  const keywordCounts = new Map();
+  const ensureSource = (raw) => {
+    const key = outlineSourceKey(raw);
+    if (!sourceMap.has(key)) {
+      sourceMap.set(key, {
+        key,
+        title: outlineSourceTitle(raw),
+        keywordHits: [],
+        vectorHits: [],
+        keywords: new Map(),
+        keywordScore: 0,
+        vectorScore: 0,
+        scoreRow: null,
+      });
+    }
+    const source = sourceMap.get(key);
+    const title = outlineSourceTitle(raw);
+    if (title && title !== "未知来源") source.title = title;
+    return source;
+  };
+  keywordHits.forEach(raw => {
+    const source = ensureSource(raw);
+    const item = normalizeCandidate(raw);
+    const hits = Array.isArray(item.hits) ? item.hits : [];
+    source.keywordHits.push(raw);
+    source.keywordScore += outlineScoreValue(raw);
+    hits.forEach(hit => {
+      const keyword = String(hit || "").trim();
+      if (!keyword) return;
+      source.keywords.set(keyword, (source.keywords.get(keyword) || 0) + 1);
+      keywordCounts.set(keyword, (keywordCounts.get(keyword) || 0) + 1);
+    });
+  });
+  vectorHits.forEach(raw => {
+    const source = ensureSource(raw);
+    source.vectorHits.push(raw);
+    source.vectorScore += outlineScoreValue(raw);
+  });
+  sourceScores.forEach(raw => {
+    const source = ensureSource(raw);
+    source.scoreRow = normalizeCandidate(raw);
+  });
+  const keywords = Array.from(keywordCounts.entries())
+    .map(([keyword, count]) => ({ keyword, count }))
+    .sort((a, b) => b.count - a.count || a.keyword.localeCompare(b.keyword, "zh-CN"));
+  const sources = Array.from(sourceMap.values()).sort((a, b) => {
+    const scoreA = Number(a.scoreRow?.score ?? a.scoreRow?.merged_score ?? 0) || 0;
+    const scoreB = Number(b.scoreRow?.score ?? b.scoreRow?.merged_score ?? 0) || 0;
+    return scoreB - scoreA || b.keywordScore - a.keywordScore || b.vectorScore - a.vectorScore;
+  });
+  return { keywordHits, vectorHits, sourceScores, keywords, sources };
+}
+
+function filteredOutlineSources(model) {
+  return model.sources.filter(source => {
+    if (ragKeywordFilter && !source.keywords.has(ragKeywordFilter)) return false;
+    if (ragSourceFilter && source.key !== ragSourceFilter) return false;
+    return sourceMatchesQuery(source, ragSearchText);
+  });
+}
+
+function sourceScoreText(source) {
+  const row = source.scoreRow || {};
+  const score = row.score ?? row.merged_score;
+  const keyword = row.keyword_score ?? source.keywordScore;
+  const vector = row.vector_score ?? source.vectorScore;
+  const hits = row.hit_count ?? source.keywordHits.length;
+  return [
+    score !== undefined ? `score ${Number(score).toFixed ? Number(score).toFixed(4) : score}` : "",
+    keyword ? `keyword ${Number(keyword).toFixed(4)}` : "",
+    vector ? `vector ${Number(vector).toFixed(4)}` : "",
+    hits ? `hits ${hits}` : "",
+  ].filter(Boolean).join(" · ");
+}
+
+function renderRagToolbar() {
+  const active = [ragKeywordFilter ? `关键词：${ragKeywordFilter}` : "", ragSourceFilter ? `来源：${ragSourceFilter}` : ""].filter(Boolean).join(" / ");
+  return `<section class="section-card" id="rag-summary"><h3>RAG 诊断总览</h3><div class="section-inner">
+    <div class="rag-toolbar">
+      <input class="rag-search" data-rag-search value="${escapeHTML(ragSearchText)}" placeholder="搜索来源、关键词、route、chunk id">
+      <button type="button" data-rag-clear>清空筛选</button>
+      ${active ? `<span class="tag-chip filter">${escapeHTML(active)}</span>` : `<span class="muted">当前显示全部 RAG 证据</span>`}
+    </div>
+  </div></section>`;
+}
+
+function renderOutlineEvidenceItem(raw, kind = "关键词") {
+  const item = normalizeCandidate(raw);
+  const hits = Array.isArray(item.hits) ? item.hits : [];
+  const text = item.text || item.plot || item.vector_text || item.keyword_text || item.core_conflict || "";
+  return `<div class="evidence-card">
+    <div class="evidence-card__title">${escapeHTML(outlineSourceTitle(item))}</div>
+    <div class="snippet-meta">${escapeHTML([kind, item.source, item.chapter_no, item.chunk_id].filter(Boolean).join(" · "))}</div>
+    <div class="tag-row">
+      ${item.score !== undefined ? `<span class="tag-chip trace">score=${escapeHTML(item.score)}</span>` : ""}
+      ${hits.map(hit => `<span class="tag-chip rerank">${escapeHTML(hit)}</span>`).join("")}
+    </div>
+    ${text ? `<div class="evidence-card__text">${escapeHTML(compact(text, 220))}</div>` : ""}
+  </div>`;
+}
+
+function renderEvidenceList(items, title, kind, limit = 6) {
+  const valid = (items || []).filter(Boolean);
+  if (!valid.length) return `<div class="empty">${escapeHTML(title)}没有匹配证据。</div>`;
+  const visible = valid.slice(0, limit).map(item => renderOutlineEvidenceItem(item, kind)).join("");
+  const hidden = valid.slice(limit).map(item => renderOutlineEvidenceItem(item, kind)).join("");
+  return `<section class="section-card"><h3>${escapeHTML(title)} · ${valid.length}</h3><div class="section-inner">
+    <div class="evidence-grid">${visible}</div>
+    ${hidden ? `<details class="evidence-more"><summary>展开其余 ${valid.length - limit} 条</summary><div class="evidence-grid" style="margin-top:8px">${hidden}</div></details>` : ""}
+  </div></section>`;
+}
+
+function renderOutlineHits(items, title, emptyText) {
+  const valid = (items || []).filter(Boolean).slice(0, 8);
+  if (!valid.length) return `<div class="empty">${escapeHTML(emptyText || "没有记录命中样本")}</div>`;
+  return `<section class="section-card"><h3>${escapeHTML(title)}</h3><div class="section-inner">
+    <div class="candidate-grid">${valid.map(raw => {
+      const item = normalizeCandidate(raw);
+      const tags = [
+        tagChip("record_type", item.record_type),
+        tagChip("source", item.source, "trace"),
+        tagChip("genre", item.genre, "filter"),
+        tagChip("core_trope", item.core_trope, "filter"),
+        tagChip("stage_label", item.stage_label, "filter"),
+        tagChip("article_emotion", item.article_emotion, "filter"),
+        tagChip("reader_emotion", item.reader_emotion, "filter"),
+        tagChip("pacing", item.pacing, "filter"),
+        tagChip("score", item.score ?? item.keyword_score ?? item.vector_score, "trace"),
+      ].filter(Boolean).join("");
+      const text = item.text || item.plot || item.vector_text || item.keyword_text || item.core_conflict || "";
+      return `<div class="candidate-card">
+        <div class="candidate-card__text">${escapeHTML(compact(text, 260))}</div>
+        <div class="snippet-meta">${escapeHTML([item.source, item.title, item.chapter_no].filter(Boolean).join(" · "))}</div>
+        <div class="tag-row">${tags || `<span class="muted">无标签</span>`}</div>
+      </div>`;
+    }).join("")}</div>
+  </div></section>`;
+}
+
+function renderOutlineRecall(recall) {
+  const model = buildOutlineRecallModel(recall || {});
+  if (!model.keywordHits.length && !model.vectorHits.length && !model.sourceScores.length) {
+    return `<section class="section-card" id="rag-outline"><h3>梗概相似书召回</h3><div class="section-inner">
+      <div class="empty">当前 trace 未记录梗概召回信息。旧记录仍可在“原始数据”中查看。</div>
+    </div></section>`;
+  }
+  const sources = filteredOutlineSources(model);
+  const matrixSources = sources.slice(0, 12);
+  const matrixKeywords = (ragKeywordFilter ? model.keywords.filter(item => item.keyword === ragKeywordFilter) : model.keywords).slice(0, 12);
+  const topSource = model.sources[0];
+  const metrics = `<div class="metric-grid">
+    <div class="metric-card"><strong>${escapeHTML(model.keywordHits.length)}</strong><span>梗概关键词命中</span></div>
+    <div class="metric-card"><strong>${escapeHTML(model.vectorHits.length)}</strong><span>梗概向量命中</span></div>
+    <div class="metric-card"><strong>${escapeHTML(model.sourceScores.length)}</strong><span>合并来源分</span></div>
+    <div class="metric-card"><strong>${escapeHTML(model.sources.length)}</strong><span>参与候选书源</span></div>
+    <div class="metric-card"><strong>${escapeHTML(topSource ? compact(topSource.title, 18) : "无")}</strong><span>Top 来源</span></div>
+  </div>`;
+  const keywordCloud = model.keywords.slice(0, 28).map(item => `<button type="button" class="filter-chip ${ragKeywordFilter === item.keyword ? "active" : ""}" data-rag-keyword="${escapeHTML(item.keyword)}">${escapeHTML(item.keyword)} · ${escapeHTML(item.count)}</button>`).join("");
+  const sourceRank = model.sources.slice(0, 12).map(source => `<button type="button" class="source-chip ${ragSourceFilter === source.key ? "active" : ""}" data-rag-source="${escapeHTML(source.key)}">
+    <span>${escapeHTML(source.title)}</span><span>${escapeHTML(sourceScoreText(source) || `${source.keywordHits.length} hit`)}</span>
+  </button>`).join("");
+  const matrix = matrixSources.length && matrixKeywords.length ? `<div class="matrix-scroll">
+    <table class="hit-matrix">
+      <thead><tr><th>来源</th>${matrixKeywords.map(item => `<th>${escapeHTML(item.keyword)}</th>`).join("")}</tr></thead>
+      <tbody>${matrixSources.map(source => `<tr>
+        <td title="${escapeHTML(source.title)}">${escapeHTML(source.title)}</td>
+        ${matrixKeywords.map(item => {
+          const count = source.keywords.get(item.keyword) || 0;
+          const level = count >= 3 ? 3 : count >= 2 ? 2 : count >= 1 ? 1 : 0;
+          return `<td class="hit-cell level-${level}">${count || ""}</td>`;
+        }).join("")}
+      </tr>`).join("")}</tbody>
+    </table>
+  </div>` : `<div class="empty">当前筛选下没有可展示的来源 × 关键词矩阵。</div>`;
+  const hasActiveFilter = Boolean(ragSearchText || ragKeywordFilter || ragSourceFilter);
+  const selectedSources = sources.length || hasActiveFilter ? sources : model.sources;
+  const selectedKeywordHits = selectedSources.flatMap(source => source.keywordHits).filter(raw => {
+    const item = normalizeCandidate(raw);
+    const hits = Array.isArray(item.hits) ? item.hits : [];
+    return !ragKeywordFilter || hits.includes(ragKeywordFilter);
+  });
+  const selectedVectorHits = selectedSources.flatMap(source => source.vectorHits);
+  return `<section class="section-card" id="rag-outline"><h3>梗概相似书召回</h3><div class="section-inner">
+    <div class="readable-note">关键词命中负责类型准，向量命中负责剧情像；合并来源分决定正文库候选书源。点击关键词或来源可以把下方证据缩到当前关注点。</div>
+    ${metrics}
+    <div class="outline-dashboard">
+      <div class="readable-stack">
+        <section class="section-card"><h3>来源 × 关键词命中矩阵</h3><div class="section-inner">${matrix}</div></section>
+        <section class="section-card"><h3>关键词筛选</h3><div class="section-inner"><div class="keyword-cloud">${keywordCloud || `<span class="muted">没有关键词命中</span>`}</div></div></section>
+      </div>
+      <section class="section-card"><h3>Top 来源排行</h3><div class="section-inner"><div class="source-rank">${sourceRank || `<div class="empty">没有来源分</div>`}</div></div></section>
+    </div>
+    ${renderEvidenceList(selectedKeywordHits, "关键词命中证据", "关键词")}
+    ${renderEvidenceList(selectedVectorHits, "向量命中证据", "向量")}
+  </div></section>`;
+}
+
+function firstUsefulStage(stages) {
+  return (stages || []).find(item => (item._vector_recall_sample || item._pre_rerank_sample || item._post_rerank_sample || []).length) || (stages || [])[0] || {};
+}
+
+function ragItemMatches(item, routeLabel = "") {
+  const text = [routeLabel, item ? JSON.stringify(item) : ""].join(" ").toLowerCase();
+  const query = normalizeText(ragSearchText).toLowerCase();
+  if (query && !text.includes(query)) return false;
+  if (ragSourceFilter && !text.includes(ragSourceFilter.toLowerCase())) return false;
+  if (ragKeywordFilter && !text.includes(ragKeywordFilter.toLowerCase())) return false;
+  return true;
+}
+
+function routeMatchesSearch(label, diag, items) {
+  if (!ragSearchText && !ragSourceFilter && !ragKeywordFilter) return true;
+  if (ragItemMatches(diag, label)) return true;
+  return (items || []).some(item => ragItemMatches(item, label))
+    || (diag.stages || []).some(stage => ragItemMatches(stage, label))
+    || (diag.keyword_hits || []).some(item => ragItemMatches(item, label));
+}
+
+function renderRouteFunnel(label, diag, items) {
+  const stages = diag.stages || [];
+  const sampleStage = firstUsefulStage(stages);
+  const expanded = expandedRagRoutes.has(label);
+  const visibleItems = (items || []).filter(item => ragItemMatches(item, label));
+  const visibleKeywordSample = [];
+  (diag.keyword_hits || []).filter(item => ragItemMatches(item, label)).slice(0, 6).forEach(item => visibleKeywordSample.push(normalizeCandidate(item)));
+  (sampleStage._keyword_recall_sample || []).filter(item => ragItemMatches(item, label)).slice(0, 6).forEach(item => visibleKeywordSample.push(item));
+  const vectorSample = (sampleStage._vector_recall_sample || sampleStage._pre_rerank_sample || []).filter(item => ragItemMatches(item, label));
+  const rerankSample = (sampleStage._post_rerank_sample || []).filter(item => ragItemMatches(item, label));
+  const firstStage = stages[0] || {};
+  const lastStage = stages[stages.length - 1] || firstStage;
+  const stageFlow = stages.map(item => `<div class="chain-step">
+    <strong>${escapeHTML(item.stage || "stage")}</strong>
+    <span>raw ${escapeHTML(item.raw_hits ?? 0)} / quality ${escapeHTML(item.quality_hits ?? 0)} / rerank ${escapeHTML(item.reranked_hits ?? 0)} / selected ${escapeHTML(item.selected_after ?? item.selected ?? 0)}</span>
+  </div>`).join("");
+  const keywordTags = [
+    "stage_label", "article_emotion", "reader_emotion", "pacing", "snippet_route"
+  ].map(key => {
+    const vals = uniqueValues(items, key).join("|");
+    return tagChip(key, vals, "filter");
+  }).filter(Boolean).join("");
+  const routeTags = [
+    "record_type", "snippet_route", "chunk_level", "content_role", "source"
+  ].map(key => {
+    const vals = uniqueValues(items, key).join("|");
+    return tagChip(key, vals, "trace");
+  }).filter(Boolean).join("");
+  const debugTags = "";
+  const keywordConditions = diag.keyword_conditions ? Object.entries(diag.keyword_conditions).map(([key, value]) => tagChip(key, Array.isArray(value) ? value.join("|") : value, key === "snippet_route" ? "trace" : "filter")).filter(Boolean).join("") : "";
+  return `<article class="chain-route ${expanded ? "" : "collapsed"}">
+    <div class="chain-route__head">
+      <div>
+        <div class="chain-route__title">${escapeHTML(label)}</div>
+        <div class="route-summary">
+          <span>${escapeHTML(diag.query_note || "关键词条件加分 + 向量召回 + 轻量 rerank")}</span>
+          <span class="route-funnel">raw ${escapeHTML(firstStage.raw_hits ?? 0)} → quality ${escapeHTML(firstStage.quality_hits ?? 0)} → rerank ${escapeHTML(lastStage.reranked_hits ?? 0)} → selected ${escapeHTML(diag.selected ?? items.length)}</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag-chip trace">最终 ${escapeHTML(diag.selected ?? items.length)} 条</span>
+        <span class="tag-chip trace">候选书源 ${escapeHTML((diag.candidate_source_aliases || []).length || 0)}</span>
+        <button type="button" class="route-toggle" data-route-toggle="${escapeHTML(label)}">${expanded ? "收起" : "展开"}</button>
+      </div>
+    </div>
+    <div class="chain-route__body">
+      <div class="chain-flow">
+        <div class="chain-step"><strong>1 关键词条件</strong><span>${keywordConditions || "当前 route 未记录关键词条件"}</span></div>
+        <div class="chain-step"><strong>2 向量 Query</strong><span>${escapeHTML(compact(diag.vector_query || diag.query_text || "", 180))}</span></div>
+        <div class="chain-step"><strong>3 召回漏斗</strong><span>${escapeHTML((stages || []).map(item => item.stage).filter(Boolean).join(" → ") || "未记录")}</span></div>
+        <div class="chain-step"><strong>4 轻量 Rerank</strong><span>${escapeHTML(compact(diag.rerank_text || diag.rewritten_query || "", 150) || "route/情绪/节奏/场景功能加分")}</span></div>
+      </div>
+      ${stageFlow ? `<section class="section-card"><h3>召回漏斗</h3><div class="section-inner"><div class="chain-flow">${stageFlow}</div></div></section>` : ""}
+      <section class="section-card"><h3>字段命中</h3><div class="section-inner">
+        <div><strong class="muted">关键词字段</strong><div class="tag-row">${keywordTags || `<span class="muted">最终片段未携带关键词字段</span>`}</div></div>
+        <div><strong class="muted">路由/定位字段</strong><div class="tag-row">${routeTags || `<span class="muted">最终片段未携带路由字段</span>`}</div></div>
+        <div><strong class="muted">Debug / 轻量 Rerank 字段</strong><div class="tag-row">${debugTags || `<span class="muted">最终片段未携带 debug 字段</span>`}</div></div>
+      </div></section>
+      ${renderCandidateCards(visibleKeywordSample, "关键词召回样本", "这个阶段没有记录关键词召回样本")}
+      ${renderCandidateCards(vectorSample, "向量召回样本", "这个阶段没有记录向量召回样本")}
+      ${renderCandidateCards(rerankSample, "Rerank 后样本", "这个阶段没有记录 rerank 后样本")}
+      ${renderCandidateCards(visibleItems, "最终注入 Prompt 的片段", "没有最终注入片段")}
+    </div>
+  </article>`;
+}
+
+function collectRagItems(output) {
+  const groupItems = output.group_items || {};
+  const diagnostics = output.diagnostics || {};
+  const items = [];
+  Object.values(groupItems).forEach(list => (list || []).forEach(item => items.push(item)));
+  Object.values(diagnostics).forEach(diag => (diag.stages || []).forEach(stage => {
+    ["_vector_recall_sample", "_pre_rerank_sample", "_post_rerank_sample"].forEach(key => {
+      (stage[key] || []).forEach(item => items.push(item));
+    });
+  }));
+  return items;
+}
+
+function renderRagFieldAudit(output) {
+  const items = collectRagItems(output);
+  const present = new Set();
+  items.forEach(item => Object.entries(item || {}).forEach(([key, value]) => {
+    if (!isEmptyValue(value)) present.add(key);
+  }));
+  const roleBlock = (title, fields, role) => `<div class="audit-card"><h4>${escapeHTML(title)}</h4><div class="tag-row">
+    ${Array.from(fields).map(key => `<span class="tag-chip ${role}">${escapeHTML(key)}${present.has(key) ? "" : " · 未出现"}</span>`).join("")}
+  </div></div>`;
+  const responsibility = RAG_REDUNDANCY_GROUPS.map(group => {
+    const hitFields = group.fields.filter(key => present.has(key));
+    const state = hitFields.length ? `本次出现 ${hitFields.length} 项` : "本次未出现";
+    return `<div class="audit-card">
+      <h4>${escapeHTML(group.title)} · ${escapeHTML(state)}</h4>
+      <div class="tag-row">${group.fields.map(key => `<span class="tag-chip ${present.has(key) ? "rerank" : "trace"}">${escapeHTML(key)}</span>`).join("")}</div>
+      <div class="snippet-meta">${escapeHTML(group.note)}</div>
+    </div>`;
+  }).join("");
+  const roles = output.field_roles || {};
+  const runtimeRoles = Object.keys(roles).length ? `<section class="section-card"><h3>运行时字段职责</h3><div class="section-inner"><div class="field-grid">
+    ${Object.entries(roles).map(([key, value]) => `<div class="field"><div class="field-label">${escapeHTML(key)}</div><div class="field-value">${escapeHTML(Array.isArray(value) ? value.join(" / ") : JSON.stringify(value))}</div></div>`).join("")}
+  </div></div></section>` : "";
+  return `<section class="section-card"><h3>新字段职责检查</h3><div class="section-inner">
+    <div class="readable-note">这里检查新字段是否按职责出现：关键词负责类型准，向量字段负责剧情相似，路由字段决定片段用途，debug 字段只解释召回和轻量加分。</div>
+    <div class="audit-grid">
+      ${roleBlock("路由/定位字段", RAG_FIELD_ROLES.filter, "filter")}
+      ${roleBlock("关键词/轻量 Rerank 字段", RAG_FIELD_ROLES.rerank, "rerank")}
+      ${roleBlock("向量文本字段", RAG_FIELD_ROLES.vector, "vector")}
+      ${responsibility}
+    </div>
+    ${runtimeRoles}
+  </div></section>`;
+}
+
+function renderRagChain(stage) {
+  const output = stage.output || {};
+  const diagnostics = output.diagnostics || stage.diagnostics || {};
+  const groupItems = output.group_items || {};
+  const labels = output.query_labels || Object.keys(groupItems).concat(Object.keys(diagnostics)).filter((v, i, arr) => arr.indexOf(v) === i);
+  if (!labels.length) return `<div class="empty">这个阶段没有 RAG 链路信息。请选择“RAG 检索”阶段，或重新生成一次完整 trace。</div>`;
+  const outlineModel = buildOutlineRecallModel(output.outline_source_recall || {});
+  const finalItemsCount = Object.values(groupItems).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0);
+  const matchedLabels = labels.filter(label => routeMatchesSearch(label, diagnostics[label] || {}, groupItems[label] || []));
+  const summary = `<section class="section-card"><h3>链路总览</h3><div class="section-inner">
+    <div class="metric-grid">
+      <div class="metric-card"><strong>${escapeHTML(outlineModel.keywordHits.length)}</strong><span>关键词命中</span></div>
+      <div class="metric-card"><strong>${escapeHTML(outlineModel.vectorHits.length)}</strong><span>向量命中</span></div>
+      <div class="metric-card"><strong>${escapeHTML(outlineModel.sourceScores.length)}</strong><span>合并来源</span></div>
+      <div class="metric-card"><strong>${escapeHTML(finalItemsCount)}</strong><span>最终注入片段</span></div>
+      <div class="metric-card"><strong>${escapeHTML(labels.length)}</strong><span>检索 route</span></div>
+    </div>
+    <div class="chain-flow">
+      <div class="chain-step"><strong>1 章节输入</strong><span>当前章节字段 + 场景卡 + 上章摘要</span></div>
+      <div class="chain-step"><strong>2 梗概相似书</strong><span>关键词命中保证类型准，向量命中保证剧情像</span></div>
+      <div class="chain-step"><strong>3 分路检索</strong><span>dialogue/action/emotion/conflict/progression/hook</span></div>
+      <div class="chain-step"><strong>4 关键词加分</strong><span>阶段、文章情绪、读者情绪、节奏、route</span></div>
+      <div class="chain-step"><strong>5 向量排序</strong><span>剧情、场景目的、入场/出场、beat、章尾钩子</span></div>
+      <div class="chain-step"><strong>6 Prompt 注入</strong><span>生成 rag_context 和 fewshot_examples</span></div>
+    </div>
+  </div></section>`;
+  const routes = matchedLabels.map(label => renderRouteFunnel(label, diagnostics[label] || {}, groupItems[label] || [])).join("") || `<div class="empty">当前筛选下没有匹配的分路检索证据。</div>`;
+  const finalContext = output.final_context ? renderPre(output.final_context, "最终 rag_context") : `<div class="empty">当前 trace 未记录 rag_context。</div>`;
+  const fewshot = output.fewshot_examples ? renderPre(output.fewshot_examples, "最终 fewshot_examples") : `<div class="empty">当前 trace 未记录 fewshot_examples。</div>`;
+  const promptInjection = `<section class="section-card" id="rag-prompt"><h3>Prompt 注入结果</h3><div class="section-inner">${finalContext}${fewshot}</div></section>`;
+  const chapterRetrieval = `<section class="section-card" id="rag-routes"><h3>章节片段召回</h3><div class="section-inner">${routes}</div></section>`;
+  const fieldAudit = `<div id="rag-fields">${renderRagFieldAudit(output)}</div>`;
+  const nav = `<nav class="rag-sticky-nav">
+    <a href="#rag-summary">总览</a>
+    <a href="#rag-outline">梗概命中</a>
+    <a href="#rag-routes">分路检索</a>
+    <a href="#rag-prompt">Prompt 注入</a>
+    <a href="#rag-fields">字段检查</a>
+  </nav>`;
+  return `<div class="rag-workspace">${nav}${renderRagToolbar()}${summary}${renderOutlineRecall(output.outline_source_recall || {})}${chapterRetrieval}${promptInjection}${fieldAudit}</div>`;
+}
+
+function renderRag(stage) {
+  const output = stage.output || {};
+  const diagnostics = output.diagnostics || stage.diagnostics || {};
+  const groupItems = output.group_items || {};
+  const labels = output.query_labels || Object.keys(groupItems).concat(Object.keys(diagnostics)).filter((v, i, arr) => arr.indexOf(v) === i);
+  if (!labels.length) return `<div class="empty">这个阶段没有 RAG 诊断信息。可以打开上方 RAG 调试页查看旧记录。</div>`;
+  const blocks = labels.map(label => {
+    const diag = diagnostics[label] || {};
+    const items = groupItems[label] || [];
+    const stageChips = (diag.stages || []).map(item => `<span class="pill ${item.selected_delta > 0 ? "completed" : ""}">${escapeHTML(item.stage || "")}: ${escapeHTML(item.selected_after ?? item.selected ?? 0)}</span>`).join(" ");
+    const snippets = items.slice(0, 8).map(item => `<div class="snippet">
+      <div>${escapeHTML(item.text || "")}</div>
+      <div class="snippet-meta">${escapeHTML([item.source, item.chunk_id, item.content_role, item.snippet_route].filter(Boolean).join(" · "))}</div>
+    </div>`).join("");
+    return `<div class="rag-label">
+      <h3>${escapeHTML(label)}</h3>
+      <div class="kv">
+        <div class="kv-key">Query</div><div>${escapeHTML(diag.query_text || "")}</div>
+        <div class="kv-key">Rerank</div><div>${escapeHTML(diag.rerank_text || diag.rewritten_query || "")}</div>
+        <div class="kv-key">Selected</div><div>${escapeHTML(diag.selected ?? items.length)}</div>
+        <div class="kv-key">Stages</div><div>${stageChips || "<span class='muted'>无</span>"}</div>
+      </div>
+      ${snippets}
+    </div>`;
+  }).join("");
+  const finalContext = output.final_context ? renderPre(output.final_context, "Final Context") : "";
+  return blocks + finalContext;
+}
+
+function renderDiff(stage) {
+  const meta = stage.metadata || {};
+  const rows = [
+    ["before_chars", "处理前字数"],
+    ["after_chars", "处理后字数"],
+    ["delta_chars", "字数变化"],
+    ["delta_ratio", "变化比例"],
+    ["decision", "决策"],
+    ["max_delta", "最大允许偏移"],
+  ].filter(([key]) => meta[key] !== undefined).map(([key, label]) => `<div class="kv-key">${label}</div><div>${escapeHTML(meta[key])}</div>`).join("");
+  const inputText = typeof stage.input === "string" ? stage.input : (stage.input?.text || "");
+  const outputText = typeof stage.output === "string" ? stage.output : (stage.output?.accepted_text || stage.output?.text || stage.output?.model_answer || "");
+  const stat = rows ? `<div class="box"><div class="box-title">变化统计</div><div class="box-body"><div class="kv">${rows}</div></div></div>` : "";
+  if (!inputText && !outputText && !stat) return `<div class="empty">这个阶段没有可对比文本。</div>`;
+  return `${stat}<div class="grid-two" style="margin-top:12px">${renderPre(inputText, "Before")}${renderPre(outputText, "After")}</div>`;
+}
+
+function renderEmpty(message) {
+  metaEl.innerHTML = "";
+  timelineEl.innerHTML = "";
+  chaptersEl.innerHTML = "";
+  titleEl.innerHTML = `<h2>未加载</h2>`;
+  tabsEl.innerHTML = "";
+  contentEl.innerHTML = `<div class="empty">${escapeHTML(message)}</div>`;
+}
+
+loadRuns();
+</script>
+</body>
+</html>
