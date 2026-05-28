@@ -208,6 +208,7 @@ class Step3DraftService:
             "completed_chapters": payload.get("completed_chapters"),
             "selected_draft_chapter": payload.get("selected_draft_chapter"),
             "auto_follow_draft_chapter": bool(payload.get("auto_follow_draft_chapter", True)),
+            "blueprint": payload.get("blueprint") or {},
             "chapter_plan": payload.get("chapter_plan") or [],
             "generated_novel": payload.get("generated_novel") or {},
             "chapter_drafts": payload.get("chapter_drafts") or [],

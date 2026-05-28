@@ -265,6 +265,7 @@ class MysqlWorkflowStateRepository:
             write_job.selected_draft_chapter = self._nullable_int(draft_data.get("selected_draft_chapter"))
             write_job.auto_follow_draft_chapter = 1 if draft_data.get("auto_follow_draft_chapter", True) else 0
             write_job.framework_text = self._nullable_str(draft_data.get("framework_text"))
+            write_job.blueprint_json = draft_data.get("blueprint") or {}
             write_job.chapter_plan_json = draft_data.get("chapter_plan") or []
             write_job.generated_novel_json = draft_data.get("generated_novel") or {}
             write_job.output_path = self._nullable_str(draft_data.get("output_path"))
@@ -467,6 +468,9 @@ class MysqlWorkflowStateRepository:
         framework_text = extra.get("framework_text")
         if framework_text is None:
             framework_text = write_job.framework_text or ""
+        blueprint = extra.get("blueprint")
+        if blueprint is None:
+            blueprint = write_job.blueprint_json or {}
         generated_novel = extra.get("generated_novel")
         if generated_novel is None:
             generated_novel = write_job.generated_novel_json or {}
@@ -491,6 +495,7 @@ class MysqlWorkflowStateRepository:
             "completed_chapters": write_job.completed_chapters,
             "selected_draft_chapter": selected_draft_chapter,
             "auto_follow_draft_chapter": auto_follow_draft_chapter,
+            "blueprint": blueprint,
             "chapter_plan": chapter_plan,
             "generated_novel": generated_novel,
             "chapter_drafts": chapter_drafts,
