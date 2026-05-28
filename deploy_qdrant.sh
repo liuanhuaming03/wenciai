@@ -32,7 +32,7 @@ VOLC_API_KEY="${VOLC_API_KEY:-}"
 # —— 参数解析 ——
 SKIP_QDRANT=false
 SKIP_MODEL=false
-SKIP_SPLIT=false
+SKIP_SPLIT=true
 SKIP_OUTLINES=false
 SKIP_CHUNKS=false
 SKIP_VERIFY=false
@@ -48,6 +48,7 @@ usage() {
   --volc-key KEY         火山引擎 API Key
   --skip-qdrant          跳过 Qdrant Docker 部署
   --skip-model           跳过嵌入模型部署
+  --run-split            在服务器上执行语料拆解（默认使用已上传的本地拆解结果）
   --skip-split           跳过语料拆解
   --skip-outlines        跳过梗概库构建
   --skip-chunks          跳过正文片段库构建
@@ -75,6 +76,7 @@ while [[ $# -gt 0 ]]; do
         --volc-key)     VOLC_API_KEY="$2"; shift 2 ;;
         --skip-qdrant)  SKIP_QDRANT=true; shift ;;
         --skip-model)   SKIP_MODEL=true; shift ;;
+        --run-split)    SKIP_SPLIT=false; shift ;;
         --skip-split)   SKIP_SPLIT=true; shift ;;
         --skip-outlines) SKIP_OUTLINES=true; shift ;;
         --skip-chunks)  SKIP_CHUNKS=true; shift ;;
@@ -407,10 +409,19 @@ build_collections() {
     info "OUTLINE_INPUT_DIR=$OUTLINE_INPUT_DIR"
 
     if $SKIP_SPLIT; then
-        warn "跳过语料拆解 (--skip-split)"
+        warn "使用已上传的本地拆解结果，跳过服务器语料拆解"
     else
         banner "  5.0 拆解当前语料库"
         run "$VENV_DIR/bin/python3" scripts/split_corpus_outlines.py
+    fi
+
+    local outline_count
+    outline_count=$(find "$OUTLINE_INPUT_DIR" -maxdepth 1 -type f -name '*拆解结果.txt' | wc -l | tr -d ' ')
+    local body_count
+    body_count=$(find "$CHUNK_INPUT_DIR" -maxdepth 1 -type f -name '*.txt' | wc -l | tr -d ' ')
+    info "拆解结果: ${outline_count} 篇 / 正文: ${body_count} 篇"
+    if [[ "$outline_count" -eq 0 || "$outline_count" -lt "$body_count" ]]; then
+        step_fail "拆解结果不完整，请先在本地完成拆解并上传 ${OUTLINE_INPUT_DIR}"
     fi
 
     # 5.1 梗概库

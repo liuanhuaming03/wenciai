@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 
@@ -24,6 +25,104 @@ from services.splitter import novel_splitter as splitter
 DEFAULT_INPUT_DIR = ROOT / "data" / "corpus_100" / "bestseller"
 DEFAULT_OUTPUT_DIR = ROOT / "data" / "corpus_100" / "outline"
 MANIFEST_NAME = ".split_manifest.json"
+MIN_ALTERNATIVE_CHAPTERS = 3
+CHINESE_NUMERAL_CHARS = "零〇一二两三四五六七八九十百千"
+
+MARKDOWN_NUMBER_DOT_RE = re.compile(
+    r"^\s*(?:[#>-]*\s*)?(?:\*\*|__)?\s*0*([1-9][0-9]{0,2})\s*[\.。]\s*(?:\*\*|__)?\s*$"
+)
+CJK_QUOTED_NUMBER_RE = re.compile(r"^\s*[「『]\s*0*([1-9][0-9]{0,2})\s*[」』]\s*$")
+BRACKETED_CHAPTER_RE = re.compile(
+    rf"^\s*[【\[（(]\s*第?\s*([0-9]{{1,3}}|[{CHINESE_NUMERAL_CHARS}]+)\s*章?\s*[】\]）)]\s*$"
+)
+
+
+def parse_corpus_chapter_heading(line: str) -> tuple[str, int, str] | None:
+    """Parse chapter headings used by corpus txt files without changing Step 1 parsing."""
+    stripped = (line or "").strip()
+    if not stripped or len(stripped) > 40:
+        return None
+
+    parsed = splitter.parse_chapter_heading(stripped)
+    if parsed:
+        chapter_num, chapter_title = parsed
+        return "standard", chapter_num, chapter_title
+
+    for style, pattern in (
+        ("markdown_number_dot", MARKDOWN_NUMBER_DOT_RE),
+        ("cjk_quoted_number", CJK_QUOTED_NUMBER_RE),
+        ("bracketed_chapter", BRACKETED_CHAPTER_RE),
+    ):
+        match = pattern.match(stripped)
+        if not match:
+            continue
+        raw_num = match.group(1)
+        chapter_num = int(raw_num) if raw_num.isdigit() else splitter.chinese_numeral_to_int(raw_num)
+        if chapter_num:
+            return style, chapter_num, ""
+
+    return None
+
+
+def contiguous_prefix_markers(markers: list[tuple[int, int, str]]) -> list[tuple[int, int, str]]:
+    expected = 1
+    selected: list[tuple[int, int, str]] = []
+    for marker in markers:
+        _, chapter_num, _ = marker
+        if chapter_num == expected:
+            selected.append(marker)
+            expected += 1
+            continue
+        if selected and chapter_num <= selected[-1][1]:
+            continue
+    return selected
+
+
+def find_corpus_chapter_markers(novel_text: str) -> tuple[str, list[tuple[int, int, str]]]:
+    """Find one reliable chapter-marker style for a corpus novel."""
+    markers_by_style: dict[str, list[tuple[int, int, str]]] = defaultdict(list)
+    for line_index, raw_line in enumerate(novel_text.splitlines()):
+        parsed = parse_corpus_chapter_heading(raw_line)
+        if not parsed:
+            continue
+        style, chapter_num, chapter_title = parsed
+        markers_by_style[style].append((line_index, chapter_num, chapter_title))
+
+    standard_markers = markers_by_style.get("standard", [])
+    if standard_markers:
+        return "standard", standard_markers
+
+    best_style = ""
+    best_markers: list[tuple[int, int, str]] = []
+    best_count = 0
+    for style, markers in markers_by_style.items():
+        prefix_markers = contiguous_prefix_markers(markers)
+        prefix_count = len(prefix_markers)
+        if prefix_count > best_count:
+            best_style = style
+            best_markers = prefix_markers
+            best_count = prefix_count
+
+    if best_count < MIN_ALTERNATIVE_CHAPTERS:
+        return "", []
+    return best_style, best_markers
+
+
+def extract_corpus_chapters(novel_text: str) -> tuple[list[dict[str, str | int]], str]:
+    """Extract chapters for RAG corpus building, including corpus-specific headings."""
+    lines = novel_text.splitlines()
+    style, markers = find_corpus_chapter_markers(novel_text)
+    if not markers:
+        return [], ""
+
+    chapters: list[dict[str, str | int]] = []
+    for index, (line_index, chapter_num, chapter_title) in enumerate(markers):
+        next_line = markers[index + 1][0] if index + 1 < len(markers) else len(lines)
+        content = "\n".join(line.rstrip() for line in lines[line_index + 1 : next_line] if line.strip()).strip()
+        if not content:
+            continue
+        chapters.append({"number": chapter_num, "title": chapter_title, "content": content})
+    return chapters, style
 
 
 def sha256_file(path: Path) -> str:
@@ -219,10 +318,11 @@ def apply_hook_tags(result: str) -> str:
 
 def split_for_rag(input_path: Path, output_path: Path, args: argparse.Namespace) -> None:
     novel_text = splitter.read_input_text(str(input_path))
-    chapters = splitter.extract_original_chapters(novel_text)
+    chapters, chapter_style = extract_corpus_chapters(novel_text)
     config = build_config(args)
 
     if chapters:
+        print(f"[split-corpus] 识别章节格式={chapter_style} chapters={len(chapters)} file={input_path.name}")
         base_result = splitter.call_model_with_messages(
             config,
             build_source_chapter_prompt(novel_text, chapters),
@@ -239,10 +339,54 @@ def split_for_rag(input_path: Path, output_path: Path, args: argparse.Namespace)
     splitter.save_sidecar_json(str(output_path), splitter.build_sidecar_payload(result))
 
 
+def audit_corpus(files: list[Path]) -> None:
+    count_by_style: dict[str, int] = defaultdict(int)
+    zero_files: list[str] = []
+    special_files: list[tuple[str, str, int]] = []
+    gap_files: list[tuple[str, str, list[int]]] = []
+
+    for input_path in files:
+        novel_text = input_path.read_text(encoding="utf-8", errors="ignore")
+        chapters, chapter_style = extract_corpus_chapters(novel_text)
+        if not chapters:
+            count_by_style["none"] += 1
+            zero_files.append(input_path.name)
+            continue
+
+        count_by_style[chapter_style or "unknown"] += 1
+        if chapter_style != "standard":
+            special_files.append((input_path.name, chapter_style, len(chapters)))
+
+        numbers = [int(chapter["number"]) for chapter in chapters]
+        expected = list(range(numbers[0], numbers[0] + len(numbers))) if numbers else []
+        if numbers and numbers != expected:
+            gap_files.append((input_path.name, chapter_style, numbers))
+
+    print(f"[audit] files={len(files)}")
+    for style, count in sorted(count_by_style.items()):
+        print(f"[audit] style={style} files={count}")
+
+    if special_files:
+        print("[audit] special heading files:")
+        for name, style, count in special_files:
+            print(f"  - {name}: {style}, chapters={count}")
+
+    if gap_files:
+        print("[audit] non-contiguous chapter numbers:")
+        for name, style, numbers in gap_files:
+            print(f"  - {name}: {style}, numbers={numbers}")
+
+    if zero_files:
+        print("[audit] no explicit chapter headings:")
+        for name in zero_files:
+            print(f"  - {name}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Batch split corpus novels into outline files for RAG building")
     parser.add_argument("--input-dir", default=os.getenv("CORPUS_BESTSELLER_DIR", str(DEFAULT_INPUT_DIR)))
     parser.add_argument("--output-dir", default=os.getenv("CORPUS_OUTLINE_DIR", str(DEFAULT_OUTPUT_DIR)))
+    parser.add_argument("--audit-only", action="store_true", help="只扫描章节标识，不调用模型拆解")
     parser.add_argument("--force", action="store_true", help="重新拆解全部语料，不复用已存在结果")
     parser.add_argument("--limit", type=int, default=0, help="只处理前 N 篇，0 表示全部")
     parser.add_argument("--api-preset", default=os.getenv("NOVEL_SPLIT_API_PRESET", "volcengine"))
@@ -265,6 +409,10 @@ def main() -> int:
         files = files[: args.limit]
     if not files:
         raise RuntimeError(f"语料正文目录没有 .txt 文件: {input_dir}")
+
+    if args.audit_only:
+        audit_corpus(files)
+        return 0
 
     manifest_path = output_dir / MANIFEST_NAME
     manifest = load_manifest(manifest_path)

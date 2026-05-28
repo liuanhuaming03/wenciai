@@ -11,9 +11,10 @@ QDRANT_URL="${QDRANT_URL:-http://127.0.0.1:6333}"
 QDRANT_PORT="${QDRANT_PORT:-6333}"
 WEB_SERVICE="${WEB_SERVICE:-wenciai}"
 FORCE_RESPLIT="${FORCE_RESPLIT:-0}"
-SKIP_SPLIT="${SKIP_SPLIT:-0}"
+SKIP_SPLIT="${SKIP_SPLIT:-1}"
 SKIP_RESTART="${SKIP_RESTART:-0}"
 SPLIT_LIMIT="${SPLIT_LIMIT:-0}"
+REQUIRE_COMPLETE_OUTLINES="${REQUIRE_COMPLETE_OUTLINES:-1}"
 LOG_FILE="${LOG_FILE:-/tmp/rag_rebuild.log}"
 
 log() { echo "[$(date '+%F %T')] $*"; }
@@ -71,7 +72,7 @@ if [[ "$SKIP_SPLIT" != "1" ]]; then
     log "Step 1/4 拆解当前语料库"
     "$VENV_DIR/bin/python3" scripts/split_corpus_outlines.py "${split_args[@]}" 2>&1 | tee /tmp/corpus_split.log
 else
-    log "Step 1/4 跳过语料拆解 (SKIP_SPLIT=1)"
+    log "Step 1/4 使用已上传的本地拆解结果 (SKIP_SPLIT=1)"
 fi
 
 outline_count=$(find "$OUTLINE_INPUT_DIR" -maxdepth 1 -type f -name '*拆解结果.txt' | wc -l | tr -d ' ')
@@ -79,6 +80,9 @@ body_count=$(find "$CHUNK_INPUT_DIR" -maxdepth 1 -type f -name '*.txt' | wc -l |
 log "拆解结果: ${outline_count} 篇 / 正文: ${body_count} 篇"
 if [[ "$outline_count" -eq 0 ]]; then
     fail "拆解结果为空，停止重建向量库"
+fi
+if [[ "$REQUIRE_COMPLETE_OUTLINES" == "1" && "$outline_count" -lt "$body_count" ]]; then
+    fail "拆解结果少于正文语料，请先在本地完成拆解并上传 ${OUTLINE_INPUT_DIR}；如需临时允许不完整结果，设置 REQUIRE_COMPLETE_OUTLINES=0"
 fi
 
 log "Step 2/4 清理标签缓存"
