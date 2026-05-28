@@ -32,6 +32,7 @@ VOLC_API_KEY="${VOLC_API_KEY:-}"
 # —— 参数解析 ——
 SKIP_QDRANT=false
 SKIP_MODEL=false
+SKIP_SPLIT=false
 SKIP_OUTLINES=false
 SKIP_CHUNKS=false
 SKIP_VERIFY=false
@@ -47,6 +48,7 @@ usage() {
   --volc-key KEY         火山引擎 API Key
   --skip-qdrant          跳过 Qdrant Docker 部署
   --skip-model           跳过嵌入模型部署
+  --skip-split           跳过语料拆解
   --skip-outlines        跳过梗概库构建
   --skip-chunks          跳过正文片段库构建
   --skip-verify          跳过最终验证
@@ -73,6 +75,7 @@ while [[ $# -gt 0 ]]; do
         --volc-key)     VOLC_API_KEY="$2"; shift 2 ;;
         --skip-qdrant)  SKIP_QDRANT=true; shift ;;
         --skip-model)   SKIP_MODEL=true; shift ;;
+        --skip-split)   SKIP_SPLIT=true; shift ;;
         --skip-outlines) SKIP_OUTLINES=true; shift ;;
         --skip-chunks)  SKIP_CHUNKS=true; shift ;;
         --skip-verify)  SKIP_VERIFY=true; shift ;;
@@ -143,9 +146,7 @@ preflight() {
     if [[ ! -d "$bestseller_dir" ]]; then
         step_fail "正文语料目录不存在: $bestseller_dir"
     fi
-    if [[ ! -d "$outline_dir" ]]; then
-        step_fail "梗概语料目录不存在: $outline_dir"
-    fi
+    run mkdir -p "$outline_dir"
     local bestseller_count=$(ls "$bestseller_dir/"*.txt 2>/dev/null | wc -l)
     local outline_count=$(ls "$outline_dir/"*拆解结果.txt 2>/dev/null | wc -l)
     info "数据源: $CORPUS_ROOT"
@@ -163,6 +164,8 @@ preflight() {
         exit 1
     fi
     ok "API Key 已配置 (长度: ${#VOLC_API_KEY})"
+    export VOLCENGINE_API_KEY="${VOLCENGINE_API_KEY:-$VOLC_API_KEY}"
+    export NOVEL_SPLIT_API_KEY="${NOVEL_SPLIT_API_KEY:-$VOLC_API_KEY}"
 
     # 检查配置文件
     for conf in "$NRE_DIR/config/generator/novel_config.json" "$NRE_DIR/config/rag/rag_chunk_build.json" "$NRE_DIR/config/rag/rag_outline_build.json"; do
@@ -383,20 +386,32 @@ EOF
 # Step 5: 构建向量库
 # ============================================================
 build_collections() {
-    banner "Step 5: 构建向量库"
+    banner "Step 5: 拆解语料并构建向量库"
 
     cd "$NRE_DIR"
 
     # 设置环境变量
     export QDRANT_URL="http://127.0.0.1:6333"
     export RAG_EMBED_MODEL="$MODEL_DIR"
-    export RAG_BESTSELLER_DIR="${CORPUS_ROOT}/bestseller"
-    export RAG_OUTLINE_DIR="${CORPUS_ROOT}/outline"
+    export CHUNK_INPUT_DIR="${CORPUS_ROOT}/bestseller"
+    export CHUNK_OUTLINE_DIR="${CORPUS_ROOT}/outline"
+    export OUTLINE_INPUT_DIR="${CORPUS_ROOT}/outline"
+    export CORPUS_BESTSELLER_DIR="$CHUNK_INPUT_DIR"
+    export CORPUS_OUTLINE_DIR="$OUTLINE_INPUT_DIR"
     export VOLC_API_KEY="$VOLC_API_KEY"
-    export PYTHONPATH="$NRE_DIR/generators/rag:$NRE_DIR/generators:${PYTHONPATH:-}"
+    export VOLCENGINE_API_KEY="${VOLCENGINE_API_KEY:-$VOLC_API_KEY}"
+    export NOVEL_SPLIT_API_KEY="${NOVEL_SPLIT_API_KEY:-$VOLC_API_KEY}"
+    export PYTHONPATH="$PROJECT_ROOT/backend:$NRE_DIR:$NRE_DIR/generators/rag:$NRE_DIR/generators:${PYTHONPATH:-}"
 
-    info "RAG_BESTSELLER_DIR=$RAG_BESTSELLER_DIR"
-    info "RAG_OUTLINE_DIR=$RAG_OUTLINE_DIR"
+    info "CHUNK_INPUT_DIR=$CHUNK_INPUT_DIR"
+    info "OUTLINE_INPUT_DIR=$OUTLINE_INPUT_DIR"
+
+    if $SKIP_SPLIT; then
+        warn "跳过语料拆解 (--skip-split)"
+    else
+        banner "  5.0 拆解当前语料库"
+        run "$VENV_DIR/bin/python3" scripts/split_corpus_outlines.py
+    fi
 
     # 5.1 梗概库
     if $SKIP_OUTLINES; then
