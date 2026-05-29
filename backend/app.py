@@ -679,7 +679,7 @@ def restore_write_job_from_state(job_id: str) -> dict | None:
     restored["enable_polish"] = bool(restored.get("enable_polish", True))
     restored["framework_text"] = str(restored.get("framework_text") or "")
     restored["chapter_plan"] = list(restored.get("chapter_plan") or [])
-    restored["blueprint"] = dict(restored.get("blueprint") or {})
+    restored["blueprint"] = {}
     restored["chapters"] = list(restored.get("chapters") or [])
     restored["chapter_count"] = int(restored.get("chapter_count") or len(restored["chapter_plan"]) or len(restored["chapters"]) or 10)
     restored["completed_chapters"] = int(restored.get("completed_chapters") or 0)
@@ -693,55 +693,6 @@ def restore_write_job_from_state(job_id: str) -> dict | None:
     restored["chapters"].sort(key=lambda item: int(item.get("chapter", 0) or 0))
     restored["chapter_plan"].sort(key=lambda item: int(item.get("chapter", 0) or 0))
     return restored
-
-
-def rebuild_blueprint_from_framework(framework_text: str, model: str) -> dict:
-    text = str(framework_text or "").strip()
-    if not text:
-        return {}
-    try:
-        from legacy.writer.novel_generator import extract_blueprint
-
-        blueprint = extract_blueprint(text, str(model or "volc")) or {}
-        if blueprint:
-            return blueprint
-    except Exception as exc:
-        print(f"[Warn] 蓝图兜底重建失败: {exc}", flush=True)
-
-    def pick(*patterns: str, limit: int = 120) -> str:
-        for pattern in patterns:
-            match = re.search(pattern, text, flags=re.MULTILINE)
-            if match:
-                value = str(match.group(1) or "").strip()
-                if value:
-                    return value[:limit]
-        return ""
-
-    genre = pick(r"题材\s*[:：]\s*(.+)", r"类型\s*[:：]\s*(.+)", r"风格\s*[:：]\s*(.+)", limit=40)
-    protagonist = pick(r"主角\s*[:：]\s*(.+)", r"我是谁\s*[:：]\s*(.+)", limit=80)
-    antagonist = pick(r"反派\s*[:：]\s*(.+)", r"对手\s*[:：]\s*(.+)", limit=80)
-    opening_hook = pick(r"钩子\s*[:：]\s*(.+)", r"开篇\s*[:：]\s*(.+)", r"一句话卖点\s*[:：]\s*(.+)")
-    core_conflict = pick(r"核心矛盾\s*[:：]\s*(.+)", r"主要冲突\s*[:：]\s*(.+)", r"核心冲突\s*[:：]\s*(.+)")
-    emotional_engine = pick(r"情绪(?:引擎)?\s*[:：]\s*(.+)", r"情感(?:基调)?\s*[:：]\s*(.+)", limit=40)
-    core_reversal = pick(r"反转\s*[:：]\s*(.+)", r"终极反转\s*[:：]\s*(.+)")
-
-    if not core_conflict:
-        compact = re.sub(r"\s+", " ", text).strip()
-        core_conflict = compact[:120]
-    if not opening_hook:
-        opening_hook = core_conflict[:80]
-
-    return {
-        "genre": genre or "待补充",
-        "protagonist": protagonist or "第一人称叙事者",
-        "antagonist": antagonist or "",
-        "opening_hook": opening_hook,
-        "core_conflict": core_conflict,
-        "emotional_engine": emotional_engine or "强冲突",
-        "core_reversal": core_reversal or "",
-        "must_payoffs": [],
-        "taboo_phrases": [],
-    }
 
 
 def restore_write_job_from_mysql(job_id: str) -> dict | None:
@@ -782,21 +733,15 @@ def restore_write_job_from_mysql(job_id: str) -> dict | None:
                 or step2.input_outline_text
                 or ""
             )
-        blueprint = deepcopy(write_job.blueprint_json or {})
         chapter_plan = deepcopy(write_job.chapter_plan_json or [])
 
         state_payload = None
-        if not framework_text or not blueprint or not chapter_plan:
+        if not framework_text or not chapter_plan:
             state_payload = load_write_job_state(job_id) or {}
             if not framework_text:
                 framework_text = str(state_payload.get("framework_text") or "").strip()
-            if not blueprint:
-                blueprint = deepcopy(state_payload.get("blueprint") or {})
             if not chapter_plan:
                 chapter_plan = deepcopy(state_payload.get("chapter_plan") or [])
-
-        if not blueprint and framework_text:
-            blueprint = rebuild_blueprint_from_framework(framework_text, str(write_job.model_name or "volc"))
 
         restored = create_write_job_record(
             str(write_job.id),
@@ -814,7 +759,7 @@ def restore_write_job_from_mysql(job_id: str) -> dict | None:
         restored["completed_chapters"] = int(write_job.completed_chapters or 0)
         restored["framework_text"] = framework_text
         restored["chapter_plan"] = chapter_plan
-        restored["blueprint"] = blueprint
+        restored["blueprint"] = {}
         restored["output_path"] = str(write_job.output_path or "")
         restored["novel_text"] = str(write_job.novel_text or "")
         restored["word_count"] = int(write_job.word_count or 0)
@@ -851,12 +796,10 @@ def restore_write_job_from_mysql(job_id: str) -> dict | None:
         if (
             framework_text and framework_text != str(write_job.framework_text or "")
         ) or (
-            blueprint and not (write_job.blueprint_json or {})
-        ) or (
             chapter_plan and not (write_job.chapter_plan_json or [])
         ):
             write_job.framework_text = framework_text or None
-            write_job.blueprint_json = deepcopy(blueprint or {})
+            write_job.blueprint_json = {}
             write_job.chapter_plan_json = deepcopy(chapter_plan or [])
             write_job_repo.save(write_job)
             db.commit()
@@ -946,7 +889,7 @@ def persist_write_job_snapshot(job: dict) -> None:
                 chapter_count=int(job.get("chapter_count") or 0),
                 completed_chapters=int(job.get("completed_chapters") or 0),
                 framework_text=str(job.get("framework_text") or ""),
-                blueprint_json=deepcopy(job.get("blueprint") or {}),
+                blueprint_json={},
                 chapter_plan_json=deepcopy(job.get("chapter_plan") or []),
                 output_path=str(job.get("output_path") or ""),
                 novel_text=str(job.get("novel_text") or ""),
@@ -965,7 +908,7 @@ def persist_write_job_snapshot(job: dict) -> None:
             write_job.chapter_count = int(job.get("chapter_count") or 0)
             write_job.completed_chapters = int(job.get("completed_chapters") or 0)
             write_job.framework_text = str(job.get("framework_text") or "")
-            write_job.blueprint_json = deepcopy(job.get("blueprint") or {})
+            write_job.blueprint_json = {}
             write_job.chapter_plan_json = deepcopy(job.get("chapter_plan") or [])
             write_job.output_path = str(job.get("output_path") or "")
             write_job.novel_text = str(job.get("novel_text") or "")
@@ -1053,12 +996,10 @@ def create_write_job_record(job_id: str, title: str, model: str, enable_polish: 
         "completed_chapters": 0,
         "framework_text": "",
         "source_text": "",
-        "blueprint": {},
         "chapter_plan": [],
         "outline_sources": [],
         "fewshot_sources": [],
         "fewshot_examples": [],
-        "blueprint_path": "",
         "reference_json_path": "",
         "reference_md_path": "",
         "job_dir": str(job_dir),
@@ -1150,21 +1091,13 @@ def run_write_job(
 
                 if event_name == "started":
                     job["status"] = "running"
-                    job["current_stage"] = "正在准备蓝图与章节规划"
+                    job["current_stage"] = "正在解析新版章节输入"
                     job["title"] = event.get("title", final_title) or final_title
                     job["framework_text"] = framework_text
                     job["source_text"] = source_text
                     persist_write_job_state(job)
                     snapshot = deepcopy(job)
-                elif event_name == "blueprint_ready":
-                    job["current_stage"] = "蓝图完成，正在构建章节规划"
-                    job["blueprint"] = event.get("blueprint") or {}
-                    job["outline_sources"] = event.get("outline_sources") or []
-                    job["fewshot_sources"] = event.get("fewshot_sources") or []
-                    job["fewshot_examples"] = event.get("fewshot_examples") or []
-                    persist_write_job_state(job)
-                    snapshot = deepcopy(job)
-                elif event_name == "plan_ready":
+                elif event_name in ("chapter_inputs_ready", "plan_ready"):
                     plan = event.get("plan") or []
                     job["chapter_count"] = int(event.get("chapter_count") or len(plan) or 10)
                     job["chapter_plan"] = plan
@@ -1174,7 +1107,7 @@ def run_write_job(
                         chapter["plot"] = str(item.get("plot", "")).strip()
                         chapter["emotion"] = str(item.get("emotion", "")).strip()
                         chapter["hook"] = str(item.get("hook", "")).strip()
-                    job["current_stage"] = "章节规划完成，开始逐章写作"
+                    job["current_stage"] = "章节输入完成，开始逐章写作"
                     persist_write_job_state(job)
                     snapshot = deepcopy(job)
                 elif event_name == "chapter_reference_ready":
@@ -1224,9 +1157,7 @@ def run_write_job(
                     job["novel_text"] = str(event.get("novel_text", "") or "")
                     job["word_count"] = int(event.get("word_count", 0) or 0)
                     job["intro_text"] = str(event.get("intro_text", "") or "")
-                    job["blueprint"] = event.get("blueprint") or job.get("blueprint") or {}
                     job["chapter_plan"] = event.get("plan") or job.get("chapter_plan") or []
-                    job["blueprint_path"] = str(event.get("blueprint_path", "") or "")
                     job["reference_json_path"] = str(event.get("reference_json_path", "") or "")
                     job["reference_md_path"] = str(event.get("reference_md_path", "") or "")
                     chapters = event.get("chapters") or []
@@ -1315,10 +1246,8 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
             framework_text = str(job.get("framework_text") or "").strip()
             if not framework_text:
                 raise RuntimeError("缺少任务框架文本，无法单章重生成")
-            blueprint = deepcopy(job.get("blueprint") or {})
             plan = deepcopy(job.get("chapter_plan") or [])
-            if not blueprint or not plan:
-                raise RuntimeError("缺少蓝图或章节规划，无法单章重生成")
+            chapter_count = int(job.get("chapter_count") or len(plan) or len(job.get("chapters") or []) or 10)
             existing_prefix = []
             for prefix_no in range(1, chapter_no):
                 prefix_chapter = upsert_job_chapter(job, prefix_no)
@@ -1335,7 +1264,7 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
             target["saved_at"] = None
             target["text"] = ""
             target["generated_text"] = ""
-            for later_no in range(chapter_no + 1, len(plan) + 1):
+            for later_no in range(chapter_no + 1, chapter_count + 1):
                 later = upsert_job_chapter(job, later_no)
                 later["status"] = "pending"
                 later["text"] = ""
@@ -1399,7 +1328,6 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
         result = writer_mod.regenerate_chapter(
             outline=framework_text,
             title=str(job.get("title") or infer_title_from_framework(framework_text)),
-            blueprint=blueprint,
             plan=plan,
             chapter_no=chapter_no,
             previous_summary=previous_summary,

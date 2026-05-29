@@ -157,6 +157,7 @@ def regenerate_chapter(
     progress_callback: Callable[[dict], None] | None = None,
     extra_requirement: str = "",
     humanized: bool = False,
+    enable_polish: bool = True,
 ) -> dict:
     payload = {
         "mode": "regenerate_chapter",
@@ -165,6 +166,7 @@ def regenerate_chapter(
         "model": model or "volc",
         "extra_requirement": extra_requirement,
         "humanized": bool(humanized),
+        "enable_polish": bool(enable_polish),
         "plan": plan or [],
         "chapter_no": int(chapter_no),
         "previous_summary": previous_summary or {},

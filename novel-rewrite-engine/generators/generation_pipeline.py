@@ -1097,10 +1097,18 @@ def regenerate_chapter(
     extra_requirement: str = "",
     humanized: bool = False,
 ) -> dict:
-    if not plan:
-        raise ValueError("缺少当前章节输入，无法单章重生成")
-
     chapter_index = max(0, int(chapter_no) - 1)
+    if not plan:
+        outline_book = runtime.parse_outline_book(outline)
+        total_chapters = max(
+            int(chapter_no or 0),
+            len(existing_chapters or []) + 1,
+            int(runtime.total_chapters() or 10),
+        )
+        plan = runtime.extract_chapter_inputs(outline_book, total_chapters=total_chapters)
+
+    if not plan:
+        raise ValueError("新版框架文本中缺少章节输入，无法单章重生成")
     if chapter_index >= len(plan):
         raise ValueError(f"章节 {chapter_no} 不存在")
 

@@ -122,7 +122,7 @@ def test_mysql_step3_save_load_preserves_resume_state(mysql_repo):
 
     assert loaded is not None
     assert loaded["framework_text"] == "这是最终框架文本"
-    assert loaded["blueprint"]["genre"] == "家庭伦理"
+    assert loaded["blueprint"] == {}
     assert loaded["chapter_plan"][1]["chapter"] == 10
     assert loaded["chapter_drafts"][0]["summary"]["summary"] == "第九章摘要"
 
@@ -169,7 +169,7 @@ def test_mysql_step3_save_load_without_write_job_uses_canonical_write_job(mysql_
         assert count == 1
 
 
-def test_restore_write_job_from_mysql_rehydrates_blueprint_and_plan(mysql_repo, monkeypatch: pytest.MonkeyPatch):
+def test_restore_write_job_from_mysql_rehydrates_latest_chapter_plan(mysql_repo, monkeypatch: pytest.MonkeyPatch):
     repo, session_factory = mysql_repo
     repo.save_step3_draft(
         "restore_user",
@@ -218,7 +218,7 @@ def test_restore_write_job_from_mysql_rehydrates_blueprint_and_plan(mysql_repo, 
     assert restored is not None
     assert restored["task_id"] == "task_restore_step3"
     assert restored["framework_text"] == "恢复用框架"
-    assert restored["blueprint"]["genre"] == "都市复仇"
+    assert restored["blueprint"] == {}
     assert restored["chapter_plan"][0]["plot"] == "最终对峙"
 
 
@@ -260,7 +260,7 @@ def test_get_live_write_job_falls_back_to_mysql_when_cache_is_empty(mysql_repo, 
 
     assert job is not None
     assert job["framework_text"] == "缓存丢失时也要能恢复"
-    assert job["blueprint"]["genre"] == "都市逆袭"
+    assert job["blueprint"] == {}
     assert job["chapter_plan"][0]["chapter"] == 2
     assert backend_app.WRITE_JOBS["job_fallback_1"]["task_id"] == "task_fallback_step3"
 
@@ -304,5 +304,5 @@ def test_get_live_write_job_falls_back_to_job_state_when_mysql_unavailable(tmp_p
     assert job is not None
     assert job["task_id"] == "task_state_fallback"
     assert job["framework_text"] == "来自 job_state 的框架"
-    assert job["blueprint"]["genre"] == "悬疑"
+    assert job["blueprint"] == {}
     assert backend_app.WRITE_JOBS[job_id]["current_chapter"] == 2
