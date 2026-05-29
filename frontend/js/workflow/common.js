@@ -138,7 +138,16 @@ function getEl(id) { return document.getElementById(id); }
 
 async function fetchJSON(url) {
     const res = await fetch(API_BASE + appendUserQuery(url), { credentials: 'include' });
-    const data = await res.json();
+    const text = await res.text();
+    let data = {};
+    try {
+        data = text ? JSON.parse(text) : {};
+    } catch {
+        const hint = text.trim().startsWith("<")
+            ? "接口返回了 HTML 页面，通常是后端接口报错或代理没有命中。"
+            : "接口返回了非 JSON 内容。";
+        throw new Error(`${hint} HTTP ${res.status}`);
+    }
     if (!res.ok || data.error) throw new Error(data.error || "请求失败");
     return data;
 }
@@ -763,12 +772,19 @@ async function loadCurrentUser() {
 }
 
 async function loadTaskSidebarList(options = {}) {
-    const { autoSelectLatest = false } = options;
-    const data = await fetchJSON("/api/tasks");
-    workflowState.tasks = data.items || [];
-    renderTaskSidebar();
-    if (autoSelectLatest && workflowState.tasks.length) {
-        await selectTaskFromSidebar(String(workflowState.tasks[0].task_id), { silent: true });
+    const { autoSelectLatest = false, silent = false } = options;
+    try {
+        const data = await fetchJSON("/api/tasks");
+        workflowState.tasks = data.items || [];
+        renderTaskSidebar();
+        if (autoSelectLatest && workflowState.tasks.length) {
+            await selectTaskFromSidebar(String(workflowState.tasks[0].task_id), { silent: true });
+        }
+    } catch (err) {
+        workflowState.tasks = [];
+        renderTaskSidebar();
+        console.warn("任务列表加载失败", err);
+        if (!silent) throw err;
     }
 }
 

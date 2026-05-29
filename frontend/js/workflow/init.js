@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
         await loadCurrentUser();
-        await loadTaskSidebarList({ autoSelectLatest: false });
+        await loadTaskSidebarList({ autoSelectLatest: false, silent: true });
     } catch (err) {
         renderTaskSidebar();
         if (!isLocalDebugAuthBypass()) {
