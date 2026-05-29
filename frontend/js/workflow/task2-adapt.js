@@ -25,28 +25,15 @@ function inferStep2CurrentStep() {
 function getStageStepForStep2State(currentStep) {
     const normalized = String(currentStep || "").trim().toLowerCase();
     if (normalized === "step2_outline") return 6;
-    if (normalized === "step2_characters") return 5;
+    if (normalized === "step2_characters") return 4;
     if (normalized === "step2_settings") return 4;
     return 2;
 }
 
 function renderSavedGenreSelection() {
-    const previewBox = getEl("selected-genres-preview");
-    const tagsContainer = getEl("selected-genres-tags");
-    document.querySelectorAll(".genre-tag").forEach((tag) => {
-        tag.classList.toggle("genre-tag--selected", workflowState.selectedGenres.includes(tag.dataset.value));
-    });
-    if (getEl("selected-genre-count")) {
-        getEl("selected-genre-count").textContent = `已选 ${workflowState.selectedGenres.length} / ${MAX_GENRE_SELECTION}`;
-    }
-    if (previewBox && tagsContainer) {
-        if (workflowState.selectedGenres.length) {
-            previewBox.style.display = "block";
-            tagsContainer.innerHTML = workflowState.selectedGenres.map((genre) => `<span class="selected-tag">${escapeHTML(genre)}</span>`).join("");
-        } else {
-            previewBox.style.display = "none";
-            tagsContainer.innerHTML = "";
-        }
+    const genreSelect = getEl("genre-select");
+    if (genreSelect && workflowState.selectedGenres[0]) {
+        genreSelect.value = workflowState.selectedGenres[0];
     }
 }
 
@@ -56,10 +43,12 @@ function renderSavedSceneSelection() {
     if (!matchedArea || !selection) return;
     if (!workflowState.selectedCoreScene || workflowState.keptOriginalScene) {
         matchedArea.style.display = "none";
+        matchedArea.classList.remove("is-visible");
         selection.innerHTML = "";
         return;
     }
     matchedArea.style.display = "block";
+    matchedArea.classList.add("is-visible");
     selection.innerHTML = `
         <div class="scene-option scene-option--selected" data-value="${escapeHTML(workflowState.selectedCoreScene)}">
             <div class="scene-option__name">${escapeHTML(workflowState.selectedCoreScene)}</div>
@@ -72,6 +61,50 @@ function renderStep2SummaryLabels() {
     if (getEl("outline-genre-label")) getEl("outline-genre-label").textContent = workflowState.selectedGenres.join("、") || "—";
     if (getEl("outline-audience-label")) getEl("outline-audience-label").textContent = workflowState.targetAudience || "—";
     if (getEl("outline-scene-label")) getEl("outline-scene-label").textContent = workflowState.selectedCoreScene || "—";
+    if (getEl("header-selection-bar") && (workflowState.selectedWorldview || workflowState.selectedGenres.length)) {
+        getEl("header-selection-bar").style.display = "flex";
+    }
+}
+
+function extractOriginalCharactersText() {
+    let charText = "";
+    if (workflowState.originalOutlineText) {
+        // Match 人物小传 section regardless of numbering (六、七、八 etc.)
+        const match = workflowState.originalOutlineText.match(/【[六七八]、人物小传】([\s\S]*?)(?=【[七八九]、|【[一二三四五六七八九]+、[^人]|$)/);
+        if (match) charText = match[1].trim();
+    }
+    if (!charText) {
+        const parsed = workflowState.parsedOutline || {};
+        const originalCharacters = parsed.character_biographies || parsed.character_bios || parsed["人设传记"] || parsed["人物小传"] || parsed["六、人物小传"] || parsed.characters || "";
+        charText = typeof originalCharacters === "string" ? originalCharacters : JSON.stringify(originalCharacters, null, 2);
+    }
+    charText = String(charText || "").trim();
+    // Normalize: convert literal \n strings to real newlines
+    charText = charText.replace(/\\n/g, "\n");
+    // Collapse 3+ consecutive newlines to double newlines
+    charText = charText.replace(/\n{3,}/g, "\n\n");
+    return charText;
+}
+
+function fillOriginalCharactersFromAnalysis(options = {}) {
+    const { silent = true } = options;
+    const target = getEl("original-characters-display");
+    if (!target || target.value.trim()) return false;
+    const charText = extractOriginalCharactersText();
+    if (!charText) {
+        if (!silent) showError("未找到原始人物小传信息");
+        return false;
+    }
+    target.value = charText;
+    target.readOnly = false;
+    workflowState.keptOriginalCharacters = true;
+    if (!workflowState.newCharacterBios) workflowState.newCharacterBios = charText;
+    if (getEl("skip-character-value")) getEl("skip-character-value").textContent = "已填入原始人物小传";
+    if (getEl("skip-character-info")) getEl("skip-character-info").classList.add("is-visible");
+    if (getEl("confirm-character-btn")) getEl("confirm-character-btn").disabled = false;
+    updateAllTextareaCounters();
+    if (!silent) showSuccess("已填入原始人物小传，可编辑后确认");
+    return true;
 }
 
 function collectStep2DraftPayload() {
@@ -143,10 +176,8 @@ function applyStep2DraftPayload(payload) {
     if (getEl("new-character-bios")) getEl("new-character-bios").value = payload.ai_generated_characters_text || "";
     if (getEl("new-outline-text")) getEl("new-outline-text").value = workflowState.newOutlineText;
     if (getEl("original-scene-text")) getEl("original-scene-text").textContent = workflowState.outlineAnalysis?.original_core_scene || "未知";
+    if (getEl("core-scene-input")) getEl("core-scene-input").value = workflowState.selectedCoreScene || "";
     if (getEl("genre-user-note")) getEl("genre-user-note").value = "";
-
-    if (workflowState.relationshipData?.characters?.length) renderRelationshipResult(workflowState.relationshipData);
-    else hideRelationshipResult();
 
     const worldviewSelect = getEl("worldview-select");
     if (worldviewSelect) worldviewSelect.value = workflowState.selectedWorldview || "";
@@ -162,20 +193,18 @@ function applyStep2DraftPayload(payload) {
     if (getEl("skip-genre-info")) getEl("skip-genre-info").classList.toggle("is-visible", workflowState.keptOriginalGenre);
     if (getEl("skip-scene-value")) getEl("skip-scene-value").textContent = workflowState.selectedCoreScene || "—";
     if (getEl("skip-scene-info")) getEl("skip-scene-info").classList.toggle("is-visible", workflowState.keptOriginalScene);
-    if (getEl("generated-characters-area")) {
-        getEl("generated-characters-area").style.display = payload.ai_generated_characters_text ? "block" : "none";
-    }
     if (getEl("name-replace-tool")) {
-        getEl("name-replace-tool").style.display = payload.ai_generated_characters_text ? "block" : "none";
+        getEl("name-replace-tool").style.display = "grid";
     }
     if (getEl("confirm-character-btn")) {
         getEl("confirm-character-btn").disabled = !(payload.ai_generated_characters_text || payload.original_characters_text);
     }
     if (getEl("new-outline-result-card")) {
-        getEl("new-outline-result-card").style.display = workflowState.newOutlineText ? "block" : "none";
+        getEl("new-outline-result-card").style.display = "block";
     }
 
     renderSavedSceneSelection();
+    fillOriginalCharactersFromAnalysis({ silent: true });
     renderStep2SummaryLabels();
     updateAdaptationConfirmButton();
     renderTaskSidebar();
@@ -189,6 +218,7 @@ async function loadStep2Draft(taskId, options = {}) {
         applyStep2DraftPayload(payload);
         if (!silent) showSuccess(`已载入任务：${payload.title || taskId}`);
     } catch (err) {
+        switchToStep(2);
         if (!silent) showError(err.message || "加载第二环节保存记录失败");
     }
 }
@@ -196,7 +226,9 @@ async function loadStep2Draft(taskId, options = {}) {
 async function analyzeOutlineStep() {
     const text = getEl("input-outline-text").value.trim();
     if (!text) return showError("请输入爆款小说拆解结果");
-    showPageLoading("AI 正在解析拆解结构 + 分析元信息...");
+    const analyzeBtn = getEl("step2-analyze-btn");
+    if (analyzeBtn) analyzeBtn.disabled = true;
+    setTextareaBusy("input-outline-text", "AI 正在解析拆解结构 + 分析元信息");
     try {
         const data = await postJSON("/api/workflow/analyze_outline", { text });
         workflowState.originalOutlineText = text;
@@ -204,13 +236,7 @@ async function analyzeOutlineStep() {
         workflowState.relationshipData = data.relationship_data || null;
         workflowState.outlineAnalysis = data.outline_analysis || {};
         workflowState.splitterResultText = text;
-
-        if (workflowState.relationshipData?.characters?.length) {
-            renderRelationshipResult(workflowState.relationshipData);
-        } else {
-            hideRelationshipResult();
-            showError("人物关系数据为空，可能解析异常。");
-        }
+        updateAllTextareaCounters();
 
         // 直接到合并设定页(stage-4)
         switchToStep(4);
@@ -219,6 +245,11 @@ async function analyzeOutlineStep() {
         const analysis = workflowState.outlineAnalysis || {};
         const originalScene = analysis.original_core_scene || "未知";
         getEl("original-scene-text").textContent = originalScene;
+        if (getEl("core-scene-input") && analysis.original_core_scene && !getEl("core-scene-input").value.trim()) {
+            getEl("core-scene-input").value = analysis.original_core_scene;
+            workflowState.selectedCoreScene = analysis.original_core_scene;
+        }
+        fillOriginalCharactersFromAnalysis({ silent: true });
 
         // 如果分析出了世界观，自动预选下拉
         const analysisWv = analysis.original_worldview;
@@ -234,13 +265,16 @@ async function analyzeOutlineStep() {
 
         showSuccess("解析+元信息分析完成，请配置改编设定");
     } catch (err) { showError(err.message || "解析失败"); }
-    finally { hidePageLoading(); }
+    finally {
+        clearTextareaBusy("input-outline-text");
+        if (analyzeBtn) analyzeBtn.disabled = false;
+    }
 }
 
 async function parseOutlineStep() { return analyzeOutlineStep(); }
 
 // ========================================
-// Step 3: 人物关系确认 (保留但跳过)
+// Step 3: 兼容旧流程入口
 // ========================================
 function confirmRelationships() { switchToStep(4); showSuccess("已进入改编设定"); }
 
@@ -281,46 +315,43 @@ function keepOriginalWorldview() {
 // 题材渲染
 function renderGenreOptions(worldview) {
     const mapping = workflowState.metadata?.worldview_genre_mapping || {};
-    const genres = mapping[worldview] || ["家庭", "职场", "校园", "悬疑", "言情"];
+    const mappedGenres = mapping[worldview];
+    const genres = Array.isArray(mappedGenres) && mappedGenres.length
+        ? mappedGenres
+        : ["家庭", "职场", "校园", "悬疑", "言情"];
     workflowState.availableGenres = genres;
-    const container = getEl("genre-selection");
-    container.innerHTML = "";
+    const select = getEl("genre-select");
+    if (!select) return;
+    select.innerHTML = '<option value="" disabled selected>请选择题材类型</option>';
     genres.forEach((genre) => {
-        const div = document.createElement("div");
-        div.className = "genre-tag";
-        div.dataset.value = genre;
-        div.textContent = genre;
-        div.addEventListener("click", () => selectGenre(genre, div));
-        container.appendChild(div);
+        const option = document.createElement("option");
+        option.value = genre;
+        option.textContent = genre;
+        select.appendChild(option);
     });
+    select.style.display = "block";
+    if (workflowState.selectedGenres[0] && genres.includes(workflowState.selectedGenres[0])) {
+        select.value = workflowState.selectedGenres[0];
+    }
     // 隐藏placeholder，显示题材列表
     const placeholder = getEl("genre-placeholder");
     if (placeholder) placeholder.style.display = "none";
-    getEl("selected-genre-count").textContent = `已选 ${workflowState.selectedGenres.length} / ${MAX_GENRE_SELECTION}`;
 }
 
-function selectGenre(genre, el) {
-    const idx = workflowState.selectedGenres.indexOf(genre);
-    if (idx >= 0) {
-        workflowState.selectedGenres.splice(idx, 1);
-        el.classList.remove("genre-tag--selected");
-    } else {
-        if (workflowState.selectedGenres.length >= MAX_GENRE_SELECTION) {
-            const oldGenre = workflowState.selectedGenres.shift();
-            document.querySelectorAll(".genre-tag").forEach((t) => { if (t.dataset.value === oldGenre) t.classList.remove("genre-tag--selected"); });
-        }
-        workflowState.selectedGenres.push(genre);
-        el.classList.add("genre-tag--selected");
-    }
+function onGenreSelectChange(selectEl) {
+    const genre = selectEl.value;
+    if (!genre) return;
+    workflowState.selectedGenres = [genre];
     workflowState.keptOriginalGenre = false;
     getEl("skip-genre-info").classList.remove("is-visible");
-    getEl("selected-genre-count").textContent = `已选 ${workflowState.selectedGenres.length} / ${MAX_GENRE_SELECTION}`;
-    const previewBox = getEl("selected-genres-preview");
-    const tagsContainer = getEl("selected-genres-tags");
-    if (workflowState.selectedGenres.length > 0) {
-        previewBox.style.display = "block";
-        tagsContainer.innerHTML = workflowState.selectedGenres.map((g) => `<span class="selected-tag">${g}</span>`).join("");
-    } else { previewBox.style.display = "none"; }
+    updateAdaptationConfirmButton();
+}
+
+function selectGenre(genre) {
+    const select = getEl("genre-select");
+    if (select) select.value = genre || "";
+    workflowState.selectedGenres = genre ? [genre] : [];
+    workflowState.keptOriginalGenre = false;
     updateAdaptationConfirmButton();
 }
 
@@ -329,20 +360,33 @@ function keepOriginalGenre() {
     const analysis = workflowState.outlineAnalysis || {};
     const originalGenre = analysis.original_genre || parsed.genre || parsed["题材"] || "";
     const originalAudience = analysis.original_audience || parsed.audience || parsed["频道"] || "";
+    const originalWv = analysis.original_worldview || parsed.worldview || parsed["原始小说的世界观"] || "";
+    const matchedWv = WORLDVIEW_OPTIONS_MAP[originalWv] || originalWv || workflowState.selectedWorldview || "现代";
+
+    if (!workflowState.selectedWorldview) {
+        workflowState.selectedWorldview = matchedWv;
+        const wvSelect = getEl("worldview-select");
+        if (wvSelect) wvSelect.value = matchedWv;
+    }
+    const genreSelect = getEl("genre-select");
+    if (genreSelect && (genreSelect.style.display === "none" || genreSelect.options.length <= 1)) {
+        renderGenreOptions(workflowState.selectedWorldview);
+    }
+
     workflowState.keptOriginalGenre = true;
     if (originalGenre) {
         let matchedGenre = originalGenre;
         let matched = false;
-        const allTags = document.querySelectorAll(".genre-tag");
+        const allOptions = Array.from(getEl("genre-select")?.options || []).filter((option) => option.value);
         // 精确匹配
-        allTags.forEach((tag) => {
-            if (tag.dataset.value === originalGenre) matched = true;
+        allOptions.forEach((option) => {
+            if (option.value === originalGenre) matched = true;
         });
         // 模糊匹配：子串包含
         if (!matched) {
-            allTags.forEach((tag) => {
+            allOptions.forEach((option) => {
                 if (matched) return;
-                const v = tag.dataset.value || "";
+                const v = option.value || "";
                 if (v.includes(originalGenre) || originalGenre.includes(v)) {
                     matchedGenre = v;
                     matched = true;
@@ -350,10 +394,10 @@ function keepOriginalGenre() {
             });
         }
         // 模糊匹配：共同字符最多
-        if (!matched && allTags.length > 0) {
+        if (!matched && allOptions.length > 0) {
             let bestScore = 0, bestVal = "";
-            allTags.forEach((tag) => {
-                const v = tag.dataset.value || "";
+            allOptions.forEach((option) => {
+                const v = option.value || "";
                 let score = 0;
                 for (const ch of originalGenre) { if (v.includes(ch)) score++; }
                 if (score > bestScore) { bestScore = score; bestVal = v; }
@@ -361,19 +405,24 @@ function keepOriginalGenre() {
             if (bestScore >= 2) { matchedGenre = bestVal; matched = true; }
         }
         workflowState.selectedGenres = [matchedGenre];
-        allTags.forEach((tag) => {
-            tag.classList.toggle("genre-tag--selected", tag.dataset.value === matchedGenre);
-        });
+        if (getEl("genre-select")) {
+            if (![...getEl("genre-select").options].some((option) => option.value === matchedGenre)) {
+                const option = document.createElement("option");
+                option.value = matchedGenre;
+                option.textContent = matchedGenre;
+                getEl("genre-select").appendChild(option);
+            }
+            getEl("genre-select").value = matchedGenre;
+        }
         if (!matched) {
             console.warn(`[keepOriginalGenre] 无法匹配题材 "${originalGenre}"，请手动选择`);
-            allTags.forEach((tag) => tag.classList.remove("genre-tag--selected"));
-            workflowState.selectedGenres = [];
         }
     }
     if (originalAudience) {
-        workflowState.targetAudience = originalAudience;
+        const normalizedAudience = originalAudience.includes("女") ? "女频" : (originalAudience.includes("男") ? "男频" : originalAudience);
+        workflowState.targetAudience = normalizedAudience;
         const audienceSelect = getEl("audience-select");
-        if (audienceSelect) audienceSelect.value = originalAudience;
+        if (audienceSelect) audienceSelect.value = normalizedAudience;
     }
     getEl("skip-genre-value").textContent = `题材：${originalGenre || "未知"} | 频道：${originalAudience || "未知"}`;
     getEl("skip-genre-info").classList.add("is-visible");
@@ -384,7 +433,23 @@ function keepOriginalGenre() {
 // 男女频下拉变更
 function onAudienceSelectChange(selectEl) {
     workflowState.targetAudience = selectEl.value;
+    getEl("skip-audience-info")?.classList.remove("is-visible");
     updateAdaptationConfirmButton();
+}
+
+function keepOriginalAudience() {
+    const parsed = workflowState.parsedOutline || {};
+    const analysis = workflowState.outlineAnalysis || {};
+    const originalAudience = analysis.original_audience || parsed.audience || parsed["频道"] || parsed["目标读者"] || "";
+    if (!originalAudience) return showError("未找到原始目标读者信息");
+    const normalizedAudience = originalAudience.includes("女") ? "女频" : (originalAudience.includes("男") ? "男频" : originalAudience);
+    workflowState.targetAudience = normalizedAudience;
+    const audienceSelect = getEl("audience-select");
+    if (audienceSelect) audienceSelect.value = normalizedAudience;
+    getEl("skip-audience-value").textContent = `${originalAudience} → ${normalizedAudience}`;
+    getEl("skip-audience-info").classList.add("is-visible");
+    updateAdaptationConfirmButton();
+    showSuccess(`保持原始目标读者：${normalizedAudience}`);
 }
 
 // 核心场景
@@ -394,31 +459,49 @@ function keepOriginalScene() {
     if (!originalScene) return showError("未找到原始核心场景信息");
     workflowState.selectedCoreScene = originalScene;
     workflowState.keptOriginalScene = true;
+    if (getEl("core-scene-input")) getEl("core-scene-input").value = originalScene;
     getEl("skip-scene-value").textContent = originalScene;
     getEl("skip-scene-info").classList.add("is-visible");
-    getEl("matched-scenes-area").style.display = "none";
+    getEl("matched-scenes-area")?.classList.remove("is-visible");
+    if (getEl("matched-scenes-area")) getEl("matched-scenes-area").style.display = "none";
     updateAdaptationConfirmButton();
     showSuccess("已保持原始核心场景");
 }
 
+function onCoreSceneInputChange(inputEl) {
+    workflowState.selectedCoreScene = (inputEl.value || "").trim();
+    workflowState.keptOriginalScene = false;
+    getEl("skip-scene-info")?.classList.remove("is-visible");
+    updateAdaptationConfirmButton();
+}
+
 async function matchScenesFromLibrary() {
     const analysis = workflowState.outlineAnalysis || {};
-    const originalScene = analysis.original_core_scene || "";
+    const originalScene = analysis.original_core_scene || getEl("core-scene-input")?.value?.trim() || "";
     const worldview = workflowState.selectedWorldview || "";
+    if (!originalScene) return showError("请先保持原始场景或输入核心场景");
     showPageLoading("正在从场景库匹配相似场景...");
     try {
         const data = await postJSON("/api/workflow/match_scenes", { original_scene: originalScene, worldview: worldview, top_k: 10 });
         const container = getEl("new-scene-selection");
         container.innerHTML = "";
-        (data.matched_scenes || []).forEach(scene => {
+        const scenes = data.matched_scenes || [];
+        if (!scenes.length) {
+            container.innerHTML = '<div class="scene-selection__empty">未匹配到相似场景，可直接手动输入核心场景。</div>';
+        }
+        scenes.forEach(scene => {
             const el = document.createElement("div");
             el.className = "scene-option";
             el.dataset.value = scene.name || scene.scene_name || "";
-            el.innerHTML = `<div class="scene-option__name">${escapeHTML(scene.name || scene.scene_name || "")}</div>`;
+            el.innerHTML = `
+                <div class="scene-option__name">${escapeHTML(scene.name || scene.scene_name || "")}</div>
+                ${scene.score != null ? `<div class="scene-option__score">匹配 ${escapeHTML(String(scene.score))}</div>` : ""}
+            `;
             el.addEventListener("click", () => {
                 const sceneName = scene.name || scene.scene_name || "";
                 workflowState.selectedCoreScene = sceneName;
                 workflowState.keptOriginalScene = false;
+                if (getEl("core-scene-input")) getEl("core-scene-input").value = sceneName;
                 getEl("skip-scene-info").classList.remove("is-visible");
                 document.querySelectorAll("#new-scene-selection .scene-option").forEach(opt => {
                     opt.classList.toggle("scene-option--selected", opt.dataset.value === sceneName);
@@ -427,8 +510,9 @@ async function matchScenesFromLibrary() {
             });
             container.appendChild(el);
         });
+        getEl("matched-scenes-area").classList.add("is-visible");
         getEl("matched-scenes-area").style.display = "block";
-        showSuccess(`匹配到 ${(data.matched_scenes || []).length} 个相似场景`);
+        showSuccess(`匹配到 ${scenes.length} 个相似场景`);
     } catch (err) { showError(err.message || "场景匹配失败"); }
     finally { hidePageLoading(); }
 }
@@ -451,51 +535,39 @@ function confirmAdaptationSettings() {
     if (!workflowState.targetAudience) return showError("请选择目标读者");
     if (!workflowState.selectedCoreScene) return showError("请选择核心场景");
 
-    // stage-5 初始化：清空编辑框，隐藏各区域
-    getEl("original-characters-display").value = "";
-    getEl("original-characters-display").readOnly = false;
-    getEl("generated-characters-area").style.display = "none";
-    getEl("skip-character-info").classList.remove("is-visible");
-    getEl("name-replace-tool").style.display = "none";
-    getEl("confirm-character-btn").disabled = true;
-    workflowState.keptOriginalCharacters = false;
-    workflowState.newCharacterBios = null;
+    getEl("original-characters-display")?.focus();
+    showSuccess("改编设定已确认，请在本页选择人物方案");
+}
 
-    switchToStep(5);
-    showSuccess("改编设定已确认，请选择人物方案");
+function confirmMergedAdaptationAndGoOutline() {
+    if (!workflowState.selectedWorldview) return showError("请先选择世界观");
+    if (!workflowState.selectedGenres.length) return showError("请至少选择一个题材");
+    if (!workflowState.targetAudience) return showError("请选择目标读者");
+    if (!workflowState.selectedCoreScene) return showError("请选择核心场景");
+
+    const generated = getEl("new-character-bios")?.value?.trim() || "";
+    const original = getEl("original-characters-display")?.value?.trim() || "";
+    if (generated) {
+        workflowState.newCharacterBios = generated;
+        workflowState.keptOriginalCharacters = false;
+    } else if (original) {
+        workflowState.newCharacterBios = original;
+        workflowState.keptOriginalCharacters = true;
+    }
+    if (!workflowState.newCharacterBios) return showError("请先填写或生成候选人物小传");
+
+    renderStep2SummaryLabels();
+    switchToStep(6);
+    showSuccess("已确认设定与人物，请生成新大纲");
 }
 
 // ========================================
 // Step 5: 人物信息替换
 // ========================================
 function keepOriginalCharacters() {
-    // 从原始大纲提取人物小传
-    let charText = "";
-    if (workflowState.originalOutlineText) {
-        const match = workflowState.originalOutlineText.match(/【六、人物小传】([\s\S]*?)(?=【七、|$)/);
-        if (match) charText = match[1].trim();
-    }
-    if (!charText) {
-        const parsed = workflowState.parsedOutline || {};
-        const originalCharacters = parsed.character_biographies || parsed.character_bios || parsed["人设传记"] || parsed["人物小传"] || parsed["六、人物小传"] || parsed.characters || "";
-        charText = typeof originalCharacters === "string" ? originalCharacters : JSON.stringify(originalCharacters, null, 2);
-    }
-    if (!charText.trim()) return showError("未找到原始人物小传信息");
-
-    // 填入编辑框
-    getEl("original-characters-display").value = charText;
-    getEl("original-characters-display").readOnly = false;
-
-    workflowState.keptOriginalCharacters = true;
-    workflowState.newCharacterBios = charText;
-
-    // 隐藏AI生成区域、隐藏skip-info-box、隐藏姓名替换工具
-    getEl("generated-characters-area").style.display = "none";
-    getEl("skip-character-info").classList.remove("is-visible");
-    getEl("name-replace-tool").style.display = "none";
-
-    getEl("confirm-character-btn").disabled = false;
-    showSuccess("已填入原始人物小传，可编辑后确认");
+    const target = getEl("original-characters-display");
+    if (target) target.value = "";
+    fillOriginalCharactersFromAnalysis({ silent: false });
 }
 
 async function generateCandidateCharacters() {
@@ -504,7 +576,9 @@ async function generateCandidateCharacters() {
     const genre = workflowState.selectedGenres[0] || "";
     const audience = workflowState.targetAudience || "";
     const scene = workflowState.selectedCoreScene || "";
-    showPageLoading("AI 正在生成候选人物小传...");
+    const candidateBtn = document.querySelector("#stage-4 .stage-action-btn--mint");
+    if (candidateBtn) candidateBtn.disabled = true;
+    setTextareaBusy("new-character-bios", "AI 正在生成候选人物小传");
     try {
         const data = await postJSON("/api/workflow/generate_characters", {
             original_characters: originalChars, worldview, genre, audience, core_scene: scene,
@@ -513,15 +587,18 @@ async function generateCandidateCharacters() {
         const newBios = data.character_bios || data.new_characters || "";
         const bioText = typeof newBios === "string" ? newBios : JSON.stringify(newBios, null, 2);
         getEl("new-character-bios").value = bioText;
-        getEl("generated-characters-area").style.display = "block";
-        getEl("name-replace-tool").style.display = "block";
+        if (getEl("name-replace-tool")) getEl("name-replace-tool").style.display = "grid";
         workflowState.keptOriginalCharacters = false;
         workflowState.newCharacterBios = bioText;
-        getEl("skip-character-info").classList.remove("is-visible");
-        getEl("confirm-character-btn").disabled = false;
+        getEl("skip-character-info")?.classList.remove("is-visible");
+        if (getEl("confirm-character-btn")) getEl("confirm-character-btn").disabled = false;
+        updateAllTextareaCounters();
         showSuccess("候选人物小传已生成，可编辑后确认");
     } catch (err) { showError(err.message || "人物生成失败"); }
-    finally { hidePageLoading(); }
+    finally {
+        clearTextareaBusy("new-character-bios");
+        if (candidateBtn) candidateBtn.disabled = false;
+    }
 }
 
 function confirmCharacters() {
@@ -534,11 +611,12 @@ function confirmCharacters() {
         if (edited.trim()) workflowState.newCharacterBios = edited;
     }
     if (!workflowState.newCharacterBios) return showError("请先选择人物方案");
-    // 填充 stage-6 的选择汇总
+    // 填充 stage-6 和顶部 header 的选择汇总
     getEl("outline-worldview-label").textContent = workflowState.selectedWorldview || "—";
     getEl("outline-genre-label").textContent = workflowState.selectedGenres.join("、") || "—";
     getEl("outline-audience-label").textContent = workflowState.targetAudience || "—";
     getEl("outline-scene-label").textContent = workflowState.selectedCoreScene || "—";
+    if (getEl("header-selection-bar")) getEl("header-selection-bar").style.display = "flex";
     switchToStep(6);
     showSuccess("人物已确认，请生成新大纲");
 }
@@ -547,14 +625,18 @@ function confirmCharacters() {
 // Step 6: 新大纲生成
 // ========================================
 async function generateNewOutline() {
+    const outlineCard = getEl("new-outline-result-card");
+    if (outlineCard) outlineCard.style.display = "block";
+    const generateBtn = document.querySelector("#stage-6 .button-group .btn-primary");
     const allOriginal = workflowState.keptOriginalWorldview && workflowState.keptOriginalGenre && workflowState.keptOriginalScene && workflowState.keptOriginalCharacters;
     if (allOriginal) {
         workflowState.newOutlineText = workflowState.originalOutlineText;
         getEl("new-outline-text").value = workflowState.originalOutlineText;
-        getEl("new-outline-result-card").style.display = "block";
+        updateAllTextareaCounters();
         showSuccess("全部保持原样，已输出原始大纲"); return;
     }
-    showPageLoading("AI 正在生成新大纲...");
+    if (generateBtn) generateBtn.disabled = true;
+    setTextareaBusy("new-outline-text", "AI 正在生成新大纲");
     try {
         const data = await postJSON("/api/workflow/generate_new_outline", {
             original_outline: workflowState.originalOutlineText || "",
@@ -572,10 +654,13 @@ async function generateNewOutline() {
         const outlineText = data.final_text || data.new_outline || data.outline || "";
         workflowState.newOutlineText = outlineText;
         getEl("new-outline-text").value = outlineText;
-        getEl("new-outline-result-card").style.display = "block";
+        updateAllTextareaCounters();
         showSuccess("新大纲已生成，可编辑后确认进入正文生成");
     } catch (err) { showError(err.message || "新大纲生成失败"); }
-    finally { hidePageLoading(); }
+    finally {
+        clearTextareaBusy("new-outline-text");
+        if (generateBtn) generateBtn.disabled = false;
+    }
 }
 
 function goToWritingStepFromOutline() {
@@ -588,66 +673,34 @@ function goToWritingStepFromOutline() {
     showSuccess("已进入正文生成步骤");
 }
 
-
-
-// ========================================
-// 人物关系图谱渲染 (保留)
-// ========================================
-function renderRelationshipGraph(container, data) {
-    if (!data || !data.characters || !container) return;
-    const chartDom = typeof container === "string" ? getEl(container) : container;
-    if (!chartDom) return;
-    const chart = echarts.init(chartDom);
-    const groups = [...new Set(data.characters.map((c) => c.group || "默认"))];
-    const nodes = data.characters.map((c) => ({
-        name: c.name, symbolSize: c.importance === "主角" ? 50 : c.importance === "重要" ? 35 : 25,
-        category: groups.indexOf(c.group || "默认"),
-        itemStyle: { color: GROUP_COLOR_POOL[groups.indexOf(c.group || "默认") % GROUP_COLOR_POOL.length] },
-        label: { show: true, fontSize: 12, color: "#e0e6ed" },
-    }));
-    const links = (data.relationships || []).map((r) => ({
-        source: r.source, target: r.target,
-        label: { show: true, formatter: r.relation || "", fontSize: 10, color: "#8892a4" },
-        lineStyle: { color: "#334155", width: 1.5, curveness: 0.2 },
-    }));
-    const categories = groups.map((g, i) => ({ name: g, itemStyle: { color: GROUP_COLOR_POOL[i % GROUP_COLOR_POOL.length] } }));
-    chart.setOption({
-        backgroundColor: "transparent",
-        tooltip: { trigger: "item", backgroundColor: "#1a2332", borderColor: "#334155", textStyle: { color: "#e0e6ed" } },
-        legend: { data: groups, textStyle: { color: "#8892a4" }, top: 10 },
-        series: [{ type: "graph", layout: "force", data: nodes, links, categories, roam: true, force: { repulsion: 300, edgeLength: [100, 200] }, emphasis: { focus: "adjacency", lineStyle: { width: 3 } } }],
-    });
-    window.addEventListener("resize", () => chart.resize());
-    return chart;
-}
-
-
-
 // ========================================
 // 批量姓名替换
 // ========================================
-function batchReplaceName() {
-    const oldName = getEl("old-name-input")?.value?.trim();
-    const newName = getEl("new-name-input")?.value?.trim();
+function batchReplaceName(target = "generated") {
+    const normalizedTarget = target === "original" ? "original" : "generated";
+    const oldName = getEl(`old-name-input-${normalizedTarget}`)?.value?.trim() || getEl("old-name-input")?.value?.trim();
+    const newName = getEl(`new-name-input-${normalizedTarget}`)?.value?.trim() || getEl("new-name-input")?.value?.trim();
     if (!oldName) return showError("请输入要替换的原始姓名");
     if (!newName) return showError("请输入新姓名");
     if (oldName === newName) return showError("新旧姓名相同，无需替换");
     const regex = new RegExp(oldName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
     let totalCount = 0;
-    const originalEl = getEl("original-characters-display");
-    if (originalEl && originalEl.value.includes(oldName)) {
-        const matches = originalEl.value.match(regex); const count = matches ? matches.length : 0;
-        originalEl.value = originalEl.value.replace(regex, newName); totalCount += count;
+    const targetTextareaId = normalizedTarget === "original" ? "original-characters-display" : "new-character-bios";
+    const targetEl = getEl(targetTextareaId);
+    if (targetEl && targetEl.value.includes(oldName)) {
+        const matches = targetEl.value.match(regex);
+        const count = matches ? matches.length : 0;
+        targetEl.value = targetEl.value.replace(regex, newName);
+        totalCount += count;
     }
-    const newBiosEl = getEl("new-character-bios");
-    if (newBiosEl && newBiosEl.value.includes(oldName)) {
-        const matches = newBiosEl.value.match(regex); const count = matches ? matches.length : 0;
-        newBiosEl.value = newBiosEl.value.replace(regex, newName); totalCount += count;
-    }
-    if (workflowState.newCharacterBios && typeof workflowState.newCharacterBios === "string") {
+    if (normalizedTarget === "generated" && workflowState.newCharacterBios && typeof workflowState.newCharacterBios === "string") {
         workflowState.newCharacterBios = workflowState.newCharacterBios.replace(regex, newName);
     }
-    const resultEl = getEl("name-replace-result");
+    if (normalizedTarget === "original" && workflowState.keptOriginalCharacters && targetEl?.value?.trim()) {
+        workflowState.newCharacterBios = targetEl.value;
+    }
+    updateAllTextareaCounters();
+    const resultEl = getEl(`name-replace-result-${normalizedTarget}`) || getEl("name-replace-result");
     if (resultEl) {
         if (totalCount > 0) { resultEl.textContent = `✓ 已将「${oldName}」替换为「${newName}」，共替换 ${totalCount} 处`; resultEl.className = "name-replace-result is-success"; }
         else { resultEl.textContent = `未找到「${oldName}」，请检查姓名是否正确`; resultEl.className = "name-replace-result is-empty"; }

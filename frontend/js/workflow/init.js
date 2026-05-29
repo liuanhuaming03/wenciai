@@ -126,6 +126,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     initFileUpload();
     initTaskSidebarInteractions();
     initChapterEditorEvents();
+    initContextPanelPreference();
+    initTextareaCounters();
+    initTextareaEditorObserver();
     await loadWorkflowMetadata();
     renderHistoryReferencePanel();
     renderHistoryReferenceStatus();
@@ -134,17 +137,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch {
         // 历史参考加载失败不应阻塞主流程
     }
-    hideRelationshipResult();
-    switchToStep(1);
+    showHomeScreen();
 
     try {
         await loadCurrentUser();
-        await loadTaskSidebarList({ autoSelectLatest: true });
-        if (!workflowState.currentTaskId) startNewTaskDraft();
+        await loadTaskSidebarList({ autoSelectLatest: false });
     } catch (err) {
         renderTaskSidebar();
-        showError(err.message || "初始化任务导航失败");
-        startNewTaskDraft();
+        if (!isLocalDebugAuthBypass()) {
+            showError(err.message || "初始化任务导航失败");
+        }
     }
 
     // 启动认证心跳轮询

@@ -18,20 +18,17 @@ const _CURRENT_URL_PARAMS = new URLSearchParams(window.location.search);
 const _USER_ID = _CURRENT_URL_PARAMS.get("user_id");
 const _USER_NICKNAME = _CURRENT_URL_PARAMS.get("nickname");
 function appendUserQuery(url) {
-    if (!_USER_ID) return url;
+    const userId = _USER_ID || (isLocalDebugAuthBypass() ? "999" : "");
+    const nickname = _USER_NICKNAME || (isLocalDebugAuthBypass() ? "LocalDev" : "");
+    if (!userId) return url;
     const sep = url.includes("?") ? "&" : "?";
-    return `${url}${sep}user_id=${encodeURIComponent(_USER_ID)}&nickname=${encodeURIComponent(_USER_NICKNAME || "")}`;
+    return `${url}${sep}user_id=${encodeURIComponent(userId)}&nickname=${encodeURIComponent(nickname)}`;
 }
 const SIDEBAR_COLLAPSED_STORAGE_KEY = "wenciai_task_sidebar_collapsed";
-const SIDEBAR_MIN_WIDTH = 260;
-const SIDEBAR_MAX_WIDTH = 520;
-const SIDEBAR_DEFAULT_WIDTH = 320;
+const SIDEBAR_MIN_WIDTH = 220;
+const SIDEBAR_MAX_WIDTH = 360;
+const SIDEBAR_DEFAULT_WIDTH = 248;
 
-let graphChart = null;
-let originalGraphChart = null;
-let newGraphChart = null;
-
-const GROUP_COLOR_POOL = ["#00d4ff", "#ff006e", "#ffbe0b", "#8892a4", "#00f5d4", "#b24bff", "#39ff14", "#fb5607", "#8338ec", "#3a86ff"];
 const TOTAL_STEPS = 8;
 const TOTAL_PROGRESS_STEPS = 4;
 const MAX_GENRE_SELECTION = 1;
@@ -177,6 +174,43 @@ function hidePageLoading() {
     setTimeout(() => { getEl("page-loading").style.display = "none"; }, 250);
 }
 
+function setTextareaBusy(textareaId, message = "AI 正在处理中...") {
+    const textarea = getEl(textareaId);
+    if (!textarea) return;
+    const host = textarea.closest(".textarea-wrapper") || textarea.parentElement;
+    if (!host) return;
+    host.classList.add("is-textarea-busy");
+    textarea.dataset.previousReadonly = textarea.readOnly ? "1" : "0";
+    textarea.readOnly = true;
+
+    let overlay = host.querySelector(".textarea-busy-overlay");
+    if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.className = "textarea-busy-overlay";
+        host.appendChild(overlay);
+    }
+    overlay.innerHTML = `
+        <div class="textarea-busy-card">
+            <div class="textarea-busy-title">${escapeHTML(message)}</div>
+            <div class="textarea-busy-bar"><span></span></div>
+            <div class="textarea-busy-note">当前文本框已锁定，处理完成后会自动解锁。</div>
+        </div>
+    `;
+}
+
+function clearTextareaBusy(textareaId) {
+    const textarea = getEl(textareaId);
+    if (!textarea) return;
+    const host = textarea.closest(".textarea-wrapper") || textarea.parentElement;
+    if (host) {
+        host.classList.remove("is-textarea-busy");
+        const overlay = host.querySelector(".textarea-busy-overlay");
+        if (overlay) overlay.remove();
+    }
+    textarea.readOnly = textarea.dataset.previousReadonly === "1";
+    delete textarea.dataset.previousReadonly;
+}
+
 // ========================================
 // OAuth 登录状态管理
 // ========================================
@@ -186,7 +220,27 @@ const OAUTH_CONFIG = {
     currentUser: null,
 };
 
+function isLocalDebugAuthBypass() {
+    return window.location.protocol === "file:" ||
+        ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+}
+
+function getLocalDebugUser() {
+    return {
+        user_id: _USER_ID || "999",
+        nickname: _USER_NICKNAME || "LocalDev",
+        roles: ["local"],
+        source: "local_debug",
+    };
+}
+
 async function checkAuthStatus() {
+    if (isLocalDebugAuthBypass()) {
+        const user = getLocalDebugUser();
+        OAUTH_CONFIG.currentUser = user;
+        renderUserInfo(user);
+        return { logged_in: true, user, oauth_enabled: false, local_debug: true };
+    }
     try {
         const res = await fetch(API_BASE + appendUserQuery('/auth/status'), { credentials: 'include' });
         const data = await res.json();
@@ -221,7 +275,10 @@ function redirectToOAuthLogin(authorizeUrl) {
         // 回退：构造默认授权 URL
         const kanbanBase = 'https://manager.tianzhi8888.com';
         const clientId = 'wenci';
-        const redirectUri = encodeURIComponent(window.location.origin + '/auth/callback');
+        const isFilePage = window.location.protocol === "file:";
+        const localBackendOrigin = API_BASE || "http://127.0.0.1:5002";
+        const callbackOrigin = isFilePage ? localBackendOrigin : window.location.origin;
+        const redirectUri = encodeURIComponent(`${callbackOrigin}/auth/callback`);
         window.location.href = `${kanbanBase}/oauth/authorize?clientId=${clientId}&redirectUri=${redirectUri}`;
     }
 }
@@ -238,6 +295,7 @@ async function handleLogout() {
 }
 
 function startAuthHeartbeat() {
+    if (isLocalDebugAuthBypass()) return;
     setInterval(async () => {
         try {
             const status = await checkAuthStatus();
@@ -305,6 +363,114 @@ function createClientTaskId() {
     return `task_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
+function showHomeScreen() {
+    const page = getEl("workflow-page");
+    if (page) page.classList.add("is-home");
+    const breadcrumb = getEl("workflow-breadcrumb");
+    if (breadcrumb) breadcrumb.textContent = "/ 主界面";
+}
+
+function showWorkflowScreen() {
+    const page = getEl("workflow-page");
+    if (page) page.classList.remove("is-home");
+}
+
+function createLocalDebugTaskFromHome(entryStep = "split") {
+    workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId();
+    resetWorkflowForNewTask();
+    workflowState.tasks = workflowState.tasks.length ? workflowState.tasks : [{
+        task_id: workflowState.currentTaskId,
+        task_no: workflowState.currentTaskId,
+        title: "本地调试任务",
+        current_step: "step1_init",
+        current_step_status: "local",
+        gmt_modified: "",
+        last_summary: "本地调试模式，不依赖服务端创建任务",
+        generated_chapters: [],
+    }];
+    renderTaskSidebar();
+    showWorkflowScreen();
+    enterModule(entryStep);
+}
+
+async function createTaskFromHome(entryStep = "split") {
+    if (isLocalDebugAuthBypass()) {
+        createLocalDebugTaskFromHome(entryStep);
+        return;
+    }
+    showPageLoading("正在创建任务...");
+    try {
+        const res = await fetch(API_BASE + appendUserQuery("/api/workflow/task/create"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({
+                entry_step: entryStep,
+                source: "mini_program_home",
+            }),
+        });
+        if (res.status === 404) {
+            workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId();
+            resetWorkflowForNewTask();
+            renderTaskSidebar();
+            showWorkflowScreen();
+            enterModule(entryStep);
+            showSuccess("已新建本地任务草稿");
+            return;
+        }
+        if (res.status === 401) {
+            const authData = await res.json().catch(() => ({}));
+            if (authData.login_required && authData.authorize_url) {
+                showError("登录已过期，正在跳转到看板登录...");
+                setTimeout(() => redirectToOAuthLogin(authData.authorize_url), 1500);
+                return;
+            }
+            throw new Error(authData.error || "未登录");
+        }
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "创建任务失败");
+        workflowState.currentTaskId = data.task_id || workflowState.currentTaskId || createClientTaskId();
+        resetWorkflowForNewTask();
+        await loadTaskSidebarList();
+        showWorkflowScreen();
+        enterModule(entryStep);
+        showSuccess("已新建任务");
+    } catch (err) {
+        showError(err.message || "创建任务失败");
+    } finally {
+        hidePageLoading();
+    }
+}
+
+function resetWorkflowForNewTask() {
+    const nextTaskId = workflowState.currentTaskId;
+    resetStep1Workspace();
+    workflowState.currentTaskId = nextTaskId;
+    resetDownstreamFromWorldview();
+    workflowState.selectedWorldview = "";
+    workflowState.selectedGenres = [];
+    workflowState.targetAudience = "";
+    workflowState.finalFramework = null;
+    workflowState.generatedNovel = null;
+    workflowState.blueprint = {};
+    workflowState.chapterPlan = [];
+    workflowState.chapterDrafts = [];
+    workflowState.introText = "";
+    [
+        "rewrite-framework-text", "novel-title-input", "generated-novel-text",
+        "new-outline-text", "original-characters-display", "new-character-bios",
+        "intro-edit-original", "intro-edit-step2-text", "intro-edit-step3-text",
+    ].forEach((id) => {
+        const el = getEl(id);
+        if (el) el.value = "";
+    });
+    ["novel-generation-card", "generated-novel-card"].forEach((id) => {
+        const el = getEl(id);
+        if (el) el.style.display = "none";
+    });
+    updateAllTextareaCounters();
+}
+
 function clampSidebarWidth(value) {
     return Math.max(SIDEBAR_MIN_WIDTH, Math.min(SIDEBAR_MAX_WIDTH, Number(value) || SIDEBAR_DEFAULT_WIDTH));
 }
@@ -312,9 +478,9 @@ function clampSidebarWidth(value) {
 function loadSidebarPreference() {
     try {
         const savedWidth = Number(localStorage.getItem(SIDEBAR_WIDTH_STORAGE_KEY));
-        const savedCollapsed = localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY);
         workflowState.sidebarWidth = clampSidebarWidth(savedWidth || SIDEBAR_DEFAULT_WIDTH);
-        workflowState.sidebarCollapsed = savedCollapsed === "1";
+        workflowState.sidebarCollapsed = false;
+        localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, "0");
     } catch {
         workflowState.sidebarWidth = SIDEBAR_DEFAULT_WIDTH;
         workflowState.sidebarCollapsed = false;
@@ -332,6 +498,7 @@ function persistSidebarPreference() {
 
 function applySidebarLayout() {
     const shell = document.querySelector(".workflow-shell");
+    const page = getEl("workflow-page");
     const icon = getEl("task-sidebar-toggle-icon");
     if (!shell) return;
     const effectiveSidebarWidth = workflowState.sidebarCollapsed ? 0 : clampSidebarWidth(workflowState.sidebarWidth);
@@ -340,7 +507,8 @@ function applySidebarLayout() {
     shell.style.setProperty("--sidebar-divider-width", `${effectiveDividerWidth}px`);
     shell.classList.toggle("is-sidebar-collapsed", !!workflowState.sidebarCollapsed);
     shell.classList.toggle("is-sidebar-dragging", !!workflowState.sidebarDragging);
-    if (icon) icon.textContent = workflowState.sidebarCollapsed ? "›" : "‹";
+    if (page) page.classList.toggle("is-sidebar-collapsed", !!workflowState.sidebarCollapsed);
+    if (icon) icon.textContent = "‹";
 }
 
 function setSidebarWidth(nextWidth) {
@@ -360,6 +528,8 @@ function applyEditorAssistLayout() {
     const shell = document.querySelector(".workflow-shell");
     const toggle = getEl("editor-assist-toggle");
     if (!shell) return;
+    const shouldShowAssist = Number(workflowState.currentStep) === 7;
+    shell.classList.toggle("is-editor-assist-hidden", !shouldShowAssist);
     shell.classList.toggle("is-editor-assist-collapsed", !!workflowState.editorAssistCollapsed);
     if (toggle) toggle.textContent = workflowState.editorAssistCollapsed ? "‹" : "›";
 }
@@ -520,7 +690,6 @@ function resetStep1Workspace() {
     renderHistoryReferenceBooks();
     renderHistoryReferenceDetail();
     renderHistoryReferenceStatus();
-    hideRelationshipResult();
 }
 
 function renderTaskSidebar() {
@@ -530,29 +699,65 @@ function renderTaskSidebar() {
     if (!userEl || !metaEl || !listEl) return;
     userEl.textContent = workflowState.currentUser
         ? `${workflowState.currentUser.nickname} · ${workflowState.currentUser.user_id}`
-        : "未识别当前用户";
+        : "未识别用户";
     metaEl.textContent = workflowState.currentTaskId
-        ? `当前任务 ID：${workflowState.currentTaskId}`
-        : "点击“新建任务”开始新的第一页处理。";
+        ? `当前：${workflowState.currentTaskId}`
+        : "请选择首页入口或新建任务。";
     if (!workflowState.tasks.length) {
-        listEl.innerHTML = '<div class="task-sidebar__empty">当前用户还没有已保存的历史任务。先处理第一页内容，再点击“保存当前进度”。</div>';
+        listEl.innerHTML = '<div class="task-sidebar__empty">暂无任务记录。</div>';
         return;
     }
-    listEl.innerHTML = workflowState.tasks.map((item) => `
-        <button
-            type="button"
-            class="task-sidebar-card ${String(item.task_id) === String(workflowState.currentTaskId) ? "is-active" : ""}"
-            onclick="selectTaskFromSidebar('${escapeHTML(String(item.task_id))}')"
-        >
-            <div class="task-sidebar-card__title">${escapeHTML(item.title || "未命名任务")}</div>
-            <div class="task-sidebar-card__status">${escapeHTML(item.current_step || "step1_init")} · ${escapeHTML(item.current_step_status || "init")}</div>
-            <div class="task-sidebar-card__time">${escapeHTML(item.gmt_modified || "未保存")}</div>
-            <div class="task-sidebar-card__summary">${escapeHTML(item.last_summary || "暂无摘要")}</div>
-        </button>
-    `).join("");
+    listEl.innerHTML = workflowState.tasks.map((item, index) => {
+        const taskId = String(item.task_id || "");
+        const isActive = taskId === String(workflowState.currentTaskId);
+        const chapters = Array.isArray(item.generated_chapters) ? item.generated_chapters : [];
+        const chapterRows = chapters.length ? `
+            <div class="task-tree__children">
+                ${chapters.map((chapter) => {
+                    const chapterNo = Number(chapter.chapter_no || chapter.chapter || 0);
+                    const title = chapter.title || `已生成的文本第${chapterNo || ""}章`;
+                    return `
+                        <button class="task-tree__chapter" type="button" onclick="selectTaskChapterFromSidebar('${escapeHTML(taskId)}', ${chapterNo || 1})">
+                            <span class="task-tree__branch">□</span>
+                            <span class="task-tree__chapter-title">${escapeHTML(title)}</span>
+                        </button>
+                    `;
+                }).join("")}
+            </div>
+        ` : "";
+        return `
+            <div class="task-tree__item ${isActive ? "is-active" : ""}">
+                <button class="task-tree__task" type="button" onclick="selectTaskFromSidebar('${escapeHTML(taskId)}')">
+                    <span class="task-tree__caret">${chapters.length ? "▾" : "•"}</span>
+                    <span class="task-tree__title">任务${index + 1}: ${escapeHTML(taskId)}</span>
+                </button>
+                ${chapterRows}
+            </div>
+        `;
+    }).join("");
+}
+
+function syncCurrentTaskGeneratedChapters() {
+    if (!workflowState.currentTaskId) return;
+    const task = workflowState.tasks.find((item) => String(item.task_id) === String(workflowState.currentTaskId));
+    if (!task) return;
+    const chapters = (workflowState.chapterDrafts || [])
+        .filter((item) => String(item.text || item.generatedText || "").trim())
+        .map((item) => ({
+            chapter_no: Number(item.chapter),
+            title: `已生成的文本第${Number(item.chapter)}章`,
+            status: item.edited ? "edited" : (item.status || "completed"),
+        }));
+    task.generated_chapters = chapters;
 }
 
 async function loadCurrentUser() {
+    if (isLocalDebugAuthBypass()) {
+        workflowState.currentUser = getLocalDebugUser();
+        renderUserInfo(workflowState.currentUser);
+        renderTaskSidebar();
+        return;
+    }
     workflowState.currentUser = await fetchJSON("/api/me");
     renderTaskSidebar();
 }
@@ -569,17 +774,14 @@ async function loadTaskSidebarList(options = {}) {
 
 function getTaskModuleFromItem(item) {
     const currentStep = String(item?.current_step || "").trim().toLowerCase();
+    if (currentStep === "step4" || currentStep.startsWith("step4")) return "step4";
     if (currentStep === "step3" || currentStep.startsWith("step3")) return "step3";
     if (currentStep === "step2" || currentStep.startsWith("step2")) return "step2";
     return "step1";
 }
 
-function startNewTaskDraft() {
-    workflowState.currentTaskId = createClientTaskId();
-    resetStep1Workspace();
-    switchToStep(1);
-    renderTaskSidebar();
-    showSuccess("已创建新任务草稿，请开始填写第一页内容");
+async function startNewTaskDraft() {
+    await createTaskFromHome("split");
 }
 
 function applyStep1DraftPayload(payload) {
@@ -602,8 +804,6 @@ function applyStep1DraftPayload(payload) {
         : null;
     if (getEl("raw-novel-text")) getEl("raw-novel-text").value = workflowState.rawNovelText;
     if (getEl("input-outline-text")) getEl("input-outline-text").value = workflowState.originalOutlineText || workflowState.splitterResultText;
-    if (workflowState.relationshipData?.characters?.length) renderRelationshipResult(workflowState.relationshipData);
-    else hideRelationshipResult();
     renderHistoryReferenceDates();
     renderHistoryReferenceBooks();
     renderHistoryReferenceStatus();
@@ -626,8 +826,14 @@ async function loadStep1Draft(taskId, options = {}) {
 async function selectTaskFromSidebar(taskId, options = {}) {
     workflowState.currentTaskId = String(taskId || "");
     renderTaskSidebar();
+    showWorkflowScreen();
     const taskItem = workflowState.tasks.find((item) => String(item.task_id) === workflowState.currentTaskId);
     const taskModule = getTaskModuleFromItem(taskItem);
+    if (taskModule === "step4" && typeof loadStep4Draft === "function") {
+        enterIntroEdit();
+        await loadStep4Draft(workflowState.currentTaskId, options);
+        return;
+    }
     if (taskModule === "step3" && typeof loadStep3Draft === "function") {
         await loadStep3Draft(workflowState.currentTaskId, options);
         return;
@@ -637,6 +843,158 @@ async function selectTaskFromSidebar(taskId, options = {}) {
         return;
     }
     await loadStep1Draft(workflowState.currentTaskId, options);
+}
+
+async function selectTaskChapterFromSidebar(taskId, chapterNo) {
+    await selectTaskFromSidebar(taskId, { silent: true });
+    workflowState.selectedDraftChapter = Number(chapterNo) || 1;
+    workflowState.autoFollowDraftChapter = false;
+    if (typeof renderChapterDraftList === "function") renderChapterDraftList();
+    if (typeof renderChapterEditor === "function") renderChapterEditor();
+    if (typeof updateChapterFollowButton === "function") updateChapterFollowButton();
+    switchToStep(7);
+}
+
+function initTextareaCounters() {
+    document.querySelectorAll("textarea").forEach((textarea) => {
+        const parent = ensureTextareaEditor(textarea);
+        if (textarea.dataset.counterReady === "1") return;
+        textarea.dataset.counterReady = "1";
+        if (parent) parent.classList.add("textarea-counter-host");
+        let counter = textarea.parentElement?.querySelector(":scope > .textarea-counter");
+        if (!counter) {
+            counter = document.createElement("div");
+            counter.className = "textarea-counter";
+            counter.setAttribute("aria-hidden", "true");
+            const focusBorder = textarea.nextElementSibling?.classList?.contains("textarea-border")
+                ? textarea.nextElementSibling
+                : null;
+            (focusBorder || textarea).insertAdjacentElement("afterend", counter);
+        }
+        textarea.addEventListener("input", () => {
+            updateTextareaCounter(textarea);
+            updateTextareaLineNumbers(textarea);
+        });
+        textarea.addEventListener("paste", () => {
+            window.setTimeout(() => {
+                updateTextareaCounter(textarea);
+                updateTextareaLineNumbers(textarea);
+            }, 0);
+        });
+        textarea.addEventListener("scroll", () => updateTextareaLineNumbers(textarea));
+        updateTextareaCounter(textarea);
+        updateTextareaLineNumbers(textarea);
+    });
+}
+
+function initTextareaEditorObserver() {
+    if (window.__textareaEditorObserverReady) return;
+    window.__textareaEditorObserverReady = true;
+    document.addEventListener("paste", (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLTextAreaElement)) return;
+        target.style.lineHeight = "1.5";
+        window.setTimeout(() => {
+            ensureTextareaEditor(target);
+            updateTextareaCounter(target);
+            updateTextareaLineNumbers(target);
+        }, 0);
+    }, true);
+    if (!window.MutationObserver) return;
+    const observer = new MutationObserver((mutations) => {
+        let shouldUpdate = false;
+        mutations.forEach((mutation) => {
+            mutation.addedNodes.forEach((node) => {
+                if (node instanceof HTMLTextAreaElement) {
+                    ensureTextareaEditor(node);
+                    shouldUpdate = true;
+                    return;
+                }
+                if (node instanceof HTMLElement && node.querySelector?.("textarea")) {
+                    node.querySelectorAll("textarea").forEach((textarea) => ensureTextareaEditor(textarea));
+                    shouldUpdate = true;
+                }
+            });
+        });
+        if (shouldUpdate) {
+            window.requestAnimationFrame(() => initTextareaCounters());
+        }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+}
+
+function ensureTextareaEditor(textarea) {
+    if (!textarea) return null;
+    textarea.style.lineHeight = "1.5";
+    let host = textarea.parentElement;
+    if (!host?.classList?.contains("textarea-wrapper")) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "textarea-wrapper";
+        host.insertBefore(wrapper, textarea);
+        wrapper.appendChild(textarea);
+        host = wrapper;
+    }
+    host.classList.add("textarea-line-number-host");
+    let lineNumbers = Array.from(host.children).find((node) => node.classList?.contains("textarea-line-numbers"));
+    if (!lineNumbers) {
+        lineNumbers = document.createElement("div");
+        lineNumbers.className = "textarea-line-numbers";
+        lineNumbers.setAttribute("aria-hidden", "true");
+        host.insertBefore(lineNumbers, textarea);
+    }
+    if (window.ResizeObserver && textarea.dataset.lineNumberResizeReady !== "1") {
+        textarea.dataset.lineNumberResizeReady = "1";
+        const resizeObserver = new ResizeObserver(() => {
+            window.requestAnimationFrame(() => updateTextareaLineNumbers(textarea));
+        });
+        resizeObserver.observe(textarea);
+    }
+    return host;
+}
+
+function updateTextareaLineNumbers(textarea) {
+    if (!textarea) return;
+    const host = textarea.parentElement;
+    const lineNumbers = host ? Array.from(host.children).find((node) => node.classList?.contains("textarea-line-numbers")) : null;
+    if (!lineNumbers) return;
+    const lineCount = Math.max(1, String(textarea.value || "").split("\n").length);
+    const currentCount = Number(lineNumbers.dataset.lineCount || "0");
+    if (currentCount !== lineCount) {
+        lineNumbers.innerHTML = Array.from({ length: lineCount }, (_, index) => `<span>${index + 1}</span>`).join("");
+        lineNumbers.dataset.lineCount = String(lineCount);
+    }
+    const style = window.getComputedStyle(textarea);
+    lineNumbers.style.fontSize = style.fontSize;
+    lineNumbers.style.lineHeight = style.lineHeight;
+    lineNumbers.style.paddingTop = style.paddingTop;
+    lineNumbers.style.height = `${textarea.clientHeight}px`;
+    lineNumbers.style.transform = "none";
+    lineNumbers.scrollTop = textarea.scrollTop;
+}
+
+function updateTextareaCounter(textarea) {
+    if (!textarea) return;
+    const counter = textarea.parentElement?.querySelector(":scope > .textarea-counter") || null;
+    const charCount = countDraftChars(textarea.value || "");
+    if (textarea.dataset.counterTarget) {
+        const target = getEl(textarea.dataset.counterTarget);
+        if (target) target.textContent = `${textarea.readOnly || textarea.disabled ? "只读" : "可编辑"} · ${charCount} 字`;
+    }
+    if (!counter) return;
+    if (textarea.readOnly || textarea.disabled) {
+        counter.style.display = "none";
+        return;
+    }
+    counter.style.display = "block";
+    counter.textContent = `${charCount} 字`;
+}
+
+function updateAllTextareaCounters() {
+    document.querySelectorAll("textarea").forEach((textarea) => {
+        ensureTextareaEditor(textarea);
+        updateTextareaCounter(textarea);
+        updateTextareaLineNumbers(textarea);
+    });
 }
 
 function resetDownstreamFromWorldview() {
@@ -651,14 +1009,15 @@ function resetDownstreamFromWorldview() {
     stopWriteJobPolling();
     if (getEl("genre-user-note")) getEl("genre-user-note").value = "";
     // 重置题材区域
-    const genreContainer = getEl("genre-selection");
-    if (genreContainer) genreContainer.innerHTML = "";
+    const genreSelect = getEl("genre-select");
+    if (genreSelect) {
+        genreSelect.innerHTML = '<option value="" disabled selected>请选择题材类型</option>';
+        genreSelect.style.display = "none";
+    }
     const placeholder = getEl("genre-placeholder");
     if (placeholder) placeholder.style.display = "block";
     const preview = getEl("selected-genres-preview");
     if (preview) preview.style.display = "none";
-    const genreCount = getEl("selected-genre-count");
-    if (genreCount) genreCount.textContent = "已选 0 / 1";
     // 重置audience下拉
     const audienceSelect = getEl("audience-select");
     if (audienceSelect) audienceSelect.selectedIndex = 0;
@@ -669,14 +1028,18 @@ function resetDownstreamFromWorldview() {
     if (skipSceneInfo) skipSceneInfo.classList.remove("is-visible");
     // 重置场景匹配区域
     const matchedArea = getEl("matched-scenes-area");
-    if (matchedArea) matchedArea.style.display = "none";
+    if (matchedArea) {
+        matchedArea.classList.remove("is-visible");
+        matchedArea.style.display = "none";
+    }
+    if (getEl("core-scene-input")) getEl("core-scene-input").value = "";
     updateAdaptationConfirmButton();
 }
 
 function hideResultSections() {
     ["environment-candidates-area", "scene-recommendation-card", "character-result-card",
      "storyline-result-card", "framework-result-card", "novel-generation-card",
-     "generated-novel-card", "new-outline-result-card"].forEach((id) => {
+     "generated-novel-card"].forEach((id) => {
         const el = getEl(id); if (el) el.style.display = "none";
     });
 }
@@ -941,6 +1304,8 @@ function renderChapterReferencePreview() {
     const sceneCardView = getEl("chapter-scene-card-view");
     const referenceView = getEl("chapter-reference-view");
     const meta = getEl("chapter-reference-meta");
+    const assistRefView = getEl("editor-assist-reference-view");
+    const assistRefMeta = getEl("editor-assist-reference-meta");
     if (!draft) {
         const isIntro = workflowState.selectedDraftChapter === 0;
         if (sceneCardView) sceneCardView.innerHTML = isIntro
@@ -952,14 +1317,23 @@ function renderChapterReferencePreview() {
         if (meta) meta.textContent = isIntro
             ? "导语基于 novel_introduction 模块，用完整小说 + 爆款导语语料库 + LLM 评审生成。"
             : "生成当前章时检索到的参考片段会显示在这里。";
+        if (assistRefView) assistRefView.innerHTML = '<div class="context-empty">选中章节后可查看对应参考片段</div>';
+        if (assistRefMeta) assistRefMeta.textContent = "";
         return;
     }
     if (sceneCardView) sceneCardView.innerHTML = formatSceneCardView(draft.sceneCard);
-    if (referenceView) referenceView.innerHTML = formatReferenceCards(draft.reference);
+    const referenceHTML = formatReferenceCards(draft.reference);
+    if (referenceView) referenceView.innerHTML = referenceHTML;
+    if (assistRefView) assistRefView.innerHTML = referenceHTML;
     if (meta) {
         const groupItems = draft.reference?.group_items && typeof draft.reference.group_items === "object" ? draft.reference.group_items : {};
         const refCount = Object.values(groupItems).reduce((sum, items) => sum + (Array.isArray(items) ? items.length : 0), 0);
         meta.textContent = refCount ? `当前章已载入 ${refCount} 条参考片段，可边看边修改正文。` : "当前章暂未命中可展示的参考片段。";
+    }
+    if (assistRefMeta) {
+        const groupItems = draft.reference?.group_items && typeof draft.reference.group_items === "object" ? draft.reference.group_items : {};
+        const refCount = Object.values(groupItems).reduce((sum, items) => sum + (Array.isArray(items) ? items.length : 0), 0);
+        assistRefMeta.textContent = refCount ? `当前章命中 ${refCount} 条参考片段` : "当前章暂未命中参考片段";
     }
 }
 
@@ -1021,6 +1395,8 @@ function applyWriteJobStatus(job) {
     if (getEl("generated-novel-title")) getEl("generated-novel-title").textContent = job.title || inferNovelTitle();
     if (getEl("generated-novel-output-path")) getEl("generated-novel-output-path").textContent = job.output_path || "生成中";
     renderChapterDraftList(); renderChapterEditor(); updateChapterFollowButton(); updateMergedNovelPreview();
+    syncCurrentTaskGeneratedChapters();
+    renderTaskSidebar();
     const stopBtn = getEl("stop-generation-btn");
     if (stopBtn) {
         const running = ["running", "queued", "processing"].includes(String(job.status || "").toLowerCase());
@@ -1060,7 +1436,7 @@ function useCurrentFrameworkForWriting() {
 // ========================================
 // 模块入口 & 步骤切换
 // ========================================
-// 新步骤映射: 1=拆解, 2=拆解输入, 3=人物关系(跳过), 4=合并设定页, 5=人物替换, 6=新大纲, 7=AI重写
+// 新步骤映射: 1=拆解, 2=拆解输入, 4=合并设定页, 5=人物替换, 6=新大纲, 7=AI重写
 
 function enterModule(module) {
     if (module === "split") { switchToStep(1); getEl("raw-novel-text")?.focus(); showSuccess("已进入 AI拆解模块"); return; }
@@ -1094,9 +1470,9 @@ function getProgressStepForStage(step) {
 function updateAdaptationSubsteps(step) {
     const container = getEl("adaptation-substeps");
     if (container) {
-        const isAdaptationStage = step >= 2 && step <= 6;
-        container.classList.toggle("is-visible", isAdaptationStage);
-        container.classList.toggle("is-muted", !isAdaptationStage);
+        const inAdaptation = step >= 2 && step <= 6;
+        container.classList.toggle("is-visible", inAdaptation);
+        container.classList.toggle("is-muted", !inAdaptation);
     }
     document.querySelectorAll(".progress-substep").forEach((node) => {
         const stage = Number(node.dataset.stage);
@@ -1108,8 +1484,24 @@ function updateAdaptationSubsteps(step) {
 }
 
 function switchToStep(step) {
+    showWorkflowScreen();
     workflowState.currentStep = step;
     updateEditorWorkbenchMode(step);
+    applyEditorAssistLayout();
+    const breadcrumb = getEl("workflow-breadcrumb");
+    if (breadcrumb) {
+        const labels = {
+            1: "/ AI拆解 / 原文输入",
+            2: "/ AI改编 / 拆解输入",
+            3: "/ AI改编 / 设定与人物",
+            4: "/ AI改编 / 设定与人物",
+            5: "/ AI改编 / 设定与人物",
+            6: "/ AI改编 / 新大纲",
+            7: "/ AI重写",
+            8: "/ 导语优化",
+        };
+        breadcrumb.textContent = labels[step] || "/ 工作台";
+    }
     const progressStep = getProgressStepForStage(step);
     document.querySelectorAll(".progress-step").forEach((node) => {
         const n = Number(node.dataset.step);
@@ -1123,6 +1515,10 @@ function switchToStep(step) {
         const el = getEl(`stage-${i}`);
         if (el) el.style.display = i === step ? "block" : "none";
     }
+    if (step === 6 && getEl("new-outline-result-card")) {
+        getEl("new-outline-result-card").style.display = "block";
+    }
+    updateAllTextareaCounters();
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1313,31 +1709,6 @@ function goToStep2WithHistoricalReference() {
     getEl("input-outline-text")?.focus();
 }
 
-function hideRelationshipResult() {
-    const card = getEl("step1-relationship-card");
-    if (card) card.style.display = "none";
-    if (graphChart) {
-        graphChart.dispose();
-        graphChart = null;
-    }
-}
-
-function renderRelationshipResult(data) {
-    const characters = data.characters || [];
-    const relationships = data.relationships || [];
-    const groups = new Set(characters.map((c) => c.group || "未分组"));
-    getEl("stat-characters").textContent = characters.length;
-    getEl("stat-relations").textContent = relationships.length;
-    getEl("stat-groups").textContent = groups.size;
-    getEl("relationship-summary-text").textContent = data.relationship_summary || "";
-    getEl("step1-relationship-card").style.display = "block";
-    if (graphChart) {
-        graphChart.dispose();
-        graphChart = null;
-    }
-    graphChart = renderRelationshipGraph("graph-chart", data);
-}
-
 // ========================================
 // 元数据
 // ========================================
@@ -1355,7 +1726,15 @@ function initFileUpload() {
         fileInput.addEventListener("change", (e) => {
             const file = e.target.files[0]; if (!file) return;
             const reader = new FileReader();
-            reader.onload = (ev) => { const target = getEl(targetId); if (target) target.value = ev.target.result; showSuccess(`已加载文件：${file.name}`); };
+            reader.onload = (ev) => {
+                const target = getEl(targetId);
+                if (target) {
+                    target.value = ev.target.result;
+                    updateTextareaCounter(target);
+                    updateTextareaLineNumbers(target);
+                }
+                showSuccess(`已加载文件：${file.name}`);
+            };
             reader.readAsText(file);
         });
     }

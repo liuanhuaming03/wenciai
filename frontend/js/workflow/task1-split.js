@@ -6,15 +6,21 @@
 async function splitNovelStep() {
     const rawText = getEl("raw-novel-text").value.trim();
     if (!rawText) return showError("请先粘贴原始小说正文");
-    showPageLoading("AI 正在拆解原文，生成标准化框架...");
+    const splitBtn = getEl("step1-split-btn");
+    if (splitBtn) splitBtn.disabled = true;
+    setTextareaBusy("raw-novel-text", "AI 正在拆解原文，生成标准化框架");
     try {
         const data = await postJSON("/api/pipeline/split", { text: rawText });
         workflowState.rawNovelText = rawText;
         workflowState.splitterResultText = data.split_result || data.result || "";
         getEl("input-outline-text").value = workflowState.splitterResultText;
+        updateAllTextareaCounters();
         switchToStep(2); showSuccess("拆解完成，请检查结果后进入改编工作流");
     } catch (err) { showError(err.message || "拆解失败"); }
-    finally { hidePageLoading(); }
+    finally {
+        clearTextareaBusy("raw-novel-text");
+        if (splitBtn) splitBtn.disabled = false;
+    }
 }
 
 function collectStep1DraftPayload() {

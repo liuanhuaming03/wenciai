@@ -27,10 +27,32 @@ function enterIntroEdit() {
     switchToStep(8);
     hideAllStepCards();
     updateIntroEditStepBar(0);
+    updateIntroInteractionState(0);
     // 如果有已保存的 step4 状态，尝试加载
     if (workflowState.currentTaskId) {
         loadStep4Draft(workflowState.currentTaskId, { silent: true });
     }
+}
+
+function setIntroButtonBusy(buttonId, busy) {
+    const btn = getEl(buttonId);
+    if (!btn) return;
+    btn.disabled = busy;
+    btn.classList.toggle("is-loading", busy);
+}
+
+function updateIntroInteractionState(step) {
+    const activeStep = Number(step) || 0;
+    const workbench = document.querySelector("#stage-8 .intro-workbench");
+    if (workbench) {
+        workbench.dataset.introStep = String(activeStep);
+        workbench.classList.toggle("is-processing", activeStep > 0);
+    }
+    document.querySelectorAll(".intro-tool-btn").forEach((button, index) => {
+        const buttonStep = index + 1;
+        button.classList.toggle("is-active", buttonStep === activeStep || (activeStep === 0 && buttonStep === 1));
+        button.classList.toggle("is-done", buttonStep < activeStep);
+    });
 }
 
 function hideAllStepCards() {
@@ -38,14 +60,16 @@ function hideAllStepCards() {
         const el = getEl(id);
         if (el) el.style.display = "none";
     });
+    const empty = getEl("intro-panel-empty");
+    if (empty) empty.style.display = "block";
 }
 
 async function introEditStep1Generate() {
     const originalText = getEl("intro-edit-original")?.value?.trim();
     if (!originalText) return showError("请先输入或带入原始导语文本");
 
-    const btn = getEl("intro-edit-step1-btn");
-    if (btn) { btn.disabled = true; btn.textContent = "正在生成候选第一句..."; }
+    setIntroButtonBusy("intro-edit-step1-btn", true);
+    updateIntroInteractionState(1);
 
     try {
         const data = await postJSON("/api/workflow/step4/intro/generate_first", {
@@ -78,12 +102,13 @@ async function introEditStep1Generate() {
     } catch (err) {
         showError(err.message || "生成第一句失败");
     } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "生成候选第一句"; }
+        setIntroButtonBusy("intro-edit-step1-btn", false);
+        updateAllTextareaCounters();
     }
 }
 
 function buildCandidateCards(candidates, selectedIdx) {
-    let html = '<div class="intro-edit-step-title">请选择一个第一句</div>';
+    let html = '<div class="intro-edit-step-title">选择候选第一句</div>';
     candidates.forEach((c, i) => {
         const selClass = i === selectedIdx ? ' intro-edit-candidate--selected' : '';
         html += `<div class="intro-edit-candidate${selClass}" data-candidate-idx="${i}">
@@ -116,8 +141,8 @@ async function introEditConfirmStep1() {
     const selectedSentence = candidate.sentence;
     introEditState.selected_first_sentence = selectedSentence;
 
-    const confirmBtn = getEl("intro-edit-confirm-step1-btn");
-    if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = "正在编排..."; }
+    setIntroButtonBusy("intro-edit-confirm-step1-btn", true);
+    updateIntroInteractionState(2);
 
     try {
         const data = await postJSON("/api/workflow/step4/intro/restructure", {
@@ -140,6 +165,9 @@ async function introEditConfirmStep1() {
 
         if (getEl("intro-edit-step2-text")) {
             getEl("intro-edit-step2-text").value = forceNewlineAfterPeriod(restructuredText);
+        }
+        if (getEl("intro-edit-step3-text")) {
+            getEl("intro-edit-step3-text").value = forceNewlineAfterPeriod(restructuredText);
         }
 
         const infoEl = getEl("intro-edit-step2-info");
@@ -169,7 +197,8 @@ async function introEditConfirmStep1() {
     } catch (err) {
         showError(err.message || "结构编排失败");
     } finally {
-        if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = "确认第一句，进入结构编排"; }
+        setIntroButtonBusy("intro-edit-confirm-step1-btn", false);
+        updateAllTextareaCounters();
     }
 }
 
@@ -177,8 +206,8 @@ async function introEditConfirmStep2() {
     const editedDraft = getEl("intro-edit-step2-text")?.value?.trim();
     if (!editedDraft) return showError("请先完成结构编排");
 
-    const confirmBtn = getEl("intro-edit-confirm-step2-btn");
-    if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = "正在润色..."; }
+    setIntroButtonBusy("intro-edit-confirm-step2-btn", true);
+    updateIntroInteractionState(3);
 
     try {
         const data = await postJSON("/api/workflow/step4/intro/polish", {
@@ -243,7 +272,8 @@ async function introEditConfirmStep2() {
     } catch (err) {
         showError(err.message || "逐句润色失败");
     } finally {
-        if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = "确认编排，进入逐句润色"; }
+        setIntroButtonBusy("intro-edit-confirm-step2-btn", false);
+        updateAllTextareaCounters();
     }
 }
 
@@ -283,6 +313,7 @@ async function loadStep4Draft(taskId, options = {}) {
         applyStep4DraftPayload(payload);
         if (!silent) showSuccess(`已载入导语编辑进度: ${payload.title || taskId}`);
     } catch (err) {
+        switchToStep(8);
         if (!silent) showError(err.message || "加载导语编辑保存记录失败");
     }
 }
@@ -305,6 +336,7 @@ function applyStep4DraftPayload(payload) {
             getEl("intro-edit-step3-text").value = introEditState.final_result;
         }
         updateIntroEditStepBar(3);
+        updateIntroInteractionState(3);
     } else if (introEditState.structured_draft) {
         hideAllStepCards();
         showStepCard("intro-edit-step2-card");
@@ -313,6 +345,7 @@ function applyStep4DraftPayload(payload) {
         }
         if (getEl("intro-edit-confirm-step2-btn")) getEl("intro-edit-confirm-step2-btn").style.display = "inline-flex";
         updateIntroEditStepBar(2);
+        updateIntroInteractionState(2);
     } else if (introEditState.candidates?.length) {
         hideAllStepCards();
         showStepCard("intro-edit-step1-card");
@@ -324,6 +357,7 @@ function applyStep4DraftPayload(payload) {
         const confirmBtn = getEl("intro-edit-confirm-step1-btn");
         if (confirmBtn) confirmBtn.style.display = "inline-flex";
         updateIntroEditStepBar(1);
+        updateIntroInteractionState(1);
     }
 }
 
@@ -342,7 +376,14 @@ function copyEditedIntro() {
 
 function showStepCard(id) {
     const card = getEl(id);
-    if (card) card.style.display = "block";
+    if (card) {
+        card.style.display = "block";
+        card.classList.remove("intro-panel-section--enter");
+        void card.offsetWidth;
+        card.classList.add("intro-panel-section--enter");
+    }
+    const empty = getEl("intro-panel-empty");
+    if (empty) empty.style.display = "none";
 }
 
 function updateIntroEditStepBar(currentStep) {

@@ -146,6 +146,7 @@ async function loadStep3Draft(taskId, options = {}) {
         applyStep3DraftPayload(payload);
         if (!silent) showSuccess(`已载入任务：${payload.title || taskId}`);
     } catch (err) {
+        switchToStep(7);
         if (!silent) showError(err.message || "加载第三环节保存记录失败");
     }
 }
@@ -210,6 +211,8 @@ async function saveCurrentChapterDraft(manual = false) {
         draft.edited = true;
         renderChapterEditor();
         updateMergedNovelPreview();
+        syncCurrentTaskGeneratedChapters();
+        renderTaskSidebar();
         if (manual) showSuccess(`第${draft.chapter}章已保存`);
     } catch (err) {
         showError(err.message || "章节保存失败");
@@ -471,13 +474,12 @@ function toggleChapterSidebar() {
 // ========================================
 // 右侧参考面板折叠
 // ========================================
-let _contextPanelCollapsed = false;
+let _contextPanelCollapsed = true;
 
-function toggleContextPanel() {
+function applyContextPanelState() {
     const panel = getEl("chapter-context-panel");
     const icon = document.querySelector(".chapter-context-panel__toggle-icon");
     if (!panel) return;
-    _contextPanelCollapsed = !_contextPanelCollapsed;
     if (_contextPanelCollapsed) {
         panel.classList.add("is-collapsed");
         if (icon) icon.textContent = "▶";
@@ -485,6 +487,26 @@ function toggleContextPanel() {
         panel.classList.remove("is-collapsed");
         if (icon) icon.textContent = "◀";
     }
+}
+
+function initContextPanelPreference() {
+    try {
+        const saved = localStorage.getItem("wenciai_context_panel_collapsed");
+        _contextPanelCollapsed = saved === null ? true : saved === "true";
+    } catch {
+        _contextPanelCollapsed = true;
+    }
+    applyContextPanelState();
+}
+
+function toggleContextPanel() {
+    _contextPanelCollapsed = !_contextPanelCollapsed;
+    try {
+        localStorage.setItem("wenciai_context_panel_collapsed", String(_contextPanelCollapsed));
+    } catch {
+        // localStorage 不可用时，仅保留本次页面状态
+    }
+    applyContextPanelState();
 }
 
 // ========================================
