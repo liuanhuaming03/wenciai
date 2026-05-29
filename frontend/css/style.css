@@ -1274,6 +1274,7 @@ textarea:focus + .textarea-border {
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    border-radius: 0 12px 12px 0;
 }
 
 .chapter-editor-area .chapter-editor-card {
@@ -2455,14 +2456,6 @@ textarea:focus + .textarea-border {
         max-height: calc(100vh - 300px);
     }
 
-    .chapter-context-panel {
-        width: 240px;
-    }
-
-    .chapter-context-pane {
-        max-height: none;
-    }
-
     .workflow-progress {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         row-gap: 18px;
@@ -2523,19 +2516,6 @@ textarea:focus + .textarea-border {
         flex-direction: column;
         min-height: auto;
         max-height: none;
-    }
-
-    .chapter-context-panel {
-        width: 100%;
-        max-height: 400px;
-        border-left: none;
-        border-top: 1px solid rgba(0, 212, 255, 0.12);
-        border-radius: 0 0 12px 12px;
-    }
-
-    .chapter-context-panel.is-collapsed {
-        width: 100%;
-        max-height: 40px;
     }
 
     .chapter-editor-card__header {
@@ -4730,19 +4710,6 @@ body {
     border-radius: 10px 0 0 10px;
 }
 
-.chapter-context-panel {
-    width: 320px;
-    border-radius: 0 10px 10px 0;
-}
-
-.chapter-context-panel.is-collapsed {
-    width: 34px;
-}
-
-.chapter-context-panel__toggle {
-    width: 34px;
-}
-
 .chapter-context-tabs {
     border-radius: 8px;
 }
@@ -4816,8 +4783,7 @@ body {
         max-height: none;
     }
 
-    .chapter-sidebar,
-    .chapter-context-panel {
+    .chapter-sidebar {
         width: 100%;
         border-radius: 8px;
     }
