@@ -205,11 +205,47 @@ def normalize_split_output(text: str) -> str:
             number = splitter.chinese_numeral_to_int(chapter_match.group(1))
             if number:
                 line = f"第{number}章："
+        inline_list_match = re.match(r"^【(核心人物|核心关系)】[:：]\s*(.+)$", line)
+        if inline_list_match:
+            normalized_lines.append(f"【{inline_list_match.group(1)}】")
+            normalized_lines.append(inline_list_match.group(2).strip())
+            continue
         normalized_lines.append(line)
 
     normalized = "\n".join(normalized_lines)
     normalized = re.sub(r"\n{3,}", "\n\n", normalized)
+    normalized = normalize_character_profile_separators(normalized)
     return normalized.strip() + "\n"
+
+
+def normalize_character_profile_separators(text: str) -> str:
+    """Ensure character bio blocks stay separable for outline_schema.parse_character_profiles."""
+    start = text.find("【七、人物小传】")
+    end = text.find("【八、小说大纲】")
+    if start < 0 or end <= start:
+        return text
+
+    prefix = text[:start]
+    section = text[start:end]
+    suffix = text[end:]
+    lines = section.splitlines()
+    fixed: list[str] = []
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        next_line = lines[index + 1].strip() if index + 1 < len(lines) else ""
+        looks_like_name = (
+            index > 0
+            and stripped
+            and "：" not in stripped
+            and ":" not in stripped
+            and not stripped.startswith("【")
+            and len(stripped) <= 18
+            and re.match(r"^定位[:：]", next_line)
+        )
+        if looks_like_name and fixed and fixed[-1].strip():
+            fixed.append("")
+        fixed.append(line)
+    return prefix + "\n".join(fixed).strip() + "\n" + suffix
 
 
 def sanitize_summary_text(text: str, limit: int = 180) -> str:
