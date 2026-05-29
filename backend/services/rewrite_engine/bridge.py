@@ -75,6 +75,7 @@ def generate_novel(
     progress_callback: Callable[[dict], None] | None = None,
     extra_requirement: str = "",
     humanized: bool = False,
+    enable_polish: bool = True,
     intro_text: str = "",
     source_text: str = "",
 ) -> str:
@@ -88,6 +89,7 @@ def generate_novel(
         "input_filename": input_filename or title,
         "extra_requirement": extra_requirement,
         "humanized": bool(humanized),
+        "enable_polish": bool(enable_polish),
         "intro_text": str(intro_text or "").strip(),
         "source_text": str(source_text or "").strip(),
     }

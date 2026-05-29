@@ -43,6 +43,7 @@ def main() -> int:
     model = str(payload.get("model") or "volc").strip() or "volc"
     extra_requirement = str(payload.get("extra_requirement") or "").strip()
     humanized = bool(payload.get("humanized", False))
+    enable_polish = bool(payload.get("enable_polish", True))
     intro_text = str(payload.get("intro_text") or "").strip()
     source_text = str(payload.get("source_text") or "").strip()
     source_file = str(payload.get("source_file") or "").strip()
@@ -95,6 +96,7 @@ def main() -> int:
             input_filename=title,
             extra_requirement=extra_requirement,
             humanized=humanized,
+            enable_polish=enable_polish,
             intro_text=intro_text,
             source_text=source_text,
             max_chapters=max_chapters,
