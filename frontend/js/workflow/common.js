@@ -136,8 +136,7 @@ function initParticles() {
 // ========================================
 function getEl(id) { return document.getElementById(id); }
 
-async function fetchJSON(url) {
-    const res = await fetch(API_BASE + appendUserQuery(url), { credentials: 'include' });
+async function parseJSONResponse(res, fallbackMessage = "请求失败") {
     const text = await res.text();
     let data = {};
     try {
@@ -148,8 +147,13 @@ async function fetchJSON(url) {
             : "接口返回了非 JSON 内容。";
         throw new Error(`${hint} HTTP ${res.status}`);
     }
-    if (!res.ok || data.error) throw new Error(data.error || "请求失败");
+    if (!res.ok || data.error) throw new Error(data.error || fallbackMessage);
     return data;
+}
+
+async function fetchJSON(url) {
+    const res = await fetch(API_BASE + appendUserQuery(url), { credentials: 'include' });
+    return parseJSONResponse(res);
 }
 
 function showToast(msg, isSuccess = false) {
@@ -252,7 +256,7 @@ async function checkAuthStatus() {
     }
     try {
         const res = await fetch(API_BASE + appendUserQuery('/auth/status'), { credentials: 'include' });
-        const data = await res.json();
+        const data = await parseJSONResponse(res, "获取登录状态失败");
         OAUTH_CONFIG.currentUser = data.logged_in ? data.user : null;
         if (data.logged_in) {
             renderUserInfo(data.user);
@@ -333,7 +337,7 @@ async function postJSON(url, payload) {
     });
     // 处理 401 未登录
     if (res.status === 401) {
-        const data = await res.json().catch(() => ({}));
+        const data = await parseJSONResponse(res, "未登录").catch(() => ({}));
         if (data.login_required && data.authorize_url) {
             showError('登录已过期，正在跳转到看板登录...');
             setTimeout(() => redirectToOAuthLogin(data.authorize_url), 1500);
@@ -341,16 +345,14 @@ async function postJSON(url, payload) {
         }
         throw new Error(data.error || '未登录');
     }
-    const data = await res.json();
-    if (!res.ok || data.error) throw new Error(data.error || "请求失败");
-    return data;
+    return parseJSONResponse(res);
 }
 
 // 包装 fetch GET 请求，也处理 401
 async function apiGet(url) {
     const res = await fetch(API_BASE + appendUserQuery(url), { credentials: "include" });
     if (res.status === 401) {
-        const data = await res.json().catch(() => ({}));
+        const data = await parseJSONResponse(res, "未登录").catch(() => ({}));
         if (data.login_required && data.authorize_url) {
             showError('登录已过期，正在跳转到看板登录...');
             setTimeout(() => redirectToOAuthLogin(data.authorize_url), 1500);
@@ -428,7 +430,7 @@ async function createTaskFromHome(entryStep = "split") {
             return;
         }
         if (res.status === 401) {
-            const authData = await res.json().catch(() => ({}));
+            const authData = await parseJSONResponse(res, "未登录").catch(() => ({}));
             if (authData.login_required && authData.authorize_url) {
                 showError("登录已过期，正在跳转到看板登录...");
                 setTimeout(() => redirectToOAuthLogin(authData.authorize_url), 1500);
@@ -436,8 +438,7 @@ async function createTaskFromHome(entryStep = "split") {
             }
             throw new Error(authData.error || "未登录");
         }
-        const data = await res.json();
-        if (!res.ok || data.error) throw new Error(data.error || "创建任务失败");
+        const data = await parseJSONResponse(res, "创建任务失败");
         workflowState.currentTaskId = data.task_id || workflowState.currentTaskId || createClientTaskId();
         resetWorkflowForNewTask();
         await loadTaskSidebarList();
@@ -1424,8 +1425,8 @@ function applyWriteJobStatus(job) {
 async function pollWriteJobStatus(jobId) {
     if (!jobId || workflowState.writePollBusy) return; workflowState.writePollBusy = true;
     try {
-        const res = await fetch(API_BASE + appendUserQuery(`/api/pipeline/write/status/${jobId}`)); const data = await res.json();
-        if (!res.ok || data.error) throw new Error(data.error || "获取正文生成状态失败");
+        const res = await fetch(API_BASE + appendUserQuery(`/api/pipeline/write/status/${jobId}`));
+        const data = await parseJSONResponse(res, "获取正文生成状态失败");
         applyWriteJobStatus(data);
         if (data.status === "completed" || data.status === "error") stopWriteJobPolling();
     } catch (err) { stopWriteJobPolling(); showError(err.message || "获取正文生成状态失败"); }
@@ -1646,8 +1647,7 @@ async function loadHistoricalReferenceDates(options = {}) {
     const previousBookId = preserveSelection ? workflowState.selectedHistoricalBookId : "";
     try {
         const res = await fetch(API_BASE + appendUserQuery('/api/history_reference/dates?max_days=7'));
-        const data = await res.json();
-        if (!res.ok || data.error) throw new Error(data.error || "加载日期失败");
+        const data = await parseJSONResponse(res, "加载日期失败");
         workflowState.historicalReferenceDates = data.dates || [];
         renderHistoryReferenceDates();
         if (workflowState.historicalReferenceDates.length) {
@@ -1678,8 +1678,7 @@ async function selectHistoricalDate(dateText, options = {}) {
     renderHistoryReferenceDetail();
     try {
         const res = await fetch(API_BASE + appendUserQuery(`/api/history_reference/books?date=${encodeURIComponent(dateText)}`));
-        const data = await res.json();
-        if (!res.ok || data.error) throw new Error(data.error || "加载书单失败");
+        const data = await parseJSONResponse(res, "加载书单失败");
         workflowState.historicalReferenceBooks = data.books || [];
         renderHistoryReferenceBooks();
         if (workflowState.historicalReferenceBooks.length) {
@@ -1702,8 +1701,7 @@ async function selectHistoricalBook(bookId, options = {}) {
     try {
         const dateText = workflowState.selectedHistoricalDate;
         const res = await fetch(API_BASE + appendUserQuery(`/api/history_reference/detail?date=${encodeURIComponent(dateText)}&book_id=${encodeURIComponent(bookId)}`));
-        const data = await res.json();
-        if (!res.ok || data.error) throw new Error(data.error || "加载详情失败");
+        const data = await parseJSONResponse(res, "加载详情失败");
         workflowState.historicalReferenceDetail = data;
         renderHistoryReferenceDetail();
     } catch (err) {
@@ -1729,7 +1727,10 @@ function goToStep2WithHistoricalReference() {
 // 元数据
 // ========================================
 async function loadWorkflowMetadata() {
-    try { const res = await fetch(API_BASE + appendUserQuery("/api/workflow/metadata")); workflowState.metadata = await res.json(); }
+    try {
+        const res = await fetch(API_BASE + appendUserQuery("/api/workflow/metadata"));
+        workflowState.metadata = await parseJSONResponse(res, "加载工作流元数据失败");
+    }
     catch { workflowState.metadata = { loaded: false, worldviews: ["现代", "年代", "古代", "未来", "玄幻"], worldview_genre_mapping: {}, worldview_scene_mapping: {}, all_scenes: [], scene_library: [] }; }
 }
 
