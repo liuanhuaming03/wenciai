@@ -420,7 +420,7 @@ async function createTaskFromHome(entryStep = "split") {
                 source: "mini_program_home",
             }),
         });
-        if (res.status === 404) {
+        if (res.status === 404 || res.status === 405) {
             workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId();
             resetWorkflowForNewTask();
             renderTaskSidebar();
