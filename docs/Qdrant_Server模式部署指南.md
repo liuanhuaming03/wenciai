@@ -24,7 +24,7 @@ Storage folder ... is already accessed by another instance of Qdrant client
 SSH 到服务器，进入项目目录：
 
 ```bash
-cd /www/wwwroot/你的项目路径/novel-rewrite-engine
+cd /www/wwwroot/wenciai_v3/novel-rewrite-engine
 bash scripts/start_qdrant_server.sh
 ```
 
@@ -46,10 +46,17 @@ yum install docker -y && systemctl start docker
 
 ## 第二步：重建 RAG 向量数据
 
-另开一个终端，设置 `QDRANT_URL` 后执行重建脚本：
+另开一个终端，推荐直接从项目根目录执行当前一键重建脚本：
 
 ```bash
-cd /www/wwwroot/你的项目路径/novel-rewrite-engine
+cd /www/wwwroot/wenciai_v3
+bash rebuild_rag.sh
+```
+
+如果只想单独运行引擎内部 RAG 重建脚本，再使用：
+
+```bash
+cd /www/wwwroot/wenciai_v3/novel-rewrite-engine
 export QDRANT_URL=http://127.0.0.1:6333
 python3 scripts/rebuild_rag.py
 ```
@@ -78,7 +85,7 @@ QDRANT_URL=http://127.0.0.1:6333
 QDRANT_URL=http://127.0.0.1:6333
 ```
 
-然后重启后端服务。
+然后重启后端服务。日常部署时 `deploy_bt.sh` 会自动注入当前线上默认值。
 
 ---
 
@@ -106,7 +113,7 @@ if col:
 PY
 ```
 
-`collection_ok = True` 且 `count > 0`，说明第三步 AI 重写正文时能正常命中参考片段。
+`collection_ok = True` 且 `count > 0`，说明第三步 AI 重写正文时能正常命中参考片段。也可以打开 `https://wenci.tianzhi8888.com/rag-debug` 和 `https://wenci.tianzhi8888.com/rag-library` 做可视化验证。
 
 ---
 

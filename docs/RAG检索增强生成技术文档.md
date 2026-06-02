@@ -52,12 +52,12 @@ Query 文本 (如 "梗概:现实世界\n题材:都市\n主角:林辰宇\n...")
 
 ## 二、Phase 1: Query 文本向量化
 
-**文件**: `generators/rag/vector_store.py`
+**文件**: `generators/rag/workspace/vector_store.py`
 
 ### 2.1 Dense 向量（稠密语义向量）
 
 ```python
-# vector_store.py:234
+# generators/rag/workspace/vector_store.py
 dense_vector = embedder([query_text])[0]
 ```
 
@@ -69,7 +69,7 @@ dense_vector = embedder([query_text])[0]
 ### 2.2 Sparse 向量（稀疏关键词向量）
 
 ```python
-# vector_store.py:62-72
+# generators/rag/workspace/vector_store.py
 def build_sparse_vector(text: str, max_features: int = 160):
     tokens = _tokenize_sparse(text)  # 中文分词 + bigram/trigram
     for token in tokens:
@@ -90,12 +90,12 @@ def build_sparse_vector(text: str, max_features: int = 160):
 
 ## 三、Phase 2: Qdrant 混合检索
 
-**文件**: `generators/rag/vector_store.py`, `_hybrid_search()` (line 231)
+**文件**: `generators/rag/workspace/vector_store.py`, `_hybrid_search()`
 
 ### 3.1 RRF (Reciprocal Rank Fusion)
 
 ```python
-# vector_store.py:237-255
+# generators/rag/workspace/vector_store.py
 response = client.query_points(
     collection_name=self.collection_name,
     prefetch=[
@@ -133,7 +133,7 @@ RRF_score(d) = Σ 1/(k + rank_i(d))
 ### 3.3 返回结果解析
 
 ```python
-# vector_store.py:265-280
+# generators/rag/workspace/vector_store.py
 {
     "documents":  [[doc1, doc2, ...]],   # 文档文本
     "metadatas":  [[{...}, {...}, ...]], # 元数据 (60+ 字段)
@@ -340,7 +340,7 @@ prompt = template.replace("{rag_context}", rag_context)
 
 | 文件 | 职责 |
 |------|------|
-| `generators/rag/vector_store.py` | Qdrant 适配器：稠密+稀疏+RRF 混合检索、嵌入器初始化 |
+| `generators/rag/workspace/vector_store.py` | Qdrant 适配器：稠密+稀疏+RRF 混合检索、嵌入器初始化 |
 | `generators/rag/runtime/retrieval_pipeline.py` | 查询构建、渐进检索、结果聚合、上下文组装 |
 | `generators/rag/runtime/reranker.py` | 30+ 条规则重排序、综合评分 |
 | `generators/rag/runtime/fewshot_builder.py` | Few-shot 示例构建 |

@@ -1,23 +1,29 @@
 # 数据目录说明
 
-`data/` 是当前生成器的数据和运行产物根目录。现在的口径是：语料、输入、输出、向量库都放在这里；外部下载库先在桌面原目录处理，不直接混入主链路。
+更新日期：2026-06-01
+
+`data/` 是当前生成器的数据根目录。这里放稳定语料、当前重点 `corpus_100`、本次输入、生成输出和本地 RAG 数据。
 
 ## 当前结构
 
 ```text
 data/
-  corpus/        稳定 RAG 语料库，包含正文和梗概拆解
-  corpus_100/    小规模稳定爆款基线库
-  bestsellers/   待清洗的大规模爆款库，暂不直接进入生产 RAG
-  input/         当次待生成的梗概输入
-  output/        生成正文、蓝图、reference、评分和分析报告
-  rag_db/        本地 Qdrant 向量库，可重建，不进 Git
+├── corpus/
+│   ├── bestseller/      # 稳定正文语料
+│   └── outline/         # 稳定梗概拆解语料
+├── corpus_100/
+│   ├── bestseller/      # 当前重点正文语料
+│   └── outline/         # 当前重点梗概库，按真实章节拆解
+├── input/               # 当次待生成输入
+├── output/
+│   └── generated_novels/# 生成正文等结果
+└── rag_db/              # 本地 Qdrant 数据，可重建
 ```
 
 ## 关键约定
 
 - 小说生成输入放 `data/input/`。
 - 小说生成结果放 `data/output/generated_novels/`。
-- 蓝图和章节计划放 `data/output/chapter_blueprints/`。
-- 爆款基线、生成诊断和评分报告放 `data/output/analysis/`、`data/output/scorer_reports/`。
-- `data/bestsellers/` 先做分析、清洗和分类，不直接接入当前 RAG。
+- `corpus_100` 建库前由 `scripts/split_corpus_outlines.py` 按真实章节处理。
+- 线上完整建库从项目根目录运行 `bash rebuild_rag.sh`。
+- `data/rag_db/` 是本地向量库运行数据，可重建，不应作为源代码依赖。

@@ -12,6 +12,7 @@ const API_BASE = (
     (["localhost", "127.0.0.1"].includes(window.location.hostname) && window.location.port && window.location.port !== "5002")
 ) ? "http://127.0.0.1:5002" : "";
 const SIDEBAR_WIDTH_STORAGE_KEY = "wenciai_task_sidebar_width";
+const TASK_TREE_COLLAPSED_STORAGE_KEY = "wenciai_task_tree_collapsed";
 
 // 从当前页面 URL 提取看板注入的用户信息，确保后续 AJAX 请求都带上身份
 const _CURRENT_URL_PARAMS = new URLSearchParams(window.location.search);
@@ -48,6 +49,7 @@ const workflowState = {
     sidebarWidth: SIDEBAR_DEFAULT_WIDTH,
     sidebarCollapsed: false,
     sidebarDragging: false,
+    taskTreeCollapsed: {},
     rawNovelText: "",
     splitterResultText: "",
     originalOutlineText: "",
@@ -488,12 +490,14 @@ function clampSidebarWidth(value) {
 function loadSidebarPreference() {
     try {
         const savedWidth = Number(localStorage.getItem(SIDEBAR_WIDTH_STORAGE_KEY));
+        const savedTreeCollapsed = JSON.parse(localStorage.getItem(TASK_TREE_COLLAPSED_STORAGE_KEY) || "{}");
         workflowState.sidebarWidth = clampSidebarWidth(savedWidth || SIDEBAR_DEFAULT_WIDTH);
-        workflowState.sidebarCollapsed = false;
-        localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, "0");
+        workflowState.sidebarCollapsed = localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY) === "1";
+        workflowState.taskTreeCollapsed = savedTreeCollapsed && typeof savedTreeCollapsed === "object" ? savedTreeCollapsed : {};
     } catch {
         workflowState.sidebarWidth = SIDEBAR_DEFAULT_WIDTH;
         workflowState.sidebarCollapsed = false;
+        workflowState.taskTreeCollapsed = {};
     }
 }
 
@@ -501,6 +505,7 @@ function persistSidebarPreference() {
     try {
         localStorage.setItem(SIDEBAR_WIDTH_STORAGE_KEY, String(workflowState.sidebarWidth));
         localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, workflowState.sidebarCollapsed ? "1" : "0");
+        localStorage.setItem(TASK_TREE_COLLAPSED_STORAGE_KEY, JSON.stringify(workflowState.taskTreeCollapsed || {}));
     } catch {
         // ignore storage failures
     }
@@ -518,7 +523,7 @@ function applySidebarLayout() {
     shell.classList.toggle("is-sidebar-collapsed", !!workflowState.sidebarCollapsed);
     shell.classList.toggle("is-sidebar-dragging", !!workflowState.sidebarDragging);
     if (page) page.classList.toggle("is-sidebar-collapsed", !!workflowState.sidebarCollapsed);
-    if (icon) icon.textContent = "‹";
+    if (icon) icon.textContent = workflowState.sidebarCollapsed ? "›" : "‹";
 }
 
 function setSidebarWidth(nextWidth) {
@@ -532,6 +537,21 @@ function toggleTaskSidebarCollapse() {
     workflowState.sidebarDragging = false;
     applySidebarLayout();
     persistSidebarPreference();
+}
+
+function toggleTaskTreeFromSidebar(taskId) {
+    const normalizedTaskId = String(taskId || "");
+    if (!normalizedTaskId) return;
+    const taskItem = workflowState.tasks.find((item) => String(item.task_id || "") === normalizedTaskId);
+    const chapters = Array.isArray(taskItem?.generated_chapters) ? taskItem.generated_chapters : [];
+    if (chapters.length) {
+        workflowState.taskTreeCollapsed[normalizedTaskId] = !workflowState.taskTreeCollapsed[normalizedTaskId];
+        persistSidebarPreference();
+        renderTaskSidebar();
+    }
+    if (workflowState.currentTaskId !== normalizedTaskId) {
+        selectTaskFromSidebar(normalizedTaskId, { silent: true });
+    }
 }
 
 function applyEditorAssistLayout() {
@@ -721,11 +741,12 @@ function renderTaskSidebar() {
         const taskId = String(item.task_id || "");
         const isActive = taskId === String(workflowState.currentTaskId);
         const chapters = Array.isArray(item.generated_chapters) ? item.generated_chapters : [];
-        const chapterRows = chapters.length ? `
+        const isCollapsed = Boolean(workflowState.taskTreeCollapsed?.[taskId]);
+        const chapterRows = chapters.length && !isCollapsed ? `
             <div class="task-tree__children">
                 ${chapters.map((chapter) => {
                     const chapterNo = Number(chapter.chapter_no || chapter.chapter || 0);
-                    const title = chapter.title || `已生成的文本第${chapterNo || ""}章`;
+                    const title = getChapterDisplayTitle(chapter, chapterNo, `已生成的文本第${chapterNo || ""}章`);
                     return `
                         <button class="task-tree__chapter" type="button" onclick="selectTaskChapterFromSidebar('${escapeHTML(taskId)}', ${chapterNo || 1})">
                             <span class="task-tree__branch">□</span>
@@ -736,9 +757,14 @@ function renderTaskSidebar() {
             </div>
         ` : "";
         return `
-            <div class="task-tree__item ${isActive ? "is-active" : ""}">
-                <button class="task-tree__task" type="button" onclick="selectTaskFromSidebar('${escapeHTML(taskId)}')">
-                    <span class="task-tree__caret">${chapters.length ? "▾" : "•"}</span>
+            <div class="task-tree__item ${isActive ? "is-active" : ""} ${isCollapsed ? "is-collapsed" : ""}">
+                <button
+                    class="task-tree__task"
+                    type="button"
+                    aria-expanded="${chapters.length ? String(!isCollapsed) : "false"}"
+                    onclick="toggleTaskTreeFromSidebar('${escapeHTML(taskId)}')"
+                >
+                    <span class="task-tree__caret">${chapters.length ? (isCollapsed ? "▸" : "▾") : "•"}</span>
                     <span class="task-tree__title">任务${index + 1}: ${escapeHTML(taskId)}</span>
                 </button>
                 ${chapterRows}
@@ -755,7 +781,8 @@ function syncCurrentTaskGeneratedChapters() {
         .filter((item) => String(item.text || item.generatedText || "").trim())
         .map((item) => ({
             chapter_no: Number(item.chapter),
-            title: `已生成的文本第${Number(item.chapter)}章`,
+            title: getChapterDisplayTitle(item, Number(item.chapter), `已生成的文本第${Number(item.chapter)}章`),
+            plot: getChapterConcretePlot(item, Number(item.chapter)),
             status: item.edited ? "edited" : (item.status || "completed"),
         }));
     task.generated_chapters = chapters;
@@ -984,6 +1011,7 @@ function updateTextareaLineNumbers(textarea) {
     lineNumbers.style.fontSize = style.fontSize;
     lineNumbers.style.lineHeight = style.lineHeight;
     lineNumbers.style.paddingTop = style.paddingTop;
+    lineNumbers.style.paddingBottom = style.paddingBottom;
     lineNumbers.style.height = `${textarea.clientHeight}px`;
     lineNumbers.style.transform = "none";
     lineNumbers.scrollTop = textarea.scrollTop;
@@ -1069,6 +1097,78 @@ function getCurrentFrameworkText() {
 }
 function countDraftChars(text) { return String(text || "").replace(/\s+/g, "").length; }
 
+function normalizeChapterNo(value, fallback = 0) {
+    const chapterNo = Number(value);
+    return Number.isFinite(chapterNo) && chapterNo > 0 ? chapterNo : fallback;
+}
+
+function findChapterPlanItem(chapterNo, plan = workflowState.chapterPlan) {
+    const normalized = normalizeChapterNo(chapterNo);
+    if (!normalized || !Array.isArray(plan)) return null;
+    return plan.find((item, index) => {
+        const itemChapter = normalizeChapterNo(item?.chapter || item?.chapter_no || item?.chapterNo, index + 1);
+        return itemChapter === normalized;
+    }) || null;
+}
+
+function isGenericChapterPlot(value) {
+    const text = String(value || "").trim();
+    if (!text) return true;
+    return ["推进剧情", "尚未开始生成", "待生成", "生成中", "已完成"].includes(text);
+}
+
+function getChapterTextSummary(text) {
+    const firstLine = String(text || "")
+        .split(/\n+/)
+        .map((line) => line.trim())
+        .find(Boolean);
+    if (!firstLine) return "";
+    return firstLine.length > 64 ? `${firstLine.slice(0, 64)}…` : firstLine;
+}
+
+function getChapterConcretePlot(item, fallbackChapterNo = 0) {
+    const chapterNo = normalizeChapterNo(item?.chapter || item?.chapter_no || item?.chapterNo, fallbackChapterNo);
+    const planItem = findChapterPlanItem(chapterNo);
+    const candidates = [
+        item?.plot,
+        item?.title,
+        item?.summary?.plot,
+        item?.summary?.summary,
+        item?.summary?.text,
+        planItem?.plot,
+        planItem?.title,
+        planItem?.summary,
+        planItem?.chapter_summary,
+        item?.sceneCard?.opening,
+        item?.scene_card?.opening,
+        getChapterTextSummary(item?.text || item?.generatedText || item?.generated_text),
+    ];
+    return String(candidates.find((value) => !isGenericChapterPlot(value)) || "").trim();
+}
+
+function getChapterDisplayTitle(item, fallbackChapterNo = 0, fallbackText = "") {
+    const concrete = getChapterConcretePlot(item, fallbackChapterNo);
+    if (concrete) return concrete.length > 60 ? `${concrete.slice(0, 60)}…` : concrete;
+    const chapterNo = normalizeChapterNo(item?.chapter || item?.chapter_no || item?.chapterNo, fallbackChapterNo);
+    return fallbackText || (chapterNo ? `第${chapterNo}章` : "未命名章节");
+}
+
+function hydrateChapterDraftsFromPlan(plan = workflowState.chapterPlan) {
+    if (!Array.isArray(workflowState.chapterDrafts) || !workflowState.chapterDrafts.length) return;
+    workflowState.chapterDrafts.forEach((draft) => {
+        const chapterNo = normalizeChapterNo(draft?.chapter);
+        const planItem = findChapterPlanItem(chapterNo, plan);
+        const concretePlot = getChapterConcretePlot(draft, chapterNo);
+        if (isGenericChapterPlot(draft.plot) && concretePlot) draft.plot = concretePlot;
+        if (planItem) {
+            if (!draft.emotion && planItem.emotion) draft.emotion = planItem.emotion;
+            if (!draft.hook && (planItem.hook || planItem.end_hook || planItem.chapter_end_hook)) {
+                draft.hook = planItem.hook || planItem.end_hook || planItem.chapter_end_hook;
+            }
+        }
+    });
+}
+
 function stopWriteJobPolling() {
     if (workflowState.writePollTimer) { clearInterval(workflowState.writePollTimer); workflowState.writePollTimer = null; }
     workflowState.writePollBusy = false;
@@ -1152,7 +1252,7 @@ function renderChapterDraftList() {
         if (Number(item.chapter) === Number(workflowState.selectedDraftChapter)) button.classList.add("is-active");
         const statusClass = item.edited ? "is-edited" : item.status === "completed" ? "is-completed" : item.status === "generating" ? "is-generating" : "";
         const statusText = item.edited ? "已修改" : item.status === "completed" ? "已完成" : item.status === "generating" ? "生成中" : "待生成";
-        const plotText = (item.plot || "").trim() || "尚未开始生成";
+        const plotText = getChapterDisplayTitle(item, item.chapter, "尚未开始生成");
         const displayPlot = plotText.length > 60 ? plotText.slice(0, 60) + "…" : plotText;
         button.innerHTML = `<div class="chapter-draft-item__title">第${item.chapter}章</div><div class="chapter-draft-item__meta">${escapeHTML(displayPlot)}</div><span class="chapter-draft-item__status ${statusClass}">${statusText}</span>`;
         button.addEventListener("click", () => { workflowState.autoFollowDraftChapter = false; workflowState.selectedDraftChapter = item.chapter; renderChapterDraftList(); renderChapterEditor(); updateChapterFollowButton(); });
@@ -1180,11 +1280,12 @@ function renderChapterEditor() {
         else getEl("chapter-editor-save-status").value = "未保存";
     }
     if (getEl("chapter-editor-text") && getEl("chapter-editor-text") !== document.activeElement) getEl("chapter-editor-text").value = draft.text || "";
+    const concretePlot = getChapterConcretePlot(draft, draft.chapter);
     const metaParts = [];
-    if (draft.plot) metaParts.push(`剧情：${draft.plot}`); if (draft.emotion) metaParts.push(`情绪：${draft.emotion}`);
+    if (concretePlot) metaParts.push(`剧情：${concretePlot}`); if (draft.emotion) metaParts.push(`情绪：${draft.emotion}`);
     if (draft.hook) metaParts.push(`钩子：${draft.hook}`); if (draft.edited) metaParts.push("当前章节已手动修改");
     if (getEl("chapter-editor-meta")) getEl("chapter-editor-meta").textContent = metaParts.join(" · ") || "";
-    if (getEl("write-toolbar-plot")) getEl("write-toolbar-plot").textContent = draft.plot || "";
+    if (getEl("write-toolbar-plot")) getEl("write-toolbar-plot").textContent = concretePlot || "";
     renderChapterReferencePreview();
 }
 
@@ -1379,9 +1480,15 @@ function applyWriteJobStatus(job) {
     workflowState.chapterPlan = job.chapter_plan || workflowState.chapterPlan || [];
     if (job.intro_text) workflowState.introText = job.intro_text;
     ensureChapterDrafts(job.chapter_count || (job.chapters || []).length || 10);
+    hydrateChapterDraftsFromPlan(workflowState.chapterPlan);
     (job.chapters || []).forEach((chapterData) => {
         const chapter = getChapterDraft(chapterData.chapter); if (!chapter) return;
-        chapter.status = chapterData.status || chapter.status; chapter.plot = chapterData.plot || chapter.plot;
+        chapter.status = chapterData.status || chapter.status;
+        const planItem = findChapterPlanItem(chapterData.chapter, workflowState.chapterPlan);
+        const incomingPlot = chapterData.plot || planItem?.plot || planItem?.title || "";
+        if (!isGenericChapterPlot(incomingPlot) || isGenericChapterPlot(chapter.plot)) {
+            chapter.plot = incomingPlot || chapter.plot;
+        }
         chapter.emotion = chapterData.emotion || chapter.emotion; chapter.hook = chapterData.hook || chapter.hook;
         chapter.wordCount = Number(chapterData.word_count || chapter.wordCount || 0);
         chapter.checkpointPath = chapterData.checkpoint_path || chapter.checkpointPath || "";
@@ -1400,6 +1507,7 @@ function applyWriteJobStatus(job) {
             else if (chapter.savedTextPath && incomingText === chapter.generatedText) chapter.text = chapter.text;
         }
     });
+    hydrateChapterDraftsFromPlan(workflowState.chapterPlan);
     if (workflowState.autoFollowDraftChapter) workflowState.selectedDraftChapter = getPreferredFollowChapter();
     else if (!getChapterDraft(workflowState.selectedDraftChapter)?.text) {
         const firstCompleted = workflowState.chapterDrafts.find((item) => String(item.text || "").trim());

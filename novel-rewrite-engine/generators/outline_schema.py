@@ -11,7 +11,7 @@ from generators.planning.outline_schema_config import STYLE_TAG_HINTS as _STYLE_
 
 
 OUTLINE_SECTION_RE = re.compile(r"^【([一二三四五六七八九十\d]+)、([^】]+)】\s*$")
-CHAPTER_HEADER_RE = re.compile(r"^第([一二三四五六七八九十\d]+)章[:：]?\s*$")
+CHAPTER_HEADER_RE = re.compile(r"^第([一二三四五六七八九十\d]+)章(?:[:：\s]*(.*))?$")
 STAGE_HEADER_RE = re.compile(r"^第([一二三四五六七八九十\d]+)阶段（([起承转合])）[:：]?\s*(.*)$")
 FIELD_LINE_RE = re.compile(r"^[-•·]?\s*([^：:]{1,16})[:：]\s*(.+)$")
 
@@ -346,6 +346,13 @@ def parse_chapter_cards(text: str, book_id: str, character_profiles: list[dict[s
             if match:
                 attrs[match.group(1).strip()] = match.group(2).strip()
         plot_summary = attrs.get("剧情", "")
+        if not plot_summary:
+            plain_lines = [
+                line.strip().lstrip("-•·").strip()
+                for line in current_lines
+                if line.strip() and not FIELD_LINE_RE.match(line.strip())
+            ]
+            plot_summary = " ".join(plain_lines).strip()
         article_emotion = attrs.get("文章情绪", "").strip()
         reader_emotion = attrs.get("读者情绪", "").strip()
         pacing = attrs.get("本章节奏", "").strip()
@@ -385,6 +392,9 @@ def parse_chapter_cards(text: str, book_id: str, character_profiles: list[dict[s
             flush()
             current_no = _normalize_chapter_no(chapter_match.group(1))
             current_lines = []
+            inline_plot = (chapter_match.group(2) or "").strip()
+            if inline_plot:
+                current_lines.append(f"剧情：{inline_plot}")
             continue
         if current_no:
             current_lines.append(line)

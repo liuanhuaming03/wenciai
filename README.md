@@ -1,202 +1,120 @@
-# 文辞AI — 启动与部署说明书
+# 文辞AI wenciai_v3
 
-## 项目结构
+更新日期：2026-06-01
 
+`wenciai_v3` 是当前文辞AI四阶段小说生产工作台。前端提供 AI拆解、AI改编、AI重写、导语优化四个入口；后端负责 API、任务状态、MySQL 持久化和引擎桥接；`novel-rewrite-engine` 负责正文生成、RAG 检索、trace 和导语生成。
+
+## 当前项目结构
+
+```text
+wenciai_v3/
+├── frontend/
+│   ├── index.html                    # 主工作台，四阶段入口
+│   ├── css/style.css                 # 全局样式和编辑器布局
+│   ├── js/workflow/
+│   │   ├── common.js                 # 通用状态、API、任务、编辑器辅助
+│   │   ├── init.js                   # 页面初始化
+│   │   ├── task1-split.js            # AI拆解
+│   │   ├── task2-adapt.js            # AI改编
+│   │   ├── task3-write.js            # AI重写
+│   │   └── task4-intro-edit.js       # 导语优化
+│   ├── generation_trace.html         # 第三步生成 trace
+│   ├── rag_debug.html                # RAG 调试页
+│   └── rag_library.html              # RAG 库检查页
+├── backend/
+│   ├── app.py                        # Flask 主入口
+│   ├── db/ models/ repositories/     # MySQL ORM 和仓储层
+│   ├── routes/                       # trace/history 等拆分路由
+│   ├── services/                     # workflow、rewrite、intro、RAG 服务
+│   └── tests/                        # 后端测试和快照
+├── novel-rewrite-engine/
+│   ├── scripts/                      # run_generation/backend_generate/rebuild_rag 等入口
+│   ├── generators/                   # 规划、写作、RAG、IO、trace
+│   ├── novel_introduction/           # 根据正文生成导语
+│   ├── data/                         # 输入、语料、RAG DB、生成输出
+│   └── outputs/                      # RAG 导出、trace、评分报告等运行产物
+├── novel-splitter/                   # 第一阶段拆书能力
+├── docs/                             # 当前文档、部署说明、RAG 和数据库说明
+├── deploy_bt.sh                      # 宝塔一键部署
+├── rebuild_rag.sh                    # corpus_100 拆解 + RAG 重建
+└── deploy_qdrant.sh                  # Qdrant Server 部署辅助
 ```
-wenciai/
-├── frontend/                # 前端静态文件
-│   ├── index.html           # 主页面
-│   ├── css/style.css        # 样式
-│   ├── js/main.js           # 主逻辑
-│   └── assets/              # 静态资源
-│
-├── backend/                 # Flask API 后端
-│   ├── app.py               # 主应用（24个API路由，端口5002）
-│   ├── wsgi.py              # WSGI入口
-│   ├── requirements.txt     # Python依赖
-│   ├── venv/                # 虚拟环境
-│   ├── services/            # 业务模块
-│   │   ├── adapter/         # 改编适配器（LLM提取+钩子匹配）
-│   │   ├── splitter/        # 小说拆解引擎
-│   │   └── writer/          # 小说生成器
-│   └── data/                # 数据文件
-│
-├── novel-rewrite-engine/    # 第三部分 AI 重写引擎（独立合入模块）
-│   ├── config/              # 配置
-│   ├── data/                # 最小样例数据
-│   ├── docs/                # 第三部分设计文档
-│   ├── generators/          # 生成主链与 RAG
-│   ├── scorer/              # 评分器
-│   └── scripts/             # 启动脚本
-│
-├── deploy/nginx.conf        # Nginx配置模板
-├── wsgi.py                  # 根目录部署入口
-├── gunicorn_conf.py         # Gunicorn配置
-└── .env                     # 环境变量（API密钥等）
-```
 
-### 第三部分说明
+更完整的文档入口见 [docs/当前项目结构与文档索引.md](docs/当前项目结构与文档索引.md)。
 
-`novel-rewrite-engine/` 是当前第三部分正文生成模块，现已作为独立引擎接入主工作流，由 `backend/services/rewrite_engine` 负责桥接调用。
+## 本地运行
 
-后续如果要和主站后端打通，建议由 `backend` 新增调用层，而不是直接把第三部分代码塞进旧 writer 模块。
-
----
-
-## 一、本地开发启动
-
-### 1. 启动后端
+后端默认端口是 `5002`。
 
 ```bash
-cd /Users/yiye/Desktop/文辞/wenciai/backend
+cd /Users/xiaoruan/Desktop/wenciai_v3/backend
 source venv/bin/activate
 python app.py
 ```
 
-后端将运行在 `http://127.0.0.1:5002`。
-
-### 2. 打开前端
-
-直接用浏览器打开前端页面：
+前端可以直接打开本地静态文件：
 
 ```bash
-open /Users/yiye/Desktop/文辞/wenciai/frontend/index.html
+open /Users/xiaoruan/Desktop/wenciai_v3/frontend/index.html
 ```
 
-或在浏览器地址栏输入：
-```
-file:///Users/yiye/Desktop/文辞/wenciai/frontend/index.html
-```
-
-### 3. 停止后端
+常用健康检查：
 
 ```bash
-lsof -ti:5002 | xargs kill -9
+curl -fsS http://127.0.0.1:5002/api/workflow/metadata
+curl -fsS http://127.0.0.1:5002/api/tasks?user_id=999
 ```
 
-### 4. 后台运行后端（不占用终端）
+## 线上部署
+
+生产路径统一为：
+
+```text
+/www/wwwroot/wenciai_v3
+```
+
+日常部署只走一套命令：
 
 ```bash
-cd /Users/yiye/Desktop/文辞/wenciai/backend
-source venv/bin/activate
-nohup python app.py > /tmp/wenciai_backend.log 2>&1 &
+cd /www/wwwroot/wenciai_v3
+git pull --ff-only origin main
+bash deploy_bt.sh
 ```
 
-查看日志：
-```bash
-tail -f /tmp/wenciai_backend.log
+部署脚本会拉取最新代码、准备后端依赖、注入 RAG/Qdrant 环境变量、重启 Gunicorn 并做健康检查。
+
+## RAG / Qdrant
+
+线上标准配置：
+
+```text
+QDRANT_URL=http://127.0.0.1:6333
+RAG_EMBED_MODEL=/www/data/models/sbert-local
+HF_HUB_OFFLINE=1
+TRANSFORMERS_OFFLINE=1
 ```
 
----
-
-## 二、前端 API 地址切换
-
-前端 `frontend/js/main.js` 第 6 行：
-
-```javascript
-const API_BASE = 'http://localhost:5002';  // 本地开发
-// const API_BASE = '';                    // 生产环境（Nginx同域代理）
-```
-
-- **本地开发**：设为 `'http://localhost:5002'`
-- **生产部署**：设为 `''`（空字符串，由 Nginx 反向代理）
-
----
-
-## 三、宝塔面板生产部署
-
-### 1. 上传代码
-
-将整个 `wenciai/` 目录上传到服务器，例如 `/www/wwwroot/wenciai/`
-
-### 2. 服务器安装依赖
+重建当前 `corpus_100` 向量库：
 
 ```bash
-cd /www/wwwroot/wenciai/backend
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+cd /www/wwwroot/wenciai_v3
+bash rebuild_rag.sh
 ```
 
-### 3. 配置环境变量
+该脚本会按真实章节拆解 `corpus_100`，重建 `tomato_novels` 和 `splitter_outlines`，并导出 `novel-rewrite-engine/outputs/rag_exports/` 供调试页查看。
 
-编辑 `/www/wwwroot/wenciai/.env`，确保 API 密钥正确：
+## 核心调试入口
 
-```env
-ARK_API_KEY=你的火山引擎API密钥
-ARK_BASE_URL=https://ark.cn-beijing.volces.com/api/v3
-ARK_MODEL=deepseek-v3-250324
-```
+- `frontend/generation_trace.html`：查看第三步生成全过程、提示词、RAG 链路、章节输入输出。
+- `frontend/rag_debug.html`：检查检索命中和 Qdrant 状态。
+- `frontend/rag_library.html`：查看 RAG 导出库、标签、记录分布。
+- `backend/output/`：后端运行输出。
+- `novel-rewrite-engine/outputs/rag_traces/`：RAG 和生成 trace。
+- `/www/wwwlogs/python/wenciai_v3/`：线上 Gunicorn 日志。
 
-### 4. 修改前端 API 地址
+## 当前注意事项
 
-将 `frontend/js/main.js` 第 6 行改为：
-
-```javascript
-const API_BASE = '';
-```
-
-### 5. 配置 Nginx
-
-在宝塔面板的网站 Nginx 配置中添加（参考 `deploy/nginx.conf`）：
-
-```nginx
-server {
-    listen 80;
-    server_name 你的域名;
-
-    # 前端静态文件
-    location / {
-        root /www/wwwroot/wenciai/frontend;
-        index index.html;
-        try_files $uri $uri/ /index.html;
-    }
-
-    # API 反向代理到后端
-    location /api/ {
-        proxy_pass http://127.0.0.1:5002;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_read_timeout 300s;
-        proxy_send_timeout 300s;
-    }
-}
-```
-
-### 6. 启动后端（Gunicorn）
-
-```bash
-cd /www/wwwroot/wenciai
-source backend/venv/bin/activate
-gunicorn -c gunicorn_conf.py wsgi:app
-```
-
-或使用宝塔的 Python 项目管理器：
-- 项目路径：`/www/wwwroot/wenciai`
-- 启动命令：`gunicorn -c gunicorn_conf.py wsgi:app`
-- Python 版本：选择 3.9+
-
----
-
-## 四、常用命令速查
-
-| 操作 | 命令 |
-|------|------|
-| 本地启动后端 | `cd backend && source venv/bin/activate && python app.py` |
-| 本地打开前端 | `open frontend/index.html` |
-| 停止后端 | `lsof -ti:5002 \| xargs kill -9` |
-| 查看后端日志 | `tail -f /tmp/wenciai_backend.log` |
-| 测试API是否正常 | `curl http://127.0.0.1:5002/api/workflow/metadata` |
-| 安装新依赖 | `cd backend && source venv/bin/activate && pip install 包名` |
-| 生产启动(Gunicorn) | `gunicorn -c gunicorn_conf.py wsgi:app` |
-
----
-
-## 五、注意事项
-
-1. **首次使用**需确保 `.env` 文件中的 API 密钥已正确配置
-2. 后端端口固定为 **5002**，如需修改请同时修改 `backend/app.py`、`gunicorn_conf.py` 和 Nginx 配置
-3. 本地开发时，前端通过 `file://` 协议打开，CSS/JS 使用相对路径
-4. 生产环境前端由 Nginx 托管，API 通过 `/api/` 路径反向代理到后端
-5. 长时间 AI 生成任务（如逐章写作）的超时时间已设为 300 秒
+- 不再使用旧 `frontend/js/main.js` 单文件模式，工作流逻辑已经拆到 `frontend/js/workflow/`。
+- 不再使用旧 `/www/wwwroot/wenciai` 或 `/www/wwwroot/wenciai_v2` 作为当前部署路径。
+- 第三步 AI重写不再依赖旧蓝图兜底，当前以第二步最终框架、章节规划、原文拆解结果、RAG 参考和章节记忆作为主要输入。
+- 第四步导语优化由 `novel-rewrite-engine/novel_introduction/` 提供能力。

@@ -1,4 +1,4 @@
-# wenciai_v3 唯一标准启动 / 停止 / 重启命令
+# wenciai_v3 项目操作命令
 
 适用环境：
 
@@ -7,13 +7,56 @@
 - Python 虚拟环境：`/www/wwwroot/wenciai_v3/backend/venv`
 - 服务端口：`5002`
 
-本文档的目标只有一个：
+更新日期：2026-06-01
+
+本文档分两层：
+
+1. 日常部署优先使用 `deploy_bt.sh`。
+2. 手动 Gunicorn 命令只用于排障和兜底。
+
+---
+
+## 零、日常最短路径
+
+线上部署：
+
+```bash
+cd /www/wwwroot/wenciai_v3
+git pull --ff-only origin main
+bash deploy_bt.sh
+```
+
+RAG / corpus_100 重建：
+
+```bash
+cd /www/wwwroot/wenciai_v3
+bash rebuild_rag.sh
+```
+
+健康检查：
+
+```bash
+curl -fsS http://127.0.0.1:5002/api/workflow/metadata
+curl -i 'http://127.0.0.1:5002/api/tasks?user_id=223&nickname=小软'
+```
+
+日志：
+
+```bash
+tail -f /www/wwwlogs/python/wenciai_v3/gunicorn_error.log
+```
+
+如果 `deploy_bt.sh` 已经成功，不需要再手动执行后面的 Gunicorn 启停命令。
+
+---
+
+本文档手动命令部分的目标只有一个：
 
 `以后只保留这一套 Gunicorn 控制方式，不再混用宝塔启动、手动 nohup、旧版 wenciai_v2 命令。`
 
 ---
 
-## 一、唯一标准
+## 一、手动 Gunicorn 唯一标准
 
 统一使用下面这个 Gunicorn 启动入口：
 

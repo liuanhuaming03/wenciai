@@ -103,6 +103,7 @@ function applyStep3DraftPayload(payload) {
     };
     workflowState.chapterDrafts = (payload.chapter_drafts || []).map(normalizeSavedChapterDraft);
     ensureChapterDrafts(payload.chapter_count || workflowState.chapterDrafts.length || 10);
+    hydrateChapterDraftsFromPlan(workflowState.chapterPlan);
     workflowState.selectedDraftChapter = Number(payload.selected_draft_chapter || workflowState.selectedDraftChapter || 1);
     workflowState.autoFollowDraftChapter = Boolean(payload.auto_follow_draft_chapter ?? true);
     workflowState.introText = payload.intro_text || "";
@@ -129,6 +130,7 @@ function applyStep3DraftPayload(payload) {
         getEl("generated-novel-card").style.display = "block";
     }
 
+    syncCurrentTaskGeneratedChapters();
     renderTaskSidebar();
     switchToStep(7);
 

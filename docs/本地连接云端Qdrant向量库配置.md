@@ -21,7 +21,7 @@ QDRANT_URL=http://124.174.31.51:6333
 | 文件 | 说明 |
 |------|------|
 | `backend/services/rewrite_engine/bridge.py` | `_build_env()` 使用 `os.environ.copy()`，会透传 `QDRANT_URL` 给子进程，且不在 strip 列表中 |
-| `novel-rewrite-engine/generators/rag/vector_store.py` | 优先读取 `QDRANT_URL` 环境变量，有值则走 Server 模式，无值则回退本地文件模式 |
+| `novel-rewrite-engine/generators/rag/workspace/vector_store.py` | 优先读取 `QDRANT_URL` 环境变量，有值则走 Server 模式，无值则回退本地文件模式 |
 | `novel-rewrite-engine/generators/novel_generator.py` | RAG 初始化时从 `os.getenv("QDRANT_URL")` 读取 |
 
 ## 二、验证连通性

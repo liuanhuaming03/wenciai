@@ -13,6 +13,7 @@
 - `clean_runtime_artifacts.py`：清理 `.DS_Store`、`__pycache__`、`*.pyc` 等运行垃圾。
 - `run_generation.py`：统一小说生成入口，调用 `generators.cli`。
 - `rebuild_rag.py`：一键重建 chunk/outline RAG 并导出工作台数据。
+- `split_corpus_outlines.py`：按真实章节拆解 `corpus_100` 梗概库输入，用于建库，不替代线上第一阶段拆解脚本。
 - `backend_generate.py`：后端第三步写作桥接入口，读取 stdin JSON 并输出 JSONL 进度事件。
 - `audit_unused_code.py`：生成当前链路代码审计清单，输出到 `docs/operations/unused_code_audit.md`。
 - `start_qdrant_server.sh`：启动本地 Qdrant server 模式。
@@ -27,6 +28,7 @@
 - 跑生成：`python3.13 scripts/run_generation.py`
 - 查看 RAG 检索链路：启动主服务后打开 `http://127.0.0.1:5002/rag-debug`
 - 重建 RAG：`python3.13 scripts/rebuild_rag.py`
+- 拆 `corpus_100` 梗概：`python3.13 scripts/split_corpus_outlines.py`
 - 校验配置：`python3.13 scripts/validate_config.py`
 - 审计未使用代码：`python3.13 scripts/audit_unused_code.py`
 

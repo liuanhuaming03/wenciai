@@ -5190,6 +5190,14 @@ textarea {
     grid-template-columns: 14px minmax(0, 1fr);
 }
 
+.task-tree__children {
+    display: block;
+}
+
+.task-tree__item.is-collapsed .task-tree__children {
+    display: none;
+}
+
 .task-tree__caret,
 .task-tree__branch,
 .task-tree__title,
@@ -5878,6 +5886,7 @@ textarea {
 .textarea-line-number-host {
     position: relative;
     overflow: hidden;
+    box-sizing: border-box;
 }
 
 .textarea-line-number-host .workflow-textarea,
@@ -5893,19 +5902,22 @@ textarea {
     z-index: 1;
     top: 1px;
     left: 1px;
-    width: 36px;
+    width: 42px;
+    box-sizing: border-box;
     overflow: hidden;
     border-right: 1px solid var(--figma-line);
     border-radius: 8px 0 0 8px;
     color: var(--figma-soft);
     background: #f8fafc;
     pointer-events: none;
-    text-align: right;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
 }
 
 .textarea-line-numbers span {
     display: block;
-    padding-right: 9px;
+    padding-right: 0;
     font-size: inherit;
     line-height: inherit;
 }
@@ -6988,6 +7000,27 @@ textarea:focus,
     background: rgba(255, 255, 255, 0.92);
     border-color: rgba(92, 151, 198, 0.24);
     box-shadow: inset 0 1px 2px rgba(45, 86, 126, 0.05);
+}
+
+.chapter-editor-card--bare > .textarea-wrapper {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+}
+
+.chapter-editor-card--bare > .textarea-wrapper .chapter-editor-textarea--full {
+    flex: 1;
+    min-height: 0 !important;
+    height: 100%;
+    box-sizing: border-box;
+    padding-left: 60px !important;
+    padding-bottom: 34px;
+    resize: none;
+}
+
+.chapter-editor-card--bare > .textarea-wrapper .textarea-counter {
+    display: none !important;
 }
 
 .chapter-editor-card--bare .chapter-editor-textarea--full:focus {
