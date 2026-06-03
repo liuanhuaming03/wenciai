@@ -287,6 +287,46 @@ def test_pipeline_write_start_reuses_canonical_job_id_for_task(client, monkeypat
     assert "job_task_demo_step3_start" in backend_app.WRITE_JOBS
 
 
+def test_pipeline_write_status_hides_intro_until_job_completed(client, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(backend_app, "persist_write_job_state", lambda _record: None)
+    backend_app.WRITE_JOBS.clear()
+    backend_app.WRITE_JOBS["job_running_intro"] = {
+        "job_id": "job_running_intro",
+        "status": "running",
+        "title": "运行中任务",
+        "current_stage": "正在生成第 3 章",
+        "chapter_count": 10,
+        "completed_chapters": 2,
+        "chapters": [{"chapter": 1, "status": "completed"}],
+        "intro_text": "不应提前暴露的导语",
+    }
+
+    response = client.get("/api/pipeline/write/status/job_running_intro")
+
+    assert response.status_code == 200
+    assert response.get_json()["intro_text"] == ""
+
+
+def test_pipeline_write_status_exposes_intro_after_job_completed(client, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(backend_app, "persist_write_job_state", lambda _record: None)
+    backend_app.WRITE_JOBS.clear()
+    backend_app.WRITE_JOBS["job_completed_intro"] = {
+        "job_id": "job_completed_intro",
+        "status": "completed",
+        "title": "已完成任务",
+        "current_stage": "整本正文生成完成",
+        "chapter_count": 10,
+        "completed_chapters": 10,
+        "chapters": [{"chapter": 1, "status": "completed"}],
+        "intro_text": "完成后可以展示的导语",
+    }
+
+    response = client.get("/api/pipeline/write/status/job_completed_intro")
+
+    assert response.status_code == 200
+    assert response.get_json()["intro_text"] == "完成后可以展示的导语"
+
+
 def test_pipeline_split_writes_step1_splitter_log(client, monkeypatch: pytest.MonkeyPatch):
     class _DummySplitter:
         API_PRESETS = {

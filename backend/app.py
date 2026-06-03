@@ -2185,6 +2185,19 @@ def pipeline_write_start():
     })
 
 
+def should_expose_write_intro(job: dict) -> bool:
+    """Only expose intro text after the full write job is complete."""
+    status = str((job or {}).get("status") or "").strip().lower()
+    if status in {"completed", "done", "success"}:
+        return True
+    try:
+        chapter_count = int((job or {}).get("chapter_count") or 0)
+        completed_chapters = int((job or {}).get("completed_chapters") or 0)
+    except (TypeError, ValueError):
+        return False
+    return chapter_count > 0 and completed_chapters >= chapter_count
+
+
 @app.route("/api/pipeline/write/status/<job_id>", methods=["GET"])
 def pipeline_write_status(job_id: str):
     """返回逐章正文生成任务状态。"""
@@ -2197,6 +2210,8 @@ def pipeline_write_status(job_id: str):
         payload.pop("framework_text", None)
         payload.pop("source_text", None)
         payload.pop("fewshot_examples", None)
+        if not should_expose_write_intro(payload):
+            payload["intro_text"] = ""
         return jsonify(payload)
 
 
