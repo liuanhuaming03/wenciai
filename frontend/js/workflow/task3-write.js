@@ -134,7 +134,8 @@ function applyStep3DraftPayload(payload) {
     renderTaskSidebar();
     switchToStep(7);
 
-    if (workflowState.writeJobId && ["running", "queued", "processing"].includes(String(workflowState.writeJobStatus).toLowerCase())) {
+    updateStopGenerationButton(workflowState.writeJobStatus);
+    if (workflowState.writeJobId && isWriteJobRunningStatus(workflowState.writeJobStatus)) {
         startWriteJobPolling(workflowState.writeJobId);
     } else {
         stopWriteJobPolling();
@@ -182,7 +183,7 @@ async function generateNovelFromFramework() {
         workflowState.chapterPlan = [];
         ensureChapterDrafts(data.chapter_count || 10); renderChapterDraftList(); renderChapterEditor();
         getEl("novel-generation-card").style.display = "block";
-        if (getEl("stop-generation-btn")) getEl("stop-generation-btn").style.display = "inline-flex";
+        updateStopGenerationButton("running");
         autoCollapseStep3Config();
         startWriteJobPolling(jobId); showSuccess("正文生成任务已启动，章节将依次生成");
     } catch (err) { showError(err.message || "正文生成启动失败"); }
@@ -439,9 +440,9 @@ function updateStep3ConfigHint() {
     if (_step3ConfigCollapsed) {
         const title = (getEl("novel-title-input")?.value || inferNovelTitle() || "").trim();
         const framework = (getEl("rewrite-framework-text")?.value || "").trim();
-        hint.textContent = title ? `标题：${title.slice(0, 20)}` : framework ? `框架：${framework.slice(0, 20)}…` : "";
+        hint.textContent = title ? `标题：${title.slice(0, 20)}` : framework ? `框架：${framework.slice(0, 20)}…` : "最终框架、标题与生成接口";
     } else {
-        hint.textContent = "";
+        hint.textContent = "最终框架、标题与生成接口";
     }
 }
 
@@ -519,13 +520,15 @@ async function stopGeneration() {
     if (!jobId) return;
     if (!confirm("确定要中断当前生成任务吗？已生成的章节内容会保留。")) return;
     stopWriteJobPolling();
-    workflowState.writeJobStatus = "stopped";
-    if (getEl("novel-job-status")) getEl("novel-job-status").textContent = "已中断";
-    if (getEl("stop-generation-btn")) getEl("stop-generation-btn").style.display = "none";
-    showSuccess("生成已中断");
     try {
-        await postJSON("/api/pipeline/write/cancel", { job_id: jobId });
+        const data = await postJSON("/api/pipeline/write/cancel", { job_id: jobId });
+        workflowState.writeJobStatus = data.status || "canceled";
+        applyWriteJobStatus(data);
+        showSuccess("生成已中断，已生成章节已保留");
     } catch (e) {
-        // 取消请求失败不影响前端状态
+        workflowState.writeJobStatus = "stopped";
+        if (getEl("novel-job-status")) getEl("novel-job-status").textContent = "已中断";
+        updateStopGenerationButton("stopped");
+        showError(e.message || "中断请求失败，请稍后刷新状态");
     }
 }

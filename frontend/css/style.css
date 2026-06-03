@@ -1449,6 +1449,7 @@ textarea:focus + .textarea-border {
 
 .write-toolbar__row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
 }
@@ -1479,7 +1480,8 @@ textarea:focus + .textarea-border {
     display: flex;
     align-items: center;
     gap: 0;
-    flex-shrink: 0;
+    flex: 1 1 280px;
+    min-width: 0;
 }
 
 .write-toolbar__chapter-title {
@@ -1501,7 +1503,7 @@ textarea:focus + .textarea-border {
 .write-toolbar__stat {
     width: auto;
     min-width: 30px;
-    max-width: 80px;
+    max-width: 128px;
     border: none;
     background: transparent;
     color: var(--text-secondary);
@@ -1514,6 +1516,17 @@ textarea:focus + .textarea-border {
     cursor: default;
 }
 
+#chapter-editor-word-count {
+    flex: 0 0 54px;
+    width: 54px;
+}
+
+#chapter-editor-save-status {
+    flex: 0 0 118px;
+    width: 118px;
+    max-width: 118px;
+}
+
 .write-toolbar__sep {
     color: rgba(255, 255, 255, 0.1);
     margin: 0 5px;
@@ -1523,7 +1536,7 @@ textarea:focus + .textarea-border {
 
 .write-toolbar__spacer {
     flex: 1;
-    min-width: 12px;
+    min-width: 0;
 }
 
 .write-toolbar__plot-row {
@@ -1542,6 +1555,7 @@ textarea:focus + .textarea-border {
 
 /* Compact buttons inside toolbar */
 .write-toolbar .chapter-toolbtn {
+    flex: 0 0 auto;
     min-height: 28px;
     padding: 4px 8px;
     font-size: 0.76rem;
@@ -7903,13 +7917,14 @@ textarea,
     color: #168fe5;
     font-size: 0.72rem;
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: 0;
     margin-bottom: 8px;
 }
 
 .editor-assist-reference-view {
     font-size: 0.76rem;
     line-height: 1.6;
+    min-width: 0;
 }
 
 .editor-assist-reference-view .reference-card {
@@ -7918,6 +7933,7 @@ textarea,
     border-radius: 8px;
     border: 1px solid rgba(88, 159, 215, 0.12);
     background: #fff;
+    min-width: 0;
 }
 
 .editor-assist-reference-view .reference-card__head {
@@ -7928,6 +7944,16 @@ textarea,
     color: #168fe5;
     font-size: 0.72rem;
     font-weight: 800;
+    line-height: 1.35;
+    min-width: 0;
+}
+
+.editor-assist-reference-view .reference-card__head strong {
+    min-width: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    overflow-wrap: anywhere;
 }
 
 .editor-assist-reference-view .reference-card__meta {
@@ -7940,31 +7966,57 @@ textarea,
     margin: 0;
     color: #47596f;
     font-size: 0.74rem;
-    line-height: 1.5;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
+    line-height: 1.58;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .editor-assist-reference-view .reference-group {
     margin-bottom: 4px;
+    min-width: 0;
 }
 
 .editor-assist-reference-view .reference-group summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     color: #47596f;
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 800;
+    line-height: 1.45;
     cursor: pointer;
-    padding: 4px 0;
+    min-height: 36px;
+    padding: 7px 12px 7px 14px;
+    box-sizing: border-box;
+    list-style: none;
+    border-radius: 0;
+    background: transparent;
+    letter-spacing: 0;
+    min-width: 0;
+}
+
+.editor-assist-reference-view .reference-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.editor-assist-reference-view .reference-group summary::marker {
+    content: "";
 }
 
 .editor-assist-reference-view .reference-group summary span {
     color: #8898ad;
-    font-weight: 500;
+    flex: 0 0 auto;
+    font-weight: 700;
     font-size: 0.66rem;
     margin-left: 4px;
+    line-height: 1.4;
+}
+
+.editor-assist-reference-view .reference-group__items {
+    gap: 6px;
 }
 
 .editor-assist-reference-view .context-empty {
@@ -8184,21 +8236,7 @@ textarea,
 
 .workflow-shell.is-sidebar-collapsed .task-sidebar-divider,
 .task-sidebar-divider {
-    display: flex !important;
-    position: fixed !important;
-    z-index: 130 !important;
-    top: 76px !important;
-    left: 248px !important;
-    width: 28px !important;
-    height: 44px !important;
-    align-items: center !important;
-    justify-content: center !important;
-}
-
-.workflow-shell.is-sidebar-collapsed .task-sidebar-divider {
-    left: 12px !important;
-    top: 74px !important;
-    width: 72px !important;
+    display: none !important;
 }
 
 .task-sidebar-divider::before {
@@ -8301,4 +8339,172 @@ textarea,
     #stage-4 .character-panels {
         grid-template-columns: 1fr !important;
     }
+}
+
+/* Keep the editor toolbar beside the brand/navigation to save header height. */
+.workflow-header__main-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.workflow-header__main-row .title,
+.workflow-header__main-row .workflow-breadcrumb,
+.workflow-header__main-row .workflow-progress,
+.workflow-header__main-row .workflow-subprogress {
+    flex: 0 0 auto !important;
+}
+
+.workflow-header__main-row .header-toolbar {
+    display: flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+}
+
+.workflow-header__main-row .header-toolbar .editor-toolbtn,
+.workflow-header__main-row .header-toolbar__label,
+.workflow-header__main-row .header-toolbar__sep {
+    flex: 0 0 auto !important;
+}
+
+.workflow-header > .header-bottom-row {
+    margin-top: 0 !important;
+}
+
+.workflow-header > .header-bottom-row:empty,
+.workflow-header > .header-bottom-row:not(:has(.header-selection-bar:not([style*="display:none"]))) {
+    display: none !important;
+}
+
+@media (max-width: 1320px) {
+    .workflow-header__main-row {
+        flex-wrap: wrap !important;
+    }
+
+    .workflow-header__main-row .header-toolbar {
+        flex-basis: 100% !important;
+        margin-left: 0 !important;
+        justify-content: flex-start !important;
+    }
+}
+
+/* Reclaim the space above stage titles now that the editor mode label is hidden. */
+.workflow-page:not(.is-home) .workflow-main {
+    position: relative !important;
+    padding-top: 56px !important;
+}
+
+.workflow-page:not(.is-home) .editor-quickbar {
+    position: absolute !important;
+    top: 14px !important;
+    left: 0 !important;
+    z-index: 5 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+.workflow-page:not(.is-home) #editor-current-mode {
+    display: none !important;
+}
+
+.workflow-page:not(.is-home) .workflow-stage {
+    min-height: calc(100vh - 56px) !important;
+    padding-top: 24px !important;
+}
+
+.workflow-page:not(.is-home) .stage-header > div:first-child {
+    padding-left: 52px !important;
+}
+
+@media (max-width: 768px) {
+    .workflow-page:not(.is-home) .workflow-main {
+        padding-top: 58px !important;
+    }
+
+    .workflow-page:not(.is-home) .stage-header > div:first-child {
+        padding-left: 0 !important;
+    }
+}
+
+/* Stage 7 writing workspace rhythm: keep config lightweight when collapsed. */
+#stage-7 .stage-header {
+    margin-bottom: 18px !important;
+}
+
+#stage-7 #step3-config-card {
+    margin: 0 0 14px !important;
+    border-radius: 14px !important;
+}
+
+#stage-7 #step3-config-card.is-collapsed {
+    display: inline-flex !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#stage-7 #step3-config-card.is-collapsed .collapsible-header {
+    min-height: 40px !important;
+    padding: 0 14px !important;
+    border: 1px solid rgba(92, 151, 198, 0.24) !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, 0.78) !important;
+    box-shadow: 0 8px 18px rgba(47, 98, 146, 0.06) !important;
+}
+
+#stage-7 #step3-config-card.is-collapsed .collapsible-header:hover {
+    background: #f4fbff !important;
+    border-color: rgba(28, 148, 230, 0.36) !important;
+}
+
+#stage-7 #step3-config-card.is-collapsed .collapsible-header__title {
+    color: #274466 !important;
+    font-size: 13px !important;
+    line-height: 18px !important;
+}
+
+#stage-7 #step3-config-card.is-collapsed .collapsible-header__hint {
+    max-width: 260px !important;
+    margin-left: 8px !important;
+    color: #7c8ca3 !important;
+    font-size: 12px !important;
+}
+
+#stage-7 #step3-config-card:not(.is-collapsed) {
+    padding: 0 !important;
+    background: rgba(255, 255, 255, 0.76) !important;
+    border: 1px solid rgba(88, 159, 215, 0.18) !important;
+}
+
+#stage-7 #step3-config-card:not(.is-collapsed) .collapsible-header {
+    padding: 14px 18px !important;
+}
+
+#stage-7 #step3-config-card:not(.is-collapsed) .collapsible-body {
+    padding: 18px !important;
+}
+
+#stage-7 #novel-generation-card {
+    margin-top: 0 !important;
+}
+
+#stage-7 #novel-generation-card.stage-card {
+    padding: 18px 20px 20px !important;
+    border-radius: 14px !important;
+}
+
+#stage-7 .chapter-workspace {
+    margin-top: 10px !important;
+    min-height: calc(100vh - 330px) !important;
 }

@@ -15,6 +15,7 @@
     "default_model": "deepseek",
     "retry_times": 3,
     "retry_sleep": 2,
+    "timeout": 45,
     "supported_models": [
       "deepseek",
       "doubao",

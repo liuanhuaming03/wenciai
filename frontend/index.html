@@ -6,7 +6,7 @@
     <title>文辞AI</title>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <link rel="stylesheet" href="css/style.css?v=20260601-editor1">
+    <link rel="stylesheet" href="css/style.css?v=20260603-ui-fixes2">
 </head>
 <body>
     <canvas id="particles-canvas"></canvas>
@@ -14,39 +14,39 @@
     <div class="main-container workflow-page is-home" id="workflow-page">
         <header class="header workflow-header">
             <div class="header-glow"></div>
-            <h1 class="title" aria-label="文辞AI">
-                <span class="title-icon">✦</span>
-                文辞AI
-                <span class="title-icon">✦</span>
-            </h1>
-            <span class="workflow-breadcrumb" id="workflow-breadcrumb">/ 主界面</span>
-            <nav class="workflow-progress" id="workflow-progress">
-                <div class="progress-step is-active" data-step="1" role="button" tabindex="0" onclick="enterModule('split')">
-                    <span class="progress-step__index">1</span>
-                    <span class="progress-step__label">AI拆解</span>
-                </div>
-                <div class="progress-line"></div>
-                <div class="progress-step" data-step="2" role="button" tabindex="0" onclick="enterModule('adapt')">
-                    <span class="progress-step__index">2</span>
-                    <span class="progress-step__label">AI改编</span>
-                </div>
-                <div class="progress-line"></div>
-                <div class="progress-step" data-step="3" role="button" tabindex="0" onclick="enterModule('write')">
-                    <span class="progress-step__index">3</span>
-                    <span class="progress-step__label">AI重写</span>
-                </div>
-                <div class="progress-line"></div>
-                <div class="progress-step" data-step="4" role="button" tabindex="0" onclick="enterModule('intro')">
-                    <span class="progress-step__index">4</span>
-                    <span class="progress-step__label">导语优化</span>
-                </div>
-            </nav>
-            <nav class="workflow-subprogress" id="adaptation-substeps">
-                <span class="progress-substep" data-stage="4">改编设定</span>
-                <span class="progress-substep" data-stage="5">人物替换</span>
-                <span class="progress-substep" data-stage="6">新大纲生成</span>
-            </nav>
-            <div class="header-bottom-row">
+            <div class="workflow-header__main-row">
+                <h1 class="title" aria-label="文辞AI">
+                    <span class="title-icon">✦</span>
+                    文辞AI
+                    <span class="title-icon">✦</span>
+                </h1>
+                <span class="workflow-breadcrumb" id="workflow-breadcrumb">/ 主界面</span>
+                <nav class="workflow-progress" id="workflow-progress">
+                    <div class="progress-step is-active" data-step="1" role="button" tabindex="0" onclick="enterModule('split')">
+                        <span class="progress-step__index">1</span>
+                        <span class="progress-step__label">AI拆解</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2" role="button" tabindex="0" onclick="enterModule('adapt')">
+                        <span class="progress-step__index">2</span>
+                        <span class="progress-step__label">AI改编</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3" role="button" tabindex="0" onclick="enterModule('write')">
+                        <span class="progress-step__index">3</span>
+                        <span class="progress-step__label">AI重写</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="4" role="button" tabindex="0" onclick="enterModule('intro')">
+                        <span class="progress-step__index">4</span>
+                        <span class="progress-step__label">导语优化</span>
+                    </div>
+                </nav>
+                <nav class="workflow-subprogress" id="adaptation-substeps">
+                    <span class="progress-substep" data-stage="4">改编设定</span>
+                    <span class="progress-substep" data-stage="5">人物替换</span>
+                    <span class="progress-substep" data-stage="6">新大纲生成</span>
+                </nav>
                 <div class="header-toolbar" id="header-toolbar">
                     <span class="header-toolbar__label">沉浸编辑台</span>
                     <button class="editor-toolbtn" type="button" onclick="focusPrimaryEditor()">聚焦编辑</button>
@@ -56,6 +56,8 @@
                     <button class="editor-toolbtn editor-toolbtn--tab" type="button" data-editor-tab="profile" onclick="toggleEditorPanelTab('profile')">人物设定</button>
                     <button class="editor-toolbtn editor-toolbtn--tab" type="button" data-editor-tab="suggestions" onclick="toggleEditorPanelTab('suggestions')">生成建议</button>
                 </div>
+            </div>
+            <div class="header-bottom-row">
                 <div class="header-selection-bar" id="header-selection-bar" style="display:none;">
                     <span class="header-selection-bar__item"><span class="header-selection-bar__label">世界观</span><span class="header-selection-bar__value" id="outline-worldview-label">—</span></span>
                     <span class="header-selection-bar__item"><span class="header-selection-bar__label">题材</span><span class="header-selection-bar__value" id="outline-genre-label">—</span></span>
@@ -134,7 +136,7 @@
                 >
                     <span id="task-sidebar-toggle-icon">‹</span>
                 </button>
-                <span id="editor-current-mode">拆解编辑</span>
+                <span id="editor-current-mode" hidden></span>
             </div>
             <!-- ====== Stage 1: AI拆解 ====== -->
             <section class="workflow-stage" id="stage-1">
@@ -576,6 +578,7 @@
                     <div class="collapsible-header" onclick="toggleStep3Config()">
                         <span class="collapsible-header__icon" id="step3-config-arrow">▼</span>
                         <span class="collapsible-header__title">输入配置</span>
+                        <span class="collapsible-header__hint" id="step3-config-hint">最终框架、标题与生成接口</span>
                     </div>
                     <div class="collapsible-body" id="step3-config-body">
                     <label class="field-label" for="rewrite-framework-text">最终框架输入</label>
@@ -965,11 +968,11 @@
         </div>
     </div>
 
-    <script src="js/workflow/common.js?v=20260601-editor1"></script>
-    <script src="js/workflow/task1-split.js?v=20260601-editor1"></script>
-    <script src="js/workflow/task2-adapt.js?v=20260601-editor1"></script>
-    <script src="js/workflow/task3-write.js?v=20260601-editor1"></script>
-    <script src="js/workflow/task4-intro-edit.js?v=20260601-editor1"></script>
-    <script src="js/workflow/init.js?v=20260601-editor1"></script>
+    <script src="js/workflow/common.js?v=20260603-ui-fixes2"></script>
+    <script src="js/workflow/task1-split.js?v=20260603-ui-fixes2"></script>
+    <script src="js/workflow/task2-adapt.js?v=20260603-ui-fixes2"></script>
+    <script src="js/workflow/task3-write.js?v=20260603-ui-fixes2"></script>
+    <script src="js/workflow/task4-intro-edit.js?v=20260603-ui-fixes2"></script>
+    <script src="js/workflow/init.js?v=20260603-ui-fixes2"></script>
 </body>
 </html>

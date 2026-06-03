@@ -622,17 +622,8 @@ function copyActiveEditorText() {
 function updateEditorWorkbenchMode(step) {
     const modeEl = getEl("editor-current-mode");
     if (!modeEl) return;
-    const labelMap = {
-        1: "当前：原文拆解",
-        2: "当前：拆解稿编辑",
-        3: "当前：人物关系",
-        4: "当前：改编设定",
-        5: "当前：人物替换",
-        6: "当前：新大纲编辑",
-        7: "当前：正文重写",
-        8: "当前：导语优化",
-    };
-    modeEl.textContent = labelMap[step] || "当前：编辑";
+    modeEl.textContent = "";
+    modeEl.style.display = "none";
 }
 
 function initTaskSidebarInteractions() {
@@ -746,7 +737,7 @@ function renderTaskSidebar() {
             <div class="task-tree__children">
                 ${chapters.map((chapter) => {
                     const chapterNo = Number(chapter.chapter_no || chapter.chapter || 0);
-                    const title = getChapterDisplayTitle(chapter, chapterNo, `已生成的文本第${chapterNo || ""}章`);
+                    const title = getTaskSidebarChapterTitle(chapter, chapterNo);
                     return `
                         <button class="task-tree__chapter" type="button" onclick="selectTaskChapterFromSidebar('${escapeHTML(taskId)}', ${chapterNo || 1})">
                             <span class="task-tree__branch">□</span>
@@ -782,6 +773,7 @@ function syncCurrentTaskGeneratedChapters() {
         .map((item) => ({
             chapter_no: Number(item.chapter),
             title: getChapterDisplayTitle(item, Number(item.chapter), `已生成的文本第${Number(item.chapter)}章`),
+            sidebar_title: getTaskSidebarChapterTitle(item, Number(item.chapter)),
             plot: getChapterConcretePlot(item, Number(item.chapter)),
             status: item.edited ? "edited" : (item.status || "completed"),
         }));
@@ -1153,6 +1145,61 @@ function getChapterDisplayTitle(item, fallbackChapterNo = 0, fallbackText = "") 
     return fallbackText || (chapterNo ? `第${chapterNo}章` : "未命名章节");
 }
 
+function formatChineseChapterNo(value) {
+    const chapterNo = normalizeChapterNo(value);
+    if (!chapterNo) return "本章";
+    const digits = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+    if (chapterNo <= 10) return `第${chapterNo === 10 ? "十" : digits[chapterNo]}章`;
+    if (chapterNo < 20) return `第十${digits[chapterNo % 10]}章`;
+    if (chapterNo < 100) {
+        const tens = Math.floor(chapterNo / 10);
+        const ones = chapterNo % 10;
+        return `第${digits[tens]}十${ones ? digits[ones] : ""}章`;
+    }
+    return `第${chapterNo}章`;
+}
+
+function normalizeSidebarChapterTitle(value) {
+    let text = String(value || "").trim();
+    if (!text || isGenericChapterPlot(text)) return "";
+    text = text
+        .replace(/^第[一二三四五六七八九十百千万\d]+章[：:、\s-]*/u, "")
+        .replace(/^已生成的文本第\d+章[：:、\s-]*/u, "")
+        .trim();
+    if (!text || isGenericChapterPlot(text)) return "";
+    const firstLine = text.split(/\n+/).map((line) => line.trim()).find(Boolean) || "";
+    const sentenceCut = firstLine.search(/[。！？；;.!?]/);
+    const commaCut = firstLine.search(/[，,、]/);
+    let title = firstLine;
+    if (sentenceCut > 0) title = firstLine.slice(0, sentenceCut);
+    else if (commaCut > 8) title = firstLine.slice(0, commaCut);
+    title = title.replace(/\s+/g, " ").trim();
+    return title.length > 22 ? `${title.slice(0, 22)}…` : title;
+}
+
+function getTaskSidebarChapterTitle(item, fallbackChapterNo = 0) {
+    const chapterNo = normalizeChapterNo(item?.chapter || item?.chapter_no || item?.chapterNo, fallbackChapterNo);
+    const planItem = findChapterPlanItem(chapterNo);
+    const candidates = [
+        item?.sidebar_title,
+        item?.chapter_title,
+        item?.chapterTitle,
+        item?.name,
+        planItem?.chapter_title,
+        planItem?.chapterTitle,
+        planItem?.title,
+        planItem?.name,
+        item?.plot,
+        planItem?.plot,
+        item?.title,
+        getChapterTextSummary(item?.text || item?.generatedText || item?.generated_text),
+        item?.stage_label,
+        planItem?.stage_label,
+    ];
+    const title = candidates.map(normalizeSidebarChapterTitle).find(Boolean) || "未命名章节";
+    return `${formatChineseChapterNo(chapterNo)}：${title}`;
+}
+
 function hydrateChapterDraftsFromPlan(plan = workflowState.chapterPlan) {
     if (!Array.isArray(workflowState.chapterDrafts) || !workflowState.chapterDrafts.length) return;
     workflowState.chapterDrafts.forEach((draft) => {
@@ -1174,6 +1221,31 @@ function stopWriteJobPolling() {
     workflowState.writePollBusy = false;
     if (getEl("stop-generation-btn")) getEl("stop-generation-btn").style.display = "none";
 }
+
+function isWriteJobRunningStatus(status) {
+    return ["running", "queued", "processing", "generating"].includes(String(status || "").toLowerCase());
+}
+
+function updateStopGenerationButton(status = workflowState.writeJobStatus) {
+    const stopBtn = getEl("stop-generation-btn");
+    if (!stopBtn) return;
+    stopBtn.style.display = isWriteJobRunningStatus(status) ? "inline-flex" : "none";
+}
+
+function formatChapterSavedTime(value) {
+    if (!value) return "";
+    const raw = Number(value);
+    let date;
+    if (Number.isFinite(raw)) {
+        date = new Date(raw < 100000000000 ? raw * 1000 : raw);
+    } else {
+        date = new Date(value);
+    }
+    if (Number.isNaN(date.getTime())) return "";
+    const pad = (num) => String(num).padStart(2, "0");
+    return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+}
+
 function getPreferredFollowChapter() {
     const running = workflowState.generatedNovel?.current_chapter;
     if (running) return Number(running);
@@ -1275,7 +1347,8 @@ function renderChapterEditor() {
     if (getEl("chapter-editor-title")) getEl("chapter-editor-title").value = `第${draft.chapter}章`;
     if (getEl("chapter-editor-word-count")) getEl("chapter-editor-word-count").value = `${countDraftChars(draft.text || "")} 字`;
     if (getEl("chapter-editor-save-status")) {
-        if (draft.savedAt) getEl("chapter-editor-save-status").value = `已保存 · ${new Date(draft.savedAt * 1000).toLocaleTimeString()}`;
+        const savedTime = formatChapterSavedTime(draft.savedAt);
+        if (savedTime) getEl("chapter-editor-save-status").value = `已保存 · ${savedTime}`;
         else if (draft.edited) getEl("chapter-editor-save-status").value = "待保存";
         else getEl("chapter-editor-save-status").value = "未保存";
     }
@@ -1522,11 +1595,7 @@ function applyWriteJobStatus(job) {
     renderChapterDraftList(); renderChapterEditor(); updateChapterFollowButton(); updateMergedNovelPreview();
     syncCurrentTaskGeneratedChapters();
     renderTaskSidebar();
-    const stopBtn = getEl("stop-generation-btn");
-    if (stopBtn) {
-        const running = ["running", "queued", "processing"].includes(String(job.status || "").toLowerCase());
-        stopBtn.style.display = running ? "inline-flex" : "none";
-    }
+    updateStopGenerationButton(job.status);
     if (job.status === "completed" && workflowState.writeLastNotifiedStatus !== "completed") { workflowState.writeLastNotifiedStatus = "completed"; showSuccess("整本小说已逐章生成完成"); }
     else if (job.status === "error" && workflowState.writeLastNotifiedStatus !== "error") { workflowState.writeLastNotifiedStatus = "error"; showError(job.error || "正文生成失败"); }
 }
@@ -1536,11 +1605,11 @@ async function pollWriteJobStatus(jobId) {
         const res = await fetch(API_BASE + appendUserQuery(`/api/pipeline/write/status/${jobId}`));
         const data = await parseJSONResponse(res, "获取正文生成状态失败");
         applyWriteJobStatus(data);
-        if (data.status === "completed" || data.status === "error") stopWriteJobPolling();
+        if (["completed", "error", "canceled", "stopped"].includes(String(data.status || "").toLowerCase())) stopWriteJobPolling();
     } catch (err) { stopWriteJobPolling(); showError(err.message || "获取正文生成状态失败"); }
     finally { workflowState.writePollBusy = false; }
 }
-function startWriteJobPolling(jobId) { stopWriteJobPolling(); workflowState.writeJobId = jobId; pollWriteJobStatus(jobId); workflowState.writePollTimer = setInterval(() => pollWriteJobStatus(jobId), 1800); if (getEl("stop-generation-btn")) getEl("stop-generation-btn").style.display = "inline-flex"; }
+function startWriteJobPolling(jobId) { stopWriteJobPolling(); workflowState.writeJobId = jobId; pollWriteJobStatus(jobId); workflowState.writePollTimer = setInterval(() => pollWriteJobStatus(jobId), 1800); updateStopGenerationButton("running"); }
 
 function syncRewriteFrameworkInput() {
     const rewriteInput = getEl("rewrite-framework-text"); if (!rewriteInput) return;

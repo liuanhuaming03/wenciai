@@ -248,6 +248,15 @@ def _generate_single_chapter(
 
     print(f"【第{num}章】{ch['plot'][:28]}")
     print("  场景卡...", end=" ", flush=True)
+    _emit_progress(
+        progress_callback,
+        {
+            "event": "chapter_stage",
+            "chapter": num,
+            "stage": "scene_card",
+            "message": f"第 {num} 章：正在生成场景卡",
+        },
+    )
     scene_started = time.perf_counter()
     scene_trace: dict = {}
     try:
@@ -381,6 +390,15 @@ def _generate_single_chapter(
         reference_sent = True
 
     print(f"  写作({budget}字)...", end=" ", flush=True)
+    _emit_progress(
+        progress_callback,
+        {
+            "event": "chapter_stage",
+            "chapter": num,
+            "stage": "writing",
+            "message": f"第 {num} 章：正在检索参考并生成正文",
+        },
+    )
     writing_started = time.perf_counter()
     try:
         raw = runtime.generate_chapter(
@@ -497,6 +515,15 @@ def _generate_single_chapter(
     print(f"→ {cc}字（累计{cumulative}字{status_note}）")
 
     print("  摘要...", end=" ", flush=True)
+    _emit_progress(
+        progress_callback,
+        {
+            "event": "chapter_stage",
+            "chapter": num,
+            "stage": "summary",
+            "message": f"第 {num} 章：正在生成章节摘要",
+        },
+    )
     next_summary = {}
     summary_trace: dict = {}
     summary_started = time.perf_counter()

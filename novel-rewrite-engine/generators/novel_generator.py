@@ -194,6 +194,7 @@ def llm(system: str, user: str, model: str = DEF_MOD,
         user=user,
         max_tokens=max_tokens,
         temperature=temperature,
+        timeout=int(c("llm_settings.timeout", 45) or 45),
     )
 
 

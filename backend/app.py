@@ -623,6 +623,8 @@ def _map_job_status(status: str) -> str:
         "running": "processing",
         "completed": "completed",
         "error": "failed",
+        "canceled": "failed",
+        "stopped": "failed",
     }
     return mapping.get(str(status or "").strip(), "processing")
 
@@ -1132,6 +1134,25 @@ def run_write_job(
                     job["current_stage"] = f"正在生成第 {chapter_no} 章"
                     persist_write_job_state(job)
                     snapshot = deepcopy(job)
+                elif event_name == "chapter_stage":
+                    chapter_no = int(event.get("chapter", 0) or 0)
+                    message = str(event.get("message", "") or "").strip()
+                    stage = str(event.get("stage", "") or "").strip()
+                    if chapter_no:
+                        chapter = upsert_job_chapter(job, chapter_no)
+                        chapter["status"] = "generating"
+                        job["current_chapter"] = chapter_no
+                    job["current_stage"] = message or (f"第 {chapter_no} 章：{stage}" if chapter_no else stage or "生成中")
+                    persist_write_job_state(job)
+                    snapshot = deepcopy(job)
+                elif event_name == "engine_log":
+                    message = str(event.get("message", "") or "").strip()
+                    if message and any(token in message for token in ("重试", "兜底", "错误", "失败", "超时", "timeout", "Timeout")):
+                        current = int(job.get("current_chapter", 0) or 0)
+                        prefix = f"第 {current} 章：" if current else ""
+                        job["current_stage"] = f"{prefix}{message[:160]}"
+                        persist_write_job_state(job)
+                        snapshot = deepcopy(job)
                 elif event_name == "chapter_completed":
                     chapter_no = int(event.get("chapter", 0) or 0)
                     chapter = upsert_job_chapter(job, chapter_no)
@@ -1192,6 +1213,7 @@ def run_write_job(
             enable_polish=enable_polish,
             source_text=source_text,
             progress_callback=on_progress,
+            job_id=job_id,
         )
 
         with WRITE_JOBS_LOCK:
@@ -1223,6 +1245,8 @@ def run_write_job(
         with WRITE_JOBS_LOCK:
             job = WRITE_JOBS.get(job_id)
             if job:
+                if str(job.get("status") or "").lower() == "canceled":
+                    return
                 job["status"] = "error"
                 job["error"] = f"小说正文生成失败: {str(e)}"
                 job["current_stage"] = "生成失败"
@@ -1338,6 +1362,7 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
             model=str(job.get("model") or "volc"),
             enable_polish=bool(job.get("enable_polish", True)),
             progress_callback=on_progress,
+            job_id=job_id,
         )
 
         job = get_live_write_job(job_id)
@@ -1362,6 +1387,8 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
         job = get_live_write_job(job_id)
         with WRITE_JOBS_LOCK:
             if job:
+                if str(job.get("status") or "").lower() == "canceled":
+                    return
                 job["status"] = "error"
                 job["error"] = f"章节重生成失败: {str(e)}"
                 job["current_stage"] = "章节重生成失败"
@@ -2171,6 +2198,56 @@ def pipeline_write_status(job_id: str):
         payload.pop("source_text", None)
         payload.pop("fewshot_examples", None)
         return jsonify(payload)
+
+
+@app.route("/api/pipeline/write/cancel", methods=["POST"])
+def pipeline_write_cancel():
+    """中断逐章正文生成任务，保留已生成章节。"""
+    data = request.get_json(silent=True) or {}
+    job_id = str(data.get("job_id") or "").strip()
+    if not job_id:
+        return bad_request("缺少 job_id")
+    job = get_live_write_job(job_id)
+    if not job:
+        return jsonify({"error": "未找到对应的正文生成任务"}), 404
+
+    canceled_proc = False
+    try:
+        writer_mod = get_writer_module()
+        cancel_func = getattr(writer_mod, "cancel_generation", None)
+        if callable(cancel_func):
+            canceled_proc = bool(cancel_func(job_id))
+    except Exception as exc:
+        print(f"[Warn] 中断正文生成子进程失败 {job_id}: {exc}", flush=True)
+
+    with WRITE_JOBS_LOCK:
+        job = WRITE_JOBS.get(job_id) or job
+        job["status"] = "canceled"
+        job["current_stage"] = "已中断"
+        job["current_chapter"] = None
+        job["updated_at"] = time.time()
+        job["error"] = ""
+        for chapter in job.get("chapters", []) or []:
+            if str(chapter.get("status") or "").lower() == "generating":
+                chapter["status"] = "pending"
+        job["completed_chapters"] = len([item for item in job.get("chapters", []) if item.get("status") == "completed"])
+        WRITE_JOBS[job_id] = job
+        persist_write_job_state(job)
+        snapshot = deepcopy(job)
+    try:
+        persist_write_job_snapshot(snapshot)
+    except Exception as persist_err:
+        print(f"[Warn] 持久化写作任务中断快照失败: {persist_err}", flush=True)
+
+    return jsonify({
+        "job_id": job_id,
+        "status": "canceled",
+        "current_stage": "已中断",
+        "canceled_process": canceled_proc,
+        "completed_chapters": snapshot.get("completed_chapters", 0),
+        "chapter_count": snapshot.get("chapter_count", 0),
+        "chapters": snapshot.get("chapters", []),
+    })
 
 
 @app.route("/api/pipeline/write/chapter/save", methods=["POST"])
