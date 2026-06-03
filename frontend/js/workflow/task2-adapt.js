@@ -113,7 +113,7 @@ function collectStep2DraftPayload() {
     const aiCharactersText = getEl("new-character-bios")?.value || workflowState.newCharacterBios || "";
     const outputOutlineText = getEl("new-outline-text")?.value || workflowState.newOutlineText || "";
     return {
-        task_id: workflowState.currentTaskId || createClientTaskId(),
+        task_id: workflowState.currentTaskId || createClientTaskId("adapt"),
         title: inferStep2TaskTitle(),
         current_step: inferStep2CurrentStep(),
         selected_worldview: workflowState.selectedWorldview || "",
@@ -140,7 +140,7 @@ function collectStep2DraftPayload() {
 }
 
 async function saveCurrentStep2Draft() {
-    workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId();
+    workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId("adapt");
     try {
         const payload = collectStep2DraftPayload();
         const data = await postJSON("/api/workflow/step2/save", payload);

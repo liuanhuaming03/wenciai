@@ -372,8 +372,37 @@ function copyTextFromTextarea(id) {
 
 function escapeHTML(str) { const div = document.createElement("div"); div.textContent = String(str || ""); return div.innerHTML; }
 
-function createClientTaskId() {
-    return `task_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+function getTaskModuleSlug(entryStep = "") {
+    const normalized = String(entryStep || "").trim().toLowerCase();
+    if (["1", "split", "step1"].includes(normalized)) return "split";
+    if (["2", "adapt", "step2"].includes(normalized)) return "adapt";
+    if (["3", "write", "rewrite", "step3", "step7"].includes(normalized)) return "write";
+    if (["4", "intro", "intro-edit", "step4"].includes(normalized)) return "intro";
+    return "general";
+}
+
+function padDatePart(value) {
+    return String(value).padStart(2, "0");
+}
+
+function formatTaskTimestamp(date = new Date()) {
+    const year = date.getFullYear();
+    const month = padDatePart(date.getMonth() + 1);
+    const day = padDatePart(date.getDate());
+    const hour = padDatePart(date.getHours());
+    const minute = padDatePart(date.getMinutes());
+    const second = padDatePart(date.getSeconds());
+    return `${year}${month}${day}_${hour}${minute}${second}`;
+}
+
+function createShortTaskSuffix() {
+    return Math.random().toString(36).slice(2, 4).padEnd(2, "0");
+}
+
+function createClientTaskId(entryStep = "general") {
+    const moduleSlug = getTaskModuleSlug(entryStep);
+    const userId = String(workflowState.currentUser?.user_id || "local").replace(/[^a-zA-Z0-9]/g, "") || "local";
+    return `task_${moduleSlug}_${userId}_${formatTaskTimestamp()}_${createShortTaskSuffix()}`;
 }
 
 function showHomeScreen() {
@@ -389,7 +418,7 @@ function showWorkflowScreen() {
 }
 
 function createLocalDebugTaskFromHome(entryStep = "split") {
-    workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId();
+    workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId(entryStep);
     resetWorkflowForNewTask();
     workflowState.tasks = workflowState.tasks.length ? workflowState.tasks : [{
         task_id: workflowState.currentTaskId,
@@ -423,7 +452,7 @@ async function createTaskFromHome(entryStep = "split") {
             }),
         });
         if (res.status === 404 || res.status === 405) {
-            workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId();
+            workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId(entryStep);
             resetWorkflowForNewTask();
             renderTaskSidebar();
             showWorkflowScreen();
@@ -441,7 +470,7 @@ async function createTaskFromHome(entryStep = "split") {
             throw new Error(authData.error || "未登录");
         }
         const data = await parseJSONResponse(res, "创建任务失败");
-        workflowState.currentTaskId = data.task_id || workflowState.currentTaskId || createClientTaskId();
+        workflowState.currentTaskId = data.task_id || workflowState.currentTaskId || createClientTaskId(entryStep);
         resetWorkflowForNewTask();
         await loadTaskSidebarList();
         showWorkflowScreen();
@@ -489,9 +518,8 @@ function clampSidebarWidth(value) {
 
 function loadSidebarPreference() {
     try {
-        const savedWidth = Number(localStorage.getItem(SIDEBAR_WIDTH_STORAGE_KEY));
         const savedTreeCollapsed = JSON.parse(localStorage.getItem(TASK_TREE_COLLAPSED_STORAGE_KEY) || "{}");
-        workflowState.sidebarWidth = clampSidebarWidth(savedWidth || SIDEBAR_DEFAULT_WIDTH);
+        workflowState.sidebarWidth = SIDEBAR_DEFAULT_WIDTH;
         workflowState.sidebarCollapsed = localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY) === "1";
         workflowState.taskTreeCollapsed = savedTreeCollapsed && typeof savedTreeCollapsed === "object" ? savedTreeCollapsed : {};
     } catch {
@@ -503,7 +531,7 @@ function loadSidebarPreference() {
 
 function persistSidebarPreference() {
     try {
-        localStorage.setItem(SIDEBAR_WIDTH_STORAGE_KEY, String(workflowState.sidebarWidth));
+        localStorage.removeItem(SIDEBAR_WIDTH_STORAGE_KEY);
         localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, workflowState.sidebarCollapsed ? "1" : "0");
         localStorage.setItem(TASK_TREE_COLLAPSED_STORAGE_KEY, JSON.stringify(workflowState.taskTreeCollapsed || {}));
     } catch {
@@ -518,7 +546,7 @@ function applySidebarLayout() {
     const toggleBtn = getEl("task-sidebar-toggle");
     const restoreBtn = getEl("task-sidebar-restore");
     if (!shell) return;
-    const effectiveSidebarWidth = workflowState.sidebarCollapsed ? 0 : clampSidebarWidth(workflowState.sidebarWidth);
+    const effectiveSidebarWidth = workflowState.sidebarCollapsed ? 0 : SIDEBAR_DEFAULT_WIDTH;
     const effectiveDividerWidth = workflowState.sidebarCollapsed ? 0 : 18;
     shell.style.setProperty("--sidebar-width", `${effectiveSidebarWidth}px`);
     shell.style.setProperty("--sidebar-divider-width", `${effectiveDividerWidth}px`);
@@ -641,38 +669,6 @@ function initTaskSidebarInteractions() {
     loadSidebarPreference();
     applySidebarLayout();
     applyEditorAssistLayout();
-    const divider = getEl("task-sidebar-divider");
-    const handle = getEl("task-sidebar-toggle");
-    if (!divider || !handle || window.innerWidth <= 1024) return;
-
-    const onPointerMove = (event) => {
-        if (!workflowState.sidebarDragging) return;
-        const shell = document.querySelector(".workflow-shell");
-        if (!shell) return;
-        const shellRect = shell.getBoundingClientRect();
-        const nextWidth = event.clientX - shellRect.left;
-        workflowState.sidebarCollapsed = false;
-        workflowState.sidebarWidth = clampSidebarWidth(nextWidth);
-        applySidebarLayout();
-    };
-
-    const stopDragging = () => {
-        if (!workflowState.sidebarDragging) return;
-        workflowState.sidebarDragging = false;
-        applySidebarLayout();
-        persistSidebarPreference();
-        window.removeEventListener("pointermove", onPointerMove);
-        window.removeEventListener("pointerup", stopDragging);
-    };
-
-    divider.addEventListener("pointerdown", (event) => {
-        if (event.target === handle || handle.contains(event.target)) return;
-        workflowState.sidebarDragging = true;
-        workflowState.sidebarCollapsed = false;
-        applySidebarLayout();
-        window.addEventListener("pointermove", onPointerMove);
-        window.addEventListener("pointerup", stopDragging);
-    });
 }
 
 function inferStep1TaskTitle() {
@@ -750,7 +746,7 @@ function renderTaskSidebar() {
                     const chapterNo = Number(chapter.chapter_no || chapter.chapter || 0);
                     const title = getTaskSidebarChapterTitle(chapter, chapterNo);
                     return `
-                        <button class="task-tree__chapter" type="button" onclick="selectTaskChapterFromSidebar('${escapeHTML(taskId)}', ${chapterNo || 1})">
+                        <button class="task-tree__chapter" type="button" title="${escapeHTML(title)}" onclick="selectTaskChapterFromSidebar('${escapeHTML(taskId)}', ${chapterNo || 1})">
                             <span class="task-tree__branch">□</span>
                             <span class="task-tree__chapter-title">${escapeHTML(title)}</span>
                         </button>
@@ -763,6 +759,7 @@ function renderTaskSidebar() {
                 <button
                     class="task-tree__task"
                     type="button"
+                    title="${escapeHTML(taskId)}"
                     aria-expanded="${chapters.length ? String(!isCollapsed) : "false"}"
                     onclick="toggleTaskTreeFromSidebar('${escapeHTML(taskId)}')"
                 >
@@ -1237,6 +1234,18 @@ function isWriteJobRunningStatus(status) {
     return ["running", "queued", "processing", "generating"].includes(String(status || "").toLowerCase());
 }
 
+function isWriteJobCompleteStatus(status) {
+    return ["completed", "done", "success"].includes(String(status || "").toLowerCase());
+}
+
+function shouldExposeIntroForWriteJob(job = workflowState.generatedNovel) {
+    const status = job?.status || workflowState.writeJobStatus || "";
+    if (isWriteJobCompleteStatus(status)) return true;
+    const totalChapters = Number(job?.chapter_count || workflowState.chapterDrafts.length || 0);
+    const completedChapters = Number(job?.completed_chapters || 0);
+    return totalChapters > 0 && completedChapters >= totalChapters;
+}
+
 function updateStopGenerationButton(status = workflowState.writeJobStatus) {
     const stopBtn = getEl("stop-generation-btn");
     if (!stopBtn) return;
@@ -1320,8 +1329,8 @@ function updateMergedNovelPreview() {
 function renderChapterDraftList() {
     const container = getEl("chapter-draft-list"); if (!container) return; container.innerHTML = "";
 
-    // 导语按钮 (有 intro 时显示)
-    if (workflowState.introText) {
+    // 导语只在整本生成完成后展示，避免逐章生成中提前出现。
+    if (workflowState.introText && shouldExposeIntroForWriteJob()) {
         const introBtn = document.createElement("button"); introBtn.type = "button";
         introBtn.className = "chapter-draft-item chapter-draft-item--intro";
         if (workflowState.selectedDraftChapter === 0) introBtn.classList.add("is-active");
@@ -1343,7 +1352,7 @@ function renderChapterDraftList() {
     });
 }
 function renderIntroContent() {
-    if (!workflowState.introText) return;
+    if (!workflowState.introText || !shouldExposeIntroForWriteJob()) return;
     const intro = workflowState.introText;
     if (getEl("chapter-editor-title")) getEl("chapter-editor-title").value = "导语";
     if (getEl("chapter-editor-word-count")) getEl("chapter-editor-word-count").value = `${countDraftChars(intro)} 字`;
@@ -1353,7 +1362,10 @@ function renderIntroContent() {
 }
 
 function renderChapterEditor() {
-    if (workflowState.selectedDraftChapter === 0) { renderIntroContent(); return; }
+    if (workflowState.selectedDraftChapter === 0) {
+        if (workflowState.introText && shouldExposeIntroForWriteJob()) { renderIntroContent(); return; }
+        workflowState.selectedDraftChapter = getPreferredFollowChapter();
+    }
     const draft = getChapterDraft(workflowState.selectedDraftChapter) || workflowState.chapterDrafts[0]; if (!draft) return;
     if (getEl("chapter-editor-title")) getEl("chapter-editor-title").value = `第${draft.chapter}章`;
     if (getEl("chapter-editor-word-count")) getEl("chapter-editor-word-count").value = `${countDraftChars(draft.text || "")} 字`;
@@ -1551,7 +1563,7 @@ function setGenerationInfoTab(tabName) {
 function copyCurrentChapterDraft() {
     if (workflowState.selectedDraftChapter === 0) {
         const intro = workflowState.introText;
-        if (!intro) return showError("还没有导语内容");
+        if (!intro || !shouldExposeIntroForWriteJob()) return showError("整本生成完成后才可复制导语");
         navigator.clipboard.writeText(intro).then(() => showSuccess("导语已复制到剪贴板")).catch(() => showError("复制失败"));
         return;
     }
@@ -1562,7 +1574,7 @@ function copyCurrentChapterDraft() {
 function applyWriteJobStatus(job) {
     workflowState.writeJobStatus = job.status || "running"; workflowState.generatedNovel = job;
     workflowState.chapterPlan = job.chapter_plan || workflowState.chapterPlan || [];
-    if (job.intro_text) workflowState.introText = job.intro_text;
+    workflowState.introText = shouldExposeIntroForWriteJob(job) ? (job.intro_text || workflowState.introText || "") : "";
     ensureChapterDrafts(job.chapter_count || (job.chapters || []).length || 10);
     hydrateChapterDraftsFromPlan(workflowState.chapterPlan);
     (job.chapters || []).forEach((chapterData) => {

@@ -282,7 +282,7 @@ async function introEditConfirmStep2() {
 // ========================================
 
 async function saveCurrentStep4Draft() {
-    workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId();
+    workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId("intro");
     const editedText = getEl("intro-edit-step3-text")?.value?.trim() || introEditState.final_result || "";
     try {
         const payload = {

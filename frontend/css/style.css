@@ -224,7 +224,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: col-resize;
+    cursor: default;
     user-select: none;
 }
 
@@ -315,7 +315,7 @@ body {
 
 .workflow-shell.is-sidebar-dragging,
 .workflow-shell.is-sidebar-dragging * {
-    cursor: col-resize !important;
+    cursor: default !important;
     user-select: none !important;
 }
 
@@ -8640,4 +8640,83 @@ textarea,
 
 .workflow-page.is-home .task-sidebar-restore {
     display: none !important;
+}
+
+/* Task sidebar readable task names. */
+.editor-quickbar__sidebar-toggle {
+    display: none !important;
+}
+
+.task-sidebar {
+    overflow-x: hidden !important;
+}
+
+.task-sidebar__list {
+    overflow-x: hidden !important;
+    padding-right: 0 !important;
+}
+
+.task-tree__task,
+.task-tree__chapter {
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-template-columns: 18px minmax(0, 1fr) !important;
+    align-items: start !important;
+}
+
+.task-tree__title,
+.task-tree__chapter-title {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    line-height: 17px !important;
+}
+
+.task-tree__caret,
+.task-tree__branch {
+    padding-top: 2px !important;
+}
+
+.task-sidebar-divider {
+    grid-column: 2 !important;
+    position: sticky !important;
+    top: 24px !important;
+    z-index: 1 !important;
+    width: auto !important;
+    height: calc(100vh - 48px) !important;
+    cursor: default !important;
+    user-select: none !important;
+    pointer-events: none !important;
+}
+
+.task-sidebar-divider::before {
+    display: block !important;
+    content: "" !important;
+    width: 2px !important;
+    height: 100% !important;
+    border-radius: 999px !important;
+    background: linear-gradient(180deg, rgba(0, 212, 255, 0.08), rgba(0, 245, 212, 0.3), rgba(0, 212, 255, 0.08)) !important;
+    box-shadow: none !important;
+    transition: none !important;
+}
+
+.task-sidebar-divider:hover::before,
+.workflow-shell.is-sidebar-dragging .task-sidebar-divider::before {
+    width: 2px !important;
+    background: linear-gradient(180deg, rgba(0, 212, 255, 0.08), rgba(0, 245, 212, 0.3), rgba(0, 212, 255, 0.08)) !important;
+    box-shadow: none !important;
+}
+
+.workflow-shell.is-sidebar-collapsed .task-sidebar-divider {
+    display: none !important;
+}
+
+.workflow-shell.is-sidebar-collapsed .workflow-main {
+    padding-left: 0 !important;
+}
+
+.workflow-page.is-sidebar-collapsed .workflow-header {
+    left: 0 !important;
 }

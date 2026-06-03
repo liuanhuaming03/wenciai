@@ -25,7 +25,7 @@ function collectStep3DraftPayload() {
         ? (getEl("generated-novel-text")?.value || workflowState.generatedNovel?.novel_text || workflowState.generatedNovel?.text || "")
         : "";
     return {
-        task_id: workflowState.currentTaskId || createClientTaskId(),
+        task_id: workflowState.currentTaskId || createClientTaskId("write"),
         title: inferStep3TaskTitle(),
         current_step: "step3_writing",
         framework_text: frameworkText,
@@ -43,12 +43,12 @@ function collectStep3DraftPayload() {
         chapter_drafts: workflowState.chapterDrafts || [],
         novel_text: generatedText,
         output_path: workflowState.generatedNovel?.output_path || getEl("generated-novel-output-path")?.textContent || "",
-        intro_text: workflowState.introText || "",
+        intro_text: isGenerationComplete ? (workflowState.introText || "") : "",
     };
 }
 
 async function saveCurrentStep3Draft() {
-    workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId();
+    workflowState.currentTaskId = workflowState.currentTaskId || createClientTaskId("write");
     try {
         const payload = collectStep3DraftPayload();
         const data = await postJSON("/api/workflow/step3/save", payload);
@@ -106,7 +106,7 @@ function applyStep3DraftPayload(payload) {
     hydrateChapterDraftsFromPlan(workflowState.chapterPlan);
     workflowState.selectedDraftChapter = Number(payload.selected_draft_chapter || workflowState.selectedDraftChapter || 1);
     workflowState.autoFollowDraftChapter = Boolean(payload.auto_follow_draft_chapter ?? true);
-    workflowState.introText = payload.intro_text || "";
+    workflowState.introText = shouldExposeIntroForWriteJob(workflowState.generatedNovel) ? (payload.intro_text || "") : "";
 
     if (getEl("rewrite-framework-text")) getEl("rewrite-framework-text").value = payload.framework_text || "";
     if (getEl("novel-title-input")) getEl("novel-title-input").value = payload.novel_title || "";
@@ -180,6 +180,7 @@ async function generateNovelFromFramework() {
         });
         const jobId = data.job_id; if (!jobId) throw new Error("未返回 job_id");
         workflowState.writeJobId = jobId; workflowState.writeJobStatus = "running"; workflowState.writeLastNotifiedStatus = "";
+        workflowState.introText = "";
         workflowState.chapterPlan = [];
         ensureChapterDrafts(data.chapter_count || 10); renderChapterDraftList(); renderChapterEditor();
         getEl("novel-generation-card").style.display = "block";

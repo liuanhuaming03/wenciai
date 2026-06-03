@@ -26,7 +26,7 @@ async function splitNovelStep() {
 function collectStep1DraftPayload() {
     const detail = workflowState.historicalReferenceDetail || {};
     return {
-        task_id: workflowState.currentTaskId || createClientTaskId(),
+        task_id: workflowState.currentTaskId || createClientTaskId("split"),
         title: inferStep1TaskTitle(),
         current_step: inferStep1CurrentStep(),
         input_mode: inferStep1InputMode(),
