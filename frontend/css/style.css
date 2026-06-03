@@ -8415,13 +8415,39 @@ textarea,
 
 @media (max-width: 1320px) {
     .workflow-header__main-row {
-        flex-wrap: wrap !important;
+        flex-wrap: nowrap !important;
     }
 
     .workflow-header__main-row .header-toolbar {
-        flex-basis: 100% !important;
-        margin-left: 0 !important;
-        justify-content: flex-start !important;
+        flex: 0 1 auto !important;
+        flex-basis: auto !important;
+        margin-left: auto !important;
+        justify-content: flex-end !important;
+    }
+
+    .workflow-header__main-row .workflow-progress,
+    .workflow-header__main-row .workflow-subprogress {
+        min-width: 0 !important;
+    }
+
+    .workflow-header__main-row .header-toolbar .editor-toolbtn {
+        padding: 2px 6px !important;
+        font-size: 10px !important;
+    }
+}
+
+@media (max-width: 1080px) {
+    .workflow-header__main-row {
+        gap: 6px !important;
+    }
+
+    .workflow-header__main-row .header-toolbar__label,
+    .workflow-header__main-row .header-toolbar__sep {
+        display: none !important;
+    }
+
+    .workflow-header__main-row .header-toolbar {
+        gap: 3px !important;
     }
 }
 
