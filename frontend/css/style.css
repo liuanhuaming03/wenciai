@@ -8259,6 +8259,37 @@ textarea,
     border-radius: 8px !important;
 }
 
+.workflow-page.is-sidebar-collapsed .editor-quickbar {
+    position: fixed !important;
+    top: 76px !important;
+    left: 14px !important;
+    z-index: 160 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+}
+
+.workflow-page.is-sidebar-collapsed .editor-quickbar__sidebar-toggle {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    color: #168fe5 !important;
+    border-color: rgba(28, 148, 230, 0.36) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 12px 28px rgba(31, 43, 66, 0.16) !important;
+    pointer-events: auto !important;
+}
+
+.workflow-page.is-sidebar-collapsed .editor-quickbar__sidebar-toggle:hover {
+    background: #f4fbff !important;
+    transform: translateX(1px) !important;
+}
+
+.workflow-page.is-sidebar-collapsed .editor-quickbar__sidebar-toggle span {
+    transform: none !important;
+    font-size: 22px !important;
+}
+
 .workflow-page:not(.is-home) .workflow-progress {
     gap: 4px !important;
 }
@@ -8507,4 +8538,80 @@ textarea,
 #stage-7 .chapter-workspace {
     margin-top: 10px !important;
     min-height: calc(100vh - 330px) !important;
+}
+
+/* Task sidebar owns its own collapse action; the editor quickbar reopens it after collapse. */
+.task-sidebar__header-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 0 0 auto !important;
+}
+
+.task-sidebar__collapse-btn {
+    display: inline-grid !important;
+    place-items: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(92, 151, 198, 0.28) !important;
+    border-radius: 8px !important;
+    color: #65758c !important;
+    background: rgba(255, 255, 255, 0.86) !important;
+    box-shadow: 0 6px 14px rgba(31, 43, 66, 0.06) !important;
+    cursor: pointer !important;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+
+.task-sidebar__collapse-btn:hover {
+    color: #168fe5 !important;
+    border-color: rgba(28, 148, 230, 0.42) !important;
+    background: #f4fbff !important;
+    transform: translateX(-1px) !important;
+}
+
+.task-sidebar__collapse-btn span {
+    display: block !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+}
+
+.task-sidebar-restore[hidden] {
+    display: none !important;
+}
+
+.task-sidebar-restore {
+    position: fixed !important;
+    top: 112px !important;
+    left: 18px !important;
+    z-index: 320 !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(28, 148, 230, 0.32) !important;
+    border-radius: 12px !important;
+    color: #168fe5 !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 14px 30px rgba(31, 43, 66, 0.16) !important;
+    cursor: pointer !important;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.task-sidebar-restore:hover {
+    border-color: rgba(28, 148, 230, 0.48) !important;
+    background: #f4fbff !important;
+    box-shadow: 0 16px 34px rgba(31, 43, 66, 0.2) !important;
+    transform: translateX(2px) !important;
+}
+
+.task-sidebar-restore span {
+    display: block !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+}
+
+.workflow-page.is-home .task-sidebar-restore {
+    display: none !important;
 }

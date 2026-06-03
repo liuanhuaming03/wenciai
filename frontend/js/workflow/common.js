@@ -515,6 +515,8 @@ function applySidebarLayout() {
     const shell = document.querySelector(".workflow-shell");
     const page = getEl("workflow-page");
     const icon = getEl("task-sidebar-toggle-icon");
+    const toggleBtn = getEl("task-sidebar-toggle");
+    const restoreBtn = getEl("task-sidebar-restore");
     if (!shell) return;
     const effectiveSidebarWidth = workflowState.sidebarCollapsed ? 0 : clampSidebarWidth(workflowState.sidebarWidth);
     const effectiveDividerWidth = workflowState.sidebarCollapsed ? 0 : 18;
@@ -524,6 +526,15 @@ function applySidebarLayout() {
     shell.classList.toggle("is-sidebar-dragging", !!workflowState.sidebarDragging);
     if (page) page.classList.toggle("is-sidebar-collapsed", !!workflowState.sidebarCollapsed);
     if (icon) icon.textContent = workflowState.sidebarCollapsed ? "›" : "‹";
+    if (toggleBtn) {
+        const label = workflowState.sidebarCollapsed ? "展开任务文件栏" : "收起任务文件栏";
+        toggleBtn.setAttribute("aria-label", label);
+        toggleBtn.setAttribute("title", label);
+    }
+    if (restoreBtn) {
+        restoreBtn.hidden = !workflowState.sidebarCollapsed;
+        restoreBtn.setAttribute("aria-hidden", workflowState.sidebarCollapsed ? "false" : "true");
+    }
 }
 
 function setSidebarWidth(nextWidth) {
