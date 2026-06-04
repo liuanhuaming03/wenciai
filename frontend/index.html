@@ -6,7 +6,7 @@
     <title>文辞AI</title>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <link rel="stylesheet" href="css/style.css?v=20260603-sidebar-static">
+    <link rel="stylesheet" href="css/style.css?v=20260604-adapt-layout">
 </head>
 <body>
     <canvas id="particles-canvas"></canvas>
@@ -341,7 +341,7 @@
                 <div class="stage-header">
                     <div>
                         <h2 class="stage-title">改编设定与人物替换</h2>
-                        <p class="stage-desc">统一控件高度：下拉菜单 / 输入框 38px，按钮 34px；保持原样按钮为同规格轻按钮。</p>
+                        <p class="stage-desc">确认改编方向，必要时替换人物小传，再生成新的故事大纲。</p>
                     </div>
                     <div class="stage-header-actions">
                         <button type="button" class="btn btn-secondary stage-action-btn stage-action-btn--save" onclick="saveCurrentStep2Draft()">
@@ -468,7 +468,7 @@
                                 <div class="character-panel__meta" id="new-character-bios-meta">可编辑 · 0 字</div>
                             </div>
                             <div class="textarea-wrapper">
-                                <textarea id="new-character-bios" class="workflow-textarea workflow-textarea--xl" data-counter-target="new-character-bios-meta" spellcheck="false" placeholder="点击右上角"生成候选"后，AI 候选人物小传会显示在这里。"></textarea>
+                                <textarea id="new-character-bios" class="workflow-textarea workflow-textarea--xl" data-counter-target="new-character-bios-meta" spellcheck="false" placeholder="点击右上角“生成候选”后，AI 候选人物小传会显示在这里。"></textarea>
                             </div>
                         </div>
                     </div>
@@ -504,10 +504,6 @@
                         <span class="btn-text">确认人物，进入新大纲生成</span>
                     </button>
 
-                    <div class="adaptation-implementation-note">
-                        <strong>实现规则</strong>
-                        <span>按钮统一高度 34px；select/input 统一高度 38px；同一行字段基线对齐；保持原样按钮为 74×24 轻按钮；场景匹配结果在当前字段下方以内联 chip 展示。</span>
-                    </div>
                 </div>
             </section>
 

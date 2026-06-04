@@ -6163,7 +6163,7 @@ textarea {
 
 /* Stage 4 strict Figma implementation: unified controls and action system */
 #stage-4 {
-    --stage4-panel-width: calc(100vw - 322px);
+    --stage4-panel-width: 100%;
     --stage4-control-height: 38px;
     --stage4-button-height: 34px;
     --stage4-keep-width: 74px;
@@ -6171,8 +6171,8 @@ textarea {
 
 #stage-4 .stage-header {
     position: relative;
-    width: var(--stage4-panel-width);
-    max-width: var(--stage4-panel-width);
+    width: 100%;
+    max-width: 100%;
     margin-bottom: 18px !important;
 }
 
@@ -6220,7 +6220,7 @@ textarea {
 #stage-4 .stage-card {
     display: block !important;
     width: 100%;
-    max-width: var(--stage4-panel-width);
+    max-width: 100%;
     padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
@@ -6230,10 +6230,11 @@ textarea {
 
 #stage-4 .adaptation-settings-panel {
     display: grid;
-    grid-template-columns: 226px 186px 258px minmax(336px, 1fr);
-    gap: 24px;
-    width: var(--stage4-panel-width);
-    height: 166px;
+    grid-template-columns: repeat(auto-fit, minmax(236px, 1fr));
+    gap: 18px 24px;
+    width: 100%;
+    min-height: 166px;
+    height: auto;
     padding: 20px;
     border: 1px solid var(--figma-line);
     border-radius: 12px;
@@ -6242,6 +6243,10 @@ textarea {
 }
 
 #stage-4 .adaptation-field {
+    min-width: 0;
+}
+
+#stage-4 .adaptation-field--scene {
     min-width: 0;
 }
 
@@ -6288,6 +6293,7 @@ textarea {
 #stage-4 .workflow-input,
 #stage-4 .workflow-select {
     width: 100%;
+    max-width: 100%;
     height: var(--stage4-control-height);
     min-height: var(--stage4-control-height);
     padding: 0 12px !important;
@@ -6298,6 +6304,9 @@ textarea {
     font-size: 13px;
     font-weight: 600;
     line-height: 18px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 #stage-4 .workflow-select {
@@ -6379,6 +6388,7 @@ textarea {
 #stage-4 .scene-match-row {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 5px;
 }
