@@ -10,6 +10,9 @@ class WorkflowStateRepository(Protocol):
     def save_task(self, user_id: str, task_data: dict) -> dict:
         ...
 
+    def delete_task(self, user_id: str, task_id: str) -> bool:
+        ...
+
     def save_step1_draft(self, user_id: str, task_id: str, draft_data: dict) -> dict:
         ...
 

@@ -8674,6 +8674,49 @@ textarea,
     align-items: start !important;
 }
 
+.task-tree__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26px;
+    align-items: start;
+    gap: 2px;
+    width: 100%;
+}
+
+.task-tree__row .task-tree__task {
+    min-width: 0;
+}
+
+.task-tree__delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    border: 0;
+    border-radius: 6px;
+    color: #94a3b8;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.task-tree__delete:hover {
+    color: #dc2626;
+    background: rgba(220, 38, 38, 0.1);
+}
+
+.task-tree__item.is-active > .task-tree__row > .task-tree__task {
+    background: var(--figma-blue-soft);
+}
+
+.task-tree__item.is-active > .task-tree__row > .task-tree__task .task-tree__title,
+.task-tree__item.is-active > .task-tree__row > .task-tree__task .task-tree__caret {
+    color: var(--figma-blue);
+    font-weight: 800;
+}
+
 .task-tree__title,
 .task-tree__chapter-title {
     overflow: visible !important;

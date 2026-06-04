@@ -24,6 +24,13 @@ function collectStep3DraftPayload() {
     const generatedText = isGenerationComplete
         ? (getEl("generated-novel-text")?.value || workflowState.generatedNovel?.novel_text || workflowState.generatedNovel?.text || "")
         : "";
+    const introText = isGenerationComplete
+        ? (workflowState.introText || extractIntroFromNovelText(generatedText))
+        : "";
+    const generatedNovel = {
+        ...(workflowState.generatedNovel || {}),
+        ...(introText ? { intro_text: introText } : {}),
+    };
     return {
         task_id: workflowState.currentTaskId || createClientTaskId("write"),
         title: inferStep3TaskTitle(),
@@ -39,11 +46,11 @@ function collectStep3DraftPayload() {
         selected_draft_chapter: workflowState.selectedDraftChapter || 1,
         auto_follow_draft_chapter: workflowState.autoFollowDraftChapter,
         chapter_plan: workflowState.chapterPlan || [],
-        generated_novel: workflowState.generatedNovel || {},
+        generated_novel: generatedNovel,
         chapter_drafts: workflowState.chapterDrafts || [],
         novel_text: generatedText,
         output_path: workflowState.generatedNovel?.output_path || getEl("generated-novel-output-path")?.textContent || "",
-        intro_text: isGenerationComplete ? (workflowState.introText || "") : "",
+        intro_text: introText,
     };
 }
 
@@ -100,13 +107,16 @@ function applyStep3DraftPayload(payload) {
         completed_chapters: payload.completed_chapters || workflowState.generatedNovel.completed_chapters || 0,
         output_path: payload.output_path || workflowState.generatedNovel.output_path || "",
         chapter_plan: payload.chapter_plan || workflowState.generatedNovel.chapter_plan || [],
+        novel_text: payload.novel_text || workflowState.generatedNovel.novel_text || workflowState.generatedNovel.text || "",
+        intro_text: payload.intro_text || workflowState.generatedNovel.intro_text || "",
     };
     workflowState.chapterDrafts = (payload.chapter_drafts || []).map(normalizeSavedChapterDraft);
     ensureChapterDrafts(payload.chapter_count || workflowState.chapterDrafts.length || 10);
     hydrateChapterDraftsFromPlan(workflowState.chapterPlan);
     workflowState.selectedDraftChapter = Number(payload.selected_draft_chapter || workflowState.selectedDraftChapter || 1);
     workflowState.autoFollowDraftChapter = Boolean(payload.auto_follow_draft_chapter ?? true);
-    workflowState.introText = shouldExposeIntroForWriteJob(workflowState.generatedNovel) ? (payload.intro_text || "") : "";
+    workflowState.introText = getCompletedIntroText(workflowState.generatedNovel, payload.novel_text || "");
+    if (workflowState.introText) workflowState.generatedNovel.intro_text = workflowState.introText;
 
     if (getEl("rewrite-framework-text")) getEl("rewrite-framework-text").value = payload.framework_text || "";
     if (getEl("novel-title-input")) getEl("novel-title-input").value = payload.novel_title || "";

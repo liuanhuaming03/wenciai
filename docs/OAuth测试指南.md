@@ -13,7 +13,6 @@ cd backend
 
 看到以下输出说明启动成功：
 ```
-[HookMatcher] 已加载 420 个核心梗标签...
  * Running on http://127.0.0.1:5002
 ```
 

@@ -67,6 +67,8 @@ def test_step3_save_marks_completed_when_all_chapters_are_done():
             "chapter_count": 10,
             "completed_chapters": 10,
             "novel_text": "这是完整正文",
+            "intro_text": "这是完整正文导语",
+            "generated_novel": {"title": "已完成正文任务"},
         },
     )
 
@@ -74,6 +76,9 @@ def test_step3_save_marks_completed_when_all_chapters_are_done():
     assert repo.saved_task["current_step_status"] == "completed"
     assert repo.saved_task["step3_status"] == "completed"
     assert repo.saved_task["last_summary"] == "已生成完整正文，可继续校对和导出"
+    assert repo.saved_step3_draft is not None
+    assert repo.saved_step3_draft["intro_text"] == "这是完整正文导语"
+    assert repo.saved_step3_draft["generated_novel"]["intro_text"] == "这是完整正文导语"
 
 
 def test_step3_save_keeps_init_when_only_framework_is_saved():

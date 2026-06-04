@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 from sqlalchemy.orm import Session
 
 from backend.db import SessionLocal
@@ -79,6 +81,25 @@ class MysqlWorkflowStateRepository:
             db.commit()
             db.refresh(task)
             return self._task_to_dict(task)
+
+    def delete_task(self, user_id: str, task_id: str) -> bool:
+        with self.session_factory() as db:
+            user_repo = UserAccountRepository(db)
+            task_repo = TaskRepository(db)
+
+            user = user_repo.get_by_user_id(user_id)
+            if not user:
+                return False
+
+            task = task_repo.get_by_task_no(task_id)
+            if not task or task.user_id != user.id or task.is_deleted:
+                return False
+
+            task.is_deleted = 1
+            task.task_status = "deleted"
+            db.add(task)
+            db.commit()
+            return True
 
     def save_step1_draft(self, user_id: str, task_id: str, draft_data: dict) -> dict:
         with self.session_factory() as db:
@@ -267,7 +288,11 @@ class MysqlWorkflowStateRepository:
             write_job.framework_text = self._nullable_str(draft_data.get("framework_text"))
             write_job.blueprint_json = {}
             write_job.chapter_plan_json = draft_data.get("chapter_plan") or []
-            write_job.generated_novel_json = draft_data.get("generated_novel") or {}
+            generated_novel = dict(draft_data.get("generated_novel") or {})
+            intro_text = self._nullable_str(draft_data.get("intro_text"))
+            if intro_text:
+                generated_novel["intro_text"] = intro_text
+            write_job.generated_novel_json = generated_novel
             write_job.output_path = self._nullable_str(draft_data.get("output_path"))
             write_job.novel_text = self._nullable_str(draft_data.get("novel_text"))
             db.add(write_job)
@@ -471,6 +496,11 @@ class MysqlWorkflowStateRepository:
         generated_novel = extra.get("generated_novel")
         if generated_novel is None:
             generated_novel = write_job.generated_novel_json or {}
+        intro_text = extra.get("intro_text")
+        if intro_text is None and isinstance(generated_novel, dict):
+            intro_text = generated_novel.get("intro_text") or generated_novel.get("intro")
+        if intro_text is None:
+            intro_text = self._extract_intro_text(write_job.novel_text or "")
         selected_draft_chapter = extra.get("selected_draft_chapter")
         if selected_draft_chapter is None:
             selected_draft_chapter = write_job.selected_draft_chapter or write_job.current_chapter or 1
@@ -498,8 +528,17 @@ class MysqlWorkflowStateRepository:
             "chapter_drafts": chapter_drafts,
             "novel_text": write_job.novel_text or "",
             "output_path": write_job.output_path or "",
+            "intro_text": str(intro_text or ""),
             "gmt_modified": write_job.gmt_modified.strftime("%Y-%m-%d %H:%M:%S") if write_job.gmt_modified else "",
         }
+
+    @staticmethod
+    def _extract_intro_text(text: str) -> str:
+        raw = str(text or "").strip()
+        if not raw:
+            return ""
+        match = re.search(r"(?:^|\n)\s*导语\s*(?:\n|$)(.*?)(?=\n\s*(?:[─-]{3,}|第\s*1\s*章|第\s*一\s*章)\s*(?:\n|$))", raw, re.S)
+        return match.group(1).strip() if match else ""
 
     @staticmethod
     def _nullable_str(value) -> str | None:

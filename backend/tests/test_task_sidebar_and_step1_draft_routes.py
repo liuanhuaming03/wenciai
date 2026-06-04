@@ -193,6 +193,30 @@ def test_tasks_returns_saved_task_summary(client):
     assert item["last_summary"] == "已完成拆解，待解析"
 
 
+def test_task_delete_removes_task_from_sidebar_list(client):
+    save_response = client.post(
+        "/api/workflow/step1/save",
+        json={
+            "task_id": "task_delete_demo",
+            "title": "待删除任务",
+            "current_step": "step1_split_done",
+            "outline_source_text": "已有拆解稿",
+        },
+    )
+    assert save_response.status_code == 200
+
+    delete_response = client.post("/api/workflow/task/delete", json={"task_id": "task_delete_demo"})
+    assert delete_response.status_code == 200
+    assert delete_response.get_json()["success"] is True
+
+    task_response = client.get("/api/tasks")
+    assert task_response.status_code == 200
+    assert task_response.get_json()["items"] == []
+
+    load_response = client.get("/api/workflow/step1/load", query_string={"task_id": "task_delete_demo"})
+    assert load_response.status_code == 404
+
+
 def test_step1_load_preserves_reference_and_parse_payload(client):
     save_response = client.post(
         "/api/workflow/step1/save",
@@ -412,7 +436,7 @@ def test_step3_save_then_load_roundtrip(client):
         "current_stage": "正在生成第 2 章",
         "current_chapter": 2,
         "chapter_count": 10,
-        "completed_chapters": 1,
+        "completed_chapters": 10,
         "selected_draft_chapter": 2,
         "auto_follow_draft_chapter": False,
         "chapter_plan": [{"chapter": 1, "plot": "开场"}],
@@ -422,7 +446,8 @@ def test_step3_save_then_load_roundtrip(client):
             {"chapter": 1, "text": "第一章正文", "generated_text": "第一章正文", "status": "completed", "word_count": 1000},
             {"chapter": 2, "text": "第二章草稿", "generated_text": "", "status": "editing", "word_count": 800},
         ],
-        "novel_text": "合并后的正文",
+        "novel_text": "改编新小说\n\n导语\n\n这是完成后的导语\n\n────────────────────\n\n第1章\n\n第一章正文",
+        "intro_text": "这是完成后的导语",
         "output_path": "/tmp/demo.txt",
     }
 
@@ -438,4 +463,5 @@ def test_step3_save_then_load_roundtrip(client):
     assert loaded["current_chapter"] == 2
     assert loaded["selected_draft_chapter"] == 2
     assert loaded["auto_follow_draft_chapter"] is False
+    assert loaded["intro_text"] == "这是完成后的导语"
     assert loaded["chapter_drafts"][1]["text"] == "第二章草稿"

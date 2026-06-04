@@ -74,7 +74,7 @@ def test_mysql_step3_save_load_preserves_resume_state(mysql_repo):
         "current_stage": "正在生成第 10 章",
         "current_chapter": 10,
         "chapter_count": 10,
-        "completed_chapters": 9,
+        "completed_chapters": 10,
         "selected_draft_chapter": 10,
         "auto_follow_draft_chapter": True,
         "chapter_plan": [
@@ -112,7 +112,8 @@ def test_mysql_step3_save_load_preserves_resume_state(mysql_repo):
                 "word_count": 0,
             },
         ],
-        "novel_text": "前九章合并正文",
+        "novel_text": "重生之我又写完了\n\n导语\n\n这是 MySQL 保存的导语\n\n────────────────────\n\n第1章\n\n第一章正文",
+        "intro_text": "这是 MySQL 保存的导语",
         "output_path": "/tmp/mysql-step3.txt",
     }
 
@@ -125,6 +126,28 @@ def test_mysql_step3_save_load_preserves_resume_state(mysql_repo):
     assert loaded["blueprint"] == {}
     assert loaded["chapter_plan"][1]["chapter"] == 10
     assert loaded["chapter_drafts"][0]["summary"]["summary"] == "第九章摘要"
+    assert loaded["intro_text"] == "这是 MySQL 保存的导语"
+    assert loaded["generated_novel"]["intro_text"] == "这是 MySQL 保存的导语"
+
+
+def test_mysql_delete_task_soft_deletes_from_task_list(mysql_repo):
+    repo, _ = mysql_repo
+    repo.save_task(
+        "mysql_user",
+        {
+            "task_id": "task_mysql_delete",
+            "title": "待软删除任务",
+            "current_step": "step1_split_done",
+            "current_step_status": "processing",
+            "step1_status": "processing",
+        },
+    )
+
+    assert [item["task_id"] for item in repo.list_tasks("mysql_user")] == ["task_mysql_delete"]
+
+    assert repo.delete_task("mysql_user", "task_mysql_delete") is True
+    assert repo.list_tasks("mysql_user") == []
+    assert repo.delete_task("mysql_user", "task_mysql_delete") is False
 
 
 def test_mysql_step3_save_load_without_write_job_uses_canonical_write_job(mysql_repo):

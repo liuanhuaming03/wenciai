@@ -18,6 +18,15 @@ class TaskService:
     def list_tasks(self, user_id: str) -> list[dict]:
         return self.repository.list_tasks(user_id)
 
+    def delete_task(self, user_id: str, task_id: str) -> dict:
+        normalized_task_id = str(task_id or "").strip()
+        if not normalized_task_id:
+            raise ValueError("task_id 不能为空")
+        deleted = self.repository.delete_task(user_id, normalized_task_id)
+        if not deleted:
+            raise FileNotFoundError(f"未找到 task_id={normalized_task_id} 的任务")
+        return {"success": True, "task_id": normalized_task_id}
+
 
 class Step1DraftService:
     def __init__(self, repository: WorkflowStateRepository):
@@ -192,6 +201,10 @@ class Step3DraftService:
         now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         current_step = str(payload.get("current_step") or DEFAULT_STEP3_CURRENT_STEP).strip() or DEFAULT_STEP3_CURRENT_STEP
         step3_status = self._infer_step3_status(payload)
+        intro_text = str(payload.get("intro_text") or "").strip()
+        generated_novel = dict(payload.get("generated_novel") or {})
+        if intro_text:
+            generated_novel["intro_text"] = intro_text
 
         draft_record = {
             "step3_id": f"step3_{task_id}",
@@ -210,10 +223,11 @@ class Step3DraftService:
             "auto_follow_draft_chapter": bool(payload.get("auto_follow_draft_chapter", True)),
             "blueprint": {},
             "chapter_plan": payload.get("chapter_plan") or [],
-            "generated_novel": payload.get("generated_novel") or {},
+            "generated_novel": generated_novel,
             "chapter_drafts": payload.get("chapter_drafts") or [],
             "novel_text": str(payload.get("novel_text") or ""),
             "output_path": str(payload.get("output_path") or ""),
+            "intro_text": intro_text,
             "gmt_modified": now,
         }
         self.repository.save_step3_draft(user_id, task_id, draft_record)

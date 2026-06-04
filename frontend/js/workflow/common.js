@@ -593,6 +593,33 @@ function toggleTaskTreeFromSidebar(taskId) {
     }
 }
 
+async function deleteTaskFromSidebar(taskId, event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    const normalizedTaskId = String(taskId || "");
+    if (!normalizedTaskId) return;
+    const taskItem = workflowState.tasks.find((item) => String(item.task_id || "") === normalizedTaskId);
+    const title = taskItem?.title || normalizedTaskId;
+    if (!window.confirm(`确认删除任务「${title}」吗？\n\n线上会从任务列表隐藏该任务，但保留数据库关联记录用于排查和恢复。`)) return;
+    try {
+        await postJSON("/api/workflow/task/delete", { task_id: normalizedTaskId });
+        delete workflowState.taskTreeCollapsed[normalizedTaskId];
+        workflowState.tasks = workflowState.tasks.filter((item) => String(item.task_id || "") !== normalizedTaskId);
+        if (String(workflowState.currentTaskId || "") === normalizedTaskId) {
+            workflowState.currentTaskId = "";
+            resetWorkflowForNewTask();
+            showHomeScreen();
+        }
+        await loadTaskSidebarList({ autoSelectLatest: false, silent: true });
+        renderTaskSidebar();
+        showSuccess("任务已删除");
+    } catch (err) {
+        showError(err.message || "删除任务失败");
+    }
+}
+
 function applyEditorAssistLayout() {
     const shell = document.querySelector(".workflow-shell");
     const toggle = getEl("editor-assist-toggle");
@@ -756,16 +783,25 @@ function renderTaskSidebar() {
         ` : "";
         return `
             <div class="task-tree__item ${isActive ? "is-active" : ""} ${isCollapsed ? "is-collapsed" : ""}">
-                <button
-                    class="task-tree__task"
-                    type="button"
-                    title="${escapeHTML(taskId)}"
-                    aria-expanded="${chapters.length ? String(!isCollapsed) : "false"}"
-                    onclick="toggleTaskTreeFromSidebar('${escapeHTML(taskId)}')"
-                >
-                    <span class="task-tree__caret">${chapters.length ? (isCollapsed ? "▸" : "▾") : "•"}</span>
-                    <span class="task-tree__title">任务${index + 1}: ${escapeHTML(taskId)}</span>
-                </button>
+                <div class="task-tree__row">
+                    <button
+                        class="task-tree__task"
+                        type="button"
+                        title="${escapeHTML(taskId)}"
+                        aria-expanded="${chapters.length ? String(!isCollapsed) : "false"}"
+                        onclick="toggleTaskTreeFromSidebar('${escapeHTML(taskId)}')"
+                    >
+                        <span class="task-tree__caret">${chapters.length ? (isCollapsed ? "▸" : "▾") : "•"}</span>
+                        <span class="task-tree__title">任务${index + 1}: ${escapeHTML(taskId)}</span>
+                    </button>
+                    <button
+                        class="task-tree__delete"
+                        type="button"
+                        title="删除任务"
+                        aria-label="删除任务 ${escapeHTML(taskId)}"
+                        onclick="deleteTaskFromSidebar('${escapeHTML(taskId)}', event)"
+                    >×</button>
+                </div>
                 ${chapterRows}
             </div>
         `;
@@ -1246,6 +1282,30 @@ function shouldExposeIntroForWriteJob(job = workflowState.generatedNovel) {
     return totalChapters > 0 && completedChapters >= totalChapters;
 }
 
+function extractIntroFromNovelText(text) {
+    const raw = String(text || "").trim();
+    if (!raw) return "";
+    const introHeader = raw.match(/(?:^|\n)\s*导语\s*(?:\n|$)/);
+    if (!introHeader) return "";
+    const start = introHeader.index + introHeader[0].length;
+    const rest = raw.slice(start);
+    const endMatch = rest.match(/\n\s*(?:[─-]{3,}|第\s*1\s*章|第\s*一\s*章)\s*(?:\n|$)/);
+    const intro = endMatch ? rest.slice(0, endMatch.index) : rest;
+    return intro.trim();
+}
+
+function getCompletedIntroText(job = workflowState.generatedNovel, fallbackNovelText = "") {
+    if (!shouldExposeIntroForWriteJob(job)) return "";
+    const directIntro = String(job?.intro_text || job?.intro || workflowState.introText || "").trim();
+    if (directIntro) return directIntro;
+    const novelText = fallbackNovelText
+        || job?.novel_text
+        || job?.text
+        || getEl("generated-novel-text")?.value
+        || "";
+    return extractIntroFromNovelText(novelText);
+}
+
 function updateStopGenerationButton(status = workflowState.writeJobStatus) {
     const stopBtn = getEl("stop-generation-btn");
     if (!stopBtn) return;
@@ -1316,8 +1376,10 @@ function getMergedNovelDraftText() {
     const title = (getEl("generated-novel-title")?.textContent || getEl("novel-title-input")?.value || inferNovelTitle() || "改编新小说").trim();
     const filled = workflowState.chapterDrafts.filter((item) => String(item.text || "").trim());
     if (!filled.length) return "";
+    const intro = getCompletedIntroText(workflowState.generatedNovel);
+    const introBlock = intro ? `导语\n\n${intro}\n\n${"─".repeat(20)}\n\n` : "";
     const blocks = filled.map((item) => `第${item.chapter}章\n\n${item.text}`);
-    return `${title}\n\n${blocks.join("\n\n" + "─".repeat(20) + "\n\n")}`;
+    return `${title}\n\n${introBlock}${blocks.join("\n\n" + "─".repeat(20) + "\n\n")}`;
 }
 function updateMergedNovelPreview() {
     const mergedText = getMergedNovelDraftText();
@@ -1574,7 +1636,8 @@ function copyCurrentChapterDraft() {
 function applyWriteJobStatus(job) {
     workflowState.writeJobStatus = job.status || "running"; workflowState.generatedNovel = job;
     workflowState.chapterPlan = job.chapter_plan || workflowState.chapterPlan || [];
-    workflowState.introText = shouldExposeIntroForWriteJob(job) ? (job.intro_text || workflowState.introText || "") : "";
+    workflowState.introText = getCompletedIntroText(job);
+    if (workflowState.introText) workflowState.generatedNovel.intro_text = workflowState.introText;
     ensureChapterDrafts(job.chapter_count || (job.chapters || []).length || 10);
     hydrateChapterDraftsFromPlan(workflowState.chapterPlan);
     (job.chapters || []).forEach((chapterData) => {

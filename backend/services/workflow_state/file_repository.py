@@ -26,6 +26,20 @@ class FileWorkflowStateRepository:
             json.dump(task_data, f, ensure_ascii=False, indent=2)
         return task_data
 
+    def delete_task(self, user_id: str, task_id: str) -> bool:
+        deleted = False
+        for path in [
+            self._task_path(user_id, task_id),
+            self._step1_path(user_id, task_id),
+            self._step2_path(user_id, task_id),
+            self._step3_path(user_id, task_id),
+            self._step4_path(user_id, task_id),
+        ]:
+            if path.exists():
+                path.unlink()
+                deleted = True
+        return deleted
+
     def save_step1_draft(self, user_id: str, task_id: str, draft_data: dict) -> dict:
         path = self._step1_path(user_id, task_id)
         path.parent.mkdir(parents=True, exist_ok=True)

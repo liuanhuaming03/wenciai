@@ -2,7 +2,6 @@ import json
 import os
 import re
 from openai import OpenAI
-from services.adapter.hook_matcher import HookMatcher
 
 # 火山引擎 ARK 配置（默认）
 VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "")
@@ -220,16 +219,6 @@ class LLMExtractor:
         self.use_responses_api = "volces.com" in base_url  # 火山引擎 ARK 使用 /responses 接口
         # 存储火山引擎 ARK 的模型 ID
         self.volcengine_model = VOLCENGINE_MODEL
-        # 初始化核心梗匹配器
-        try:
-            self.hook_matcher = HookMatcher()
-        except Exception as e:
-            try:
-                print(f"  [HookMatcher] 初始化失败，核心梗匹配功能不可用: {e}", flush=True)
-            except OSError:
-                pass
-            self.hook_matcher = None
-
     # ==============================
     # 通用工具
     # ==============================
@@ -893,7 +882,7 @@ JSON 格式如下：
         }
 
     def _build_standard_outline_text(self, result: dict, *, selected_worldview: str = "", selected_genre: str = "", target_audience: str = "") -> str:
-        """Rebuild step-2 output into the same seven-section text schema used by step 1."""
+        """Rebuild step-2 output into the same eight-section text schema used by step 1."""
         story = result.get("story_summary") if isinstance(result.get("story_summary"), dict) else {}
         chapter_outline = result.get("chapter_outline") or result.get("outline_chapters") or []
         if not isinstance(chapter_outline, list):
@@ -910,12 +899,24 @@ JSON 格式如下：
             return default
 
         worldview = pick("worldview", default=selected_worldview)
+        worldview_lines = []
+        for value in (worldview, target_audience or result.get("audience"), selected_genre or result.get("genre")):
+            text = self._stringify_text(value).strip()
+            if text and text not in worldview_lines:
+                worldview_lines.append(text)
         core_hooks = result.get("core_hooks") or result.get("core_hooks_list") or ""
         if isinstance(core_hooks, list):
             core_hooks = "、".join(str(x).strip() for x in core_hooks if str(x).strip())
         core_conflict = pick("core_conflict")
         environment = pick("environment", "story_background")
         selling_point = pick("selling_point")
+        character_relationships = self._stringify_text(
+            result.get("character_relationships")
+            or result.get("relationships")
+            or result.get("relationship_data")
+            or result.get("relationship_summary")
+            or ""
+        )
         character_biographies = self._stringify_text(result.get("character_biographies") or result.get("characters") or "")
 
         opening_conflict = self._stringify_text(story.get("opening_conflict") or result.get("opening_conflict") or "")
@@ -953,37 +954,41 @@ JSON 格式如下：
                 chapter_parts.extend([
                     "",
                     f"第{item['chapter']}章：",
-                    f"- 剧情：{self._stringify_text(item.get('plot'))}",
-                    f"- 文章情绪：{self._stringify_text(item.get('article_emotion'))}",
-                    f"- 读者情绪：{self._stringify_text(item.get('reader_emotion'))}",
-                    f"- 本章节奏：{self._stringify_text(item.get('pace'))}",
+                    f"剧情：{self._stringify_text(item.get('plot'))}",
+                    f"文章情绪：{self._stringify_text(item.get('article_emotion'))}",
+                    f"读者情绪：{self._stringify_text(item.get('reader_emotion'))}",
+                    f"本章节奏：{self._stringify_text(item.get('pace'))}",
                 ])
             chapter_parts.append("")
 
         return "\n".join([
             "【一、世界观】",
-            worldview,
+            "\n".join(worldview_lines),
             "",
             "【二、核心梗】",
-            f"【核心梗】：{self._stringify_text(core_hooks)}",
-            f"【核心冲突】：{core_conflict}",
+            self._stringify_text(core_hooks),
+            f"核心冲突：{core_conflict}",
+            f"核心冲突场景：{self._stringify_text(result.get('core_conflict_scene') or result.get('core_scene') or '')}",
             "",
             "【三、故事背景】",
             environment,
             "",
             "【四、故事梗概】",
-            f"【开场冲突】：{opening_conflict}",
-            f"【主角画像】：{protagonist_profile}",
-            f"【主线事件】：{main_events}",
-            f"【结局】：{ending}",
+            f"开场冲突：{opening_conflict}",
+            f"主角画像：{protagonist_profile}",
+            f"主线事件：{main_events}",
+            f"结局：{ending}",
             "",
             "【五、一句话卖点】",
             selling_point,
             "",
-            "【六、人物小传】",
+            "【六、人物关系】",
+            character_relationships,
+            "",
+            "【七、人物小传】",
             character_biographies,
             "",
-            "【七、小说大纲】",
+            "【八、小说大纲】",
             "\n".join(chapter_parts).strip(),
         ]).strip()
 
@@ -1066,6 +1071,7 @@ JSON 格式如下：
   "core_hooks": "2-4字短标签，顿号分隔",
   "core_hooks_list": ["短标签1", "短标签2", "短标签3"],
   "core_conflict": "一句话描述核心冲突",
+  "core_conflict_scene": "核心冲突发生的主要地点/场域短语",
   "genre": "{selected_genre}",
   "audience": "{target_audience}",
   "environment": "故事背景",
@@ -1076,7 +1082,8 @@ JSON 格式如下：
     "ending": "结局描述"
   }},
   "selling_point": "第一人称视角的一句话卖点",
-  "character_biographies": "完整人物小传文本",
+  "character_relationships": "完整人物关系文本，必须按【六、人物关系】模板输出",
+  "character_biographies": "完整人物小传文本，必须按【七、人物小传】模板输出",
   "chapter_outline": [
     {{
       "chapter": 1,
@@ -1088,69 +1095,81 @@ JSON 格式如下：
       "pace": "本章节奏"
     }}
   ],
-  "final_text": "必须按下方七段式模板完整输出"
+  "final_text": "必须按下方八段式模板完整输出"
 }}
 
 ⚠️ final_text 必须严格按照以下模板格式输出：
 
 【一、世界观】
 {{新故事的世界观描述}}
+{{目标频道：男频或女频}}
+{{题材类型}}
 
 【二、核心梗】
-【核心梗】：{{2-4字短标签，逗号分隔}}
-【核心冲突】：{{一句话描述核心冲突}}
+{{2-4字短标签，逗号分隔}}
+核心冲突：{{一句话描述核心冲突}}
+核心冲突场景：{{地点/场域类短语，10-20字，不写事件过程}}
 
 【三、故事背景】
 {{故事环境描述}}
 
 【四、故事梗概】
-【开场冲突】：{{开场冲突描述}}
-【主角画像】：{{身份+核心特质+成长弧线}}
-【主线事件】：{{事件1 -> 事件2 -> 事件3 -> ...}}
-【结局】：{{结局描述}}
+开场冲突：{{开场冲突描述}}
+主角画像：{{身份+核心特质+成长弧线}}
+主线事件：{{事件1 -> 事件2 -> 事件3 -> ...}}
+结局：{{结局描述}}
 
 【五、一句话卖点】
 {{第一人称视角的卖点描述}}
 
-【六、人物小传】
+【六、人物关系】
+关系总述：{{1-2句话概括人物关系链的核心对立与协作结构}}
+核心人物
+{{人物名}}｜{{人物定位}}｜{{所属阵营}}｜{{3-4个性格/功能标签}}
+
+核心关系
+{{人物A}} × {{人物B}}：{{关系类型}}；{{一句话关系描述}}
+
+【七、人物小传】
 {{完整人物小传}}
 
-【七、小说大纲】
+【八、小说大纲】
 第一阶段（起）：{{阶段主题名}}
 
 第1章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
+剧情：{{剧情描述}}
+文章情绪：{{文章情绪}}
+读者情绪：{{读者情绪}}
+本章节奏：{{节奏描述}}
 
 第2章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
+剧情：{{剧情描述}}
+文章情绪：{{文章情绪}}
+读者情绪：{{读者情绪}}
+本章节奏：{{节奏描述}}
 
 第3章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
+剧情：{{剧情描述}}
+文章情绪：{{文章情绪}}
+读者情绪：{{读者情绪}}
+本章节奏：{{节奏描述}}
 
 第二阶段（承）：{{阶段主题名}}
 
 第4章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
+剧情：{{剧情描述}}
+文章情绪：{{文章情绪}}
+读者情绪：{{读者情绪}}
+本章节奏：{{节奏描述}}
 
 （依次到第10章）
 
 ⚠️ 格式硬性规则：
-1. 一级标题只能使用【一、世界观】到【七、小说大纲】，不得改成 Markdown 标题、JSON 说明或自由摘要。
-2. 每章必须保留四个字段：- 剧情： / - 文章情绪： / - 读者情绪： / - 本章节奏：。
+1. 一级标题只能使用【一、世界观】到【八、小说大纲】，不得改成 Markdown 标题、JSON 说明或自由摘要。
+2. 每章必须保留四个字段：剧情： / 文章情绪： / 读者情绪： / 本章节奏：，字段前不要加短横线。
 3. 不允许新增【导语】、【章节计划】、【分集大纲】、【商业卖点分析】等额外一级模块。
-4. 人物姓名、性别、身份以本次改编后的人物小传和目标读者为准，不得被原始拆解文本带回旧设定。
+4. 必须拆分【六、人物关系】与【七、人物小传】，不得把人物关系混进人物小传，也不得省略人物关系。
+5. 人物姓名、性别、身份以本次改编后的人物小传和目标读者为准，不得被原始拆解文本带回旧设定。
 
 原始拆解文本：
 {original_outline_text[:6000]}
@@ -1782,82 +1801,6 @@ JSON 格式如下：
         except Exception as e:
             return {"error": f"人物替换失败: {str(e)}"}
 
-    def generate_new_storyline(
-        self,
-        parsed_outline: dict,
-        environment_result: dict,
-        character_result: dict,
-        user_instruction: str = "",
-        target_audience: str = "",
-        model: str = "volcengine",
-    ) -> dict:
-        """
-        生成新的故事梗概，输出格式与原始故事梗概一致。
-        target_audience: "男频" 或 "女频"，影响故事节奏和情感走向。
-        """
-        audience_storyline = ""
-        if target_audience == "男频":
-            audience_storyline = """
-⚠️【目标读者：男频】故事主线约束：
-- 故事节奏偏向快节奏、强冲突、高密度爽点
-- 主角（男性）的成长路线：逆袭崛起、实力碾压、步步高升
-- 情感线为辅，事业线/权谋线/战斗线为主
-- 核心爽点：打脸、复仇、升级、征服、兄弟情义
-- 让男性读者读起来有代入感、有爽感"""
-        elif target_audience == "女频":
-            audience_storyline = """
-⚠️【目标读者：女频】故事主线约束：
-- 故事节奏偏向情感细腻、关系拉扯、虐恋交织
-- 主角（女性）的成长路线：隐忍蛰伏、绝地反击、独立自强
-- 情感线为主线或强并行线，不能弱化
-- 核心爽点：打脸渣男/渣女、逆袭翻盘、甜宠撒糖、虐后重逢
-- 让女性读者读起来有代入感、有情感共鸣"""
-
-        prompt = f"""你是一个爆款小说主线改写师。请基于以下信息，生成新的故事主线。
-{audience_storyline}
-
-关键要求：
-1. 不是凭空原创一个完全无关的新故事
-2. 必须保留原爆款小说的冲突逻辑、推进节奏、爽点机制、关系拉扯结构
-3. 但候选小说方向、场景和人物都必须替换成当前的新版本
-4. 必须优先吸收 environment_result 中已经确定的世界观、题材、候选方向和已选场景
-5. 输出格式必须与原始“故事梗概”一致
-
-请严格输出 JSON：
-{{
-  "background": "",
-  "opening_conflict": "",
-  "protagonist_profile": "",
-  "main_events": "",
-  "ending": "",
-  "storyline_summary": ""
-}}
-
-原始故事梗概：
-{json.dumps(parsed_outline.get("story_summary", {}), ensure_ascii=False, indent=2)}
-
-新环境：
-{json.dumps(environment_result, ensure_ascii=False, indent=2)}
-
-新人物：
-{json.dumps(character_result, ensure_ascii=False, indent=2)}
-
-用户补充要求：
-{user_instruction}
-"""
-
-        try:
-            result_text = self._chat(
-                model=model,
-                system_prompt="你是一个擅长在保留爆款逻辑的前提下进行故事主线迁移的小说改编专家。你只输出 JSON。",
-                user_prompt=prompt,
-                temperature=0.72,
-                max_tokens=4096,
-            )
-            return self._extract_json(result_text)
-        except Exception as e:
-            return {"error": f"故事主线生成失败: {str(e)}"}
-
     def generate_environment_characters_bundle(
         self,
         original_outline_text: str,
@@ -2067,602 +2010,6 @@ JSON 格式如下：
             }
         except Exception as e:
             return {"error": f"候选方向+场景+人物合并生成失败: {str(e)}"}
-
-    def generate_full_framework_bundle(
-        self,
-        original_outline_text: str,
-        parsed_outline: dict,
-        relationship_data: dict,
-        environment_result: dict,
-        character_result: dict,
-        user_instruction: str = "",
-        target_audience: str = "",
-        model: str = "volcengine",
-    ) -> dict:
-        """
-        合并生成：
-        1. 新故事主线
-        2. 新的完整小说框架
-        目标：把原 Step 7 + Step 8 合并为一次 LLM 调用。
-        """
-        audience_framework = ""
-        if target_audience == "男频":
-            audience_framework = """
-⚠️【目标读者：男频】整体框架约束：
-- 主角必须为男性，故事以男性视角展开
-- 整体基调：热血、爽感、逆袭、征服
-- 章节节奏：前3章快速建立矛盾+展示主角实力，中段持续升级打怪，后段高潮爆发+大逆转
-- 一句话卖点必须打到男性读者的爽点
-- 情感线可有但不能占主导，事业线/战斗线为核心驱动"""
-        elif target_audience == "女频":
-            audience_framework = """
-⚠️【目标读者：女频】整体框架约束：
-- 主角必须为女性，故事以女性视角展开
-- 整体基调：虐恋、反转、独立成长、情感共鸣
-- 章节节奏：前3章制造情感困境+引发共鸣，中段情感拉扯+身份逆转，后段绝地反击+感情升华
-- 一句话卖点必须打到女性读者的情绪点
-- 情感线必须是核心驱动之一，不能弱化"""
-
-        prompt = f"""你是一个小说策划总编。请直接一次性生成：
-1. 新故事主线（storyline_result）
-2. 新的完整小说框架（framework_result）
-{audience_framework}
-
-## 核心要求
-1. 不是凭空原创，必须保留原爆款的冲突逻辑、推进节奏、爽点机制、关系拉扯结构
-2. 必须吸收 environment_result 中已经确定的世界观、题材、候选方向和已选场景
-3. 必须吸收 character_result 中已经生成的新人物
-4. 最终框架章节数固定十章，按起（1-3）承（4-6）转（7-8）合（9-10）
-5. `core_hooks_list` 中每一项必须是2-4个字短标签
-6. 只输出 JSON
-
-请严格输出 JSON：
-{{
-  "storyline_result": {{
-    "background": "",
-    "opening_conflict": "",
-    "protagonist_profile": "",
-    "main_events": "",
-    "ending": "",
-    "storyline_summary": ""
-  }},
-  "framework_result": {{
-    "worldview": "",
-    "core_hooks": "",
-    "core_conflict": "",
-    "core_hooks_list": ["逆袭", "复仇"],
-    "environment": "",
-    "story_summary": {{
-      "opening_conflict": "",
-      "protagonist_profile": "",
-      "main_events": "",
-      "ending": ""
-    }},
-    "selling_point": "",
-    "character_biographies": "",
-    "chapter_outline": [
-      {{
-        "chapter": 1,
-        "section": "起",
-        "section_theme": "",
-        "plot": "",
-        "article_emotion": "",
-        "reader_emotion": "",
-        "pace": ""
-      }}
-    ],
-    "final_text": ""
-  }}
-}}
-
-⚠️ framework_result.final_text 必须严格遵循原 generate_new_framework 方法中的输出结构：
-- 必须包含【一、世界观】到【七、小说大纲】
-- 阶段标题格式必须是：第X阶段（起/承/转/合）：阶段主题名
-- 章节标题格式必须是：第N章：
-- 每章包含：- 剧情： / - 文章情绪： / - 读者情绪： / - 本章节奏：
-
-原始拆解文本：
-{original_outline_text}
-
-原始解析结构：
-{json.dumps(parsed_outline, ensure_ascii=False, indent=2)}
-
-人物关系结构：
-{json.dumps(relationship_data, ensure_ascii=False, indent=2)}
-
-环境结果：
-{json.dumps(environment_result, ensure_ascii=False, indent=2)}
-
-人物结果：
-{json.dumps(character_result, ensure_ascii=False, indent=2)}
-
-用户补充要求：
-{user_instruction}
-"""
-
-        prompt += """
-
-补充硬性约束：
-1. 必须控制总输出长度，避免 JSON 被截断
-2. storyline_result 每个字段尽量控制在 120-220 字以内
-3. framework_result.chapter_outline 固定 10 章，但每章 plot 控制精炼
-4. framework_result.final_text 必须完整，但整体尽量压缩表达
-5. 只输出一个完整 JSON，不要输出额外解释
-"""
-
-        try:
-            result_text = self._chat(
-                model=model,
-                system_prompt="你是一个严谨的中文小说框架生成助手。你只输出 JSON。",
-                user_prompt=prompt,
-                temperature=0.78,
-                max_tokens=7000,
-            )
-            try:
-                result = self._extract_json(result_text)
-            except (ValueError, json.JSONDecodeError) as parse_err:
-                print(f"  [合并框架] 首次 JSON 解析失败，尝试 LLM 自修复: {str(parse_err)}", flush=True)
-                result = self._llm_fix_json(result_text, str(parse_err), model=model)
-            storyline_result = result.get("storyline_result") or {}
-            framework_result = result.get("framework_result") or {}
-
-            framework_result = self._post_process_hooks(
-                framework_result,
-                environment_result,
-                storyline_result,
-                model,
-            )
-
-            return {
-                "storyline_result": storyline_result,
-                "framework_result": framework_result,
-            }
-        except Exception as e:
-            return {"error": f"主线+最终框架合并生成失败: {str(e)}"}
-
-    def generate_new_framework(
-        self,
-        original_outline_text: str,
-        parsed_outline: dict,
-        relationship_data: dict,
-        environment_result: dict,
-        character_result: dict,
-        storyline_result: dict,
-        user_instruction: str = "",
-        target_audience: str = "",
-        model: str = "volcengine",
-    ) -> dict:
-        """
-        生成最终新的小说拆解框架，输出格式与输入结构相同。
-        target_audience: "男频" 或 "女频"，影响整体框架风格。
-        """
-        audience_framework = ""
-        if target_audience == "男频":
-            audience_framework = """
-⚠️【目标读者：男频】整体框架约束：
-- 主角必须为男性，故事以男性视角展开
-- 整体基调：热血、爽感、逆袭、征服
-- 章节节奏：前3章快速建立矛盾+展示主角实力，中段持续升级打怪，后段高潮爆发+大逆转
-- 一句话卖点必须打到男性读者的爽点（如：权谋、复仇、实力碾压）
-- 情感线可有但不能占主导，事业线/战斗线为核心驱动"""
-        elif target_audience == "女频":
-            audience_framework = """
-⚠️【目标读者：女频】整体框架约束：
-- 主角必须为女性，故事以女性视角展开
-- 整体基调：虐恋、反转、独立成长、情感共鸣
-- 章节节奏：前3章制造情感困境+引发同情共鸣，中段情感拉扯+身份逆转，后段绝地反击+感情升华
-- 一句话卖点必须打到女性读者的情绪点（如：虐后重逢、打脸渣男、逆袭翻盘）
-- 情感线必须是核心驱动之一，不能弱化"""
-
-        prompt = f"""你是一个小说策划总编。现在请你根据已有的中间成果，生成一份"新的小说框架"。
-{audience_framework}
-
-要求：
-1. 输出结构必须包含以下 7 个一级模块
-2. 最终结果必须是"基于原爆款逻辑改造出的新框架"，不是脱离原逻辑的全新内容
-3. 章节数固定十章，按"起承转合"分组：起（第1-3章）、承（第4-6章）、转（第7-8章）、合（第9-10章）
-4. `core_hooks_list` 中每一项必须是2-4个字的短标签
-5. `chapter_outline` 中每一章都必须包含 `section` 字段，只能填：起 / 承 / 转 / 合
-6. 只输出 JSON，不要输出解释
-
-JSON 格式：
-{{
-  "worldview": "⚠️【必须是新故事的世界观】根据新环境和新故事设定重新构建的世界观描述。严禁照搬原爆款小说的世界观。",
-  "core_hooks": "核心梗的逗号分隔字符串，如：职场霸凌、逆袭打脸、天才崛起",
-  "core_conflict": "核心冲突的一句话描述",
-  "core_hooks_list": ["逆袭", "复仇", "夺权"],
-  "environment": "故事背景环境描述",
-  "story_summary": {{
-    "opening_conflict": "开场冲突",
-    "protagonist_profile": "主角画像：身份 + 核心特质 + 成长弧线",
-    "main_events": "主线事件：事件1 -> 事件2 -> 事件3 -> ...",
-    "ending": "结局描述"
-  }},
-  "selling_point": "一句话卖点，第一人称视角，有画面感和爽感",
-  "character_biographies": "完整的人物小传文本（见下方格式要求）",
-  "chapter_outline": [
-    {{
-      "chapter": 1,
-      "section": "起",
-      "section_theme": "该阶段的主题名称，如：奖金疑云与决裂",
-      "plot": "本章剧情描述",
-      "article_emotion": "文章情绪",
-      "reader_emotion": "读者情绪",
-      "pace": "本章节奏"
-    }}
-  ],
-  "final_text": "（见下方 final_text 格式模板，必须严格遵守）"
-}}
-
-⚠️⚠️⚠️ final_text 必须严格按照以下模板格式输出，不允许任何格式偏差 ⚠️⚠️⚠️
-
-```
-【一、世界观】
-{{新故事的世界观描述，严禁使用原爆款的世界观}}
-
-【二、核心梗】
-【核心梗】：{{2-4字短标签，逗号分隔，如：职场霸凌、逆袭打脸、天才崛起、商战复仇}}
-【核心冲突】：{{一句话描述核心冲突}}
-
-【三、故事背景】
-{{故事环境描述}}
-
-【四、故事梗概】
-【开场冲突】：{{开场冲突描述}}
-【主角画像】：{{身份 + 核心特质 + 成长弧线}}
-【主线事件】：{{事件1 -> 事件2 -> 事件3 -> ...用箭头连接}}
-【结局】：{{结局描述}}
-
-【五、一句话卖点】
-{{第一人称视角的卖点描述，有画面感和爽感}}
-
-【六、人物小传】
-1. 核心主角
-（角色名）
-（定位）{{角色定位描述}}
-标签：{{性格标签}}
-形象：{{外貌形象描述}}
-性格：{{性格描述；动因说明}}
-关键经历：{{经历1 -> 经历2 -> 经历3 -> ...}}
-【优点】：{{优点}}
-【缺点】：{{缺点}}
-
-2. 核心反派/对立角色
-（角色名）
-（定位）{{角色定位描述}}
-标签：{{性格标签}}
-形象：{{外貌形象描述}}
-性格：{{性格描述；动因说明}}
-关键经历：{{经历描述}}
-【情感变化】：{{情感变化弧线}}
-
-3. 关键女配/男配
-（角色名）
-（定位）{{角色定位描述}}
-标签：{{性格标签}}
-形象：{{外貌形象描述}}
-性格：{{性格描述；动因说明}}
-关键经历：{{经历描述}}
-【最终结局】：{{结局}}
-
-（如有多个配角，继续用相同格式列出）
-
-4. 正面配角/守护者
-（角色名）
-（定位）{{角色定位描述}}
-标签：{{性格标签}}
-形象：{{外貌形象描述}}
-性格：{{性格描述；动因说明}}
-关键经历：{{经历描述}}
-【最终结局】：{{结局}}
-
-【七、小说大纲】
-第一阶段（起）：{{阶段主题名}}
-
-第1章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
-
-第2章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
-
-第3章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
-
-第二阶段（承）：{{阶段主题名}}
-
-第4章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
-
-第5章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
-
-第6章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
-
-第三阶段（转）：{{阶段主题名}}
-
-第7章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
-
-第8章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
-
-第四阶段（合）：{{阶段主题名}}
-
-第9章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
-
-第10章：
-- 剧情：{{剧情描述}}
-- 文章情绪：{{文章情绪}}
-- 读者情绪：{{读者情绪}}
-- 本章节奏：{{节奏描述}}
-```
-
-⚠️ final_text 格式强制规则（逐条检查，缺一不可）：
-1. 不允许出现【导语】
-2. 阶段标题格式必须是：`第X阶段（起/承/转/合）：阶段主题名`，不带方括号，不标注章节范围
-3. 章节标题格式必须是：`第N章：`（用阿拉伯数字1-10，带冒号）
-4. 每章的4个字段必须用 `- ` 短横线前缀，格式为：`- 剧情：xxx`、`- 文章情绪：xxx`、`- 读者情绪：xxx`、`- 本章节奏：xxx`
-5. 章节分配固定：起=第1-3章，承=第4-6章，转=第7-8章，合=第9-10章
-6. 人物小传中主角用【优点】【缺点】，反派用【情感变化】，配角用【最终结局】
-7. 故事梗概中【主线事件】用 `->` 箭头连接各事件
-
-原始拆解文本：
-{original_outline_text}
-
-原始解析结构：
-{json.dumps(parsed_outline, ensure_ascii=False, indent=2)}
-
-人物关系结构：
-{json.dumps(relationship_data, ensure_ascii=False, indent=2)}
-
-环境替换结果：
-{json.dumps(environment_result, ensure_ascii=False, indent=2)}
-
-人物替换结果：
-{json.dumps(character_result, ensure_ascii=False, indent=2)}
-
-新故事主线：
-{json.dumps(storyline_result, ensure_ascii=False, indent=2)}
-
-用户补充要求：
-{user_instruction}
-"""
-
-        try:
-            result_text = self._chat(
-                model=model,
-                system_prompt="你是一个严谨的中文小说框架生成助手。你只输出 JSON。",
-                user_prompt=prompt,
-                temperature=0.78,
-                max_tokens=8192,
-            )
-            result = self._extract_json(result_text)
-
-            # ---- 核心梗匹配后处理 ----
-            result = self._post_process_hooks(result, environment_result, storyline_result, model)
-
-            return result
-        except Exception as e:
-            return {"error": f"最终框架生成失败: {str(e)}"}
-
-    def _post_process_hooks(self, result, environment_result=None, storyline_result=None, model="volcengine"):
-        """
-        对 generate_new_framework 输出进行核心梗标签标准化后处理。
-        策略：直接用 LLM 从标签库中语义匹配 3-5 个最合适的标签。
-        """
-        if not self.hook_matcher or not self.hook_matcher.entries:
-            print("  [核心梗匹配] HookMatcher 不可用，跳过后处理", flush=True)
-            return result
-
-        print("\n  ====== [核心梗匹配] 开始后处理 ======", flush=True)
-        llm_hooks = result.get("core_hooks_list", [])
-        if isinstance(llm_hooks, str):
-            llm_hooks = [h.strip() for h in llm_hooks.split("、") if h.strip()]
-        print(f"  [核心梗匹配] LLM 原始输出: {llm_hooks}", flush=True)
-
-        # 构建故事上下文
-        story_summary = storyline_result or result.get("story_summary", {})
-        worldview = (environment_result or {}).get("selected_worldview", "")
-        genres = (environment_result or {}).get("selected_genres", [])
-        genre = "、".join(genres) if genres else ""
-        env_desc = ""
-        candidates_list = (environment_result or {}).get("candidates", [])
-        if candidates_list:
-            env_desc = candidates_list[0].get("environment_description", "")
-
-        # 构建标签库文本（按分类分组）
-        tag_groups = {}
-        for entry in self.hook_matcher.entries:
-            cat = entry.get("category", "未分类")
-            if cat not in tag_groups:
-                tag_groups[cat] = []
-            tag_groups[cat].append(f"{entry['tag']}（{entry.get('description', '')[:20]}）")
-
-        tag_list_text = ""
-        for cat, tags in tag_groups.items():
-            tag_list_text += f"\n【{cat}】：\n" + "\n".join(f"  - {t}" for t in tags)
-
-        # 构建故事摘要
-        if isinstance(story_summary, dict):
-            summary_text = json.dumps(story_summary, ensure_ascii=False, indent=2)
-        else:
-            summary_text = str(story_summary)
-
-        # 人物小传摘要
-        char_bio = result.get("character_biographies", "")
-        if isinstance(char_bio, str) and len(char_bio) > 500:
-            char_bio = char_bio[:500]
-
-        llm_prompt = f"""你是一个爆款小说核心梗标签匹配专家。
-
-请根据以下新故事的完整信息，从标签库中精准选出 3-5 个与这个故事最匹配的核心梗标签。
-
-## 匹配标准（非常重要）
-1. 标签必须准确反映故事的**核心冲突机制**、**情感拉扯方式**、**爽点/虐点类型**
-2. 不要选"看起来沾边但实际不是故事核心"的标签
-3. 优先选择能概括故事**最大卖点**和**最强情绪钩子**的标签
-4. 每个标签都要有明确的故事依据，不能凑数
-
-## 故事信息
-【世界观】：{worldview}
-【题材】：{genre}
-【故事环境】：{env_desc}
-【LLM 生成的候选核心梗】：{', '.join(llm_hooks)}
-【故事梗概】：
-{summary_text}
-【人物小传摘要】：
-{char_bio}
-【核心冲突】：{result.get('core_conflict', '')}
-【一句话卖点】：{result.get('selling_point', '')}
-
-## 可选标签库
-{tag_list_text}
-
-## 输出要求
-请输出一个 JSON 对象，格式如下：
-{{
-  "selected_tags": ["标签1", "标签2", "标签3"],
-  "reasons": {{
-    "标签1": "选择理由（一句话说明与故事的对应关系）",
-    "标签2": "选择理由",
-    "标签3": "选择理由"
-  }}
-}}
-
-⚠️ 严格要求：
-- selected_tags 必须是 3-5 个标签
-- 每个标签必须来自上面的标签库（完全一致）
-- 只输出 JSON，不要解释"""
-
-        final_tags = []
-        try:
-            print(f"  [核心梗匹配] 正在用 LLM 语义匹配...", flush=True)
-            llm_text = self._chat(
-                model=model,
-                system_prompt="你是一个爆款小说核心梗标签匹配专家。你只输出 JSON。",
-                user_prompt=llm_prompt,
-                temperature=0.3,
-                max_tokens=1024,
-            )
-            llm_result = self._extract_json(llm_text)
-
-            if isinstance(llm_result, dict):
-                selected = llm_result.get("selected_tags", [])
-                reasons = llm_result.get("reasons", {})
-            elif isinstance(llm_result, list):
-                selected = llm_result
-                reasons = {}
-            else:
-                selected = []
-                reasons = {}
-
-            # 验证标签有效性
-            valid, invalid = self.hook_matcher.validate_tags(selected)
-            print(f"  [核心梗匹配] LLM 选择: 有效{valid}, 无效{invalid}", flush=True)
-            for tag in valid:
-                print(f"    ✓ {tag}: {reasons.get(tag, '—')}", flush=True)
-
-            final_tags = valid[:5]  # 最多5个
-
-        except Exception as e:
-            print(f"  [核心梗匹配] LLM 语义匹配失败: {e}", flush=True)
-
-        # 如果 LLM 匹配失败或结果太少，用精确匹配兜底
-        if len(final_tags) < 3:
-            print(f"  [核心梗匹配] LLM 结果不足3个，用精确匹配兜底...", flush=True)
-            for keyword in llm_hooks:
-                if keyword in self.hook_matcher.tag_index and keyword not in final_tags:
-                    final_tags.append(keyword)
-                elif keyword in self.hook_matcher.alias_index:
-                    tag = self.hook_matcher.alias_index[keyword]["tag"]
-                    if tag not in final_tags:
-                        final_tags.append(tag)
-                if len(final_tags) >= 5:
-                    break
-
-        final_tags = final_tags[:5]  # 严格限制最多5个
-
-        if final_tags:
-            print(f"  [核心梗匹配] 最终标签 ({len(final_tags)}): {final_tags}", flush=True)
-            result["core_hooks_list"] = final_tags
-            result["core_hooks"] = "、".join(final_tags)
-            final_text = result.get("final_text", "")
-            if final_text and "【核心梗】" in final_text:
-                new_line = f"【核心梗】：{', '.join(final_tags)}"
-                result["final_text"] = re.sub(r"【核心梗】[：:]\s*[^\n]+", new_line, final_text, count=1)
-            result["_hook_match_details"] = {
-                "llm_original": llm_hooks,
-                "final_tags": final_tags,
-            }
-        else:
-            print(f"  [核心梗匹配] 未匹配到标准化标签，保留 LLM 原始输出", flush=True)
-
-        print("  ====== [核心梗匹配] 后处理完成 ======\n", flush=True)
-        return result
-
-    def match_hooks_standalone(self, candidate_keywords=None, story_summary=None,
-                               environment="", genre="", worldview="", model="volcengine"):
-        """独立核心梗匹配接口，可单独调用测试"""
-        if not self.hook_matcher or not self.hook_matcher.entries:
-            return {"error": "HookMatcher 不可用"}
-        result = {"local_matches": [], "llm_matches": [], "final_tags": []}
-        seen = set()
-        if candidate_keywords:
-            matches = self.hook_matcher.match_keywords(candidate_keywords, top_k=8)
-            result["local_matches"] = [{"tag": m["tag"], "category": m["category"],
-                "match_type": m["_match_type"], "matched_by": m["_matched_by"]} for m in matches]
-            for m in matches:
-                seen.add(m["tag"])
-                result["final_tags"].append(m["tag"])
-        if story_summary:
-            try:
-                llm_prompt = self.hook_matcher.match_by_context(
-                    story_summary=story_summary, environment=environment,
-                    genre=genre, worldview=worldview, existing_hooks=candidate_keywords or [], top_k=8)
-                llm_text = self._chat(model=model,
-                    system_prompt="你是一个爆款小说核心梗标签匹配专家。你只输出 JSON 数组。",
-                    user_prompt=llm_prompt, temperature=0.3, max_tokens=1024)
-                llm_selected = self._extract_json(llm_text)
-                if isinstance(llm_selected, list):
-                    valid, _ = self.hook_matcher.validate_tags(llm_selected)
-                    result["llm_matches"] = valid
-                    for t in valid:
-                        if t not in seen:
-                            result["final_tags"].append(t)
-                            seen.add(t)
-            except Exception as e:
-                result["llm_error"] = str(e)
-        result["final_tags"] = result["final_tags"][:8]
-        return result
 
     # ==============================
     # 原有功能：世界观生成
