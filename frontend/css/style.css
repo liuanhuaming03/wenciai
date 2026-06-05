@@ -1237,6 +1237,12 @@ textarea:focus + .textarea-border {
     background: rgba(255, 209, 102, 0.08);
 }
 
+.chapter-draft-list-vertical .chapter-draft-item__status.is-error {
+    color: #ff8a8a;
+    border-color: rgba(255, 115, 115, 0.24);
+    background: rgba(255, 115, 115, 0.08);
+}
+
 /* 导语按钮特殊样式 */
 .chapter-draft-item--intro {
     border-color: rgba(255, 209, 102, 0.3) !important;
@@ -3151,6 +3157,11 @@ body {
 .chapter-draft-item__status.is-edited {
     color: #9a3412;
     background: #ffedd5;
+}
+
+.chapter-draft-item__status.is-error {
+    color: #b91c1c;
+    background: #fee2e2;
 }
 
 .chapter-context-panel.is-collapsed {
@@ -7007,6 +7018,12 @@ textarea:focus,
     color: #b77b0f;
     background: #fff8e8;
     border-color: rgba(226, 170, 45, 0.28);
+}
+
+.chapter-draft-list-vertical .chapter-draft-item__status.is-error {
+    color: #b42318;
+    background: #fff1f0;
+    border-color: rgba(217, 45, 32, 0.24);
 }
 
 .chapter-draft-item--intro {

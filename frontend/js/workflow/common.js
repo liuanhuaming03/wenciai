@@ -1150,7 +1150,7 @@ function findChapterPlanItem(chapterNo, plan = workflowState.chapterPlan) {
 function isGenericChapterPlot(value) {
     const text = String(value || "").trim();
     if (!text) return true;
-    return ["推进剧情", "尚未开始生成", "待生成", "生成中", "已完成"].includes(text);
+    return ["推进剧情", "尚未开始生成", "待生成", "生成中", "已完成", "失败", "生成失败"].includes(text);
 }
 
 function getChapterTextSummary(text) {
@@ -1404,8 +1404,8 @@ function renderChapterDraftList() {
     workflowState.chapterDrafts.forEach((item) => {
         const button = document.createElement("button"); button.type = "button"; button.className = "chapter-draft-item";
         if (Number(item.chapter) === Number(workflowState.selectedDraftChapter)) button.classList.add("is-active");
-        const statusClass = item.edited ? "is-edited" : item.status === "completed" ? "is-completed" : item.status === "generating" ? "is-generating" : "";
-        const statusText = item.edited ? "已修改" : item.status === "completed" ? "已完成" : item.status === "generating" ? "生成中" : "待生成";
+        const statusClass = item.edited ? "is-edited" : item.status === "completed" ? "is-completed" : item.status === "generating" ? "is-generating" : item.status === "error" ? "is-error" : "";
+        const statusText = item.edited ? "已修改" : item.status === "completed" ? "已完成" : item.status === "generating" ? "生成中" : item.status === "error" ? "失败" : "待生成";
         const plotText = getChapterDisplayTitle(item, item.chapter, "尚未开始生成");
         const displayPlot = plotText.length > 60 ? plotText.slice(0, 60) + "…" : plotText;
         button.innerHTML = `<div class="chapter-draft-item__title">第${item.chapter}章</div><div class="chapter-draft-item__meta">${escapeHTML(displayPlot)}</div><span class="chapter-draft-item__status ${statusClass}">${statusText}</span>`;

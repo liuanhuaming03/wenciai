@@ -1247,6 +1247,11 @@ def run_write_job(
                 job["status"] = "error"
                 job["error"] = f"小说正文生成失败: {str(e)}"
                 job["current_stage"] = "生成失败"
+                current_chapter = int(job.get("current_chapter", 0) or 0)
+                if current_chapter:
+                    chapter = upsert_job_chapter(job, current_chapter)
+                    chapter["status"] = "error"
+                    chapter["error"] = str(e)
                 job["updated_at"] = time.time()
                 persist_write_job_state(job)
                 error_snapshot = deepcopy(job)

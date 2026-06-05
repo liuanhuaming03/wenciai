@@ -62,6 +62,13 @@ def _looks_incomplete_text(text: str) -> bool:
     return False
 
 
+def _chapter_retry_times() -> int:
+    try:
+        return max(1, int(runtime.c("generation_defaults.chapter_retry_times", 2) or 2))
+    except Exception:
+        return 2
+
+
 def _normalize_plan_item(ch: dict) -> dict:
     return {
         "chapter": ch.get("chapter", 0),
@@ -447,8 +454,17 @@ def _generate_single_chapter(
             )
     except Exception as exc:
         print(f"\n  【错误】{exc}")
-        raw = f"（第{num}章生成失败）"
         reference = runtime.chapter_reference_payload(ch, sc, {})
+        error_message = f"第{num}章正文生成失败: {exc}"
+        _emit_progress(
+            progress_callback,
+            {
+                "event": "chapter_stage",
+                "chapter": num,
+                "stage": "writing_failed",
+                "message": error_message,
+            },
+        )
         if trace_recorder:
             trace_recorder.add_stage(
                 "writing_raw_output",
@@ -456,10 +472,16 @@ def _generate_single_chapter(
                 chapter=num,
                 status="error",
                 started_at=writing_started,
-                outputs=raw,
+                outputs="",
                 error=str(exc),
-                metadata={"chars": runtime.count_chars(raw)},
+                metadata={"chars": 0},
             )
+            trace_recorder.update_chapter(
+                num,
+                status="error",
+                reference=reference,
+            )
+        raise RuntimeError(error_message) from exc
 
     if not reference_sent:
         _emit_progress(
@@ -870,25 +892,50 @@ def generate_novel(
 
     print("\n【3/3】单章写作...\n")
 
+    chapter_retry_times = _chapter_retry_times()
     for i in range(len(plan)):
-        chapter_result = _generate_single_chapter(
-            title=title,
-            outline=outline,
-            plan=plan,
-            index=i,
-            prev_summary=prev_summary,
-            model=model,
-            outline_sources=outline_sources,
-            fewshot_examples=fewshot_examples,
-            fewshot_items=fewshot_items,
-            extra_requirement=extra_requirement,
-            humanized=humanized,
-            completed_texts=chapters_text,
-            story_memory=story_memory,
-            memory_path=str(story_memory_path),
-            progress_callback=progress_callback,
-            trace_recorder=trace_recorder,
-        )
+        chapter_result = None
+        last_error: Exception | None = None
+        chapter_no = int(plan[i].get("chapter", i + 1) or (i + 1))
+        for attempt in range(1, chapter_retry_times + 1):
+            try:
+                chapter_result = _generate_single_chapter(
+                    title=title,
+                    outline=outline,
+                    plan=plan,
+                    index=i,
+                    prev_summary=prev_summary,
+                    model=model,
+                    outline_sources=outline_sources,
+                    fewshot_examples=fewshot_examples,
+                    fewshot_items=fewshot_items,
+                    extra_requirement=extra_requirement,
+                    humanized=humanized,
+                    completed_texts=chapters_text,
+                    story_memory=story_memory,
+                    memory_path=str(story_memory_path),
+                    progress_callback=progress_callback,
+                    trace_recorder=trace_recorder,
+                )
+                break
+            except Exception as exc:
+                last_error = exc
+                if attempt >= chapter_retry_times:
+                    break
+                message = f"第 {chapter_no} 章生成失败，准备重试 {attempt}/{chapter_retry_times - 1}: {exc}"
+                print(f"  {message}")
+                _emit_progress(
+                    progress_callback,
+                    {
+                        "event": "chapter_stage",
+                        "chapter": chapter_no,
+                        "stage": "chapter_retry",
+                        "message": message,
+                    },
+                )
+                time.sleep(min(8, 2 * attempt))
+        if chapter_result is None:
+            raise RuntimeError(f"第{chapter_no}章生成失败，已重试{chapter_retry_times}轮仍未成功: {last_error}") from last_error
         total_done += int(chapter_result["word_count"])
         chapters_text.append(chapter_result["text"])
         chapter_refs.append(chapter_result["reference"])
