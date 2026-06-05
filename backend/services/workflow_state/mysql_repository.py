@@ -8,6 +8,8 @@ from backend.db import SessionLocal
 from backend.models.step1_task_split import Step1TaskSplit
 from backend.models.step2_task_adapt import Step2TaskAdapt
 from backend.models.step3_task_chapter import Step3TaskChapter
+from backend.models.step3_task_chapter_version import Step3TaskChapterVersion
+from backend.models.step3_task_write_job import Step3TaskWriteJob
 from backend.models.task import Task
 from backend.repositories.step1_task_split_repository import Step1TaskSplitRepository
 from backend.repositories.step2_task_adapt_repository import Step2TaskAdaptRepository
@@ -92,12 +94,24 @@ class MysqlWorkflowStateRepository:
                 return False
 
             task = task_repo.get_by_task_no(task_id)
-            if not task or task.user_id != user.id or task.is_deleted:
+            if not task or task.user_id != user.id:
                 return False
 
-            task.is_deleted = 1
-            task.task_status = "deleted"
-            db.add(task)
+            chapter_ids = [
+                row[0]
+                for row in db.query(Step3TaskChapter.id)
+                .filter(Step3TaskChapter.task_id == task.id)
+                .all()
+            ]
+            if chapter_ids:
+                db.query(Step3TaskChapterVersion).filter(
+                    Step3TaskChapterVersion.step3_task_chapter_id.in_(chapter_ids)
+                ).delete(synchronize_session=False)
+            db.query(Step3TaskChapter).filter(Step3TaskChapter.task_id == task.id).delete(synchronize_session=False)
+            db.query(Step3TaskWriteJob).filter(Step3TaskWriteJob.task_id == task.id).delete(synchronize_session=False)
+            db.query(Step2TaskAdapt).filter(Step2TaskAdapt.task_id == task.id).delete(synchronize_session=False)
+            db.query(Step1TaskSplit).filter(Step1TaskSplit.task_id == task.id).delete(synchronize_session=False)
+            db.delete(task)
             db.commit()
             return True
 

@@ -602,7 +602,7 @@ async function deleteTaskFromSidebar(taskId, event) {
     if (!normalizedTaskId) return;
     const taskItem = workflowState.tasks.find((item) => String(item.task_id || "") === normalizedTaskId);
     const title = taskItem?.title || normalizedTaskId;
-    if (!window.confirm(`确认删除任务「${title}」吗？\n\n线上会从任务列表隐藏该任务，但保留数据库关联记录用于排查和恢复。`)) return;
+    if (!window.confirm(`确认删除任务「${title}」吗？\n\n线上会同步删除数据库中的任务及各步骤草稿、章节正文记录，删除后不可恢复。`)) return;
     try {
         await postJSON("/api/workflow/task/delete", { task_id: normalizedTaskId });
         delete workflowState.taskTreeCollapsed[normalizedTaskId];

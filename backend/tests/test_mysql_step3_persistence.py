@@ -130,24 +130,80 @@ def test_mysql_step3_save_load_preserves_resume_state(mysql_repo):
     assert loaded["generated_novel"]["intro_text"] == "这是 MySQL 保存的导语"
 
 
-def test_mysql_delete_task_soft_deletes_from_task_list(mysql_repo):
-    repo, _ = mysql_repo
+def test_mysql_delete_task_removes_task_and_related_records(mysql_repo):
+    repo, session_factory = mysql_repo
     repo.save_task(
         "mysql_user",
         {
             "task_id": "task_mysql_delete",
-            "title": "待软删除任务",
+            "title": "待硬删除任务",
             "current_step": "step1_split_done",
             "current_step_status": "processing",
             "step1_status": "processing",
         },
     )
+    repo.save_step1_draft(
+        "mysql_user",
+        "task_mysql_delete",
+        {
+            "task_id": "task_mysql_delete",
+            "title": "待硬删除任务",
+            "raw_source_text": "原文",
+            "split_result_text": "拆解",
+        },
+    )
+    repo.save_step2_draft(
+        "mysql_user",
+        "task_mysql_delete",
+        {
+            "task_id": "task_mysql_delete",
+            "title": "待硬删除任务",
+            "selected_worldview": "现代",
+            "new_outline_draft_text": "新大纲",
+        },
+    )
+    repo.save_step3_draft(
+        "mysql_user",
+        "task_mysql_delete",
+        {
+            "task_id": "task_mysql_delete",
+            "title": "待硬删除任务",
+            "write_job_id": "job_mysql_delete",
+            "write_job_status": "completed",
+            "chapter_drafts": [
+                {
+                    "chapter": 1,
+                    "plot": "第一章剧情",
+                    "text": "第一章正文",
+                    "generated_text": "第一章正文",
+                    "status": "completed",
+                }
+            ],
+        },
+    )
+    with session_factory() as db:
+        chapter = db.query(Step3TaskChapter).one()
+        db.add(
+            Step3TaskChapterVersion(
+                step3_task_chapter_id=chapter.id,
+                version_type="manual",
+                content="第一章版本",
+            )
+        )
+        db.commit()
 
     assert [item["task_id"] for item in repo.list_tasks("mysql_user")] == ["task_mysql_delete"]
 
     assert repo.delete_task("mysql_user", "task_mysql_delete") is True
     assert repo.list_tasks("mysql_user") == []
     assert repo.delete_task("mysql_user", "task_mysql_delete") is False
+    with session_factory() as db:
+        assert db.query(Task).count() == 0
+        assert db.query(Step1TaskSplit).count() == 0
+        assert db.query(Step2TaskAdapt).count() == 0
+        assert db.query(Step3TaskWriteJob).count() == 0
+        assert db.query(Step3TaskChapter).count() == 0
+        assert db.query(Step3TaskChapterVersion).count() == 0
 
 
 def test_mysql_step3_save_load_without_write_job_uses_canonical_write_job(mysql_repo):
