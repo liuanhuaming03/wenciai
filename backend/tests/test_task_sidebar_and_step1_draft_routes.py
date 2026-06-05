@@ -385,6 +385,71 @@ def test_pipeline_write_status_exposes_intro_after_job_completed(client, monkeyp
     assert response.get_json()["intro_text"] == "完成后可以展示的导语"
 
 
+def test_regenerate_chapter_continues_remaining_chapters(client, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    class _FakeWriter:
+        calls = []
+
+        @staticmethod
+        def count_chars(text):
+            return len("".join(str(text or "").split()))
+
+        @classmethod
+        def regenerate_chapter(cls, **kwargs):
+            chapter_no = int(kwargs["chapter_no"])
+            cls.calls.append(chapter_no)
+            progress_callback = kwargs.get("progress_callback")
+            if progress_callback:
+                progress_callback({"event": "chapter_started", "chapter": chapter_no, "plot": f"第{chapter_no}章剧情"})
+            return {
+                "text": f"第{chapter_no}章正文",
+                "word_count": 5,
+                "checkpoint_path": "",
+                "summary": {"chapter": chapter_no},
+                "scene_card": {},
+                "reference": {},
+            }
+
+    monkeypatch.setattr(backend_app, "get_writer_module", lambda: _FakeWriter)
+    monkeypatch.setattr(backend_app, "WRITE_JOB_OUTPUT_DIR", tmp_path / "write_jobs")
+    monkeypatch.setattr(backend_app, "persist_write_job_snapshot", lambda _record: None)
+    backend_app.WRITE_JOBS.clear()
+
+    job = backend_app.create_write_job_record(
+        "job_continue_after_regenerate",
+        "续写测试",
+        "volc",
+        True,
+        task_id="task_continue_after_regenerate",
+        user_id="demo_user",
+        nickname="演示用户",
+    )
+    job["status"] = "running"
+    job["framework_text"] = "这是一段用于测试的完整框架文本。" * 8
+    job["chapter_count"] = 3
+    job["chapter_plan"] = [
+        {"chapter": 1, "plot": "第一章"},
+        {"chapter": 2, "plot": "第二章"},
+        {"chapter": 3, "plot": "第三章"},
+    ]
+    job["chapters"] = [
+        {"chapter": 1, "status": "completed", "text": "第1章正文", "generated_text": "第1章正文", "summary": {"chapter": 1}},
+        {"chapter": 2, "status": "completed", "text": "旧第2章", "generated_text": "旧第2章", "summary": {"chapter": 2}},
+        {"chapter": 3, "status": "completed", "text": "旧第3章", "generated_text": "旧第3章", "summary": {"chapter": 3}},
+    ]
+    backend_app.WRITE_JOBS[job["job_id"]] = job
+
+    backend_app.run_regenerate_chapter_job(job["job_id"], 2, continue_after=True)
+
+    assert _FakeWriter.calls == [2, 3]
+    updated = backend_app.WRITE_JOBS[job["job_id"]]
+    assert updated["status"] == "completed"
+    assert updated["completed_chapters"] == 3
+    assert updated["chapters"][1]["text"] == "第2章正文"
+    assert updated["chapters"][2]["text"] == "第3章正文"
+    assert "第3章正文" in updated["novel_text"]
+    assert Path(updated["output_path"]).exists()
+
+
 def test_pipeline_split_writes_step1_splitter_log(client, monkeypatch: pytest.MonkeyPatch):
     class _DummySplitter:
         API_PRESETS = {

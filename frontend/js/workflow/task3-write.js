@@ -241,16 +241,17 @@ async function saveCurrentChapterDraft(manual = false) {
 async function regenerateCurrentChapter() {
     const draft = getChapterDraft(workflowState.selectedDraftChapter);
     if (!draft || !workflowState.writeJobId) return showError("当前还没有可重生成的章节");
-    if (!confirm(`将重新生成第${draft.chapter}章，并清空它之后章节的当前正文内容。确定继续吗？`)) return;
-    showPageLoading(`正在准备重生成第${draft.chapter}章...`);
+    if (!confirm(`将重新生成第${draft.chapter}章，并自动继续生成后续章节；第${draft.chapter}章之后的当前正文会被刷新。确定继续吗？`)) return;
+    showPageLoading(`正在准备从第${draft.chapter}章继续生成...`);
     try {
         const data = await postJSON("/api/pipeline/write/chapter/regenerate", {
             job_id: workflowState.writeJobId,
             chapter: draft.chapter,
+            continue_after: true,
         });
         workflowState.writeJobStatus = data.status || "running";
         startWriteJobPolling(workflowState.writeJobId);
-        showSuccess(`第${draft.chapter}章已进入重生成队列`);
+        showSuccess(`已从第${draft.chapter}章进入重生成并续写队列`);
     } catch (err) {
         showError(err.message || "章节重生成失败");
     } finally {

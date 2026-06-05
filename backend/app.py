@@ -1069,6 +1069,32 @@ def persist_chapter_edit(job: dict, chapter: dict) -> str:
     return str(target)
 
 
+def compose_write_job_novel_text(job: dict) -> str:
+    title = str(job.get("title") or "改编新小说").strip() or "改编新小说"
+    parts = [title]
+    for chapter in sorted(job.get("chapters") or [], key=lambda item: int(item.get("chapter", 0) or 0)):
+        chapter_no = int(chapter.get("chapter", 0) or 0)
+        text = str(chapter.get("text") or chapter.get("generated_text") or "").strip()
+        if chapter_no <= 0 or not text:
+            continue
+        parts.append(f"第{chapter_no}章\n\n{text}")
+    return "\n\n" + "\n\n────────────────────\n\n".join(parts).strip() + "\n"
+
+
+def persist_completed_write_job_output(job: dict) -> None:
+    novel_text = compose_write_job_novel_text(job)
+    output_path = get_write_job_dir(job) / "generated_novel.txt"
+    output_path.write_text(novel_text, encoding="utf-8")
+    writer_mod = get_writer_module()
+    job["status"] = "completed"
+    job["current_stage"] = "整本正文生成完成"
+    job["current_chapter"] = None
+    job["output_path"] = str(output_path)
+    job["novel_text"] = novel_text
+    job["word_count"] = writer_mod.count_chars(novel_text) if hasattr(writer_mod, "count_chars") else len("".join(novel_text.split()))
+    job["completed_chapters"] = len([item for item in job.get("chapters", []) if item.get("status") == "completed"])
+
+
 def run_write_job(
     job_id: str,
     framework_text: str,
@@ -1265,7 +1291,7 @@ def run_write_job(
         print(f"[Error] 小说正文任务失败 {job_id}: {e}", flush=True)
 
 
-def run_regenerate_chapter_job(job_id: str, chapter_no: int):
+def run_regenerate_chapter_job(job_id: str, chapter_no: int, continue_after: bool = True):
     try:
         writer_mod = get_writer_module()
         job = get_live_write_job(job_id)
@@ -1277,15 +1303,6 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
                 raise RuntimeError("缺少任务框架文本，无法单章重生成")
             plan = deepcopy(job.get("chapter_plan") or [])
             chapter_count = int(job.get("chapter_count") or len(plan) or len(job.get("chapters") or []) or 10)
-            existing_prefix = []
-            for prefix_no in range(1, chapter_no):
-                prefix_chapter = upsert_job_chapter(job, prefix_no)
-                existing_prefix.append(str(prefix_chapter.get("generated_text") or prefix_chapter.get("text") or ""))
-            previous_summary = {}
-            if chapter_no > 1:
-                prev = upsert_job_chapter(job, chapter_no - 1)
-                previous_summary = deepcopy(prev.get("summary") or {})
-
             target = upsert_job_chapter(job, chapter_no)
             target["status"] = "generating"
             target["edited"] = False
@@ -1312,14 +1329,20 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
             job["completed_chapters"] = len([item for item in job["chapters"] if int(item.get("chapter", 0) or 0) < chapter_no and item.get("status") == "completed"])
             persist_write_job_state(job)
 
-        def on_progress(event: dict):
+        title = str(job.get("title") or infer_title_from_framework(framework_text))
+        model = str(job.get("model") or "volc")
+        enable_polish = bool(job.get("enable_polish", True))
+
+        def on_progress(event: dict, active_chapter_no: int):
             job = get_live_write_job(job_id)
             with WRITE_JOBS_LOCK:
                 if not job:
                     return
                 job["updated_at"] = time.time()
                 event_name = str(event.get("event", "")).strip()
-                chapter = upsert_job_chapter(job, chapter_no)
+                event_chapter = int(event.get("chapter", 0) or 0) or active_chapter_no
+                chapter = upsert_job_chapter(job, event_chapter)
+                job["current_chapter"] = event_chapter
                 if event_name == "chapter_reference_ready":
                     chapter["scene_card"] = event.get("scene_card") or {}
                     chapter["reference"] = event.get("reference") or {}
@@ -1331,7 +1354,7 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
                     chapter["emotion"] = str(event.get("emotion", "")).strip()
                     chapter["hook"] = str(event.get("hook", "")).strip()
                     chapter["budget"] = int(event.get("budget", 0) or 0)
-                    job["current_stage"] = f"正在重生成第 {chapter_no} 章"
+                    job["current_stage"] = f"正在{'重生成' if event_chapter == chapter_no else '继续生成'}第 {event_chapter} 章"
                     persist_write_job_state(job)
                     return
                 if event_name == "chapter_completed":
@@ -1347,30 +1370,57 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
                     chapter["scene_card"] = event.get("scene_card") or chapter.get("scene_card") or {}
                     chapter["reference"] = event.get("reference") or chapter.get("reference") or {}
                     chapter["edited"] = False
-                    chapter["regenerate_count"] = int(chapter.get("regenerate_count", 0) or 0) + 1
                     chapter["saved_text_path"] = ""
                     chapter["saved_at"] = None
-                    job["current_stage"] = f"第 {chapter_no} 章已重生成"
+                    job["current_stage"] = f"第 {event_chapter} 章已{'重生成' if event_chapter == chapter_no else '继续生成'}"
                     job["completed_chapters"] = len([item for item in job["chapters"] if item.get("status") == "completed"])
                     persist_write_job_state(job)
 
-        result = writer_mod.regenerate_chapter(
-            outline=framework_text,
-            title=str(job.get("title") or infer_title_from_framework(framework_text)),
-            plan=plan,
-            chapter_no=chapter_no,
-            previous_summary=previous_summary,
-            existing_chapters=existing_prefix,
-            model=str(job.get("model") or "volc"),
-            enable_polish=bool(job.get("enable_polish", True)),
-            progress_callback=on_progress,
-            job_id=job_id,
-        )
+        end_chapter_no = chapter_count if continue_after else chapter_no
+        for current_no in range(chapter_no, end_chapter_no + 1):
+            job = get_live_write_job(job_id)
+            with WRITE_JOBS_LOCK:
+                if not job:
+                    raise RuntimeError("未找到对应的正文生成任务")
+                if str(job.get("status") or "").lower() == "canceled":
+                    return
+                existing_prefix = []
+                for prefix_no in range(1, current_no):
+                    prefix_chapter = upsert_job_chapter(job, prefix_no)
+                    existing_prefix.append(str(prefix_chapter.get("generated_text") or prefix_chapter.get("text") or ""))
+                previous_summary = {}
+                if current_no > 1:
+                    prev = upsert_job_chapter(job, current_no - 1)
+                    previous_summary = deepcopy(prev.get("summary") or {})
+                active = upsert_job_chapter(job, current_no)
+                active["status"] = "generating"
+                active["edited"] = False
+                active["text"] = ""
+                active["generated_text"] = ""
+                active["word_count"] = 0
+                job["status"] = "running"
+                job["current_chapter"] = current_no
+                job["current_stage"] = f"正在{'重生成' if current_no == chapter_no else '继续生成'}第 {current_no} 章"
+                persist_write_job_state(job)
 
-        job = get_live_write_job(job_id)
-        with WRITE_JOBS_LOCK:
-            if job:
-                chapter = upsert_job_chapter(job, chapter_no)
+            result = writer_mod.regenerate_chapter(
+                outline=framework_text,
+                title=title,
+                plan=plan,
+                chapter_no=current_no,
+                previous_summary=previous_summary,
+                existing_chapters=existing_prefix,
+                model=model,
+                enable_polish=enable_polish,
+                progress_callback=lambda event, active_no=current_no: on_progress(event, active_no),
+                job_id=job_id,
+            )
+
+            job = get_live_write_job(job_id)
+            with WRITE_JOBS_LOCK:
+                if not job:
+                    raise RuntimeError("未找到对应的正文生成任务")
+                chapter = upsert_job_chapter(job, current_no)
                 chapter["status"] = "completed"
                 chapter["text"] = str(result.get("text", "") or "")
                 chapter["generated_text"] = chapter["text"]
@@ -1380,11 +1430,32 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int):
                 chapter["scene_card"] = result.get("scene_card") or {}
                 chapter["reference"] = result.get("reference") or {}
                 chapter["edited"] = False
-                job["current_chapter"] = chapter_no
-                job["current_stage"] = f"第 {chapter_no} 章已重生成"
+                if current_no == chapter_no:
+                    chapter["regenerate_count"] = int(chapter.get("regenerate_count", 0) or 0) + 1
+                job["current_chapter"] = current_no
+                job["current_stage"] = f"第 {current_no} 章已{'重生成' if current_no == chapter_no else '继续生成'}"
                 job["status"] = "running"
                 job["completed_chapters"] = len([item for item in job["chapters"] if item.get("status") == "completed"])
                 persist_write_job_state(job)
+                snapshot = deepcopy(job)
+            try:
+                persist_write_job_snapshot(snapshot)
+            except Exception as persist_err:
+                print(f"[Warn] 持久化章节续写快照失败: {persist_err}", flush=True)
+
+        job = get_live_write_job(job_id)
+        with WRITE_JOBS_LOCK:
+            if job and len([item for item in job.get("chapters", []) if item.get("status") == "completed"]) >= int(job.get("chapter_count") or 0):
+                persist_completed_write_job_output(job)
+                persist_write_job_state(job)
+                final_snapshot = deepcopy(job)
+            else:
+                final_snapshot = None
+        if final_snapshot:
+            try:
+                persist_write_job_snapshot(final_snapshot)
+            except Exception as persist_err:
+                print(f"[Warn] 持久化续写完成快照失败: {persist_err}", flush=True)
     except Exception as e:
         job = get_live_write_job(job_id)
         with WRITE_JOBS_LOCK:
@@ -2236,6 +2307,7 @@ def pipeline_write_chapter_regenerate():
 
     job_id = str(data.get("job_id") or "").strip()
     chapter_no = int(data.get("chapter") or 0)
+    continue_after = bool(data.get("continue_after", True))
     if not job_id:
         return bad_request("缺少 job_id")
     if chapter_no <= 0:
@@ -2251,11 +2323,11 @@ def pipeline_write_chapter_regenerate():
 
     worker = threading.Thread(
         target=run_regenerate_chapter_job,
-        args=(job_id, chapter_no),
+        args=(job_id, chapter_no, continue_after),
         daemon=True,
     )
     worker.start()
-    return jsonify({"job_id": job_id, "chapter": chapter_no, "status": "running"})
+    return jsonify({"job_id": job_id, "chapter": chapter_no, "status": "running", "continue_after": continue_after})
 
 
 @app.route("/api/pipeline/write/chapter/rewrite_selection", methods=["POST"])
