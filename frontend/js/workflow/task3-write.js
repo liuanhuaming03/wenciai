@@ -180,15 +180,18 @@ async function generateNovelFromFramework() {
     if (!frameworkText) return showError("请先粘贴或带入最终框架");
     const title = getEl("novel-title-input")?.value?.trim() || inferNovelTitle() || "";
     const sourceText = (workflowState.rawNovelText || getEl("raw-novel-text")?.value || "").trim();
+    const taskId = workflowState.currentTaskId || createClientTaskId("write");
+    workflowState.currentTaskId = taskId;
     showPageLoading("正在启动逐章小说生成...");
     try {
         const data = await postJSON("/api/pipeline/write/start", {
             framework_text: frameworkText,
             title,
             source_text: sourceText,
-            task_id: workflowState.currentTaskId || "",
+            task_id: taskId,
         });
         const jobId = data.job_id; if (!jobId) throw new Error("未返回 job_id");
+        workflowState.currentTaskId = data.task_id || taskId;
         workflowState.writeJobId = jobId; workflowState.writeJobStatus = "running"; workflowState.writeLastNotifiedStatus = "";
         workflowState.introText = "";
         workflowState.chapterPlan = [];
@@ -196,6 +199,8 @@ async function generateNovelFromFramework() {
         getEl("novel-generation-card").style.display = "block";
         updateStopGenerationButton("running");
         autoCollapseStep3Config();
+        await loadTaskSidebarList({ autoSelectLatest: false, silent: true });
+        renderTaskSidebar();
         startWriteJobPolling(jobId); showSuccess("正文生成任务已启动，章节将依次生成");
     } catch (err) { showError(err.message || "正文生成启动失败"); }
     finally { hidePageLoading(); }

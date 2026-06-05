@@ -18,6 +18,36 @@ class TaskService:
     def list_tasks(self, user_id: str) -> list[dict]:
         return self.repository.list_tasks(user_id)
 
+    def create_task(self, user_id: str, payload: dict) -> dict:
+        task_id = str(payload.get("task_id") or payload.get("task_no") or "").strip()
+        if not task_id:
+            raise ValueError("task_id 不能为空")
+        title = str(payload.get("title") or "未命名任务").strip() or "未命名任务"
+        entry_step = str(payload.get("entry_step") or "split").strip() or "split"
+        current_step_map = {
+            "split": "step1_init",
+            "adapt": "step2_adapt",
+            "write": "step3_writing",
+            "intro": "step4_intro",
+        }
+        current_step = current_step_map.get(entry_step, "step1_init")
+        task_record = {
+            "task_id": task_id,
+            "task_no": task_id,
+            "title": title,
+            "task_status": str(payload.get("task_status") or "init"),
+            "current_step": current_step,
+            "current_step_status": str(payload.get("current_step_status") or "init"),
+            "step1_status": "init",
+            "step2_status": "init",
+            "step3_status": "init",
+            "step4_status": "init",
+            "source_type": str(payload.get("source") or "manual"),
+            "last_summary": str(payload.get("last_summary") or "新建任务"),
+            "nickname": str(payload.get("nickname") or ""),
+        }
+        return self.repository.save_task(user_id, task_record)
+
     def delete_task(self, user_id: str, task_id: str) -> dict:
         normalized_task_id = str(task_id or "").strip()
         if not normalized_task_id:

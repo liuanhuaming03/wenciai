@@ -57,6 +57,23 @@ def test_me_supports_query_user_when_iframe_passes_params(client):
     assert response.get_json()["source"] == "query"
 
 
+def test_workflow_task_create_appears_in_task_list(client):
+    create_response = client.post(
+        "/api/workflow/task/create",
+        json={"entry_step": "split", "title": "新建任务测试"},
+    )
+
+    assert create_response.status_code == 200
+    created = create_response.get_json()
+    assert created["task_id"].startswith("task_split_")
+    assert created["title"] == "新建任务测试"
+
+    list_response = client.get("/api/tasks")
+    assert list_response.status_code == 200
+    items = list_response.get_json()["items"]
+    assert [item["task_id"] for item in items] == [created["task_id"]]
+
+
 def test_demo_text_reads_from_demo_directory(client):
     response = client.get("/api/demo_text")
 

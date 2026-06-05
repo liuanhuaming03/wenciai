@@ -1552,6 +1552,29 @@ def task_list():
     return jsonify({"items": items})
 
 
+@app.route("/api/workflow/task/create", methods=["POST"])
+def workflow_task_create():
+    data = request.get_json() or {}
+    entry_step = str(data.get("entry_step") or "split").strip() or "split"
+    task_id = str(data.get("task_id") or "").strip()
+    if not task_id:
+        task_id = f"task_{entry_step}_{uuid.uuid4().hex[:12]}"
+    user = get_current_user_payload()
+    payload = {
+        **data,
+        "task_id": task_id,
+        "task_no": task_id,
+        "title": str(data.get("title") or "未命名任务").strip() or "未命名任务",
+        "entry_step": entry_step,
+        "nickname": str(user.get("nickname") or ""),
+    }
+    try:
+        result = get_task_service().create_task(user["user_id"], payload)
+    except ValueError as e:
+        return bad_request(str(e))
+    return jsonify(result)
+
+
 @app.route("/api/workflow/task/delete", methods=["POST"])
 def workflow_task_delete():
     data = request.get_json() or {}
@@ -2030,6 +2053,9 @@ def pipeline_write_start():
         return bad_request("缺少最终框架文本")
     if len(framework_text) < 120:
         return bad_request("最终框架内容过短，请先生成较完整的新框架")
+
+    if not task_id:
+        task_id = f"task_write_{uuid.uuid4().hex[:12]}"
 
     final_title = title or infer_title_from_framework(framework_text)
     job_id = f"job_{task_id}" if task_id else uuid.uuid4().hex
