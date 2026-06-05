@@ -769,6 +769,8 @@ function renderTaskSidebar() {
     }
     listEl.innerHTML = workflowState.tasks.map((item, index) => {
         const taskId = String(item.task_id || "");
+        const taskLabel = String(item.title || item.task_no || taskId || `任务${index + 1}`).trim();
+        const taskTooltip = taskId && taskId !== taskLabel ? `${taskLabel}\n${taskId}` : taskLabel;
         const isActive = taskId === String(workflowState.currentTaskId);
         const chapters = Array.isArray(item.generated_chapters) ? item.generated_chapters : [];
         const isCollapsed = Boolean(workflowState.taskTreeCollapsed?.[taskId]);
@@ -792,18 +794,18 @@ function renderTaskSidebar() {
                     <button
                         class="task-tree__task"
                         type="button"
-                        title="${escapeHTML(taskId)}"
+                        title="${escapeHTML(taskTooltip)}"
                         aria-expanded="${chapters.length ? String(!isCollapsed) : "false"}"
                         onclick="toggleTaskTreeFromSidebar('${escapeHTML(taskId)}')"
                     >
                         <span class="task-tree__caret">${chapters.length ? (isCollapsed ? "▸" : "▾") : "•"}</span>
-                        <span class="task-tree__title">任务${index + 1}: ${escapeHTML(taskId)}</span>
+                        <span class="task-tree__title">任务${index + 1}: ${escapeHTML(taskLabel)}</span>
                     </button>
                     <button
                         class="task-tree__delete"
                         type="button"
                         title="删除任务"
-                        aria-label="删除任务 ${escapeHTML(taskId)}"
+                        aria-label="删除任务 ${escapeHTML(taskLabel)}"
                         onclick="deleteTaskFromSidebar('${escapeHTML(taskId)}', event)"
                     >×</button>
                 </div>

@@ -1561,13 +1561,23 @@ def workflow_task_create():
     if not task_id:
         user_slug = re.sub(r"[^a-zA-Z0-9]", "", str(user.get("user_id") or "")) or "user"
         task_id = f"task_{entry_step}_{user_slug}_{uuid.uuid4().hex[:8]}"
+    nickname = str(user.get("nickname") or "").strip()
+    entry_step_titles = {
+        "split": "AI拆解任务",
+        "adapt": "AI改编任务",
+        "write": "AI重写任务",
+        "intro": "导语优化任务",
+    }
+    default_title = entry_step_titles.get(entry_step, "文辞AI任务")
+    if nickname:
+        default_title = f"{nickname} · {default_title}"
     payload = {
         **data,
         "task_id": task_id,
         "task_no": task_id,
-        "title": str(data.get("title") or "未命名任务").strip() or "未命名任务",
+        "title": str(data.get("title") or default_title).strip() or default_title,
         "entry_step": entry_step,
-        "nickname": str(user.get("nickname") or ""),
+        "nickname": nickname,
     }
     try:
         result = get_task_service().create_task(user["user_id"], payload)

@@ -74,6 +74,23 @@ def test_workflow_task_create_appears_in_task_list(client):
     assert [item["task_id"] for item in items] == [created["task_id"]]
 
 
+def test_workflow_task_create_uses_nickname_default_title(client):
+    create_response = client.post(
+        "/api/workflow/task/create",
+        json={"entry_step": "split"},
+    )
+
+    assert create_response.status_code == 200
+    created = create_response.get_json()
+    assert created["task_id"].startswith("task_split_demouser_")
+    assert created["title"] == "演示用户 · AI拆解任务"
+
+    list_response = client.get("/api/tasks")
+    assert list_response.status_code == 200
+    items = list_response.get_json()["items"]
+    assert items[0]["title"] == "演示用户 · AI拆解任务"
+
+
 def test_demo_text_reads_from_demo_directory(client):
     response = client.get("/api/demo_text")
 
