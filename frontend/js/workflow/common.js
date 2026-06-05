@@ -399,9 +399,14 @@ function createShortTaskSuffix() {
     return Math.random().toString(36).slice(2, 4).padEnd(2, "0");
 }
 
+function getCurrentTaskUserSlug() {
+    const raw = workflowState.currentUser?.user_id || _USER_ID || (isLocalDebugAuthBypass() ? "999" : "local");
+    return String(raw || "local").replace(/[^a-zA-Z0-9]/g, "") || "local";
+}
+
 function createClientTaskId(entryStep = "general") {
     const moduleSlug = getTaskModuleSlug(entryStep);
-    const userId = String(workflowState.currentUser?.user_id || "local").replace(/[^a-zA-Z0-9]/g, "") || "local";
+    const userId = getCurrentTaskUserSlug();
     return `task_${moduleSlug}_${userId}_${formatTaskTimestamp()}_${createShortTaskSuffix()}`;
 }
 

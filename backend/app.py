@@ -1557,9 +1557,10 @@ def workflow_task_create():
     data = request.get_json() or {}
     entry_step = str(data.get("entry_step") or "split").strip() or "split"
     task_id = str(data.get("task_id") or "").strip()
-    if not task_id:
-        task_id = f"task_{entry_step}_{uuid.uuid4().hex[:12]}"
     user = get_current_user_payload()
+    if not task_id:
+        user_slug = re.sub(r"[^a-zA-Z0-9]", "", str(user.get("user_id") or "")) or "user"
+        task_id = f"task_{entry_step}_{user_slug}_{uuid.uuid4().hex[:8]}"
     payload = {
         **data,
         "task_id": task_id,
@@ -2055,7 +2056,8 @@ def pipeline_write_start():
         return bad_request("最终框架内容过短，请先生成较完整的新框架")
 
     if not task_id:
-        task_id = f"task_write_{uuid.uuid4().hex[:12]}"
+        user_slug = re.sub(r"[^a-zA-Z0-9]", "", str(user.get("user_id") or "")) or "user"
+        task_id = f"task_write_{user_slug}_{uuid.uuid4().hex[:8]}"
 
     final_title = title or infer_title_from_framework(framework_text)
     job_id = f"job_{task_id}" if task_id else uuid.uuid4().hex
