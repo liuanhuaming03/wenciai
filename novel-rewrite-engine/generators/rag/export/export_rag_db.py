@@ -36,8 +36,8 @@ CONFIGS = {
     },
 }
 
-RESULT_DIR = _ROOT / "outputs" / "generated_novels" / "result"
-REFERENCE_DIR = _ROOT / "outputs" / "generated_novels" / "references"
+RESULT_DIR = _ROOT / "data" / "output" / "generated_novels" / "result"
+REFERENCE_DIR = _ROOT / "data" / "output" / "generated_novels" / "references"
 
 
 def _safe_load_json(path: Path):
@@ -348,7 +348,7 @@ def main():
     parser.add_argument("--output", "-o", default="", help="输出目录")
     args = parser.parse_args()
 
-    out_dir = Path(args.output) if args.output else (_ROOT / "outputs" / "rag_exports")
+    out_dir = Path(args.output) if args.output else (_ROOT / "data" / "output" / "rag_exports")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     types = ["outlines", "chunks"] if args.type == "both" else [args.type]

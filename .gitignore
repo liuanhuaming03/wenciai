@@ -32,6 +32,7 @@ novel-writing/outputs/
 novel-rewrite-engine/outputs/
 novel-rewrite-engine/data/rag_db/
 novel-rewrite-engine/data/output/generated_novels/
+novel-rewrite-engine/data/output/rag_exports/
 novel-rewrite-engine/.local/
 novel-rewrite-engine/config/model_api_keys.json
 novel-rewrite-engine/config/secrets/model_api_keys.json

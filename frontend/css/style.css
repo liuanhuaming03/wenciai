@@ -743,14 +743,62 @@ body {
     gap: 10px;
     flex-wrap: wrap;
     justify-content: flex-end;
+    position: relative;
 }
 
 .history-reference-status-card {
+    width: 100%;
     min-width: 132px;
     padding: 12px 14px;
     border-radius: 14px;
     border: 1px solid rgba(0, 212, 255, 0.16);
     background: linear-gradient(180deg, rgba(16, 29, 48, 0.9), rgba(10, 16, 28, 0.88));
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.history-reference-status-card:hover,
+.history-reference-filter.is-open .history-reference-status-card {
+    border-color: rgba(0, 212, 255, 0.4);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18), 0 0 18px rgba(0, 212, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.history-reference-filter {
+    position: relative;
+    min-width: 132px;
+}
+
+.history-reference-filter--book {
+    min-width: 220px;
+}
+
+.history-reference-filter__popover {
+    display: none;
+    position: absolute;
+    z-index: 40;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(320px, 78vw);
+    max-height: 440px;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 212, 255, 0.18);
+    background:
+        linear-gradient(180deg, rgba(18, 28, 46, 0.98), rgba(10, 16, 28, 0.98)),
+        radial-gradient(circle at top right, rgba(0, 212, 255, 0.12), transparent 42%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+}
+
+.history-reference-filter__popover--book {
+    width: min(460px, 82vw);
+}
+
+.history-reference-filter.is-open .history-reference-filter__popover {
+    display: block;
 }
 
 .history-reference-status-card__label {
@@ -766,6 +814,10 @@ body {
     color: var(--text-primary);
     font-size: 0.86rem;
     line-height: 1.45;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .history-reference-close {
@@ -7498,7 +7550,7 @@ textarea,
 }
 
 .history-reference-workbench__body--merged {
-    grid-template-columns: minmax(460px, 0.96fr) minmax(520px, 1.24fr) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
 }
 
 .history-reference-pane--catalog {
@@ -7537,6 +7589,19 @@ textarea,
     padding-top: 8px;
 }
 
+.history-reference-filter__popover .history-reference-list {
+    max-height: 360px;
+    padding-top: 8px;
+}
+
+.history-reference-workbench__body--merged .history-reference-pane--preview {
+    min-height: 620px;
+}
+
+.history-reference-workbench__body--merged .history-reference-preview {
+    min-height: 520px;
+}
+
 .history-reference-list--dates .history-reference-item {
     min-height: 34px;
     padding: 8px 10px;
@@ -7561,7 +7626,10 @@ textarea,
 }
 
 @media (max-width: 1180px) {
-    .history-reference-workbench__body--merged,
+    .history-reference-workbench__body--merged {
+        grid-template-columns: 1fr !important;
+    }
+
     .history-reference-catalog {
         grid-template-columns: 1fr !important;
     }
@@ -7569,6 +7637,26 @@ textarea,
     .history-reference-catalog__column--dates {
         border-right: 0;
         border-bottom: 1px solid var(--figma-line);
+    }
+}
+
+@media (max-width: 760px) {
+    .history-reference-workbench__status {
+        justify-content: stretch;
+    }
+
+    .history-reference-filter,
+    .history-reference-filter--book,
+    .history-reference-status-card,
+    .history-reference-close {
+        width: 100%;
+    }
+
+    .history-reference-filter__popover,
+    .history-reference-filter__popover--book {
+        left: 0;
+        right: auto;
+        width: min(100%, 88vw);
     }
 }
 

@@ -1817,6 +1817,27 @@ function renderHistoryReferencePanel() {
     panel.style.display = expanded ? "block" : "none";
     toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
     toggle.classList.toggle("is-active", expanded);
+    if (!expanded) closeHistoryReferenceFilters();
+}
+
+function closeHistoryReferenceFilters(except = "") {
+    const filters = [
+        { key: "date", el: getEl("history-reference-date-menu")?.closest(".history-reference-filter") },
+        { key: "book", el: getEl("history-reference-book-menu")?.closest(".history-reference-filter") },
+    ];
+    filters.forEach(({ key, el }) => {
+        if (el && key !== except) el.classList.remove("is-open");
+    });
+}
+
+function toggleHistoryReferenceFilter(kind) {
+    const key = kind === "book" ? "book" : "date";
+    const menu = getEl(key === "book" ? "history-reference-book-menu" : "history-reference-date-menu");
+    const filter = menu?.closest(".history-reference-filter");
+    if (!filter) return;
+    const willOpen = !filter.classList.contains("is-open");
+    closeHistoryReferenceFilters(key);
+    filter.classList.toggle("is-open", willOpen);
 }
 
 function renderHistoryReferenceStatus() {
@@ -1951,6 +1972,10 @@ async function selectHistoricalDate(dateText, options = {}) {
         const data = await parseJSONResponse(res, "加载书单失败");
         workflowState.historicalReferenceBooks = data.books || [];
         renderHistoryReferenceBooks();
+        if (!silent) {
+            closeHistoryReferenceFilters("book");
+            getEl("history-reference-book-menu")?.closest(".history-reference-filter")?.classList.add("is-open");
+        }
         if (workflowState.historicalReferenceBooks.length) {
             const targetBookId = workflowState.historicalReferenceBooks.some((item) => item.book_id === preferredBookId)
                 ? preferredBookId
@@ -1974,6 +1999,7 @@ async function selectHistoricalBook(bookId, options = {}) {
         const data = await parseJSONResponse(res, "加载详情失败");
         workflowState.historicalReferenceDetail = data;
         renderHistoryReferenceDetail();
+        if (!silent) closeHistoryReferenceFilters();
     } catch (err) {
         if (!silent) showError(err.message || "加载历史爆款详情失败");
     }

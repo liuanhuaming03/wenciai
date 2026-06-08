@@ -201,38 +201,31 @@
                                 <p class="summary-text history-reference-workbench__summary">从近一周上榜次数=1且已拆解完成的历史爆款中选取参考样本，完成查看、对比和一键带入。</p>
                             </div>
                             <div class="history-reference-workbench__status">
-                                <div class="history-reference-status-card">
-                                    <span class="history-reference-status-card__label">当前日期</span>
-                                    <strong class="history-reference-status-card__value" id="history-reference-current-date">未选择</strong>
+                                <div class="history-reference-filter">
+                                    <button type="button" class="history-reference-status-card" onclick="toggleHistoryReferenceFilter('date')">
+                                        <span class="history-reference-status-card__label">当前日期</span>
+                                        <strong class="history-reference-status-card__value" id="history-reference-current-date">未选择</strong>
+                                    </button>
+                                    <div class="history-reference-filter__popover" id="history-reference-date-menu">
+                                        <div class="history-reference-catalog__label">近一周日期</div>
+                                        <div id="history-reference-dates" class="history-reference-list history-reference-list--dates"></div>
+                                    </div>
                                 </div>
-                                <div class="history-reference-status-card">
-                                    <span class="history-reference-status-card__label">当前书目</span>
-                                    <strong class="history-reference-status-card__value" id="history-reference-current-book">未选择</strong>
+                                <div class="history-reference-filter history-reference-filter--book">
+                                    <button type="button" class="history-reference-status-card" onclick="toggleHistoryReferenceFilter('book')">
+                                        <span class="history-reference-status-card__label">当前书目</span>
+                                        <strong class="history-reference-status-card__value" id="history-reference-current-book">未选择</strong>
+                                    </button>
+                                    <div class="history-reference-filter__popover history-reference-filter__popover--book" id="history-reference-book-menu">
+                                        <div class="history-reference-catalog__label">当天爆款书</div>
+                                        <div id="history-reference-books" class="history-reference-list history-reference-list--books"></div>
+                                    </div>
                                 </div>
                                 <button type="button" class="history-reference-close" onclick="closeHistoryReferencePanel()">收起</button>
                             </div>
                         </div>
 
                         <div class="history-reference-workbench__body history-reference-workbench__body--merged">
-                            <section class="history-reference-pane history-reference-pane--catalog">
-                                <div class="history-reference-pane__header">
-                                    <div>
-                                        <div class="history-reference-pane__title">历史样本目录</div>
-                                        <div class="history-reference-pane__desc">先选日期，再在同框内选择当天已拆解书目。</div>
-                                    </div>
-                                </div>
-                                <div class="history-reference-catalog">
-                                    <div class="history-reference-catalog__column history-reference-catalog__column--dates">
-                                        <div class="history-reference-catalog__label">近一周日期</div>
-                                        <div id="history-reference-dates" class="history-reference-list history-reference-list--dates"></div>
-                                    </div>
-                                    <div class="history-reference-catalog__column history-reference-catalog__column--books">
-                                        <div class="history-reference-catalog__label">当天爆款书</div>
-                                        <div id="history-reference-books" class="history-reference-list history-reference-list--books"></div>
-                                    </div>
-                                </div>
-                            </section>
-
                             <section class="history-reference-pane history-reference-pane--preview">
                                 <div class="history-reference-pane__header">
                                     <div>

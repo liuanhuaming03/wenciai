@@ -101,7 +101,7 @@ cd /www/wwwroot/wenciai_v3
 bash rebuild_rag.sh
 ```
 
-该脚本会按真实章节拆解 `corpus_100`，重建 `tomato_novels` 和 `splitter_outlines`，并导出 `novel-rewrite-engine/outputs/rag_exports/` 供调试页查看。
+该脚本会按真实章节拆解 `corpus_100`，重建 `tomato_novels` 和 `splitter_outlines`，并导出 `novel-rewrite-engine/data/output/rag_exports/` 供调试页查看。
 
 ## 核心调试入口
 
