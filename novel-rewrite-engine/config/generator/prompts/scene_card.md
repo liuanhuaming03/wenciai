@@ -6,7 +6,7 @@
 
 ## format
 
-{"opening": "", "scenes": [{"scene_id": "s1", "reality_layer": "当下现实", "time_anchor": "当下", "space": "", "medium": "面对面", "split_reason": "首场，承担开场冲突切入。", "scene_purpose": "", "entry": "", "exit": "", "beats": [{"beat": "", "dialogue_trigger": "", "physical_detail": "", "consequence": "", "hook": "", "beat_budget": "", "beat_function": ""}]}], "chapter_end_hook": ""}
+{"opening": "", "word_budget_plan": {"target": "", "chapter_min": 800, "chapter_max": 1200, "scene_count": 1}, "scenes": [{"scene_id": "s1", "reality_layer": "当下现实", "time_anchor": "当下", "space": "", "medium": "面对面", "split_reason": "首场，承担开场冲突切入。", "scene_purpose": "", "scene_budget": "", "entry": "", "exit": "", "beats": [{"beat": "", "dialogue_trigger": "", "physical_detail": "", "consequence": "", "hook": "", "beat_budget": "", "beat_function": ""}]}], "chapter_end_hook": ""}
 
 ## user
 
@@ -84,16 +84,23 @@ medium 写本 scene 的信息载体，例如：面对面、电话、短信·聊�
 正例：「命中媒介轴＋现实层级轴：由当下现实的面对面对峙，切入回忆层级中通过社交平台帖子呈现港城证据。」
 反例：「场景变化，自然过渡到下一段。」
 
-【四、场景数量】
+【四、场景数量与字数规划】
 不是固定拍数，参考原文/相似正文的场景密度与情节推进。
 若原文/相似正文已标注场面块，scenes 数量应与场面块数量一致或接近，不得把同一场面块拆成多个 scene。
 根据章节内的实际情况与第三节四轴切分规则确定场景数量。
 每个 scene 内 beats 也根据实际情况确定，每个 beat 必须有明确推进价值。
-beat_budget 写成字符串，建议 80-150 字；scene 偏多时压缩单 beat 字数，不能为了字数合并 scene。
+必须同时输出本章节拍字数规划：
+1. word_budget_plan.target 写本章目标字数，必须落在 800-1200 字之间，并尽量贴近「章节目标字数」。
+2. 每个 scene 必须写 scene_budget，表示该 scene 正文展开的目标字数。
+3. 每个 beat 必须写 beat_budget，表示该 beat 正文展开的目标字数。
+4. 所有 scene_budget 相加应等于 word_budget_plan.target；同一 scene 下所有 beat_budget 相加应等于该 scene_budget。
+5. beat_budget 写成字符串，例如「约220字」；根据 beat 的冲突强度分配，不要平均主义：开头冲突、反转、章尾钩子可略高，过渡 beat 必须压缩。
+6. 章节总目标不超过 1200 字；如果 scene/beat 偏多，压缩单 beat 字数，不能为了字数合并不同四轴 scene。
 
 【五、字段写法】
 opening：只写开场冲突切入点，不写环境镜头。
 scene_purpose：写本 scene 在全章承担的结构功能与要兑现的具体冲突，必须点名具体事件，禁止写「剧情推进 / 推动情节 / 继续发展」这类空话。
+scene_budget：写本 scene 的正文目标字数，例如「约280字」。
 entry：写本 scene 从哪个事件进入。
 exit：写本 scene 停在哪个新局势。
 beat：写这个节拍发生的核心事件。
@@ -102,6 +109,7 @@ physical_detail：仅当某个动作本身是证据、威胁或下一拍的触�
 consequence：只写局势、关系或信息层面的变化，不写表情、不写情绪词、不写连续动作。
 hook：写下一步的具体悬念，落在新信息或新动作上，不写空泛的「读者好奇」。
 chapter_end_hook：写整章末尾的新压力、新证据、新决定、新电话、新人物动作。
+beat_budget：写本 beat 的正文目标字数，例如「约160字」。
 beat_function 只能取以下枚举之一：交代 / 冲突 / 升级 / 反转 / 留钩。
 
 【六、强制负样本禁令】
@@ -156,11 +164,12 @@ __FORMAT__
 8. 若原文/相似正文已标注场面块，scenes 数量应与场面块数量一致或接近，不得把同一场面块拆成多个 scene。
 9. 场景数量不是固定拍数，根据章节内实际情况与四轴规则确定；每个 scene 内 beats 也根据实际情况确定，每个 beat 必须有明确推进价值。
 10. beat_budget 写成字符串，建议 80-150 字；scene 偏多时压缩单 beat 字数，不能为了字数合并 scene。
-11. opening 是开场冲突切入点；若原文进度包含真实开场，opening 必须沿用原文开场事件顺序，但不要写入场摆位或环境镜头。
-12. scene_purpose、entry、exit、hook、chapter_end_hook 必须是具体事件边界或新压力，不能写关系钩子、悬念钩子、情绪钩子、剧情推进。
-13. opening、scene exit、hook、chapter_end_hook 禁止写纯环境 / 空镜头 / 情绪比喻，例如：窗外、夜色、天色、灯光、水晶灯、指示灯、地板、风雨、沉沉、冰冷碎片、巨石、缝隙、命运、这一刻、从此。
-14. 若 是否首章=true：必须规划清楚主角当场吃到什么亏、谁在压主角、主角准备怎么回击。
-15. 输出前自检：每个 scene 的 reality_layer、time_anchor、space、medium、split_reason 是否互相一致；相邻 scene 四轴是否至少一项变化；人物名、性别、身份是否与章节卡一致；无空字段；不得把同一四轴场景拆成多个 scene。
+11. 必须输出 word_budget_plan、scene_budget、beat_budget；预算总和必须能支撑本章正文控制在 800-1200 字。
+12. opening 是开场冲突切入点；若原文进度包含真实开场，opening 必须沿用原文开场事件顺序，但不要写入场摆位或环境镜头。
+13. scene_purpose、entry、exit、hook、chapter_end_hook 必须是具体事件边界或新压力，不能写关系钩子、悬念钩子、情绪钩子、剧情推进。
+14. opening、scene exit、hook、chapter_end_hook 禁止写纯环境 / 空镜头 / 情绪比喻，例如：窗外、夜色、天色、灯光、水晶灯、指示灯、地板、风雨、沉沉、冰冷碎片、巨石、缝隙、命运、这一刻、从此。
+15. 若 是否首章=true：必须规划清楚主角当场吃到什么亏、谁在压主角、主角准备怎么回击。
+16. 输出前自检：每个 scene 的 reality_layer、time_anchor、space、medium、split_reason 是否互相一致；相邻 scene 四轴是否至少一项变化；人物名、性别、身份是否与章节卡一致；无空字段；不得把同一四轴场景拆成多个 scene。
 
 ## repair_system
 
@@ -173,6 +182,7 @@ __FORMAT__
 必须输出合法 JSON，结构严格符合输出格式。
 scenes 是主结构；beats 只能嵌在所属 scene 下，不得顶层独立输出。
 每个 scene 必须包含 reality_layer、time_anchor、space、medium、split_reason、scene_purpose、entry、exit、beats。
+每个 scene 必须包含 scene_budget；每个 beat 必须包含 beat_budget；预算总和必须能支撑本章正文控制在 800-1200 字。
 判断是否切新 scene 只看四轴：现实层级轴、时间轴、空间轴、媒介轴。
 split_reason 必须写明命中哪一个四轴、跳变前后取值，以及为什么这是必要切分。
 禁止输出空泛字段：关系钩子、悬念钩子、情绪钩子、剧情推进、冲突继续推进、同地点摘要拆分。

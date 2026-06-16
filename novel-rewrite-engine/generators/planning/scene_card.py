@@ -35,6 +35,7 @@ _SCENE_FIELDS = (
     "scene_purpose",
     "entry",
     "exit",
+    "scene_budget",
 )
 
 _OPTIONAL_BEAT_FIELDS = {"physical_detail"}
@@ -244,6 +245,100 @@ def _is_blank(value: object) -> bool:
 
 def _clean_text(value: object) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def _parse_budget_chars(value: object) -> int:
+    text = _clean_text(value)
+    match = re.search(r"(\d{2,5})", text)
+    return int(match.group(1)) if match else 0
+
+
+def _format_budget_chars(value: int) -> str:
+    return f"约{max(0, int(value))}字"
+
+
+def _target_scene_card_words(target_words: int | None, get_config: Callable[[str, object], object]) -> int:
+    try:
+        target = int(target_words or 0)
+    except Exception:
+        target = 0
+    try:
+        chapter_min = int(get_config("word_count.chapter_min", 800) or 800)
+    except Exception:
+        chapter_min = 800
+    try:
+        chapter_max = int(get_config("word_count.chapter_max", 1200) or 1200)
+    except Exception:
+        chapter_max = 1200
+    if chapter_max < chapter_min:
+        chapter_min, chapter_max = chapter_max, chapter_min
+    if target <= 0:
+        target = (chapter_min + chapter_max) // 2
+    return max(chapter_min, min(chapter_max, target))
+
+
+def _distribute_total(total: int, count: int, *, min_each: int = 0) -> list[int]:
+    count = max(0, int(count))
+    total = max(0, int(total))
+    if count <= 0:
+        return []
+    if total <= 0:
+        return [0] * count
+    if min_each * count > total:
+        min_each = max(0, total // count)
+    values = [min_each] * count
+    remaining = total - min_each * count
+    base, extra = divmod(remaining, count)
+    for idx in range(count):
+        values[idx] += base + (1 if idx < extra else 0)
+    return values
+
+
+def _apply_word_budget_plan(card: dict, target_words: int | None, get_config: Callable[[str, object], object]) -> dict:
+    """Attach a deterministic scene/beat word plan so writing can follow it."""
+    if not isinstance(card, dict):
+        return card
+    scenes = [scene for scene in (card.get("scenes") or []) if isinstance(scene, dict)]
+    if not scenes:
+        return card
+    total_target = _target_scene_card_words(target_words, get_config)
+
+    existing_scene = [_parse_budget_chars(scene.get("scene_budget")) for scene in scenes]
+    if sum(existing_scene) > 0:
+        weights = [value if value > 0 else 1 for value in existing_scene]
+        weight_sum = max(1, sum(weights))
+        scene_budgets = [max(0, round(total_target * value / weight_sum)) for value in weights]
+        delta = total_target - sum(scene_budgets)
+        if scene_budgets:
+            scene_budgets[-1] += delta
+    else:
+        scene_budgets = _distribute_total(total_target, len(scenes), min_each=120)
+
+    for scene_idx, scene in enumerate(scenes):
+        scene_budget = max(0, scene_budgets[scene_idx] if scene_idx < len(scene_budgets) else 0)
+        scene["scene_budget"] = _format_budget_chars(scene_budget)
+        beats = [beat for beat in (scene.get("beats") or []) if isinstance(beat, dict)]
+        if not beats:
+            continue
+        existing_beat = [_parse_budget_chars(beat.get("beat_budget")) for beat in beats]
+        if sum(existing_beat) > 0:
+            weights = [value if value > 0 else 1 for value in existing_beat]
+            weight_sum = max(1, sum(weights))
+            beat_budgets = [max(0, round(scene_budget * value / weight_sum)) for value in weights]
+            delta = scene_budget - sum(beat_budgets)
+            if beat_budgets:
+                beat_budgets[-1] += delta
+        else:
+            beat_budgets = _distribute_total(scene_budget, len(beats), min_each=80)
+        for beat_idx, beat in enumerate(beats):
+            beat["beat_budget"] = _format_budget_chars(beat_budgets[beat_idx] if beat_idx < len(beat_budgets) else 0)
+    card["word_budget_plan"] = {
+        "target": _format_budget_chars(total_target),
+        "chapter_min": int(get_config("word_count.chapter_min", 800) or 800),
+        "chapter_max": int(get_config("word_count.chapter_max", 1200) or 1200),
+        "scene_count": len(scenes),
+    }
+    return card
 
 
 def _has_atmosphere_or_literary_closure(value: object) -> bool:
@@ -489,6 +584,7 @@ def _source_block_to_scene(
             ch,
         ),
         "scene_purpose": _clean_text(block.get("scene_purpose")) or _clean_text(block.get("scene_function")) or _chapter_purpose(ch, get_config),
+        "scene_budget": _clean_text(block.get("scene_budget")),
         "scene_window": scene_window,
         "entry": _clean_text(block.get("entry")) or scene_window,
         "exit": _clean_text(block.get("exit")) or (beats[-1]["beat"] if beats else scene_window),
@@ -530,7 +626,7 @@ def build_source_scene_card(ch: dict, get_config: Callable[[str, object], object
         scenes.append(scene)
         beats.extend(scene_beats)
         beat_index += len(scene_beats)
-    return {
+    card = {
         "opening": scenes[0]["scene_window"] or beats[0]["beat"],
         "scenes": scenes,
         "chapter_end_hook": beats[-1]["hook"] or _chapter_hook(ch),
@@ -549,6 +645,7 @@ def build_source_scene_card(ch: dict, get_config: Callable[[str, object], object
             "source_scene_beat_count": len(beats),
         },
     }
+    return _apply_word_budget_plan(card, None, get_config)
 
 
 def build_fallback_scene_card(ch: dict, get_config: Callable[[str, object], object]) -> dict:
@@ -582,6 +679,7 @@ def build_fallback_scene_card(ch: dict, get_config: Callable[[str, object], obje
             "medium": _infer_medium(unit),
             "split_reason": _split_reason_fallback(idx, {"reality_layer": "当下现实", "time_anchor": "当下", "space": "同地点", "medium": _infer_medium(unit)}, ch, scenes[-1] if scenes else None),
             "scene_purpose": _chapter_purpose(ch, get_config),
+            "scene_budget": "",
             "scene_window": unit,
             "entry": unit,
             "exit": beat["hook"],
@@ -589,7 +687,7 @@ def build_fallback_scene_card(ch: dict, get_config: Callable[[str, object], obje
             "beats": [beat],
             "scene_hook": beat["hook"],
         })
-    return {
+    card = {
         "opening": _fallback_opening(ch, get_config),
         "scenes": scenes,
         "chapter_end_hook": _chapter_hook(ch) or beats[-1]["hook"],
@@ -605,6 +703,7 @@ def build_fallback_scene_card(ch: dict, get_config: Callable[[str, object], obje
             "issue_count": 1,
         },
     }
+    return _apply_word_budget_plan(card, None, get_config)
 
 
 def _validate_scene_card(card: dict, ch: dict) -> dict:
@@ -729,7 +828,12 @@ def _merge_same_axis_scenes(card: dict) -> tuple[dict, list[str]]:
     return result, merged_notes
 
 
-def _normalize_scene_card(card: dict, ch: dict, get_config: Callable[[str, object], object]) -> dict:
+def _normalize_scene_card(
+    card: dict,
+    ch: dict,
+    get_config: Callable[[str, object], object],
+    target_words: int | None = None,
+) -> dict:
     fallback = build_fallback_scene_card(ch, get_config)
     source = card if isinstance(card, dict) else {}
     normalized = {
@@ -809,6 +913,11 @@ def _normalize_scene_card(card: dict, ch: dict, get_config: Callable[[str, objec
             filled_fields.append(f"scenes[{scene_idx}].scene_purpose")
         scene["scene_purpose"] = scene_purpose
 
+        scene_budget = _clean_text(raw_scene.get("scene_budget")) or _clean_text(fb_scene.get("scene_budget"))
+        if not scene_budget:
+            filled_fields.append(f"scenes[{scene_idx}].scene_budget")
+        scene["scene_budget"] = scene_budget
+
         scene["scene"] = _clean_text(raw_scene.get("scene")) or _clean_text(fb_scene.get("scene")) or f"场景{scene_idx + 1}"
         scene_window = _clean_text(raw_scene.get("scene_window")) or _clean_text(raw_scene.get("plot_window")) or _clean_text(fb_scene.get("scene_window"))
         if not scene_window:
@@ -879,6 +988,8 @@ def _normalize_scene_card(card: dict, ch: dict, get_config: Callable[[str, objec
 
     if not _clean_text(source.get("opening")):
         filled_fields.append("opening")
+
+    normalized = _apply_word_budget_plan(normalized, target_words, get_config)
 
     quality = _validate_scene_card(normalized, ch)
     normalized["_scene_card_quality"] = {
@@ -1015,7 +1126,7 @@ def build_scene_card(
         except Exception:
             repaired_by_llm = False
 
-    normalized = _normalize_scene_card(parsed, ch, get_config)
+    normalized = _normalize_scene_card(parsed, ch, get_config, target_words=target_words)
     semantic_repair_triggered = False
     quality_after_normalize = normalized.get("_scene_card_quality", {})
     quality_after_normalize = _apply_source_scene_count_check(quality_after_normalize, normalized, source_scene_count)
@@ -1034,7 +1145,7 @@ def build_scene_card(
             )
             if isinstance(semantic_repaired, dict):
                 parsed = semantic_repaired
-                normalized = _normalize_scene_card(parsed, ch, get_config)
+                normalized = _normalize_scene_card(parsed, ch, get_config, target_words=target_words)
                 semantic_repair_triggered = True
         except Exception:
             semantic_repair_triggered = False

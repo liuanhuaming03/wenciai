@@ -1,0 +1,76 @@
+{
+  "target_audience": "女频",
+  "genre": "女性成长",
+  "core_conflict_scene": "爷爷守林的木屋与医院门口",
+  "relationship_data": {
+    "characters": [
+      {
+        "id": "1",
+        "name": "吴书怀",
+        "description": "核心主角；坚韧、果敢、重情、隐忍",
+        "group": "正义阵营",
+        "role_function": "核心主角",
+        "traits": [
+          "坚韧",
+          "果敢",
+          "重情",
+          "隐忍"
+        ]
+      },
+      {
+        "id": "2",
+        "name": "吴梦莹",
+        "description": "核心反派/对立角色；嫉妒、缺爱、偏执、渴望认可",
+        "group": "被利用的敌对阵营",
+        "role_function": "核心反派/对立角色",
+        "traits": [
+          "嫉妒",
+          "缺爱",
+          "偏执",
+          "渴望认可"
+        ]
+      },
+      {
+        "id": "3",
+        "name": "爷爷（吴中贵）",
+        "description": "关键盟友/守护者；沉默、隐忍、忠诚、慈爱",
+        "group": "正义阵营",
+        "role_function": "关键盟友/守护者",
+        "traits": [
+          "沉默",
+          "隐忍",
+          "忠诚",
+          "慈爱"
+        ]
+      },
+      {
+        "id": "4",
+        "name": "婶婶",
+        "description": "次要反派；重男轻女、自私、势利、冷酷",
+        "group": "敌对阵营",
+        "role_function": "次要反派",
+        "traits": [
+          "重男轻女",
+          "自私",
+          "势利",
+          "冷酷"
+        ]
+      },
+      {
+        "id": "5",
+        "name": "刘浩然",
+        "description": "次要反派；蛮横、无知、被煽动、虚荣",
+        "group": "敌对阵营",
+        "role_function": "次要反派",
+        "traits": [
+          "蛮横",
+          "无知",
+          "被煽动",
+          "虚荣"
+        ]
+      }
+    ],
+    "relationships": [],
+    "relationship_summary": "以吴书怀与吴梦莹的姐妹诬陷与反诬陷为核心对立，爷爷的隐藏英雄身份为关键反转支点，婶婶与刘浩然构成外部利益驱动的恶意势力。"
+  }
+}

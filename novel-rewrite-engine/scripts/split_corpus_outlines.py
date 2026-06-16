@@ -29,6 +29,7 @@ DEFAULT_OUTPUT_DIR = ROOT / "data" / "corpus_100" / "outline"
 MANIFEST_NAME = ".split_manifest.json"
 MIN_ALTERNATIVE_CHAPTERS = 3
 CHINESE_NUMERAL_CHARS = "零〇一二两三四五六七八九十百千"
+INTRO_MARKER_LINES = {"导语", "导语：", "导读", "导读：", "简介", "简介：", "前言", "前言："}
 SAFE_SUMMARY_REPLACEMENTS = {
     "炸飞机": "制造重大安全事件",
     "炸": "制造危险",
@@ -140,6 +141,35 @@ def extract_corpus_chapters(novel_text: str) -> tuple[list[dict[str, str | int]]
             "content": content,
         })
     return chapters, style
+
+
+def strip_explicit_leading_intro_block(novel_text: str) -> tuple[str, dict[str, str | int]]:
+    """Remove a top-level intro block only when it is explicitly labeled."""
+    lines = str(novel_text or "").splitlines()
+    first_nonempty_index = next((idx for idx, line in enumerate(lines) if line.strip()), None)
+    if first_nonempty_index is None:
+        return novel_text, {"removed": 0}
+
+    first_nonempty = lines[first_nonempty_index].strip()
+    if first_nonempty not in INTRO_MARKER_LINES:
+        return novel_text, {"removed": 0}
+
+    chapter_start = None
+    for idx in range(first_nonempty_index + 1, len(lines)):
+        if parse_corpus_chapter_heading(lines[idx]):
+            chapter_start = idx
+            break
+
+    if chapter_start is None:
+        return novel_text, {"removed": 0}
+
+    cleaned_lines = lines[:first_nonempty_index] + lines[chapter_start:]
+    removed_lines = chapter_start - first_nonempty_index
+    return "\n".join(cleaned_lines).strip() + "\n", {
+        "removed": 1,
+        "marker": first_nonempty,
+        "removed_lines": removed_lines,
+    }
 
 
 def sha256_file(path: Path) -> str:
@@ -527,6 +557,12 @@ def apply_hook_tags(result: str) -> str:
 
 def split_for_rag(input_path: Path, output_path: Path, args: argparse.Namespace) -> None:
     novel_text = splitter.read_input_text(str(input_path))
+    novel_text, intro_meta = strip_explicit_leading_intro_block(novel_text)
+    if intro_meta.get("removed"):
+        print(
+            f"[split-corpus] 移除显式前置导语 marker={intro_meta.get('marker')} "
+            f"removed_lines={intro_meta.get('removed_lines')} file={input_path.name}"
+        )
     chapters, chapter_style = extract_corpus_chapters(novel_text)
     config = build_config(args)
 
@@ -607,7 +643,7 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="重新拆解全部语料，不复用已存在结果")
     parser.add_argument("--resume-existing", action="store_true", help="断点续跑：已有输出即跳过，并补写 manifest")
     parser.add_argument("--limit", type=int, default=0, help="只处理前 N 篇，0 表示全部")
-    parser.add_argument("--api-preset", default=os.getenv("NOVEL_SPLIT_API_PRESET", "volcengine"))
+    parser.add_argument("--api-preset", default=os.getenv("NOVEL_SPLIT_API_PRESET", "deepseek-v4"))
     parser.add_argument("--model", default=os.getenv("NOVEL_SPLIT_MODEL", ""))
     parser.add_argument("--base-url", default=os.getenv("NOVEL_SPLIT_BASE_URL", ""))
     parser.add_argument("--api-key", default=os.getenv("NOVEL_SPLIT_API_KEY", ""))

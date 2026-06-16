@@ -1,0 +1,75 @@
+{
+  "target_audience": "女频",
+  "genre": "复仇翻案",
+  "core_conflict_scene": "印度淫庙周边红灯区",
+  "relationship_data": {
+    "characters": [
+      {
+        "id": "1",
+        "name": "钟海洋",
+        "description": "被诬陷的复仇者；隐忍、清醒、复仇、逆袭",
+        "group": "受害者阵营",
+        "role_function": "被诬陷的复仇者",
+        "traits": [
+          "隐忍",
+          "清醒",
+          "复仇",
+          "逆袭"
+        ]
+      },
+      {
+        "id": "2",
+        "name": "于鑫诚",
+        "description": "冒牌太子爷；虚荣、阴狠、善煽动、伪善",
+        "group": "加害者阵营",
+        "role_function": "冒牌太子爷",
+        "traits": [
+          "虚荣",
+          "阴狠",
+          "善煽动",
+          "伪善"
+        ]
+      },
+      {
+        "id": "3",
+        "name": "罗婉",
+        "description": "钟海洋女友；势利、慕强、愚蠢、狠毒",
+        "group": "背叛者阵营",
+        "role_function": "钟海洋女友",
+        "traits": [
+          "势利",
+          "慕强",
+          "愚蠢",
+          "狠毒"
+        ]
+      },
+      {
+        "id": "4",
+        "name": "秦总",
+        "description": "董事长之女；公正、强势、护短、清醒",
+        "group": "正义权威阵营",
+        "role_function": "董事长之女",
+        "traits": [
+          "公正",
+          "强势",
+          "护短",
+          "清醒"
+        ]
+      },
+      {
+        "id": "5",
+        "name": "李恒",
+        "description": "于鑫诚狗腿；欺软怕硬、盲从、怯懦",
+        "group": "加害者阵营",
+        "role_function": "于鑫诚狗腿",
+        "traits": [
+          "欺软怕硬",
+          "盲从",
+          "怯懦"
+        ]
+      }
+    ],
+    "relationships": [],
+    "relationship_summary": "钟海洋与于鑫诚、罗婉构成“被害者-加害者-背叛者”的三角对立，秦总作为唯一公正权威成为关键盟友。"
+  }
+}

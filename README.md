@@ -101,7 +101,21 @@ cd /www/wwwroot/wenciai_v3
 bash rebuild_rag.sh
 ```
 
-该脚本会按真实章节拆解 `corpus_100`，重建 `tomato_novels` 和 `splitter_outlines`，并导出 `novel-rewrite-engine/data/output/rag_exports/` 供调试页查看。
+该脚本会按真实章节拆解默认语料 `corpus_100`，重建 `tomato_novels` 和 `splitter_outlines`，并导出 `novel-rewrite-engine/data/output/rag_exports/` 供调试页查看。
+
+如果要切到全量爆款库，可先执行：
+
+```bash
+cd novel-rewrite-engine
+python3.13 scripts/build_corpus_all.py
+python3.13 scripts/build_corpus_all.py --split-outlines --split-resume-existing
+```
+
+随后用环境变量切换建库目标：
+
+```bash
+CORPUS_ROOT=/www/wwwroot/wenciai_v3/novel-rewrite-engine/data/corpus_all bash rebuild_rag.sh
+```
 
 ## 核心调试入口
 

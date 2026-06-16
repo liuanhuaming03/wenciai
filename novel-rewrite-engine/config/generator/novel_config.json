@@ -6,13 +6,13 @@
     "total_max": 12000,
     "total_chapters": 10,
     "chapter_min": 800,
-    "chapter_max": 1000,
-    "chapter_hard_cap": 1000,
+    "chapter_max": 1200,
+    "chapter_hard_cap": 1200,
     "boosted_indices": [],
     "boosted_extra": 0
   },
   "llm_settings": {
-    "default_model": "deepseek",
+    "default_model": "deepseek-v4",
     "retry_times": 3,
     "retry_sleep": 2,
     "timeout": 120,

@@ -334,6 +334,7 @@ def test_pipeline_write_start_reuses_canonical_job_id_for_task(client, monkeypat
             "task_id": "task_demo_step3_start",
             "title": "第三阶段启动任务",
             "enable_polish": True,
+            "model": "doubao",
             "framework_text": ("这是一段足够长的最终框架文本。" * 12),
         },
     )
@@ -342,7 +343,9 @@ def test_pipeline_write_start_reuses_canonical_job_id_for_task(client, monkeypat
     payload = response.get_json()
     assert payload["job_id"] == "job_task_demo_step3_start"
     assert payload["task_id"] == "task_demo_step3_start"
+    assert payload["model"] == "doubao"
     assert "job_task_demo_step3_start" in backend_app.WRITE_JOBS
+    assert backend_app.WRITE_JOBS["job_task_demo_step3_start"]["model"] == "doubao"
 
 
 def test_pipeline_write_status_hides_intro_until_job_completed(client, monkeypatch: pytest.MonkeyPatch):

@@ -11,6 +11,7 @@ function inferStep3TaskTitle() {
 function collectStep3DraftPayload() {
     const frameworkText = getEl("rewrite-framework-text")?.value || workflowState.finalFramework?.final_text || workflowState.newOutlineText || "";
     const novelTitle = (getEl("novel-title-input")?.value || inferNovelTitle() || "").trim();
+    const model = getEl("novel-model-select")?.value || workflowState.generatedNovel?.model || "volc";
     const totalChapters = Number(workflowState.generatedNovel?.chapter_count || workflowState.chapterDrafts.length || 0);
     const completedChapters = Number(
         workflowState.generatedNovel?.completed_chapters
@@ -37,6 +38,7 @@ function collectStep3DraftPayload() {
         current_step: "step3_writing",
         framework_text: frameworkText,
         novel_title: novelTitle,
+        model,
         write_job_id: workflowState.writeJobId || "",
         write_job_status: workflowState.writeJobStatus || "idle",
         current_stage: getEl("novel-job-status")?.textContent || workflowState.generatedNovel?.current_stage || "",
@@ -100,6 +102,7 @@ function applyStep3DraftPayload(payload) {
     workflowState.generatedNovel = {
         ...workflowState.generatedNovel,
         title: payload.novel_title || workflowState.generatedNovel.title || "",
+        model: payload.model || workflowState.generatedNovel.model || "volc",
         status: payload.write_job_status || workflowState.generatedNovel.status || "idle",
         current_stage: payload.current_stage || workflowState.generatedNovel.current_stage || "",
         current_chapter: payload.current_chapter || workflowState.generatedNovel.current_chapter || null,
@@ -120,6 +123,7 @@ function applyStep3DraftPayload(payload) {
 
     if (getEl("rewrite-framework-text")) getEl("rewrite-framework-text").value = payload.framework_text || "";
     if (getEl("novel-title-input")) getEl("novel-title-input").value = payload.novel_title || "";
+    if (getEl("novel-model-select")) getEl("novel-model-select").value = payload.model || workflowState.generatedNovel.model || "volc";
     if (getEl("novel-job-status")) getEl("novel-job-status").textContent = payload.current_stage || payload.write_job_status || "等待开始";
     if (getEl("novel-job-progress")) getEl("novel-job-progress").textContent = `${payload.completed_chapters || 0} / ${payload.chapter_count || workflowState.chapterDrafts.length || 0}`;
     if (getEl("novel-job-current-chapter")) getEl("novel-job-current-chapter").textContent = payload.current_chapter ? `第 ${payload.current_chapter} 章` : "—";
@@ -179,6 +183,7 @@ async function generateNovelFromFramework() {
     const frameworkText = getEl("rewrite-framework-text")?.value?.trim() || "";
     if (!frameworkText) return showError("请先粘贴或带入最终框架");
     const title = getEl("novel-title-input")?.value?.trim() || inferNovelTitle() || "";
+    const model = getEl("novel-model-select")?.value || "volc";
     const sourceText = (workflowState.rawNovelText || getEl("raw-novel-text")?.value || "").trim();
     const taskId = workflowState.currentTaskId || createClientTaskId("write");
     workflowState.currentTaskId = taskId;
@@ -187,6 +192,7 @@ async function generateNovelFromFramework() {
         const data = await postJSON("/api/pipeline/write/start", {
             framework_text: frameworkText,
             title,
+            model,
             source_text: sourceText,
             task_id: taskId,
         });

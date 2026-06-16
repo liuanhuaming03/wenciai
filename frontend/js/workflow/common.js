@@ -365,9 +365,63 @@ async function apiGet(url) {
     return res;
 }
 
+async function copyTextWithFallback(text) {
+    const normalizedText = String(text || "");
+    if (!normalizedText) return false;
+
+    if (navigator.clipboard?.writeText) {
+        try {
+            await navigator.clipboard.writeText(normalizedText);
+            return true;
+        } catch (_) {
+            // 管理后台跨域 iframe 中 Clipboard API 可能被权限策略拒绝，
+            // 失败时回退到 document.execCommand("copy")。
+        }
+    }
+
+    const activeEl = document.activeElement;
+    const selection = window.getSelection ? window.getSelection() : null;
+    const savedRanges = [];
+    if (selection && selection.rangeCount) {
+        for (let i = 0; i < selection.rangeCount; i += 1) {
+            savedRanges.push(selection.getRangeAt(i));
+        }
+    }
+
+    const textarea = document.createElement("textarea");
+    textarea.value = normalizedText;
+    textarea.setAttribute("readonly", "readonly");
+    textarea.style.position = "fixed";
+    textarea.style.top = "-9999px";
+    textarea.style.left = "-9999px";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+
+    let copied = false;
+    try {
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        copied = document.execCommand("copy");
+    } catch (_) {
+        copied = false;
+    } finally {
+        document.body.removeChild(textarea);
+        if (selection) {
+            selection.removeAllRanges();
+            savedRanges.forEach((range) => selection.addRange(range));
+        }
+        if (activeEl && typeof activeEl.focus === "function") {
+            activeEl.focus();
+        }
+    }
+    return copied;
+}
+
 function copyTextFromTextarea(id) {
     const el = getEl(id); if (!el) return;
-    navigator.clipboard.writeText(el.value || "").then(() => showSuccess("已复制到剪贴板")).catch(() => showError("复制失败，请手动复制"));
+    copyTextWithFallback(el.value || "")
+        .then((copied) => copied ? showSuccess("已复制到剪贴板") : showError("复制失败，请手动复制"));
 }
 
 function escapeHTML(str) { const div = document.createElement("div"); div.textContent = String(str || ""); return div.innerHTML; }
@@ -684,9 +738,8 @@ function copyActiveEditorText() {
     const editor = getVisibleEditor();
     const text = editor?.value || "";
     if (!text.trim()) return showError("当前编辑区还没有内容可复制");
-    navigator.clipboard.writeText(text).then(
-        () => showSuccess("已复制当前编辑区内容"),
-        () => showError("复制失败，请手动复制")
+    copyTextWithFallback(text).then(
+        (copied) => copied ? showSuccess("已复制当前编辑区内容") : showError("复制失败，请手动复制")
     );
 }
 
@@ -1633,12 +1686,14 @@ function copyCurrentChapterDraft() {
     if (workflowState.selectedDraftChapter === 0) {
         const intro = workflowState.introText;
         if (!intro || !shouldExposeIntroForWriteJob()) return showError("整本生成完成后才可复制导语");
-        navigator.clipboard.writeText(intro).then(() => showSuccess("导语已复制到剪贴板")).catch(() => showError("复制失败"));
+        copyTextWithFallback(intro).then((copied) => copied ? showSuccess("导语已复制到剪贴板") : showError("复制失败"));
         return;
     }
     const draft = getChapterDraft(workflowState.selectedDraftChapter);
     if (!draft || !String(draft.text || "").trim()) return showError("当前章节还没有可复制的内容");
-    navigator.clipboard.writeText(draft.text || "").then(() => showSuccess(`第${draft.chapter}章已复制到剪贴板`)).catch(() => showError("复制失败"));
+    copyTextWithFallback(draft.text || "").then(
+        (copied) => copied ? showSuccess(`第${draft.chapter}章已复制到剪贴板`) : showError("复制失败")
+    );
 }
 function applyWriteJobStatus(job) {
     workflowState.writeJobStatus = job.status || "running"; workflowState.generatedNovel = job;

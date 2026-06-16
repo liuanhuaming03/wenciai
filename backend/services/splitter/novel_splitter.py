@@ -59,6 +59,24 @@ VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "")
 VOLCENGINE_BASE_URL = os.getenv("VOLCENGINE_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3/responses")
 VOLCENGINE_MODEL = os.getenv("VOLCENGINE_MODEL", "deepseek-v3-2-251201")
 
+WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
+MODEL_KEYS_PATH = WORKSPACE_ROOT / "novel-rewrite-engine" / "config" / "secrets" / "model_api_keys.json"
+
+
+def _load_model_key_entry(alias: str) -> dict:
+    try:
+        payload = json.loads(MODEL_KEYS_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    entry = payload.get(alias, {}) if isinstance(payload, dict) else {}
+    return entry if isinstance(entry, dict) else {}
+
+
+DEEPSEEK_V4_ENTRY = _load_model_key_entry("deepseek-v4")
+DEEPSEEK_V4_API_KEY = os.getenv("DEEPSEEK_V4_API_KEY", "") or os.getenv("PACKY_API_KEY", "") or str(DEEPSEEK_V4_ENTRY.get("api_key", "") or "")
+DEEPSEEK_V4_BASE_URL = os.getenv("DEEPSEEK_V4_BASE_URL", "") or os.getenv("PACKY_BASE_URL", "") or str(DEEPSEEK_V4_ENTRY.get("base_url", "") or "https://www.packyapi.com/v1/chat/completions")
+DEEPSEEK_V4_MODEL = os.getenv("DEEPSEEK_V4_MODEL_ID", "") or os.getenv("PACKY_DEEPSEEK_V4_MODEL_ID", "") or str(DEEPSEEK_V4_ENTRY.get("model_id", "") or "deepseek-v4-pro")
+
 DEFAULT_MODEL = os.getenv("NOVEL_SPLIT_MODEL", VOLCENGINE_MODEL)
 DEFAULT_BASE_URL = os.getenv("NOVEL_SPLIT_BASE_URL", VOLCENGINE_BASE_URL)
 DEFAULT_API_KEY = os.getenv("NOVEL_SPLIT_API_KEY", VOLCENGINE_API_KEY)
@@ -123,6 +141,13 @@ API_PRESETS = {
         "model": VOLCENGINE_MODEL,
         "api_key_env": "VOLCENGINE_API_KEY",
         "default_api_key": VOLCENGINE_API_KEY,
+        "temperature": VOLCENGINE_TEMPERATURE,
+    },
+    "deepseek-v4": {
+        "url": DEEPSEEK_V4_BASE_URL,
+        "model": DEEPSEEK_V4_MODEL,
+        "api_key_env": "DEEPSEEK_V4_API_KEY",
+        "default_api_key": DEEPSEEK_V4_API_KEY,
         "temperature": VOLCENGINE_TEMPERATURE,
     },
 }
@@ -791,8 +816,18 @@ def call_model_with_messages(
 
     try:
         if is_responses_api(config.base_url):
-            output_item = data["output"][0]
-            return sanitize_outline_bullets(output_item["content"][0]["text"].strip())
+            for output_item in data.get("output", []) or []:
+                if not isinstance(output_item, dict):
+                    continue
+                if output_item.get("type") != "message":
+                    continue
+                for content_item in output_item.get("content", []) or []:
+                    if not isinstance(content_item, dict):
+                        continue
+                    text = str(content_item.get("text", "") or "").strip()
+                    if text:
+                        return sanitize_outline_bullets(text)
+            raise KeyError("responses output missing message text")
         return sanitize_outline_bullets(data["choices"][0]["message"]["content"].strip())
     except (KeyError, IndexError, TypeError) as exc:
         raise RuntimeError(f"无法解析 API 返回内容：{raw}") from exc

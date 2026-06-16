@@ -528,6 +528,7 @@ class MysqlWorkflowStateRepository:
             "current_step": "step3_writing",
             "framework_text": str(framework_text or ""),
             "novel_title": write_job.title or "",
+            "model": write_job.model_name or "",
             "write_job_id": write_job.id,
             "write_job_status": write_job.status or "",
             "current_stage": write_job.current_stage or "",

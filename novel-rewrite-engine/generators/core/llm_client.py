@@ -13,7 +13,7 @@ DEFAULT_PACKY_BASE_URL = "https://www.packyapi.com/v1"
 DEFAULT_MODEL_IDS = {
     "deepseek": "deepseek-v3-2-251201",
     "deepseek-v4": "deepseek-v4",
-    "doubao": "",
+    "doubao": "doubao-seed-character-251128",
     "kimi": "",
     "gemini": "gemini-3-pro-preview",
     "claude": "claude-sonnet-4-5",
@@ -78,7 +78,7 @@ def build_volc_model_cfg(keys_config: dict) -> dict:
 
     cfg = {
         "deepseek": build_alias("deepseek", env_prefix="DEEPSEEK"),
-        "doubao": build_alias("doubao", env_prefix="DOUBAO"),
+        "doubao": build_alias("doubao", env_prefix="DOUBAO", api_style="openai_chat"),
         "kimi": build_alias("kimi", env_prefix="KIMI"),
         "deepseek-v4": build_alias(
             "deepseek-v4",
@@ -117,6 +117,9 @@ def build_volc_model_cfg(keys_config: dict) -> dict:
             extra_model_id_envs=["PACKY_GPT5_4_MODEL_ID", "GPT54_MODEL_ID"],
         ),
     }
+    if not str(cfg["doubao"].get("api_key") or "").strip() and str(cfg["deepseek"].get("api_key") or "").strip():
+        cfg["doubao"]["api_key"] = cfg["deepseek"].get("api_key", "")
+        cfg["doubao"]["base_url"] = cfg["doubao"].get("base_url") or cfg["deepseek"].get("base_url", DEFAULT_ARK_BASE_URL)
     cfg["volc"] = dict(cfg["deepseek"])
     return cfg
 

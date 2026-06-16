@@ -1,0 +1,76 @@
+{
+  "target_audience": "女频",
+  "genre": "豪门恩怨",
+  "core_conflict_scene": "医院地下室临时牢房",
+  "relationship_data": {
+    "characters": [
+      {
+        "id": "1",
+        "name": "沈倾城",
+        "description": "女主/复仇者；隐忍、聪慧、冷厉、身份显赫",
+        "group": "沈氏家族/科莱奥家族",
+        "role_function": "女主/复仇者",
+        "traits": [
+          "隐忍",
+          "聪慧",
+          "冷厉",
+          "身份显赫"
+        ]
+      },
+      {
+        "id": "2",
+        "name": "林琛",
+        "description": "男主/负心丈夫；伪善、自私、懦弱、追悔莫及",
+        "group": "林家",
+        "role_function": "男主/负心丈夫",
+        "traits": [
+          "伪善",
+          "自私",
+          "懦弱",
+          "追悔莫及"
+        ]
+      },
+      {
+        "id": "3",
+        "name": "林兮",
+        "description": "林琛之妹；狠毒、势利、刻薄、见风使舵",
+        "group": "林家",
+        "role_function": "林琛之妹",
+        "traits": [
+          "狠毒",
+          "势利",
+          "刻薄",
+          "见风使舵"
+        ]
+      },
+      {
+        "id": "4",
+        "name": "苏婉",
+        "description": "林家遗孀；心机、贪婪、以子为恃、虚伪",
+        "group": "林家",
+        "role_function": "林家遗孀",
+        "traits": [
+          "心机",
+          "贪婪",
+          "以子为恃",
+          "虚伪"
+        ]
+      },
+      {
+        "id": "5",
+        "name": "沈父",
+        "description": "沈倾城之父；深沉、疼女、果决、权势滔天",
+        "group": "沈氏家族",
+        "role_function": "沈倾城之父",
+        "traits": [
+          "深沉",
+          "疼女",
+          "果决",
+          "权势滔天"
+        ]
+      }
+    ],
+    "relationships": [],
+    "relationship_summary": "以沈倾城复仇为核心，林琛、林兮、苏婉构成迫害同盟，沈父与护卫为救援与复仇支撑力量。"
+  }
+}

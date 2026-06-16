@@ -611,7 +611,8 @@
                         <div class="structured-field">
                             <label class="field-label" for="novel-model-select">生成接口</label>
                             <select id="novel-model-select" class="workflow-input">
-                                <option value="volcengine">火山引擎</option>
+                                <option value="volc">火山方舟 DeepSeek</option>
+                                <option value="doubao">豆包 Seed Character</option>
                             </select>
                         </div>
                     </div>
@@ -744,7 +745,11 @@
 
                 <div class="intro-workbench">
                     <section class="intro-editor-main stage-card">
-                        <div class="intro-toolbar">
+                        <label class="field-label" for="intro-edit-original">原始导语</label>
+                        <div class="textarea-wrapper intro-original-wrapper">
+                            <textarea id="intro-edit-original" class="workflow-textarea workflow-textarea--md" rows="6" placeholder="从正文生成阶段自动带入，也可手动粘贴..." spellcheck="false"></textarea>
+                        </div>
+                        <div class="intro-toolbar" aria-label="导语优化步骤操作">
                             <button class="intro-tool-btn is-active" id="intro-edit-step1-btn" onclick="introEditStep1Generate()">
                                 <span>01</span>生成第一句
                             </button>
@@ -755,17 +760,13 @@
                                 <span>03</span>逐句润色
                             </button>
                         </div>
-                        <label class="field-label" for="intro-edit-original">原始导语</label>
-                        <div class="textarea-wrapper intro-original-wrapper">
-                            <textarea id="intro-edit-original" class="workflow-textarea workflow-textarea--md" rows="6" placeholder="从正文生成阶段自动带入，也可手动粘贴..." spellcheck="false"></textarea>
-                        </div>
                         <label class="field-label" for="intro-edit-step3-text" style="margin-top:16px;">最终导语（可编辑）</label>
                         <div class="textarea-wrapper intro-final-wrapper">
                             <textarea id="intro-edit-step3-text" class="workflow-textarea workflow-textarea--lg" rows="8" placeholder="点击上方步骤后，生成内容会在这里逐步成稿，也可以直接微调保存。" spellcheck="false"></textarea>
                         </div>
                         <div class="button-group button-group--left">
-                            <button class="btn btn-primary" onclick="saveCurrentStep4Draft()">保存导语</button>
-                            <button class="btn btn-secondary" onclick="copyEditedIntro()">复制导语</button>
+                            <button class="btn btn-primary intro-action-btn" onclick="saveCurrentStep4Draft()">保存导语</button>
+                            <button class="btn btn-secondary intro-action-btn" onclick="copyEditedIntro()">复制导语</button>
                         </div>
                     </section>
                     <aside class="intro-side-panel stage-card">

@@ -122,6 +122,7 @@ def compact_scene_card_for_generation(scene_card: dict, ch: dict) -> dict:
                 "physical_detail": str(item.get("physical_detail", "") or "").strip(),
                 "consequence": str(item.get("consequence", "") or "").strip(),
                 "hook": str(item.get("hook", "") or "").strip(),
+                "beat_budget": str(item.get("beat_budget", "") or "").strip(),
                 "beat_function": str(item.get("beat_function", "") or "").strip(),
             }
             if any(beat.values()):
@@ -135,6 +136,7 @@ def compact_scene_card_for_generation(scene_card: dict, ch: dict) -> dict:
             "medium": str(scene.get("medium", "") or "").strip(),
             "split_reason": str(scene.get("split_reason", "") or "").strip(),
             "scene_purpose": str(scene.get("scene_purpose", "") or "").strip(),
+            "scene_budget": str(scene.get("scene_budget", "") or "").strip(),
             "entry": str(scene.get("entry", "") or "").strip(),
             "exit": str(scene.get("exit", "") or "").strip(),
             "scene_window": str(scene.get("scene_window", "") or "").strip(),
@@ -143,6 +145,7 @@ def compact_scene_card_for_generation(scene_card: dict, ch: dict) -> dict:
         })
     return {
         "opening": str((scene_card or {}).get("opening", "") or "").strip(),
+        "word_budget_plan": (scene_card or {}).get("word_budget_plan", {}),
         "scenes": scenes,
         "chapter_end_hook": str((scene_card or {}).get("chapter_end_hook", "") or "").strip(),
     }

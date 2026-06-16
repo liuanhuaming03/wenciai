@@ -243,6 +243,7 @@ class Step3DraftService:
             "current_step": current_step,
             "framework_text": str(payload.get("framework_text") or ""),
             "novel_title": str(payload.get("novel_title") or "").strip(),
+            "model": str(payload.get("model") or "").strip(),
             "write_job_id": str(payload.get("write_job_id") or "").strip(),
             "write_job_status": str(payload.get("write_job_status") or "").strip(),
             "current_stage": str(payload.get("current_stage") or "").strip(),

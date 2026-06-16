@@ -2127,7 +2127,8 @@ def pipeline_write_start():
     title = (data.get("title") or "").strip()
     source_text = (data.get("source_text") or "").strip()
     task_id = str(data.get("task_id") or "").strip()
-    model = "volc" if REWRITE_ENGINE_DIR.exists() else "volcengine"
+    default_model = "volc" if REWRITE_ENGINE_DIR.exists() else "volcengine"
+    model = str(data.get("model") or default_model).strip() or default_model
     enable_polish = bool(data.get("enable_polish", True))
     user = get_current_user_payload()
 

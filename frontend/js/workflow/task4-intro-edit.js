@@ -368,9 +368,8 @@ function applyStep4DraftPayload(payload) {
 function copyEditedIntro() {
     const text = getEl("intro-edit-step3-text")?.value?.trim();
     if (!text) return showError("还没有编辑完成的导语");
-    navigator.clipboard.writeText(text).then(
-        () => showSuccess("导语已复制到剪贴板"),
-        () => showError("复制失败")
+    copyTextWithFallback(text).then(
+        (copied) => copied ? showSuccess("导语已复制到剪贴板") : showError("复制失败")
     );
 }
 
