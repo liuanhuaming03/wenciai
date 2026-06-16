@@ -46,6 +46,20 @@ def parse_cookie_string_for_playwright(cookie_str: str, domain: str = ".changdup
     return cookies
 
 
+def parse_cookie_string(cookie_str: str) -> dict[str, str]:
+    cookie_dict: dict[str, str] = {}
+    for pair in cookie_str.split(";"):
+        pair = pair.strip()
+        if "=" not in pair:
+            continue
+        name, value = pair.split("=", 1)
+        name = name.strip()
+        value = value.strip()
+        if name and value:
+            cookie_dict[name] = value
+    return cookie_dict
+
+
 def get_chapters_via_browser(book_id: str, cookie_str: str, headless: bool = True, timeout: int = 30) -> list:
     """使用 Playwright 浏览器自动获取章节列表"""
     try:
@@ -155,13 +169,20 @@ class ChangduScraper:
     CHAPTER_DETAIL_API = "/novelsale/distributor/content/chapter/detail/v1"
 
     EXTRA_HEADERS = {
-        "aduserid": "1755285862233752", "agw-js-conv": "str", "appid": "40012831",
-        "apptype": "8", "distributorid": "1834611691561993", "x-secsdk-csrf-token": "DOWNGRADE",
+        "aduserid": "1755285862233752",
+        "agw-js-conv": "str",
+        "appid": "40012831",
+        "apptype": "8",
+        "distributorid": "1834611691561993",
+        "x-secsdk-csrf-token": "DOWNGRADE",
     }
     EXTRA_COOKIES = {
-        "is_staff_user": "false", "passport_csrf_token": "516da5360af1b4dd74579efe60d506bd",
-        "passport_csrf_token_default": "516da5360af1b4dd74579efe60d506bd", "distributorid": "1834611691561993",
-        "appId": "40012831", "appType": "8",
+        "is_staff_user": "false",
+        "passport_csrf_token": "516da5360af1b4dd74579efe60d506bd",
+        "passport_csrf_token_default": "516da5360af1b4dd74579efe60d506bd",
+        "distributorid": "1834611691561993",
+        "appId": "40012831",
+        "appType": "8",
     }
 
     def __init__(self, cookie: str, delay_range: tuple = (1.0, 3.0), max_retries: int = 3):
@@ -169,13 +190,46 @@ class ChangduScraper:
         self.session = requests.Session()
         self.delay_range = delay_range
         self.max_retries = max_retries
-        cookie_dict = {name.strip(): val.strip() for pair in cookie.split(';') if '=' in pair for name, val in [pair.split('=', 1)]}
+        cookie_dict = parse_cookie_string(cookie)
+        runtime_distributor = cookie_dict.get("distributorId") or cookie_dict.get("distributorid")
+        runtime_app_id = cookie_dict.get("appId") or cookie_dict.get("appid")
+        runtime_app_type = cookie_dict.get("appType") or cookie_dict.get("apptype")
+        runtime_ad_user = cookie_dict.get("adUserId") or cookie_dict.get("aduserid") or self.EXTRA_HEADERS["aduserid"]
+        runtime_csrf = (
+            cookie_dict.get("passport_csrf_token")
+            or cookie_dict.get("passport_csrf_token_default")
+            or self.EXTRA_COOKIES["passport_csrf_token"]
+        )
+
         merged_cookies = {**self.EXTRA_COOKIES, **cookie_dict}
+        if runtime_distributor:
+            merged_cookies["distributorid"] = runtime_distributor
+            merged_cookies["distributorId"] = runtime_distributor
+        if runtime_app_id:
+            merged_cookies["appId"] = runtime_app_id
+        if runtime_app_type:
+            merged_cookies["appType"] = runtime_app_type
+        if runtime_csrf:
+            merged_cookies["passport_csrf_token"] = runtime_csrf
+            merged_cookies["passport_csrf_token_default"] = runtime_csrf
+
         for name, value in merged_cookies.items():
             self.session.cookies.set(name, value, domain=".changdupingtai.com")
+
+        runtime_headers = dict(self.EXTRA_HEADERS)
+        runtime_headers["aduserid"] = runtime_ad_user
+        if runtime_app_id:
+            runtime_headers["appid"] = runtime_app_id
+        if runtime_app_type:
+            runtime_headers["apptype"] = runtime_app_type
+        if runtime_distributor:
+            runtime_headers["distributorid"] = runtime_distributor
+
         self.session.headers.update({
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
-            "Accept": "application/json, text/plain, */*", "Referer": "https://www.changdupingtai.com/", **self.EXTRA_HEADERS,
+            "Accept": "application/json, text/plain, */*",
+            "Referer": "https://www.changdupingtai.com/",
+            **runtime_headers,
         })
 
     def _request(self, url: str, params: dict = None) -> dict:
