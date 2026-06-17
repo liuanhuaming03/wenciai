@@ -87,9 +87,9 @@ function extractOriginalCharactersText() {
 }
 
 function fillOriginalCharactersFromAnalysis(options = {}) {
-    const { silent = true } = options;
+    const { silent = true, force = false } = options;
     const target = getEl("original-characters-display");
-    if (!target || target.value.trim()) return false;
+    if (!target || (!force && target.value.trim())) return false;
     const charText = extractOriginalCharactersText();
     if (!charText) {
         if (!silent) showError("未找到原始人物小传信息");
@@ -98,7 +98,7 @@ function fillOriginalCharactersFromAnalysis(options = {}) {
     target.value = charText;
     target.readOnly = false;
     workflowState.keptOriginalCharacters = true;
-    if (!workflowState.newCharacterBios) workflowState.newCharacterBios = charText;
+    if (force || !workflowState.newCharacterBios) workflowState.newCharacterBios = charText;
     if (getEl("skip-character-value")) getEl("skip-character-value").textContent = "已填入原始人物小传";
     if (getEl("skip-character-info")) getEl("skip-character-info").classList.add("is-visible");
     if (getEl("confirm-character-btn")) getEl("confirm-character-btn").disabled = false;
@@ -231,6 +231,7 @@ async function analyzeOutlineStep() {
     setTextareaBusy("input-outline-text", "AI 正在解析拆解结构 + 分析元信息");
     try {
         const data = await postJSON("/api/workflow/analyze_outline", { text });
+        resetStep2Workspace({ preserveOutlineInput: true });
         workflowState.originalOutlineText = text;
         workflowState.parsedOutline = data.parsed_outline || {};
         workflowState.relationshipData = data.relationship_data || null;
@@ -245,11 +246,11 @@ async function analyzeOutlineStep() {
         const analysis = workflowState.outlineAnalysis || {};
         const originalScene = analysis.original_core_scene || "未知";
         getEl("original-scene-text").textContent = originalScene;
-        if (getEl("core-scene-input") && analysis.original_core_scene && !getEl("core-scene-input").value.trim()) {
+        if (getEl("core-scene-input") && analysis.original_core_scene) {
             getEl("core-scene-input").value = analysis.original_core_scene;
             workflowState.selectedCoreScene = analysis.original_core_scene;
         }
-        fillOriginalCharactersFromAnalysis({ silent: true });
+        fillOriginalCharactersFromAnalysis({ silent: true, force: true });
 
         // 如果分析出了世界观，自动预选下拉
         const analysisWv = analysis.original_worldview;

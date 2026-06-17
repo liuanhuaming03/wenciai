@@ -506,6 +506,22 @@ def test_pipeline_split_writes_step1_splitter_log(client, monkeypatch: pytest.Mo
     )
 
     assert response.status_code == 200
+    response_payload = response.get_json()
+    assert response_payload["split_result"] == "【七、小说大纲】\n第1章：\n- 剧情：测试剧情"
+    assert response_payload["structure_check"] == {
+        "is_valid": False,
+        "missing_sections": [
+            "【一、世界观】",
+            "【二、核心梗】",
+            "【三、故事背景】",
+            "【四、故事梗概】",
+            "【五、一句话卖点】",
+            "【六、人物关系】",
+            "【七、人物小传】",
+            "【八、小说大纲】",
+        ],
+        "chapter_count": 1,
+    }
     log_path = Path(backend_app.app.config["STEP1_SPLITTER_LOG_PATH"])
     assert log_path.exists()
 
