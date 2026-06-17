@@ -1491,6 +1491,30 @@ def extract_section_text(text: str, section_title: str) -> str:
     return match.group(1).strip() if match else ""
 
 
+REQUIRED_SPLIT_SECTION_TITLES = (
+    "【一、世界观】",
+    "【二、核心梗】",
+    "【三、故事背景】",
+    "【四、故事梗概】",
+    "【五、一句话卖点】",
+    "【六、人物关系】",
+    "【七、人物小传】",
+    "【八、小说大纲】",
+)
+
+
+def inspect_split_result_structure(text: str) -> dict:
+    """检查拆解结果是否仍满足第二步 AI改编所依赖的标准结构。"""
+    normalized = str(text or "")
+    missing_sections = [title for title in REQUIRED_SPLIT_SECTION_TITLES if title not in normalized]
+    chapter_count = len(re.findall(r"(?m)^第\s*([1-9][0-9]{0,2})\s*章[:：]?", normalized))
+    return {
+        "is_valid": not missing_sections and chapter_count >= 10,
+        "missing_sections": missing_sections,
+        "chapter_count": chapter_count,
+    }
+
+
 def infer_outline_analysis_from_text(text: str, parsed_outline: dict | None = None) -> dict:
     """LLM 元信息分析失败时，从拆解文本中做本地兜底提取。"""
     parsed_outline = parsed_outline or {}
@@ -2024,11 +2048,13 @@ def pipeline_split():
             result_text = splitter_mod.apply_calibrated_core_tags(result_text, calibrated_tags, ai_tags)
 
         chapter_count = len(re.findall(r"(?m)^第(\d+)章[:：]?", result_text))
+        structure_check = inspect_split_result_structure(result_text)
         payload = {
             "split_result": result_text,
             "api_preset": api_preset,
             "chapter_count": chapter_count,
             "final_tags": final_tags,
+            "structure_check": structure_check,
         }
         save_snapshot("step0_split", {"input": {"text_preview": raw_text[:500]}, "output": payload})
         log_step1_splitter_run(

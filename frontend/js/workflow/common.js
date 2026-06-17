@@ -925,6 +925,7 @@ async function startNewTaskDraft() {
 }
 
 function applyStep1DraftPayload(payload) {
+    resetStep2Workspace({ preserveOutlineInput: true });
     workflowState.currentTaskId = String(payload.task_id || workflowState.currentTaskId || "");
     workflowState.currentInputMode = payload.input_mode || "raw_text";
     workflowState.rawNovelText = payload.raw_source_text || "";
@@ -1175,6 +1176,48 @@ function resetDownstreamFromWorldview() {
     }
     if (getEl("core-scene-input")) getEl("core-scene-input").value = "";
     updateAdaptationConfirmButton();
+}
+
+function resetStep2Workspace(options = {}) {
+    const { preserveOutlineInput = false } = options;
+    workflowState.selectedWorldview = "";
+    workflowState.selectedGenres = [];
+    workflowState.targetAudience = "";
+    workflowState.selectedCoreScene = "";
+    workflowState.keptOriginalWorldview = false;
+    workflowState.keptOriginalGenre = false;
+    workflowState.keptOriginalScene = false;
+    workflowState.keptOriginalCharacters = false;
+    workflowState.newCharacterBios = null;
+    workflowState.newOutlineText = "";
+
+    if (!preserveOutlineInput && getEl("input-outline-text")) getEl("input-outline-text").value = "";
+    if (getEl("worldview-select")) getEl("worldview-select").selectedIndex = 0;
+    if (getEl("audience-select")) getEl("audience-select").selectedIndex = 0;
+    if (getEl("genre-select")) {
+        getEl("genre-select").innerHTML = '<option value="" disabled selected>请选择题材类型</option>';
+        getEl("genre-select").style.display = "none";
+    }
+    if (getEl("genre-placeholder")) getEl("genre-placeholder").style.display = "block";
+    if (getEl("core-scene-input")) getEl("core-scene-input").value = "";
+    if (getEl("original-scene-text")) getEl("original-scene-text").textContent = "未知";
+    if (getEl("original-characters-display")) getEl("original-characters-display").value = "";
+    if (getEl("new-character-bios")) getEl("new-character-bios").value = "";
+    if (getEl("new-outline-text")) getEl("new-outline-text").value = "";
+    if (getEl("skip-worldview-info")) getEl("skip-worldview-info").classList.remove("is-visible");
+    if (getEl("skip-genre-info")) getEl("skip-genre-info").classList.remove("is-visible");
+    if (getEl("skip-scene-info")) getEl("skip-scene-info").classList.remove("is-visible");
+    if (getEl("skip-character-info")) getEl("skip-character-info").classList.remove("is-visible");
+    if (getEl("matched-scenes-area")) {
+        getEl("matched-scenes-area").classList.remove("is-visible");
+        getEl("matched-scenes-area").style.display = "none";
+    }
+    if (getEl("new-scene-selection")) getEl("new-scene-selection").innerHTML = "";
+    if (getEl("confirm-character-btn")) getEl("confirm-character-btn").disabled = true;
+    if (getEl("confirm-adaptation-btn")) getEl("confirm-adaptation-btn").disabled = true;
+    if (getEl("name-replace-tool")) getEl("name-replace-tool").style.display = "none";
+    if (getEl("new-outline-result-card")) getEl("new-outline-result-card").style.display = "none";
+    updateAllTextareaCounters();
 }
 
 function hideResultSections() {
