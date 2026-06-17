@@ -75,6 +75,59 @@ def _looks_incomplete_text(text: str) -> bool:
     return False
 
 
+def _count_chars(text: str) -> int:
+    return len("".join(str(text or "").split()))
+
+
+def _pad_short_chapter(
+    *,
+    text: str,
+    chapter: dict,
+    chapter_min: int,
+    model: str,
+    sys_prompt: str,
+    llm: Callable[..., str],
+    get_config: Callable[[str, object], object],
+    temperatures: dict,
+) -> str:
+    pad_prompt = str(get_config("global_pad_prompt", "") or "").strip()
+    if not pad_prompt:
+        return text
+
+    current = str(text or "").strip()
+    for _ in range(2):
+        current_chars = _count_chars(current)
+        if current_chars >= int(chapter_min or 0):
+            break
+        add = min(max(int(chapter_min) - current_chars + 120, 180), 420)
+        extend_prompt = (
+            pad_prompt
+            .replace("{add}", str(add))
+            .replace("{plot}", str((chapter or {}).get("plot", "") or ""))
+            .replace("{emotion}", _chapter_emotion(chapter or {}))
+            .replace("{hook}", str((chapter or {}).get("hook", "") or ""))
+            .replace("{tail}", current[-1200:])
+        )
+        try:
+            extra = llm(
+                sys_prompt,
+                extend_prompt,
+                model=model,
+                max_tokens=max(260, int(add * 2.2)),
+                temperature=temperatures.get("global_pad", 0.6),
+            )
+        except Exception:
+            break
+        extra = str(extra or "").strip()
+        if not extra:
+            break
+        grown = current.rstrip() + ("\n\n" if not current.endswith("\n") else "") + extra
+        if _count_chars(grown) <= current_chars:
+            break
+        current = grown
+    return current
+
+
 def build_outline_guardrails(outline: str, *, max_chars: int = 700) -> str:
     """Keep only global constraints for drafting; the chapter card owns chapter scope."""
     try:
@@ -219,6 +272,8 @@ def generate_chapter(
     chapter_max = get_config("word_count.chapter_max", 1000)
     recent_handoff_payload = recent_handoff if isinstance(recent_handoff, dict) else prev_summary
     chapter_contract_payload = chapter_contract if isinstance(chapter_contract, dict) else {}
+    extra_requirement = str(extra_requirement or "").strip()
+    extra_requirement_block = f"\n\n[额外要求]\n{extra_requirement}" if extra_requirement else ""
     prompt = (
         template.replace("{outline}", str(outline or "").strip())
         .replace("{plot}", ch["plot"])
@@ -238,6 +293,8 @@ def generate_chapter(
         .replace("{paywall_note}", paywall)
         .replace("{last_lines}", last_block)
     )
+    if extra_requirement_block:
+        prompt += extra_requirement_block
     if reference_callback:
         reference_callback({
             "rag_context": rag_context,
@@ -282,6 +339,17 @@ def generate_chapter(
                 text = text.rstrip() + extra
         except Exception:
             pass
+    if _count_chars(text) < int(chapter_min or 0):
+        text = _pad_short_chapter(
+            text=text,
+            chapter=ch,
+            chapter_min=int(chapter_min or 0),
+            model=model,
+            sys_prompt=sys_prompt,
+            llm=llm,
+            get_config=get_config,
+            temperatures=temperatures,
+        )
     return text
 
 
