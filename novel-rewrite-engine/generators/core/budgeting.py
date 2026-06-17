@@ -13,9 +13,9 @@ def calc_budget(
     get_config: Callable[[str, object], object],
     target_total: int,
 ) -> int:
-    b_min = get_config("word_count.chapter_min", 700)
-    b_max = get_config("word_count.chapter_max", 1400)
-    b_cap = get_config("word_count.chapter_hard_cap", 1500)
+    b_min = get_config("word_count.chapter_min", 800)
+    b_max = get_config("word_count.chapter_max", 1200)
+    b_cap = get_config("word_count.chapter_hard_cap", 1200)
     boost = get_config("word_count.boosted_indices", [0, 1, 8, 9]) or []
     extra = get_config("word_count.boosted_extra", 150)
     budget = max(b_min, min(b_max, (target_total - done) // max(remaining, 1)))

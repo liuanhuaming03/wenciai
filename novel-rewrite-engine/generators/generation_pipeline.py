@@ -69,6 +69,11 @@ def _chapter_retry_times() -> int:
         return 2
 
 
+def _raise_if_chapter_too_short(*, chapter_no: int, actual_chars: int, chapter_min: int) -> None:
+    if actual_chars < chapter_min:
+        raise RuntimeError(f"第{chapter_no}章正文仅{actual_chars}字，低于最小要求{chapter_min}字")
+
+
 def _normalize_plan_item(ch: dict) -> dict:
     return {
         "chapter": ch.get("chapter", 0),
@@ -428,7 +433,7 @@ def _generate_single_chapter(
         reference = runtime.chapter_reference_payload(ch, sc, rag_payload)
         raw_chars = runtime.count_chars(raw)
         chapter_min = int(runtime.c("word_count.chapter_min", 800) or 800)
-        chapter_max = int(runtime.c("word_count.chapter_max", 1000) or 1000)
+        chapter_max = int(runtime.c("word_count.chapter_max", 1200) or 1200)
         incomplete_output = _looks_incomplete_text(raw)
         if trace_recorder:
             trace_recorder.add_stage(
@@ -527,7 +532,7 @@ def _generate_single_chapter(
     cc = runtime.count_chars(raw)
     cumulative = done_chars + cc
     chapter_min = int(runtime.c("word_count.chapter_min", 800) or 800)
-    chapter_max = int(runtime.c("word_count.chapter_max", 1000) or 1000)
+    chapter_max = int(runtime.c("word_count.chapter_max", 1200) or 1200)
     if cc > chapter_max:
         status_note = "，超字未裁剪"
     elif cc < chapter_min:
@@ -535,6 +540,7 @@ def _generate_single_chapter(
     else:
         status_note = ""
     print(f"→ {cc}字（累计{cumulative}字{status_note}）")
+    _raise_if_chapter_too_short(chapter_no=num, actual_chars=cc, chapter_min=chapter_min)
 
     print("  摘要...", end=" ", flush=True)
     _emit_progress(
@@ -1189,21 +1195,45 @@ def regenerate_chapter(
     outline_sources = runtime.get_top_sources_from_outline(outline)
     fewshot_examples, fewshot_items = runtime.build_bestseller_fewshot_examples(outline_sources)
     completed_texts = list(existing_chapters or [])[:chapter_index]
-    result = _generate_single_chapter(
-        title=title,
-        outline=outline,
-        plan=plan,
-        index=chapter_index,
-        prev_summary=previous_summary or {},
-        model=model,
-        outline_sources=outline_sources,
-        fewshot_examples=fewshot_examples,
-        fewshot_items=fewshot_items,
-        extra_requirement=extra_requirement,
-        humanized=humanized,
-        completed_texts=completed_texts,
-        progress_callback=progress_callback,
-    )
+    chapter_retry_times = _chapter_retry_times()
+    result = None
+    last_error: Exception | None = None
+    for attempt in range(1, chapter_retry_times + 1):
+        try:
+            result = _generate_single_chapter(
+                title=title,
+                outline=outline,
+                plan=plan,
+                index=chapter_index,
+                prev_summary=previous_summary or {},
+                model=model,
+                outline_sources=outline_sources,
+                fewshot_examples=fewshot_examples,
+                fewshot_items=fewshot_items,
+                extra_requirement=extra_requirement,
+                humanized=humanized,
+                completed_texts=completed_texts,
+                progress_callback=progress_callback,
+            )
+            break
+        except Exception as exc:
+            last_error = exc
+            if attempt >= chapter_retry_times:
+                break
+            message = f"第 {chapter_no} 章重生成失败，准备重试 {attempt}/{chapter_retry_times - 1}: {exc}"
+            print(f"  {message}")
+            _emit_progress(
+                progress_callback,
+                {
+                    "event": "chapter_stage",
+                    "chapter": chapter_no,
+                    "stage": "chapter_retry",
+                    "message": message,
+                },
+            )
+            time.sleep(min(8, 2 * attempt))
+    if result is None:
+        raise RuntimeError(f"第{chapter_no}章重生成失败，已重试{chapter_retry_times}轮仍未成功: {last_error}") from last_error
     return {
         "chapter": result["chapter"],
         "stage": result.get("stage", ""),

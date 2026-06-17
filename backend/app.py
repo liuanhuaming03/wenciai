@@ -1095,6 +1095,13 @@ def persist_completed_write_job_output(job: dict) -> None:
     job["completed_chapters"] = len([item for item in job.get("chapters", []) if item.get("status") == "completed"])
 
 
+def _writer_chapter_min(writer_mod) -> int:
+    try:
+        return int(writer_mod.c("word_count.chapter_min", 800) or 800)
+    except Exception:
+        return 800
+
+
 def run_write_job(
     job_id: str,
     framework_text: str,
@@ -1105,6 +1112,7 @@ def run_write_job(
 ):
     try:
         writer_mod = get_writer_module()
+        chapter_min = _writer_chapter_min(writer_mod)
         final_title = title or infer_title_from_framework(framework_text)
 
         def on_progress(event: dict):
@@ -1178,6 +1186,11 @@ def run_write_job(
                         snapshot = deepcopy(job)
                 elif event_name == "chapter_completed":
                     chapter_no = int(event.get("chapter", 0) or 0)
+                    chapter_word_count = int(event.get("word_count", 0) or 0)
+                    if chapter_word_count < chapter_min:
+                        raise RuntimeError(
+                            f"第{chapter_no}章生成结果仅{chapter_word_count}字，低于最低要求{chapter_min}字，已阻止写入完成态"
+                        )
                     chapter = upsert_job_chapter(job, chapter_no)
                     chapter["status"] = "completed"
                     chapter["plot"] = str(event.get("plot", "")).strip()
@@ -1186,7 +1199,7 @@ def run_write_job(
                     chapter["generated_text"] = str(event.get("text", "") or "")
                     if not chapter.get("edited"):
                         chapter["text"] = chapter["generated_text"]
-                    chapter["word_count"] = int(event.get("word_count", 0) or 0)
+                    chapter["word_count"] = chapter_word_count
                     chapter["checkpoint_path"] = str(event.get("checkpoint_path", "") or "")
                     chapter["summary"] = event.get("summary") or {}
                     chapter["scene_card"] = event.get("scene_card") or chapter.get("scene_card") or {}
@@ -1294,6 +1307,7 @@ def run_write_job(
 def run_regenerate_chapter_job(job_id: str, chapter_no: int, continue_after: bool = True):
     try:
         writer_mod = get_writer_module()
+        chapter_min = _writer_chapter_min(writer_mod)
         job = get_live_write_job(job_id)
         with WRITE_JOBS_LOCK:
             if not job:
@@ -1358,13 +1372,18 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int, continue_after: boo
                     persist_write_job_state(job)
                     return
                 if event_name == "chapter_completed":
+                    chapter_word_count = int(event.get("word_count", 0) or 0)
+                    if chapter_word_count < chapter_min:
+                        raise RuntimeError(
+                            f"第{event_chapter}章重生成结果仅{chapter_word_count}字，低于最低要求{chapter_min}字，已阻止写入完成态"
+                        )
                     chapter["status"] = "completed"
                     chapter["plot"] = str(event.get("plot", "")).strip()
                     chapter["emotion"] = str(event.get("emotion", "")).strip()
                     chapter["hook"] = str(event.get("hook", "")).strip()
                     chapter["text"] = str(event.get("text", "") or "")
                     chapter["generated_text"] = chapter["text"]
-                    chapter["word_count"] = int(event.get("word_count", 0) or 0)
+                    chapter["word_count"] = chapter_word_count
                     chapter["checkpoint_path"] = str(event.get("checkpoint_path", "") or "")
                     chapter["summary"] = event.get("summary") or {}
                     chapter["scene_card"] = event.get("scene_card") or chapter.get("scene_card") or {}
@@ -1426,11 +1445,16 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int, continue_after: boo
             with WRITE_JOBS_LOCK:
                 if not job:
                     raise RuntimeError("未找到对应的正文生成任务")
+                result_word_count = int(result.get("word_count", 0) or 0)
+                if result_word_count < chapter_min:
+                    raise RuntimeError(
+                        f"第{current_no}章重生成返回结果仅{result_word_count}字，低于最低要求{chapter_min}字"
+                    )
                 chapter = upsert_job_chapter(job, current_no)
                 chapter["status"] = "completed"
                 chapter["text"] = str(result.get("text", "") or "")
                 chapter["generated_text"] = chapter["text"]
-                chapter["word_count"] = int(result.get("word_count", 0) or 0)
+                chapter["word_count"] = result_word_count
                 chapter["checkpoint_path"] = str(result.get("checkpoint_path", "") or "")
                 chapter["summary"] = result.get("summary") or {}
                 chapter["scene_card"] = result.get("scene_card") or {}

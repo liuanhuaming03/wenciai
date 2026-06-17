@@ -95,13 +95,22 @@ def _pad_short_chapter(
         return text
 
     current = str(text or "").strip()
-    for _ in range(2):
+    chapter_min = int(chapter_min or 0)
+    if chapter_min <= 0:
+        return current
+    soft_target = chapter_min + min(120, max(40, chapter_min // 8))
+
+    for _ in range(4):
         current_chars = _count_chars(current)
-        if current_chars >= int(chapter_min or 0):
+        if current_chars >= chapter_min:
             break
-        add = min(max(int(chapter_min) - current_chars + 120, 180), 420)
+        add = min(max(soft_target - current_chars + 160, 260), 900)
         extend_prompt = (
-            pad_prompt
+            (
+                f"当前正文仅{current_chars}字，低于最低要求{chapter_min}字。"
+                "必须优先补足核心冲突、对话博弈和现场推进，禁止空泛总结。\n\n"
+            )
+            + pad_prompt
             .replace("{add}", str(add))
             .replace("{plot}", str((chapter or {}).get("plot", "") or ""))
             .replace("{emotion}", _chapter_emotion(chapter or {}))
@@ -113,7 +122,7 @@ def _pad_short_chapter(
                 sys_prompt,
                 extend_prompt,
                 model=model,
-                max_tokens=max(260, int(add * 2.2)),
+                max_tokens=max(420, int(add * 2.8)),
                 temperature=temperatures.get("global_pad", 0.6),
             )
         except Exception:
@@ -125,6 +134,33 @@ def _pad_short_chapter(
         if _count_chars(grown) <= current_chars:
             break
         current = grown
+
+    current_chars = _count_chars(current)
+    if current_chars < chapter_min:
+        add = min(max(chapter_min - current_chars + 240, 320), 1200)
+        rewrite_prompt = (
+            f"下面这章正文当前只有{current_chars}字，未达到最低要求{chapter_min}字。\n"
+            "请只在不改主线事实的前提下，继续把本章核心冲突完整展开，补足到至少最低字数。"
+            "优先补：对峙对话、动作反应、证据推进、局势变化；禁止总结、禁止重复前文、禁止另起新章。\n\n"
+            f"[本章剧情]\n{str((chapter or {}).get('plot', '') or '').strip()}\n\n"
+            f"[当前正文]\n{current[-1800:]}\n\n"
+            "直接输出补写内容："
+        )
+        try:
+            extra = llm(
+                sys_prompt,
+                rewrite_prompt,
+                model=model,
+                max_tokens=max(520, int(add * 3)),
+                temperature=min(temperatures.get("global_pad", 0.6), 0.72),
+            )
+            extra = str(extra or "").strip()
+            if extra:
+                grown = current.rstrip() + ("\n\n" if not current.endswith("\n") else "") + extra
+                if _count_chars(grown) > current_chars:
+                    current = grown
+        except Exception:
+            pass
     return current
 
 
@@ -269,7 +305,7 @@ def generate_chapter(
             final_fewshot_items = []
     scene_card_payload = compact_scene_card_for_generation(scene_card, ch)
     chapter_min = get_config("word_count.chapter_min", 800)
-    chapter_max = get_config("word_count.chapter_max", 1000)
+    chapter_max = get_config("word_count.chapter_max", 1200)
     recent_handoff_payload = recent_handoff if isinstance(recent_handoff, dict) else prev_summary
     chapter_contract_payload = chapter_contract if isinstance(chapter_contract, dict) else {}
     extra_requirement = str(extra_requirement or "").strip()
