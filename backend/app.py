@@ -1393,6 +1393,7 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int, continue_after: boo
                     prev = upsert_job_chapter(job, current_no - 1)
                     previous_summary = deepcopy(prev.get("summary") or {})
                 active = upsert_job_chapter(job, current_no)
+                regenerate_round = int(active.get("regenerate_count", 0) or 0) + (1 if current_no == chapter_no else 0)
                 active["status"] = "generating"
                 active["edited"] = False
                 active["text"] = ""
@@ -1412,6 +1413,11 @@ def run_regenerate_chapter_job(job_id: str, chapter_no: int, continue_after: boo
                 existing_chapters=existing_prefix,
                 model=model,
                 enable_polish=enable_polish,
+                extra_requirement=(
+                    f"这是第{current_no}章第{regenerate_round}次重生成。"
+                    "禁止沿用上一版短章的句式、段落顺序和收束位置。"
+                    "必须把本章核心冲突完整展开，正文不少于800字，优先写到900字以上。"
+                ) if current_no == chapter_no else "",
                 progress_callback=lambda event, active_no=current_no: on_progress(event, active_no),
                 job_id=job_id,
             )
