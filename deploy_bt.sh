@@ -10,6 +10,7 @@ PYTHON_BIN="/usr/bin/python3"
 VENV_DIR="$PROJECT_DIR/backend/venv"
 PIP_BIN="$VENV_DIR/bin/pip"
 GUNICORN_BIN="$VENV_DIR/bin/gunicorn"
+GUARD_BIN="$VENV_DIR/bin/python"
 
 APP_MODULE="wsgi:app"
 APP_PORT="5002"
@@ -20,6 +21,10 @@ PID_FILE="$PROJECT_DIR/gunicorn.pid"
 LOG_DIR="/www/wwwlogs/python/wenciai_v3"
 ACCESS_LOG="$LOG_DIR/gunicorn_access.log"
 ERROR_LOG="$LOG_DIR/gunicorn_error.log"
+HEADLESS_GUARD_LOG="$LOG_DIR/headless_guard.log"
+RUNTIME_DIR="$PROJECT_DIR/runtime"
+HEADLESS_GUARD_PID="$RUNTIME_DIR/headless_guard.pid"
+HEADLESS_GUARD_SCRIPT="$PROJECT_DIR/novel-splitter/scripts/headless_guard.py"
 
 ENV_FILE="$PROJECT_DIR/.env"
 
@@ -61,6 +66,7 @@ fi
 
 echo "[Step 6] 准备日志目录..."
 mkdir -p "$LOG_DIR"
+mkdir -p "$RUNTIME_DIR"
 touch "$ACCESS_LOG" "$ERROR_LOG"
 chown -R "$APP_USER":"$APP_GROUP" "$LOG_DIR"
 
@@ -97,6 +103,17 @@ echo "RAG_EMBED_MODEL=$RAG_EMBED_MODEL"
 echo "HF_HUB_OFFLINE=$HF_HUB_OFFLINE"
 echo "TRANSFORMERS_OFFLINE=$TRANSFORMERS_OFFLINE"
 
+echo "[Step 7.6] 预清理异常 headless 浏览器进程..."
+if [ -f "$HEADLESS_GUARD_SCRIPT" ]; then
+    "$GUARD_BIN" "$HEADLESS_GUARD_SCRIPT" \
+        --kill \
+        --max-rss-mb 900 \
+        --max-total-rss-mb 1200 \
+        --min-available-mb 1536 \
+        --min-age-seconds 60 \
+        --log-file "$HEADLESS_GUARD_LOG" || true
+fi
+
 echo "[Step 8] 启动 Gunicorn..."
 "$GUNICORN_BIN" \
     --daemon \
@@ -122,6 +139,27 @@ else
     echo "[ERROR] 服务启动失败，请检查日志："
     echo "tail -f $ERROR_LOG"
     exit 1
+fi
+
+echo "[Step 10] 启动 headless 守护..."
+if [ -f "$HEADLESS_GUARD_SCRIPT" ]; then
+    pkill -f "headless_guard.py --loop" >/dev/null 2>&1 || true
+    nohup "$GUARD_BIN" "$HEADLESS_GUARD_SCRIPT" \
+        --loop \
+        --kill \
+        --interval-seconds 600 \
+        --max-rss-mb 900 \
+        --max-total-rss-mb 1200 \
+        --min-available-mb 1536 \
+        --min-age-seconds 180 \
+        --pid-file "$HEADLESS_GUARD_PID" \
+        --log-file "$HEADLESS_GUARD_LOG" >/dev/null 2>&1 &
+    sleep 1
+    if pgrep -af "headless_guard.py --loop" >/dev/null 2>&1; then
+        echo ">>> headless 守护已启动，日志：$HEADLESS_GUARD_LOG"
+    else
+        echo "[WARN] headless 守护未成功启动，请手动检查：tail -f $HEADLESS_GUARD_LOG"
+    fi
 fi
 
 echo "--------------------------------------------------------"
