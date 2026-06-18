@@ -5491,9 +5491,7 @@ textarea {
 #stage-4 .adaptation-section__header .btn,
 #stage-4 .skip-info-box,
 #stage-4 .original-scene-display,
-#stage-4 #matched-scenes-area,
-#stage-4 #genre-user-note,
-#stage-4 .adaptation-section:nth-of-type(5) {
+#stage-4 #matched-scenes-area {
     display: none !important;
 }
 
@@ -5515,6 +5513,47 @@ textarea {
 #stage-4 .adaptation-section:nth-of-type(4) {
     grid-column: 4;
     grid-row: 1;
+}
+
+#stage-4 .adaptation-section {
+    width: var(--stage4-panel-width);
+    margin-top: 16px !important;
+    padding: 18px 20px !important;
+    border: 1px solid var(--figma-line) !important;
+    border-radius: 12px !important;
+    background: var(--figma-panel) !important;
+    box-shadow: 0 12px 26px -10px rgba(31, 43, 66, 0.08) !important;
+}
+
+#stage-4 .adaptation-section__header {
+    min-height: auto;
+    margin-bottom: 10px;
+}
+
+#stage-4 .adaptation-section__title {
+    color: var(--figma-muted) !important;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 16px;
+    letter-spacing: 0;
+}
+
+#stage-4 .adaptation-section__body {
+    display: block;
+}
+
+#stage-4 #adaptation-user-note {
+    display: block !important;
+    width: 100%;
+    white-space: normal;
+    text-overflow: initial;
+}
+
+#stage-4 .adaptation-note-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
 }
 
 #stage-4 .adaptation-section--characters {

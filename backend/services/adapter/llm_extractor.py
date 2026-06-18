@@ -1015,6 +1015,9 @@ JSON 格式如下：
         selected_genre: str = "",
         target_audience: str = "",
         selected_scene: str = "",
+        adaptation_requirement: str = "",
+        core_hook_requirement: str = "",
+        hot_topic_requirement: str = "",
         character_result: dict = None,
         all_kept_original: bool = False,
         model: str = "volcengine",
@@ -1053,6 +1056,23 @@ JSON 格式如下：
         elif isinstance(character_result, dict) and character_result.get("characters"):
             char_info = f"\n新人物信息：\n{json.dumps(character_result, ensure_ascii=False, indent=2)}"
 
+        requirement_block = ""
+        if adaptation_requirement.strip() or core_hook_requirement.strip() or hot_topic_requirement.strip():
+            requirement_block = f"""
+8. 你必须吸收用户补充的改编要求，不能忽略
+9. 核心梗改写要求要落实到新故事的核心设定、主冲突或关键推进机制中，不能只是点缀提及
+10. 热点融合要求要自然嵌入故事的传播媒介、社会议题、事件触发器或舆论环境中，不能生硬贴标签
+
+【改编补充要求】
+{adaptation_requirement or "无"}
+
+【核心梗改写要求】
+{core_hook_requirement or "无"}
+
+【热点融合要求】
+{hot_topic_requirement or "无"}
+"""
+
         prompt = f"""你是一个小说策划总编。请基于以下信息生成一份新的小说框架。
 {audience_constraint}
 
@@ -1064,6 +1084,7 @@ JSON 格式如下：
 5. 章节数固定十章，按起（1-3）承（4-6）转（7-8）合（9-10）
 6. 第二部分生成后的梗概格式必须和第一部分拆解结果完全一致，否则会影响第三部分小说生成器读取
 7. 只输出 JSON
+{requirement_block}
 
 请严格输出 JSON：
 {{

@@ -66,6 +66,19 @@ function renderStep2SummaryLabels() {
     }
 }
 
+function getAdaptationRequirement() {
+    const value = getEl("adaptation-user-note")?.value || workflowState.adaptationRequirement || "";
+    return value.trim();
+}
+
+function applyAdaptationRequirementPreset(text) {
+    const input = getEl("adaptation-user-note");
+    if (!input) return;
+    const current = (input.value || "").trim();
+    input.value = current ? `${current}；${text}` : text;
+    workflowState.adaptationRequirement = input.value.trim();
+}
+
 function extractOriginalCharactersText() {
     let charText = "";
     if (workflowState.originalOutlineText) {
@@ -112,6 +125,7 @@ function collectStep2DraftPayload() {
     const originalCharactersText = getEl("original-characters-display")?.value || "";
     const aiCharactersText = getEl("new-character-bios")?.value || workflowState.newCharacterBios || "";
     const outputOutlineText = getEl("new-outline-text")?.value || workflowState.newOutlineText || "";
+    workflowState.adaptationRequirement = getAdaptationRequirement();
     return {
         task_id: workflowState.currentTaskId || createClientTaskId("adapt"),
         title: inferStep2TaskTitle(),
@@ -120,6 +134,7 @@ function collectStep2DraftPayload() {
         selected_genre: workflowState.selectedGenres[0] || "",
         selected_core_scene: workflowState.selectedCoreScene || "",
         target_audience: workflowState.targetAudience || "",
+        adaptation_requirement: workflowState.adaptationRequirement || "",
         kept_original_worldview: workflowState.keptOriginalWorldview,
         kept_original_genre: workflowState.keptOriginalGenre,
         kept_original_scene: workflowState.keptOriginalScene,
@@ -163,6 +178,7 @@ function applyStep2DraftPayload(payload) {
     workflowState.selectedGenres = payload.selected_genre ? [payload.selected_genre] : [];
     workflowState.targetAudience = payload.target_audience || "";
     workflowState.selectedCoreScene = payload.selected_core_scene || "";
+    workflowState.adaptationRequirement = payload.adaptation_requirement || payload.core_hook_requirement || "";
     workflowState.keptOriginalWorldview = Boolean(payload.kept_original_worldview);
     workflowState.keptOriginalGenre = Boolean(payload.kept_original_genre);
     workflowState.keptOriginalScene = Boolean(payload.kept_original_scene);
@@ -177,7 +193,7 @@ function applyStep2DraftPayload(payload) {
     if (getEl("new-outline-text")) getEl("new-outline-text").value = workflowState.newOutlineText;
     if (getEl("original-scene-text")) getEl("original-scene-text").textContent = workflowState.outlineAnalysis?.original_core_scene || "未知";
     if (getEl("core-scene-input")) getEl("core-scene-input").value = workflowState.selectedCoreScene || "";
-    if (getEl("genre-user-note")) getEl("genre-user-note").value = "";
+    if (getEl("adaptation-user-note")) getEl("adaptation-user-note").value = workflowState.adaptationRequirement;
 
     const worldviewSelect = getEl("worldview-select");
     if (worldviewSelect) worldviewSelect.value = workflowState.selectedWorldview || "";
@@ -535,6 +551,7 @@ function confirmAdaptationSettings() {
     if (!workflowState.selectedGenres.length) return showError("请至少选择一个题材");
     if (!workflowState.targetAudience) return showError("请选择目标读者");
     if (!workflowState.selectedCoreScene) return showError("请选择核心场景");
+    workflowState.adaptationRequirement = getAdaptationRequirement();
 
     getEl("original-characters-display")?.focus();
     showSuccess("改编设定已确认，请在本页选择人物方案");
@@ -577,12 +594,15 @@ async function generateCandidateCharacters() {
     const genre = workflowState.selectedGenres[0] || "";
     const audience = workflowState.targetAudience || "";
     const scene = workflowState.selectedCoreScene || "";
+    const adaptationRequirement = getAdaptationRequirement();
+    workflowState.adaptationRequirement = adaptationRequirement;
     const candidateBtn = document.querySelector("#stage-4 .stage-action-btn--mint");
     if (candidateBtn) candidateBtn.disabled = true;
     setTextareaBusy("new-character-bios", "AI 正在生成候选人物小传");
     try {
         const data = await postJSON("/api/workflow/generate_characters", {
             original_characters: originalChars, worldview, genre, audience, core_scene: scene,
+            adaptation_requirement: adaptationRequirement,
             original_outline: workflowState.originalOutlineText || "",
         });
         const newBios = data.character_bios || data.new_characters || "";
@@ -636,6 +656,8 @@ async function generateNewOutline() {
         updateAllTextareaCounters();
         showSuccess("全部保持原样，已输出原始大纲"); return;
     }
+    const adaptationRequirement = getAdaptationRequirement();
+    workflowState.adaptationRequirement = adaptationRequirement;
     if (generateBtn) generateBtn.disabled = true;
     setTextareaBusy("new-outline-text", "AI 正在生成新大纲");
     try {
@@ -646,6 +668,7 @@ async function generateNewOutline() {
             genre: workflowState.selectedGenres[0] || "",
             audience: workflowState.targetAudience || "",
             core_scene: workflowState.selectedCoreScene || "",
+            adaptation_requirement: adaptationRequirement,
             character_bios: workflowState.newCharacterBios || "",
             kept_original_worldview: workflowState.keptOriginalWorldview,
             kept_original_genre: workflowState.keptOriginalGenre,
