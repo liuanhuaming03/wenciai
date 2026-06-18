@@ -5839,6 +5839,27 @@ textarea {
     font-weight: 800;
 }
 
+.intro-substep-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 14px;
+}
+
+.intro-substep-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--figma-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--figma-blue);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+}
+
 .intro-edit-step-title {
     margin-bottom: 14px;
     color: var(--figma-blue);
@@ -5876,6 +5897,34 @@ textarea {
 
 .intro-edit-candidate-meta,
 .intro-edit-info {
+    color: var(--figma-muted);
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.intro-edit-substep {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--figma-line);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.intro-edit-substep__title {
+    margin-bottom: 6px;
+    color: var(--figma-blue);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.intro-edit-substep__summary {
+    color: var(--figma-text);
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.intro-edit-substep__focus {
+    margin-top: 6px;
     color: var(--figma-muted);
     font-size: 12px;
     line-height: 18px;

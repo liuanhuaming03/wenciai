@@ -153,39 +153,7 @@ async function introEditConfirmStep1() {
         const restructuredText = data.restructured_text || "";
         introEditState.structured_draft = restructuredText;
         introEditState.structured_result = data;
-
-        const headerEl = getEl("intro-edit-step2-header");
-        if (headerEl) {
-            const wordCount = restructuredText.length;
-            headerEl.innerHTML = `<div class="intro-edit-step-title">结构编排完成</div>
-                <p><strong>选定的第一句:</strong> ${escapeHTML(selectedSentence)}</p>
-                <p><strong>字数:</strong> ${wordCount} 字</p>
-                <p>下方编辑框可微调编排结果，确认后进入润色。</p>`;
-        }
-
-        if (getEl("intro-edit-step2-text")) {
-            getEl("intro-edit-step2-text").value = forceNewlineAfterPeriod(restructuredText);
-        }
-        if (getEl("intro-edit-step3-text")) {
-            getEl("intro-edit-step3-text").value = forceNewlineAfterPeriod(restructuredText);
-        }
-
-        const infoEl = getEl("intro-edit-step2-info");
-        if (infoEl) {
-            let infoHtml = `<div class="intro-edit-analysis"><strong>编排策略:</strong> ${escapeHTML(data.skill_used || "未知")}</div>`;
-            const changes = data.changes || [];
-            if (changes.length) {
-                infoHtml += '<div class="intro-edit-changes"><strong>具体改动:</strong><ul>';
-                changes.forEach(ch => {
-                    infoHtml += `<li><strong>[${escapeHTML(ch.type)}]</strong> ${escapeHTML(ch.description)}</li>`;
-                });
-                infoHtml += '</ul></div>';
-            }
-            if (data.reasoning) {
-                infoHtml += `<div class="intro-edit-reasoning"><strong>编排思路:</strong> ${escapeHTML(data.reasoning)}</div>`;
-            }
-            infoEl.innerHTML = infoHtml;
-        }
+        renderIntroEditStep2State();
 
         // 隐藏 Step1，显示 Step2
         hideAllStepCards();
@@ -340,9 +308,7 @@ function applyStep4DraftPayload(payload) {
     } else if (introEditState.structured_draft) {
         hideAllStepCards();
         showStepCard("intro-edit-step2-card");
-        if (getEl("intro-edit-step2-text")) {
-            getEl("intro-edit-step2-text").value = introEditState.structured_draft;
-        }
+        renderIntroEditStep2State();
         if (getEl("intro-edit-confirm-step2-btn")) getEl("intro-edit-confirm-step2-btn").style.display = "inline-flex";
         updateIntroEditStepBar(2);
         updateIntroInteractionState(2);
@@ -383,6 +349,62 @@ function showStepCard(id) {
     }
     const empty = getEl("intro-panel-empty");
     if (empty) empty.style.display = "none";
+}
+
+function buildIntroSubstepHtml(stepData, fallbackLabel, fallbackSummary) {
+    const step = stepData && typeof stepData === "object" ? stepData : {};
+    const label = step.label || fallbackLabel;
+    const summary = step.summary || fallbackSummary;
+    const focusText = step.focus_text || "";
+    let html = `<div class="intro-edit-substep">
+        <div class="intro-edit-substep__title">小步骤 · ${escapeHTML(label)}</div>
+        <div class="intro-edit-substep__summary">${escapeHTML(summary)}</div>`;
+    if (focusText) {
+        html += `<div class="intro-edit-substep__focus"><strong>对应内容:</strong> ${escapeHTML(focusText)}</div>`;
+    }
+    html += `</div>`;
+    return html;
+}
+
+function renderIntroEditStep2State() {
+    const restructuredText = forceNewlineAfterPeriod(introEditState.structured_draft || "");
+    const selectedSentence = introEditState.selected_first_sentence || "";
+    const structuredResult = introEditState.structured_result || {};
+
+    const headerEl = getEl("intro-edit-step2-header");
+    if (headerEl) {
+        const wordCount = restructuredText.length;
+        headerEl.innerHTML = `<div class="intro-edit-step-title">整体编排完成</div>
+            <p><strong>选定的第一句:</strong> ${escapeHTML(selectedSentence)}</p>
+            <p><strong>字数:</strong> ${wordCount} 字</p>
+            <p>本轮会显式展示两个小步骤：先做<strong>衔接</strong>，再完成<strong>转折</strong>。下方编辑框可微调编排结果，确认后进入润色。</p>`;
+    }
+
+    if (getEl("intro-edit-step2-text")) {
+        getEl("intro-edit-step2-text").value = restructuredText;
+    }
+    if (getEl("intro-edit-step3-text") && !getEl("intro-edit-step3-text").value.trim()) {
+        getEl("intro-edit-step3-text").value = restructuredText;
+    }
+
+    const infoEl = getEl("intro-edit-step2-info");
+    if (infoEl) {
+        let infoHtml = `<div class="intro-edit-analysis"><strong>编排策略:</strong> ${escapeHTML(structuredResult.skill_used || "未知")}</div>`;
+        infoHtml += buildIntroSubstepHtml(structuredResult.bridge_step, "衔接", "承接开头爽点/虐点，补齐中段推进。");
+        infoHtml += buildIntroSubstepHtml(structuredResult.turn_step, "转折", "在结尾翻上去，抛出底牌、反打或悬念。");
+        const changes = structuredResult.changes || [];
+        if (changes.length) {
+            infoHtml += '<div class="intro-edit-changes"><strong>具体改动:</strong><ul>';
+            changes.forEach(ch => {
+                infoHtml += `<li><strong>[${escapeHTML(ch.type)}]</strong> ${escapeHTML(ch.description)}</li>`;
+            });
+            infoHtml += '</ul></div>';
+        }
+        if (structuredResult.reasoning) {
+            infoHtml += `<div class="intro-edit-reasoning"><strong>编排思路:</strong> ${escapeHTML(structuredResult.reasoning)}</div>`;
+        }
+        infoEl.innerHTML = infoHtml;
+    }
 }
 
 function updateIntroEditStepBar(currentStep) {

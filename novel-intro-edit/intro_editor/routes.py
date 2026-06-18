@@ -94,3 +94,35 @@ def init_intro_edit_routes(
             return jsonify(result)
         except Exception as e:
             return jsonify({"error": str(e)}), 500
+
+    @app.route("/api/workflow/step4/intro/run_all", methods=["POST"])
+    def workflow_step4_intro_run_all():
+        """Run the whole Step 4 intro editing pipeline in one request."""
+        data = request.get_json()
+        if not data:
+            return bad_request("请提供请求数据")
+
+        original_text = (data.get("original_intro_text") or "").strip()
+        if not original_text:
+            return bad_request("请提供原始导语文本")
+
+        selected_first_sentence = (data.get("selected_first_sentence") or "").strip() or None
+        selected_skills = data.get("selected_skills") or None
+
+        try:
+            candidate_index_raw = data.get("candidate_index", 0)
+            candidate_index = int(candidate_index_raw)
+        except (TypeError, ValueError):
+            return bad_request("candidate_index 必须是整数")
+
+        try:
+            result = intro_editor.run_full_intro_edit(
+                original_text,
+                metadata=_extract_metadata(data),
+                selected_first_sentence=selected_first_sentence,
+                selected_skills=selected_skills,
+                candidate_index=candidate_index,
+            )
+            return jsonify(result)
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500

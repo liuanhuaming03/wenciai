@@ -78,9 +78,21 @@ def restructure_intro(original_text: str, first_sentence: str, metadata: dict = 
             result = result[0] if result else {}
         if not isinstance(result, dict):
             result = {"restructured_text": str(result)}
+        bridge_step = _normalize_intro_substep(
+            result.get("bridge_step"),
+            default_label="衔接",
+            fallback_summary="承接开头的核心爽点/虐点，补齐中段推进，让读者自然跟进情境。",
+        )
+        turn_step = _normalize_intro_substep(
+            result.get("turn_step"),
+            default_label="转折",
+            fallback_summary="在结尾抬高张力，给出反打、底牌、反常识或悬念截断。",
+        )
         return {
             "restructured_text": _clean_dialogue_newlines(result.get("restructured_text", "")),
             "skill_used": result.get("skill_used", "未知"),
+            "bridge_step": bridge_step,
+            "turn_step": turn_step,
             "changes": result.get("changes", []),
             "reasoning": result.get("reasoning", ""),
         }
@@ -90,6 +102,16 @@ def restructure_intro(original_text: str, first_sentence: str, metadata: dict = 
         return {
             "restructured_text": f"{first_sentence}\n\n（结构编排失败，请重试）",
             "skill_used": "N/A",
+            "bridge_step": _normalize_intro_substep(
+                None,
+                default_label="衔接",
+                fallback_summary="承接开头信息，补齐中段推进。",
+            ),
+            "turn_step": _normalize_intro_substep(
+                None,
+                default_label="转折",
+                fallback_summary="在结尾制造翻转或悬念。",
+            ),
             "changes": [],
             "reasoning": f"错误: {e}",
         }
@@ -147,6 +169,65 @@ def polish_sentences(draft_text: str, original_text: str, selected_skills: list[
         }
 
 
+def run_full_intro_edit(
+    original_text: str,
+    metadata: dict | None = None,
+    selected_first_sentence: str | None = None,
+    selected_skills: list[str] | None = None,
+    candidate_index: int = 0,
+) -> dict:
+    """Run the full Step 4 intro editing pipeline in one API call."""
+    candidates = generate_first_sentences(original_text, metadata)
+    normalized_candidates = candidates if isinstance(candidates, list) else []
+
+    chosen_sentence = (selected_first_sentence or "").strip()
+    chosen_candidate = None
+
+    if chosen_sentence:
+        for candidate in normalized_candidates:
+            if str(candidate.get("sentence") or "").strip() == chosen_sentence:
+                chosen_candidate = candidate
+                break
+        if chosen_candidate is None:
+            chosen_candidate = {
+                "sentence": chosen_sentence,
+                "method_used": "external_input",
+                "reason": "调用方直接指定第一句",
+            }
+    else:
+        if normalized_candidates:
+            safe_index = candidate_index if isinstance(candidate_index, int) else 0
+            if safe_index < 0 or safe_index >= len(normalized_candidates):
+                safe_index = 0
+            chosen_candidate = normalized_candidates[safe_index]
+            chosen_sentence = str(chosen_candidate.get("sentence") or "").strip()
+        else:
+            chosen_candidate = {
+                "sentence": "",
+                "method_used": "fallback",
+                "reason": "未生成到可用候选第一句",
+            }
+            chosen_sentence = ""
+
+    restructure_result = restructure_intro(original_text, chosen_sentence, metadata)
+    restructured_text = str(restructure_result.get("restructured_text") or "")
+    polish_result = polish_sentences(restructured_text, original_text, selected_skills)
+
+    return {
+        "candidates": normalized_candidates,
+        "selected_candidate": chosen_candidate,
+        "selected_first_sentence": chosen_sentence,
+        "restructured_text": restructured_text,
+        "polished_text": str(polish_result.get("polished_text") or ""),
+        "skill_used": restructure_result.get("skill_used", "未知"),
+        "bridge_step": restructure_result.get("bridge_step") or {},
+        "turn_step": restructure_result.get("turn_step") or {},
+        "changes": restructure_result.get("changes", []),
+        "reasoning": restructure_result.get("reasoning", ""),
+        "sentence_changes": polish_result.get("sentence_changes", []),
+    }
+
+
 def _format_metadata(metadata: dict) -> str:
     if not metadata:
         return "（无）"
@@ -180,6 +261,23 @@ def _format_skills_detail(skills: list[dict]) -> str:
                 part += f"  改前: {ba.get('before', '')}\n  改后: {ba.get('after', '')}\n"
         parts.append(part)
     return "\n".join(parts)
+
+
+def _normalize_intro_substep(step_data, *, default_label: str, fallback_summary: str) -> dict:
+    if isinstance(step_data, dict):
+        label = str(step_data.get("label") or default_label).strip() or default_label
+        summary = str(step_data.get("summary") or "").strip() or fallback_summary
+        focus_text = str(step_data.get("focus_text") or "").strip()
+        return {
+            "label": label,
+            "summary": summary,
+            "focus_text": focus_text,
+        }
+    return {
+        "label": default_label,
+        "summary": fallback_summary,
+        "focus_text": "",
+    }
 
 
 def _detect_changes(draft_text: str, polished_text: str) -> list[dict]:
