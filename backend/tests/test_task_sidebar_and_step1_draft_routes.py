@@ -283,6 +283,9 @@ def test_step2_save_then_load_roundtrip(client):
         "selected_genre": "豪门恩怨",
         "selected_core_scene": "总裁办公室",
         "target_audience": "女频",
+        "adaptation_requirement": "切入高考热点，把喵喵语改成文具心声",
+        "core_hook_requirement": "把喵喵语改成文具心声",
+        "hot_topic_requirement": "切入高考热点",
         "kept_original_worldview": False,
         "kept_original_genre": True,
         "kept_original_scene": False,
@@ -310,7 +313,79 @@ def test_step2_save_then_load_roundtrip(client):
     assert loaded["selected_genre"] == "豪门恩怨"
     assert loaded["selected_core_scene"] == "总裁办公室"
     assert loaded["target_audience"] == "女频"
+    assert loaded["adaptation_requirement"] == "切入高考热点，把喵喵语改成文具心声"
+    assert loaded["core_hook_requirement"] == "把喵喵语改成文具心声"
+    assert loaded["hot_topic_requirement"] == "切入高考热点"
     assert loaded["ai_generated_characters_text"] == "候选人物"
+
+
+def test_generate_characters_splits_adaptation_requirement_into_prompt(client, monkeypatch: pytest.MonkeyPatch):
+    captured = {}
+
+    def fake_chat(*, model, system_prompt, user_prompt, **kwargs):
+        captured["model"] = model
+        captured["system_prompt"] = system_prompt
+        captured["user_prompt"] = user_prompt
+        return "候选人物文本"
+
+    monkeypatch.setattr(backend_app.get_extractor(), "_chat", fake_chat)
+
+    response = client.post(
+        "/api/workflow/generate_characters",
+        json={
+            "original_characters": "林晚，女主，律师。",
+            "worldview": "现代",
+            "genre": "都市情感",
+            "audience": "女频",
+            "core_scene": "高考考场",
+            "adaptation_requirement": "切入高考热点，把喵喵语改成文具心声",
+            "original_outline": "原始大纲参考",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.get_json()["character_bios"] == "候选人物文本"
+    assert "【核心梗改写要求】" in captured["user_prompt"]
+    assert "把喵喵语改成文具心声" in captured["user_prompt"]
+    assert "【热点融合要求】" in captured["user_prompt"]
+    assert "切入高考热点" in captured["user_prompt"]
+
+
+def test_generate_new_outline_passes_split_requirements(client, monkeypatch: pytest.MonkeyPatch):
+    captured = {}
+
+    def fake_generate_new_outline(**kwargs):
+        captured.update(kwargs)
+        return {
+            "final_text": "新大纲",
+            "storyline_summary": "一句话主线",
+            "worldview": kwargs.get("selected_worldview", ""),
+            "genre": kwargs.get("selected_genre", ""),
+            "audience": kwargs.get("target_audience", ""),
+        }
+
+    monkeypatch.setattr(backend_app.get_extractor(), "generate_new_outline", fake_generate_new_outline)
+
+    response = client.post(
+        "/api/workflow/generate_new_outline",
+        json={
+            "original_outline": "原始拆解文本" * 20,
+            "parsed_outline": {"title": "原书"},
+            "relationship_data": {"characters": []},
+            "worldview": "现代",
+            "genre": "都市情感",
+            "audience": "女频",
+            "core_scene": "高考考场",
+            "adaptation_requirement": "切入高考热点，把喵喵语改成文具心声",
+            "character_bios": "新人物小传",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.get_json()["final_text"] == "新大纲"
+    assert captured["adaptation_requirement"] == "切入高考热点，把喵喵语改成文具心声"
+    assert captured["core_hook_requirement"] == "把喵喵语改成文具心声"
+    assert captured["hot_topic_requirement"] == "切入高考热点"
 
 
 def test_pipeline_write_start_reuses_canonical_job_id_for_task(client, monkeypatch: pytest.MonkeyPatch):

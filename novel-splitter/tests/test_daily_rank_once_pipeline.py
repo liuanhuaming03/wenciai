@@ -6,6 +6,7 @@ import json
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 
 
@@ -13,6 +14,7 @@ PROJECT_ROOT = Path("/Users/anan/PycharmProjects/wenciai/novel-splitter")
 PIPELINE_PATH = PROJECT_ROOT / "scripts" / "daily_rank_once_pipeline.py"
 TIANZHI_PATH = PROJECT_ROOT / "scripts" / "tianzhi" / "scripts" / "fetch_tianzhi_daily_top.py"
 SPLITTER_PATH = PROJECT_ROOT / "novel_splitter1.0.py"
+SCRAPPER_PATH = PROJECT_ROOT / "scripts" / "changdu" / "scripts" / "scrapper.py"
 
 
 def load_module(name: str, path: Path):
@@ -92,6 +94,61 @@ class DailyRankOncePipelineTests(unittest.TestCase):
             self.assertIn("sessionid=abc123", cookie_text)
             self.assertIn("appId=40012831", cookie_text)
             self.assertNotIn("distributorName=", cookie_text)
+
+    def test_resolve_changdu_cookie_extracts_cookie_from_curl_context_file(self):
+        pipeline_mod = load_module("daily_rank_once_pipeline_cookie_context", PIPELINE_PATH)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cookie_file = Path(tmpdir) / "changdu_cookie_full_context.txt"
+            cookie_file.write_text(
+                "\n".join(
+                    [
+                        "curl 'https://www.changdupingtai.com/demo' \\",
+                        "  -H 'appid: 40012831' \\",
+                        "  --cookie 'sessionid=abc123; appId=40012831; distributorId=1788482727022627'",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            args = SimpleNamespace(
+                changdu_cookie="",
+                changdu_cookie_file=str(cookie_file),
+            )
+
+            cookie_text = pipeline_mod.resolve_changdu_cookie(args)
+
+            self.assertEqual(
+                "sessionid=abc123; appId=40012831; distributorId=1788482727022627",
+                cookie_text,
+            )
+
+    def test_changdu_scraper_prefers_runtime_context_from_cookie(self):
+        scrapper_mod = load_module("changdu_scrapper_runtime_context", SCRAPPER_PATH)
+
+        scraper = scrapper_mod.ChangduScraper(
+            (
+                "sessionid=abc123; "
+                "passport_csrf_token=csrf999; "
+                "appId=40012831; "
+                "appType=8; "
+                "distributorId=1788482727022627; "
+                "adUserId=1755285862233752"
+            ),
+            delay_range=(0, 0),
+            max_retries=1,
+        )
+
+        cookies = scraper.session.cookies.get_dict(domain=".changdupingtai.com")
+
+        self.assertEqual("40012831", scraper.session.headers["appid"])
+        self.assertEqual("8", scraper.session.headers["apptype"])
+        self.assertEqual("1788482727022627", scraper.session.headers["distributorid"])
+        self.assertEqual("1755285862233752", scraper.session.headers["aduserid"])
+        self.assertEqual("csrf999", cookies["passport_csrf_token"])
+        self.assertEqual("csrf999", cookies["passport_csrf_token_default"])
+        self.assertEqual("1788482727022627", cookies["distributorId"])
+        self.assertEqual("40012831", cookies["appId"])
+        self.assertEqual("8", cookies["appType"])
 
     def test_filter_rank_once_rows_keeps_only_target_day_top20_rank_count_1(self):
         pipeline_mod = load_module("daily_rank_once_pipeline_filter", PIPELINE_PATH)

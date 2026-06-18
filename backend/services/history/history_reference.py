@@ -37,7 +37,8 @@ def get_available_dates(runs_dir: Path | str, today: str | dt.date | None = None
     runs_path = Path(runs_dir)
     current_day = _parse_date(today) if today else dt.date.today()
     priority_day = current_day - dt.timedelta(days=1)
-    min_day = current_day - dt.timedelta(days=max(1, int(max_days)) - 1)
+    retain_days = max(1, int(max_days))
+    min_day = priority_day - dt.timedelta(days=retain_days - 1)
 
     items: list[dict] = []
     for child in runs_path.iterdir() if runs_path.exists() else []:
@@ -47,7 +48,7 @@ def get_available_dates(runs_dir: Path | str, today: str | dt.date | None = None
             day = _parse_date(child.name)
         except ValueError:
             continue
-        if day < min_day or day > current_day:
+        if day < min_day or day > priority_day:
             continue
 
         rows = _read_top_csv(child)

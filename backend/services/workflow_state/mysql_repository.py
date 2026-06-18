@@ -227,7 +227,14 @@ class MysqlWorkflowStateRepository:
             step2.parsed_outline_json = draft_data.get("parsed_outline_json") or {}
             step2.relationship_data_json = draft_data.get("relationship_data_json") or {}
             step2.outline_analysis_json = draft_data.get("outline_analysis_json") or {}
-            step2.matched_scenes_json = draft_data.get("matched_scenes_json") or {}
+            matched_scenes_json = dict(draft_data.get("matched_scenes_json") or {})
+            if draft_data.get("adaptation_requirement"):
+                matched_scenes_json["adaptation_requirement"] = str(draft_data.get("adaptation_requirement") or "").strip()
+            if draft_data.get("core_hook_requirement"):
+                matched_scenes_json["core_hook_requirement"] = str(draft_data.get("core_hook_requirement") or "").strip()
+            if draft_data.get("hot_topic_requirement"):
+                matched_scenes_json["hot_topic_requirement"] = str(draft_data.get("hot_topic_requirement") or "").strip()
+            step2.matched_scenes_json = matched_scenes_json
             step2.original_characters_text = self._nullable_str(draft_data.get("original_characters_text"))
             step2.ai_generated_characters_text = self._nullable_str(draft_data.get("ai_generated_characters_text"))
             step2.new_outline_draft_text = self._nullable_str(draft_data.get("new_outline_draft_text"))
@@ -453,6 +460,7 @@ class MysqlWorkflowStateRepository:
         }
 
     def _step2_to_dict(self, step2: Step2TaskAdapt, task: Task) -> dict:
+        matched_scenes_json = step2.matched_scenes_json or {}
         return {
             "step2_id": step2.id,
             "task_id": task.task_no or str(task.id),
@@ -462,6 +470,9 @@ class MysqlWorkflowStateRepository:
             "selected_genre": step2.selected_genre or "",
             "selected_core_scene": step2.selected_core_scene or "",
             "target_audience": step2.target_audience or "",
+            "adaptation_requirement": str(matched_scenes_json.get("adaptation_requirement") or "").strip(),
+            "core_hook_requirement": str(matched_scenes_json.get("core_hook_requirement") or "").strip(),
+            "hot_topic_requirement": str(matched_scenes_json.get("hot_topic_requirement") or "").strip(),
             "kept_original_worldview": bool(step2.kept_original_worldview),
             "kept_original_genre": bool(step2.kept_original_genre),
             "kept_original_scene": bool(step2.kept_original_scene),
@@ -470,7 +481,7 @@ class MysqlWorkflowStateRepository:
             "parsed_outline_json": step2.parsed_outline_json or {},
             "relationship_data_json": step2.relationship_data_json or {},
             "outline_analysis_json": step2.outline_analysis_json or {},
-            "matched_scenes_json": step2.matched_scenes_json or {},
+            "matched_scenes_json": matched_scenes_json,
             "original_characters_text": step2.original_characters_text or "",
             "ai_generated_characters_text": step2.ai_generated_characters_text or "",
             "new_outline_draft_text": step2.new_outline_draft_text or "",

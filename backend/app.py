@@ -1625,6 +1625,59 @@ def infer_outline_analysis_from_text(text: str, parsed_outline: dict | None = No
     }
 
 
+def split_adaptation_requirement_text(
+    adaptation_requirement: str = "",
+    core_hook_requirement: str = "",
+    hot_topic_requirement: str = "",
+) -> dict:
+    raw_adaptation = str(adaptation_requirement or "").strip()
+    raw_core = str(core_hook_requirement or "").strip()
+    raw_hot = str(hot_topic_requirement or "").strip()
+
+    if raw_core or raw_hot:
+        if not raw_adaptation:
+            raw_adaptation = "；".join([part for part in [raw_core, raw_hot] if part])
+        return {
+            "adaptation_requirement": raw_adaptation,
+            "core_hook_requirement": raw_core,
+            "hot_topic_requirement": raw_hot,
+        }
+
+    if not raw_adaptation:
+        return {
+            "adaptation_requirement": "",
+            "core_hook_requirement": "",
+            "hot_topic_requirement": "",
+        }
+
+    fragments = [frag.strip(" ，,；;。") for frag in re.split(r"[；;\n，,]+", raw_adaptation) if frag.strip(" ，,；;。")]
+    core_parts: list[str] = []
+    hot_parts: list[str] = []
+    unmatched_parts: list[str] = []
+    hot_keywords = ("热点", "热搜", "高考", "中考", "直播", "舆论", "短视频", "AI", "彩礼", "养老", "裁员", "世情")
+    hot_verbs = ("切入", "融合", "加入", "叠加", "结合", "带入", "蹭")
+    core_verbs = ("改成", "改为", "换成", "换为", "改写", "重写", "保留", "变成", "替换")
+
+    for fragment in fragments:
+        is_hot = any(keyword in fragment for keyword in hot_keywords) or any(verb in fragment for verb in hot_verbs)
+        is_core = any(verb in fragment for verb in core_verbs)
+        if is_hot:
+            hot_parts.append(fragment)
+        if is_core:
+            core_parts.append(fragment)
+        if not is_hot and not is_core:
+            unmatched_parts.append(fragment)
+
+    if not core_parts and unmatched_parts:
+        core_parts.extend(unmatched_parts)
+
+    return {
+        "adaptation_requirement": raw_adaptation,
+        "core_hook_requirement": "；".join(dict.fromkeys(core_parts)),
+        "hot_topic_requirement": "；".join(dict.fromkeys(hot_parts)),
+    }
+
+
 def merge_outline_analysis_with_fallback(text: str, result: dict) -> dict:
     """补齐 outline_analysis 中为空的字段，避免前端保持原样拿不到数据。"""
     fallback = infer_outline_analysis_from_text(text, result.get("parsed_outline") or {})
@@ -1758,6 +1811,17 @@ def workflow_step2_save():
     data = request.get_json()
     if not data:
         return bad_request("请提供第二阶段保存数据")
+    split_requirements = split_adaptation_requirement_text(
+        adaptation_requirement=data.get("adaptation_requirement") or "",
+        core_hook_requirement=data.get("core_hook_requirement") or "",
+        hot_topic_requirement=data.get("hot_topic_requirement") or "",
+    )
+    data = {
+        **data,
+        "adaptation_requirement": split_requirements["adaptation_requirement"],
+        "core_hook_requirement": split_requirements["core_hook_requirement"],
+        "hot_topic_requirement": split_requirements["hot_topic_requirement"],
+    }
     user = get_current_user_payload()
     try:
         result = get_step2_draft_service().save(user["user_id"], data)
@@ -2814,6 +2878,14 @@ def workflow_generate_characters():
     genre = (data.get("genre") or "").strip()
     audience = (data.get("audience") or "").strip()
     core_scene = (data.get("core_scene") or "").strip()
+    split_requirements = split_adaptation_requirement_text(
+        adaptation_requirement=data.get("adaptation_requirement") or "",
+        core_hook_requirement=data.get("core_hook_requirement") or "",
+        hot_topic_requirement=data.get("hot_topic_requirement") or "",
+    )
+    adaptation_requirement = split_requirements["adaptation_requirement"]
+    core_hook_requirement = split_requirements["core_hook_requirement"]
+    hot_topic_requirement = split_requirements["hot_topic_requirement"]
     original_outline = (data.get("original_outline") or "").strip()
     model = data.get("model", "volcengine")
 
@@ -2821,6 +2893,12 @@ def workflow_generate_characters():
         return bad_request("缺少原始人物或大纲信息")
 
     print(f"[Info] 世界观: {worldview}, 题材: {genre}, 频道: {audience}, 场景: {core_scene}", flush=True)
+    if adaptation_requirement:
+        print(f"[Info] 改编补充要求: {adaptation_requirement}", flush=True)
+    if core_hook_requirement:
+        print(f"[Info] 核心梗改写要求: {core_hook_requirement}", flush=True)
+    if hot_topic_requirement:
+        print(f"[Info] 热点融合要求: {hot_topic_requirement}", flush=True)
     print("[Info] 正在调用大模型生成候选人物小传...", flush=True)
 
     prompt = f"""你是一个专业的小说创作专家。
@@ -2832,6 +2910,17 @@ def workflow_generate_characters():
 2. 根据新的世界观（{worldview}）、题材（{genre}）、频道（{audience}）和核心场景（{core_scene}）来重新设计人物的身份、背景、性格特点
 3. 每个人物需要包含：姓名、年龄、身份/职业、性格特点、人物小传（3-5句话）
 4. 保持人物之间的冲突关系和情感纠葛的基本结构
+5. 如果用户补充了核心梗改写要求，必须优先吸收进人物身份设定、能力设定或人物动机中，但不要破坏原故事的情绪结构
+6. 如果用户补充了热点融合要求，必须把热点自然落实到冲突来源、社会议题、传播媒介或事件触发机制中，不能只做口头点缀
+
+【改编补充要求】
+{adaptation_requirement or "无"}
+
+【核心梗改写要求】
+{core_hook_requirement or "无"}
+
+【热点融合要求】
+{hot_topic_requirement or "无"}
 
 【原始人物小传】
 {original_characters}
@@ -2875,6 +2964,14 @@ def workflow_generate_new_outline():
     selected_genre = data.get("genre") or data.get("selected_genre") or ""
     target_audience = data.get("audience") or data.get("target_audience") or ""
     selected_scene = data.get("core_scene") or data.get("selected_scene") or ""
+    split_requirements = split_adaptation_requirement_text(
+        adaptation_requirement=data.get("adaptation_requirement") or "",
+        core_hook_requirement=data.get("core_hook_requirement") or "",
+        hot_topic_requirement=data.get("hot_topic_requirement") or "",
+    )
+    adaptation_requirement = split_requirements["adaptation_requirement"]
+    core_hook_requirement = split_requirements["core_hook_requirement"]
+    hot_topic_requirement = split_requirements["hot_topic_requirement"]
     character_result = data.get("character_bios") or data.get("character_result")
     kept_wv = data.get("kept_original_worldview", False)
     kept_genre = data.get("kept_original_genre", False)
@@ -2889,6 +2986,12 @@ def workflow_generate_new_outline():
     print(f"[Info] 全部保持原样: {all_kept_original}", flush=True)
     print(f"[Info] 世界观: {selected_worldview}, 题材: {selected_genre}, 频道: {target_audience}", flush=True)
     print(f"[Info] 核心场景: {selected_scene}", flush=True)
+    if adaptation_requirement:
+        print(f"[Info] 改编补充要求: {adaptation_requirement}", flush=True)
+    if core_hook_requirement:
+        print(f"[Info] 核心梗改写要求: {core_hook_requirement}", flush=True)
+    if hot_topic_requirement:
+        print(f"[Info] 热点融合要求: {hot_topic_requirement}", flush=True)
 
     result = get_extractor().generate_new_outline(
         original_outline_text=original_outline_text,
@@ -2898,6 +3001,9 @@ def workflow_generate_new_outline():
         selected_genre=selected_genre,
         target_audience=target_audience,
         selected_scene=selected_scene,
+        adaptation_requirement=adaptation_requirement,
+        core_hook_requirement=core_hook_requirement,
+        hot_topic_requirement=hot_topic_requirement,
         character_result=character_result,
         all_kept_original=all_kept_original,
         model=model,

@@ -4,13 +4,18 @@
 // 文辞AI - 前端主逻辑（合并改编设定页版本）
 // ========================================
 
-// API 基地址：部署环境为空（同域 Nginx 代理），本地开发改为 'http://localhost:5002'
-// API 基地址：本地 OAuth 测试时设为空（Flask 同时提供前端静态文件，同域访问）
-// 如需前后端分离开发（不测OAuth），改为 'http://localhost:5002'
-const API_BASE = (
-    window.location.protocol === "file:" ||
-    (["localhost", "127.0.0.1"].includes(window.location.hostname) && window.location.port && window.location.port !== "5002")
-) ? "http://127.0.0.1:5002" : "";
+// API 基地址：部署环境优先同域；若被看板壳误载到 manager 域，强制回到文辞AI服务域。
+const API_BASE = (() => {
+    const host = window.location.hostname;
+    if (host === "manager.tianzhi8888.com") return "https://wenci.tianzhi8888.com";
+    if (
+        window.location.protocol === "file:" ||
+        (["localhost", "127.0.0.1"].includes(host) && window.location.port && window.location.port !== "5002")
+    ) {
+        return "http://127.0.0.1:5002";
+    }
+    return "";
+})();
 const SIDEBAR_WIDTH_STORAGE_KEY = "wenciai_task_sidebar_width";
 const TASK_TREE_COLLAPSED_STORAGE_KEY = "wenciai_task_tree_collapsed";
 
@@ -61,6 +66,7 @@ const workflowState = {
     availableGenres: [],
     selectedGenres: [],
     targetAudience: "",
+    adaptationRequirement: "",
     selectedScenes: [],
     recommendedScenes: [],
     environmentResult: null,
@@ -153,9 +159,24 @@ async function parseJSONResponse(res, fallbackMessage = "请求失败") {
     return data;
 }
 
+function buildNetworkErrorMessage(error) {
+    const raw = String(error?.message || error || "").trim();
+    const localHint = "无法连接本地后端，请先启动 http://127.0.0.1:5002（当前页面是本地静态文件，接口调用依赖后端在线）";
+    const isNetworkFailure = error instanceof TypeError ||
+        /Failed to fetch|Load failed|NetworkError|fetch/i.test(raw);
+    if (isNetworkFailure && (window.location.protocol === "file:" || isLocalDebugAuthBypass())) {
+        return localHint;
+    }
+    return raw || "网络请求失败，请稍后重试";
+}
+
 async function fetchJSON(url) {
-    const res = await fetch(API_BASE + appendUserQuery(url), { credentials: 'include' });
-    return parseJSONResponse(res);
+    try {
+        const res = await fetch(API_BASE + appendUserQuery(url), { credentials: "include" });
+        return parseJSONResponse(res);
+    } catch (error) {
+        throw new Error(buildNetworkErrorMessage(error));
+    }
 }
 
 function showToast(msg, isSuccess = false) {
@@ -331,38 +352,46 @@ window.addEventListener('message', (event) => {
 });
 
 async function postJSON(url, payload) {
-    const res = await fetch(API_BASE + appendUserQuery(url), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify(payload),
-    });
-    // 处理 401 未登录
-    if (res.status === 401) {
-        const data = await parseJSONResponse(res, "未登录").catch(() => ({}));
-        if (data.login_required && data.authorize_url) {
-            showError('登录已过期，正在跳转到看板登录...');
-            setTimeout(() => redirectToOAuthLogin(data.authorize_url), 1500);
-            throw new Error('需要登录');
+    try {
+        const res = await fetch(API_BASE + appendUserQuery(url), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify(payload),
+        });
+        // 处理 401 未登录
+        if (res.status === 401) {
+            const data = await parseJSONResponse(res, "未登录").catch(() => ({}));
+            if (data.login_required && data.authorize_url) {
+                showError("登录已过期，正在跳转到看板登录...");
+                setTimeout(() => redirectToOAuthLogin(data.authorize_url), 1500);
+                throw new Error("需要登录");
+            }
+            throw new Error(data.error || "未登录");
         }
-        throw new Error(data.error || '未登录');
+        return parseJSONResponse(res);
+    } catch (error) {
+        throw new Error(buildNetworkErrorMessage(error));
     }
-    return parseJSONResponse(res);
 }
 
 // 包装 fetch GET 请求，也处理 401
 async function apiGet(url) {
-    const res = await fetch(API_BASE + appendUserQuery(url), { credentials: "include" });
-    if (res.status === 401) {
-        const data = await parseJSONResponse(res, "未登录").catch(() => ({}));
-        if (data.login_required && data.authorize_url) {
-            showError('登录已过期，正在跳转到看板登录...');
-            setTimeout(() => redirectToOAuthLogin(data.authorize_url), 1500);
-            throw new Error('需要登录');
+    try {
+        const res = await fetch(API_BASE + appendUserQuery(url), { credentials: "include" });
+        if (res.status === 401) {
+            const data = await parseJSONResponse(res, "未登录").catch(() => ({}));
+            if (data.login_required && data.authorize_url) {
+                showError("登录已过期，正在跳转到看板登录...");
+                setTimeout(() => redirectToOAuthLogin(data.authorize_url), 1500);
+                throw new Error("需要登录");
+            }
+            throw new Error(data.error || "未登录");
         }
-        throw new Error(data.error || '未登录');
+        return res;
+    } catch (error) {
+        throw new Error(buildNetworkErrorMessage(error));
     }
-    return res;
 }
 
 async function copyTextWithFallback(text) {
@@ -1148,8 +1177,9 @@ function resetDownstreamFromWorldview() {
     workflowState.writeJobId = ""; workflowState.writeJobStatus = "idle"; workflowState.writeLastNotifiedStatus = "";
     workflowState.selectedCoreScene = ""; workflowState.keptOriginalScene = false;
     workflowState.keptOriginalCharacters = false; workflowState.newCharacterBios = null; workflowState.newOutlineText = "";
+    workflowState.adaptationRequirement = "";
     stopWriteJobPolling();
-    if (getEl("genre-user-note")) getEl("genre-user-note").value = "";
+    if (getEl("adaptation-user-note")) getEl("adaptation-user-note").value = "";
     // 重置题材区域
     const genreSelect = getEl("genre-select");
     if (genreSelect) {

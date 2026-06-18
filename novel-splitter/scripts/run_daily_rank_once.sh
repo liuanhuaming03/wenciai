@@ -43,4 +43,5 @@ cd "$PROJECT_DIR"
   --top-n "$TOP_N" \
   --retain-days "$RETAIN_DAYS" \
   --runs-dir "$RUNS_DIR" \
-  --changdu-cookie-file "$COOKIE_FILE"
+  --changdu-cookie-file "$COOKIE_FILE" \
+  --no-browser

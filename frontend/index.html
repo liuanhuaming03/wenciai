@@ -438,7 +438,19 @@
                         </div>
                     </div>
 
-                    <input id="genre-user-note" class="workflow-input" type="text" placeholder="例如：偏现实向、冲突更狠" style="display:none;">
+                    <div class="adaptation-section">
+                        <div class="adaptation-section__header">
+                            <span class="adaptation-section__title">改编补充要求（可选）</span>
+                        </div>
+                        <div class="adaptation-section__body">
+                            <input id="adaptation-user-note" class="workflow-input" type="text" placeholder="可写核心梗改写，也可写热点方向；拿不准可以不填">
+                            <div class="adaptation-note-presets">
+                                <button class="btn btn-secondary btn-secondary--small" type="button" onclick="applyAdaptationRequirementPreset('把原核心梗换成新的表达切口')">换核心梗</button>
+                                <button class="btn btn-secondary btn-secondary--small" type="button" onclick="applyAdaptationRequirementPreset('切入当下热点，加入直播舆论')">加热点</button>
+                                <button class="btn btn-secondary btn-secondary--small" type="button" onclick="applyAdaptationRequirementPreset('保留原结构，做新包装')">保留原结构做新包装</button>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="character-panels">
                         <div class="character-panel character-panel--original">

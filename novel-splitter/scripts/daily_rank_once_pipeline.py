@@ -641,6 +641,22 @@ def cookie_string_from_json_file(path: Path) -> str:
     raise ValueError(f"不支持的 Cookie JSON 结构: {path}")
 
 
+def extract_cookie_string_from_text(raw_text: str) -> str:
+    text = raw_text.strip()
+    if not text:
+        return ""
+
+    curl_cookie_match = re.search(r"--cookie\s+'([^']+)'", text, re.DOTALL)
+    if curl_cookie_match:
+        return curl_cookie_match.group(1).strip()
+
+    curl_cookie_match = re.search(r'--cookie\s+"([^"]+)"', text, re.DOTALL)
+    if curl_cookie_match:
+        return curl_cookie_match.group(1).strip()
+
+    return text
+
+
 def resolve_changdu_cookie(args: argparse.Namespace) -> str:
     if args.changdu_cookie.strip():
         return args.changdu_cookie.strip()
@@ -648,13 +664,13 @@ def resolve_changdu_cookie(args: argparse.Namespace) -> str:
         cookie_path = Path(args.changdu_cookie_file)
         if cookie_path.suffix.lower() == ".json":
             return cookie_string_from_json_file(cookie_path)
-        return cookie_path.read_text(encoding="utf-8").strip()
+        return extract_cookie_string_from_text(cookie_path.read_text(encoding="utf-8"))
     env_cookie = os.getenv("CHANGDU_COOKIE", "").strip()
     if env_cookie:
-        return env_cookie
+        return extract_cookie_string_from_text(env_cookie)
     default_cookie_file = CHANGDU_SCRIPT.parent / "cookie.txt"
     if default_cookie_file.exists():
-        return default_cookie_file.read_text(encoding="utf-8").strip()
+        return extract_cookie_string_from_text(default_cookie_file.read_text(encoding="utf-8"))
     raise ValueError("缺少 Changdu Cookie，请通过 --changdu-cookie / --changdu-cookie-file / CHANGDU_COOKIE 提供")
 
 
