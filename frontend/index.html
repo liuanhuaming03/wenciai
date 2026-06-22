@@ -41,6 +41,11 @@
                         <span class="progress-step__index">4</span>
                         <span class="progress-step__label">导语优化</span>
                     </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="9" role="button" tabindex="0" onclick="enterModule('reverse_intro')">
+                        <span class="progress-step__index">新</span>
+                        <span class="progress-step__label">导语定制</span>
+                    </div>
                 </nav>
                 <nav class="workflow-subprogress" id="adaptation-substeps">
                     <span class="progress-substep" data-stage="4">改编设定</span>
@@ -80,7 +85,7 @@
                     <h2 class="home-title">文辞AI</h2>
                 </div>
             </div>
-            <div class="home-step-grid" aria-label="四步入口">
+            <div class="home-step-grid" aria-label="工作模式入口">
                 <button class="home-step-button" type="button" data-entry-step="split" onclick="createTaskFromHome('split')">
                     <span class="home-step-button__num">01</span>
                     <span class="home-step-button__label">AI拆解</span>
@@ -96,6 +101,10 @@
                 <button class="home-step-button" type="button" data-entry-step="intro" onclick="createTaskFromHome('intro')">
                     <span class="home-step-button__num">04</span>
                     <span class="home-step-button__label">导语优化</span>
+                </button>
+                <button class="home-step-button" type="button" data-entry-step="reverse_intro" onclick="createTaskFromHome('reverse_intro')">
+                    <span class="home-step-button__num">NEW</span>
+                    <span class="home-step-button__label">导语定制</span>
                 </button>
             </div>
         </section>
@@ -818,6 +827,88 @@
                     </aside>
                 </div>
             </section>
+
+            <!-- ============================================ -->
+            <!-- Stage 9: 导语定制（并行逆工作流） -->
+            <!-- ============================================ -->
+            <section class="workflow-stage" id="stage-9" style="display:none;">
+                <div class="stage-header">
+                    <div>
+                        <h2 class="stage-title">导语定制 · 逆工作流</h2>
+                        <p class="stage-desc">并行模式：先用作者导语反推契约、设定和标准章节框架；原四步工作流保持不变。</p>
+                    </div>
+                    <div class="stage-header-actions">
+                        <div class="stage-badge">并行模式</div>
+                    </div>
+                </div>
+
+                <div class="reverse-intro-layout">
+                    <section class="stage-card reverse-intro-input-card">
+                        <div class="structured-grid">
+                            <div class="structured-field structured-field--full">
+                                <label class="field-label" for="reverse-intro-input">导语样例</label>
+                                <textarea id="reverse-intro-input" class="workflow-textarea workflow-textarea--xl" rows="12" placeholder="粘贴作者给出的导语，系统会抽取导语契约，再反推设定和框架..." spellcheck="false"></textarea>
+                            </div>
+                            <div class="structured-field">
+                                <label class="field-label" for="reverse-intro-chapter-count">框架章节数</label>
+                                <select id="reverse-intro-chapter-count" class="workflow-input workflow-select">
+                                    <option value="10" selected>10章框架</option>
+                                    <option value="6">6章框架</option>
+                                </select>
+                            </div>
+                            <div class="structured-field">
+                                <label class="field-label" for="reverse-intro-model-select">生成接口</label>
+                                <select id="reverse-intro-model-select" class="workflow-input workflow-select">
+                                    <option value="volcengine">火山方舟 DeepSeek</option>
+                                    <option value="doubao-seeding">豆包 seeding 模型</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="button-group button-group--left">
+                            <button class="btn btn-primary" type="button" onclick="reverseIntroAnalyze()">
+                                <span class="btn-icon">🔎</span>
+                                <span class="btn-text">生成契约</span>
+                                <span class="btn-glow"></span>
+                            </button>
+                            <button class="btn btn-secondary" type="button" onclick="reverseIntroGeneratePlan()">
+                                <span class="btn-icon">🧭</span>
+                                <span class="btn-text">生成设定与框架</span>
+                            </button>
+                            <button class="btn btn-secondary" type="button" onclick="reverseIntroUseFrameworkForWriting()">
+                                <span class="btn-icon">📥</span>
+                                <span class="btn-text">带入 AI重写</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="stage-card reverse-intro-output-card">
+                        <div class="selection-toolbar">
+                            <div class="selection-toolbar__item">
+                                <span class="selection-toolbar__label">模式</span>
+                                <span class="selection-toolbar__value">导语定制</span>
+                            </div>
+                            <div class="selection-toolbar__item">
+                                <span class="selection-toolbar__label">当前状态</span>
+                                <span class="selection-toolbar__value" id="reverse-intro-status">等待输入</span>
+                            </div>
+                        </div>
+                        <div class="reverse-intro-result-grid">
+                            <div class="reverse-intro-panel">
+                                <div class="reverse-intro-panel__title">导语契约</div>
+                                <div id="reverse-intro-contract" class="reverse-intro-result">生成后显示事实、不可违背项、悬念空白和风险词。</div>
+                            </div>
+                            <div class="reverse-intro-panel">
+                                <div class="reverse-intro-panel__title">设定与补全</div>
+                                <div id="reverse-intro-setting" class="reverse-intro-result">生成框架后显示来源标注设定与有限补全方向。</div>
+                            </div>
+                            <div class="reverse-intro-panel reverse-intro-panel--wide">
+                                <div class="reverse-intro-panel__title">标准章节框架</div>
+                                <textarea id="reverse-intro-framework" class="workflow-textarea workflow-textarea--xl" rows="14" placeholder="生成后按原工作流格式显示：第N章、剧情、文章情绪、读者情绪、本章节奏。可编辑后带入 AI重写。" spellcheck="false"></textarea>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </section>
             </div>
 
             <aside class="editor-assist-panel" id="editor-assist-panel" aria-label="编辑辅助面板">
@@ -997,11 +1088,12 @@
         </div>
     </div>
 
-    <script src="js/workflow/common.js?v=20260617-split-guard"></script>
+    <script src="js/workflow/common.js?v=20260622-reverse-intro-nav"></script>
     <script src="js/workflow/task1-split.js?v=20260617-split-guard"></script>
     <script src="js/workflow/task2-adapt.js?v=20260617-split-guard"></script>
     <script src="js/workflow/task3-write.js?v=20260617-split-guard"></script>
     <script src="js/workflow/task4-intro-edit.js?v=20260617-split-guard"></script>
+    <script src="js/workflow/task-reverse-intro.js?v=20260622-reverse-intro-10ch-doubao"></script>
     <script src="js/workflow/init.js?v=20260617-split-guard"></script>
 </body>
 </html>

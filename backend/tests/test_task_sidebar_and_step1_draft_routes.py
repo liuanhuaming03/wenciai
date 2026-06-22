@@ -602,9 +602,10 @@ def test_regenerate_chapter_continues_remaining_chapters(client, monkeypatch: py
             progress_callback = kwargs.get("progress_callback")
             if progress_callback:
                 progress_callback({"event": "chapter_started", "chapter": chapter_no, "plot": f"第{chapter_no}章剧情"})
+            text = f"第{chapter_no}章正文" * 200
             return {
-                "text": f"第{chapter_no}章正文",
-                "word_count": 5,
+                "text": text,
+                "word_count": cls.count_chars(text),
                 "checkpoint_path": "",
                 "summary": {"chapter": chapter_no},
                 "scene_card": {},
@@ -646,8 +647,8 @@ def test_regenerate_chapter_continues_remaining_chapters(client, monkeypatch: py
     updated = backend_app.WRITE_JOBS[job["job_id"]]
     assert updated["status"] == "completed"
     assert updated["completed_chapters"] == 3
-    assert updated["chapters"][1]["text"] == "第2章正文"
-    assert updated["chapters"][2]["text"] == "第3章正文"
+    assert updated["chapters"][1]["text"].startswith("第2章正文")
+    assert updated["chapters"][2]["text"].startswith("第3章正文")
     assert "第3章正文" in updated["novel_text"]
     assert Path(updated["output_path"]).exists()
 

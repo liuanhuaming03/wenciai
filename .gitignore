@@ -12,6 +12,8 @@ venv/
 
 # 环境变量
 .env
+.env.local
+backend/.env.local
 
 # IDE
 .vscode/

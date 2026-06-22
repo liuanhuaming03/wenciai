@@ -6,13 +6,19 @@
 - 云端两个集合已构建：`splitter_outlines` + `tomato_novels`
 - 火山引擎安全组已放行 TCP 6333 端口
 
-## 一、本地项目需要修改的文件
+## 一、本地项目需要配置的文件
 
-### 1. `.env` — 新增一行
+### 1. `.env.local` — 本地覆盖配置
 
 ```
 QDRANT_URL=http://124.174.31.51:6333
+RAG_EMBED_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+HF_HUB_OFFLINE=1
+TRANSFORMERS_OFFLINE=1
+REVERSE_INTRO_QDRANT_MAX_SCAN=1200
 ```
+
+后端启动时会按顺序加载 `.env`、`backend/.env`、`.env.local`、`backend/.env.local`，后加载的本地配置会覆盖前面的默认值。
 
 ### 2. 无需修改（已验证通过）
 
@@ -23,6 +29,7 @@ QDRANT_URL=http://124.174.31.51:6333
 | `backend/services/rewrite_engine/bridge.py` | `_build_env()` 使用 `os.environ.copy()`，会透传 `QDRANT_URL` 给子进程，且不在 strip 列表中 |
 | `novel-rewrite-engine/generators/rag/workspace/vector_store.py` | 优先读取 `QDRANT_URL` 环境变量，有值则走 Server 模式，无值则回退本地文件模式 |
 | `novel-rewrite-engine/generators/novel_generator.py` | RAG 初始化时从 `os.getenv("QDRANT_URL")` 读取 |
+| `backend/app.py` | 导语定制模式会优先通过 `QDRANT_URL` 直连云端 `tomato_novels` 集合召回参考片段，失败后才降级读取本地 `rag_exports` |
 
 ## 二、验证连通性
 
@@ -82,8 +89,8 @@ python3 app.py
 
 ### RAG 返回 0 个参考片段
 
-1. 确认 `.env` 中 `QDRANT_URL=http://124.174.31.51:6333`
-2. 确认 `.env` 中 `HF_HUB_OFFLINE=1`（防止 HuggingFace SSL 超时导致 embedding 失败）
+1. 确认 `.env.local` 中 `QDRANT_URL=http://124.174.31.51:6333`
+2. 确认 `.env.local` 中 `HF_HUB_OFFLINE=1`（防止 HuggingFace SSL 超时导致 embedding 失败）
 3. `curl http://124.174.31.51:6333/collections` 确认云端可达
 4. 后端重启后重试
 

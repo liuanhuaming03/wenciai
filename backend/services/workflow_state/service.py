@@ -29,12 +29,14 @@ class TaskService:
             "adapt": "step2_adapt",
             "write": "step3_writing",
             "intro": "step4_intro",
+            "reverse_intro": "reverse_intro",
         }
         current_step = current_step_map.get(entry_step, "step1_init")
         task_record = {
             "task_id": task_id,
             "task_no": task_id,
             "title": title,
+            "entry_step": entry_step,
             "task_status": str(payload.get("task_status") or "init"),
             "current_step": current_step,
             "current_step_status": str(payload.get("current_step_status") or "init"),

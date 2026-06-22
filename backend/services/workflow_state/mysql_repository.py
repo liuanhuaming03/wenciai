@@ -429,6 +429,7 @@ class MysqlWorkflowStateRepository:
             "task_id": task.task_no or str(task.id),
             "task_no": task.task_no,
             "title": task.title,
+            "entry_step": self._entry_step_from_current_step(task.current_step),
             "current_step": task.current_step,
             "current_step_status": task.current_step_status,
             "step1_status": task.step1_status,
@@ -438,6 +439,18 @@ class MysqlWorkflowStateRepository:
             "last_summary": task.last_summary,
             "gmt_modified": task.gmt_modified.strftime("%Y-%m-%d %H:%M:%S") if task.gmt_modified else "",
         }
+
+    def _entry_step_from_current_step(self, current_step: str | None) -> str:
+        value = str(current_step or "").strip()
+        if value == "reverse_intro":
+            return "reverse_intro"
+        if value.startswith("step4"):
+            return "intro"
+        if value.startswith("step3"):
+            return "write"
+        if value.startswith("step2"):
+            return "adapt"
+        return "split"
 
     def _step1_to_dict(self, step1: Step1TaskSplit, task: Task) -> dict:
         return {

@@ -2803,7 +2803,7 @@ body {
 
 .home-step-grid {
     display: grid;
-    grid-template-columns: repeat(4, 136px);
+    grid-template-columns: repeat(5, 136px);
     gap: 24px;
 }
 
@@ -8511,6 +8511,130 @@ textarea,
 /* 2026-05-29: compact task drawer and less protrusive top navigation */
 .workflow-page.is-sidebar-collapsed .workflow-header {
     left: 0 !important;
+}
+
+/* Parallel reverse-intro mode */
+.reverse-intro-layout {
+    display: grid;
+    grid-template-columns: minmax(360px, 0.9fr) minmax(420px, 1.1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.reverse-intro-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.reverse-intro-panel {
+    min-width: 0;
+    border: 1px solid rgba(203, 213, 225, 0.72);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.76);
+    padding: 14px;
+}
+
+.reverse-intro-panel--wide {
+    grid-column: 1 / -1;
+}
+
+.reverse-intro-panel__title {
+    color: #152238;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.reverse-intro-result {
+    color: #334155;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.reverse-intro-result ul {
+    margin: 6px 0 12px;
+    padding-left: 18px;
+}
+
+.reverse-intro-result pre {
+    max-height: 280px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-radius: 8px;
+    background: rgba(241, 245, 249, 0.88);
+    padding: 10px;
+    color: #334155;
+    font-size: 0.82rem;
+}
+
+.reverse-intro-block + .reverse-intro-block {
+    margin-top: 12px;
+}
+
+.reverse-intro-block__label {
+    color: #2563eb;
+    font-weight: 800;
+    font-size: 0.82rem;
+}
+
+.reverse-intro-readable-group {
+    border: 1px solid rgba(219, 234, 254, 0.9);
+    border-radius: 10px;
+    background: rgba(248, 251, 255, 0.92);
+    padding: 10px 12px;
+    margin-top: 8px;
+}
+
+.reverse-intro-readable-group__title {
+    color: #1e40af;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.reverse-intro-readable-list {
+    display: grid;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.reverse-intro-readable-list li {
+    position: relative;
+    padding-left: 14px;
+    color: #334155;
+}
+
+.reverse-intro-readable-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: #60a5fa;
+}
+
+.reverse-intro-readable-item__title {
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.reverse-intro-readable-item__title::after {
+    content: "：";
+    color: #64748b;
+    font-weight: 600;
+}
+
+@media (max-width: 1180px) {
+    .reverse-intro-layout,
+    .reverse-intro-result-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .workflow-shell.is-sidebar-collapsed .task-sidebar {

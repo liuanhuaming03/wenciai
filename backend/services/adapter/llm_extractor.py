@@ -7,6 +7,12 @@ from openai import OpenAI
 VOLCENGINE_API_KEY = os.getenv("VOLCENGINE_API_KEY", "")
 VOLCENGINE_BASE_URL = os.getenv("VOLCENGINE_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
 VOLCENGINE_MODEL = os.getenv("VOLCENGINE_MODEL", "deepseek-v3-2-251201")
+DOUBAO_MODEL = (
+    os.getenv("DOUBAO_SEEDING_MODEL")
+    or os.getenv("DOUBAO_MODEL_ID")
+    or os.getenv("DOUBAO_MODEL")
+    or "doubao-seed-character-251128"
+)
 
 
 # 内置世界观生成 Prompt 模板
@@ -219,13 +225,19 @@ class LLMExtractor:
         self.use_responses_api = "volces.com" in base_url  # 火山引擎 ARK 使用 /responses 接口
         # 存储火山引擎 ARK 的模型 ID
         self.volcengine_model = VOLCENGINE_MODEL
+        self.doubao_model = DOUBAO_MODEL
     # ==============================
     # 通用工具
     # ==============================
     def _get_effective_model(self, model: str) -> str:
-        """获取实际使用的模型 ID，统一走火山引擎 ARK。"""
-        if self.use_responses_api:
+        """获取实际使用的模型 ID，兼容前端模型预设名称。"""
+        model_key = (model or "").strip().lower()
+        if model_key in {"doubao", "doubao-seeding", "doubao_seed", "doubao-seed-character"}:
+            return self.doubao_model
+        if model_key in {"", "volc", "volcengine", "deepseek"} and self.use_responses_api:
             return self.volcengine_model
+        if self.use_responses_api:
+            return model or self.volcengine_model
         return model
 
     def _chat(self, model: str, system_prompt: str, user_prompt: str, temperature: float = 0.7, max_tokens: int = 8192) -> str:
@@ -245,7 +257,7 @@ class LLMExtractor:
             else:
                 # 标准 OpenAI /chat/completions 接口
                 response = self.client.chat.completions.create(
-                    model=model,
+                    model=effective_model,
                     messages=[
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": user_prompt},

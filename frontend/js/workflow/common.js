@@ -35,7 +35,7 @@ const SIDEBAR_MIN_WIDTH = 220;
 const SIDEBAR_MAX_WIDTH = 360;
 const SIDEBAR_DEFAULT_WIDTH = 248;
 
-const TOTAL_STEPS = 8;
+const TOTAL_STEPS = 9;
 const TOTAL_PROGRESS_STEPS = 4;
 const MAX_GENRE_SELECTION = 1;
 
@@ -100,6 +100,12 @@ const workflowState = {
     selectedHistoricalDate: "",
     selectedHistoricalBookId: "",
     currentInputMode: "raw_text",
+    reverseIntro: {
+        introText: "",
+        contract: null,
+        plan: null,
+        frameworkText: "",
+    },
 };
 
 // ========================================
@@ -462,6 +468,7 @@ function getTaskModuleSlug(entryStep = "") {
     if (["2", "adapt", "step2"].includes(normalized)) return "adapt";
     if (["3", "write", "rewrite", "step3", "step7"].includes(normalized)) return "write";
     if (["4", "intro", "intro-edit", "step4"].includes(normalized)) return "intro";
+    if (["reverse_intro", "reverse-intro", "intro-custom"].includes(normalized)) return "reverse_intro";
     return "general";
 }
 
@@ -586,14 +593,26 @@ function resetWorkflowForNewTask() {
     workflowState.chapterPlan = [];
     workflowState.chapterDrafts = [];
     workflowState.introText = "";
+    workflowState.reverseIntro = {
+        introText: "",
+        contract: null,
+        plan: null,
+        frameworkText: "",
+    };
     [
         "rewrite-framework-text", "novel-title-input", "generated-novel-text",
         "new-outline-text", "original-characters-display", "new-character-bios",
         "intro-edit-original", "intro-edit-step2-text", "intro-edit-step3-text",
+        "reverse-intro-input", "reverse-intro-framework",
     ].forEach((id) => {
         const el = getEl(id);
         if (el) el.value = "";
     });
+    ["reverse-intro-contract", "reverse-intro-setting"].forEach((id) => {
+        const el = getEl(id);
+        if (el) el.textContent = "";
+    });
+    if (getEl("reverse-intro-status")) getEl("reverse-intro-status").textContent = "等待输入";
     ["novel-generation-card", "generated-novel-card"].forEach((id) => {
         const el = getEl(id);
         if (el) el.style.display = "none";
@@ -943,7 +962,10 @@ async function loadTaskSidebarList(options = {}) {
 }
 
 function getTaskModuleFromItem(item) {
+    const entryStep = String(item?.entry_step || "").trim().toLowerCase();
+    if (entryStep === "reverse_intro" || entryStep === "reverse-intro") return "reverse_intro";
     const currentStep = String(item?.current_step || "").trim().toLowerCase();
+    if (currentStep === "reverse_intro" || currentStep.startsWith("reverse_intro")) return "reverse_intro";
     if (currentStep === "step4" || currentStep.startsWith("step4")) return "step4";
     if (currentStep === "step3" || currentStep.startsWith("step3")) return "step3";
     if (currentStep === "step2" || currentStep.startsWith("step2")) return "step2";
@@ -1000,6 +1022,10 @@ async function selectTaskFromSidebar(taskId, options = {}) {
     showWorkflowScreen();
     const taskItem = workflowState.tasks.find((item) => String(item.task_id) === workflowState.currentTaskId);
     const taskModule = getTaskModuleFromItem(taskItem);
+    if (taskModule === "reverse_intro") {
+        switchToStep(9);
+        return;
+    }
     if (taskModule === "step4" && typeof loadStep4Draft === "function") {
         enterIntroEdit();
         await loadStep4Draft(workflowState.currentTaskId, options);
@@ -1883,9 +1909,16 @@ function enterModule(module) {
     if (module === "intro") {
         enterIntroEdit(); showSuccess("已进入 导语优化模块"); return;
     }
+    if (module === "reverse_intro") {
+        switchToStep(9);
+        getEl("reverse-intro-input")?.focus();
+        showSuccess("已进入 导语定制模式");
+        return;
+    }
 }
 
 function getProgressStepForStage(step) {
+    if (step === 9) return 9;
     if (step <= 1) return 1;
     if (step <= 6) return 2;
     if (step <= 7) return 3;
@@ -1924,6 +1957,7 @@ function switchToStep(step) {
             6: "/ AI改编 / 新大纲",
             7: "/ AI重写",
             8: "/ 导语优化",
+            9: "/ 导语定制 / 逆工作流",
         };
         breadcrumb.textContent = labels[step] || "/ 工作台";
     }
@@ -1931,7 +1965,7 @@ function switchToStep(step) {
     document.querySelectorAll(".progress-step").forEach((node) => {
         const n = Number(node.dataset.step);
         node.classList.remove("is-active", "is-done");
-        if (n < progressStep) node.classList.add("is-done");
+        if (progressStep !== 9 && n < progressStep) node.classList.add("is-done");
         else if (n === progressStep) node.classList.add("is-active");
     });
     updateAdaptationSubsteps(step);
