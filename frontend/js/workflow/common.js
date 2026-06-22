@@ -69,6 +69,7 @@ const workflowState = {
     adaptationRequirement: "",
     selectedScenes: [],
     recommendedScenes: [],
+    matchedScenes: [],
     environmentResult: null,
     characterResult: null,
     storylineResult: null,
@@ -1171,6 +1172,7 @@ function updateAllTextareaCounters() {
 function resetDownstreamFromWorldview() {
     workflowState.availableGenres = []; workflowState.selectedGenres = []; workflowState.targetAudience = "";
     workflowState.selectedScenes = []; workflowState.recommendedScenes = [];
+    workflowState.matchedScenes = [];
     workflowState.environmentResult = null; workflowState.characterResult = null; workflowState.storylineResult = null;
     workflowState.finalFramework = null; workflowState.generatedNovel = null; workflowState.chapterDrafts = [];
     workflowState.selectedDraftChapter = 1; workflowState.autoFollowDraftChapter = true;
@@ -1214,6 +1216,7 @@ function resetStep2Workspace(options = {}) {
     workflowState.selectedGenres = [];
     workflowState.targetAudience = "";
     workflowState.selectedCoreScene = "";
+    workflowState.matchedScenes = [];
     workflowState.keptOriginalWorldview = false;
     workflowState.keptOriginalGenre = false;
     workflowState.keptOriginalScene = false;
@@ -1836,12 +1839,19 @@ function syncRewriteFrameworkInput() {
     const rewriteInput = getEl("rewrite-framework-text"); if (!rewriteInput) return;
     const currentText = rewriteInput.value.trim();
     const sourceText = (workflowState.finalFramework?.final_text || workflowState.newOutlineText || getEl("new-outline-text")?.value || "").trim();
-    if (!currentText && sourceText) rewriteInput.value = sourceText;
+    if (!currentText && sourceText) {
+        rewriteInput.value = sourceText;
+        rewriteInput.scrollTop = 0;
+        if (typeof rewriteInput.setSelectionRange === "function") rewriteInput.setSelectionRange(0, 0);
+    }
 }
 function useCurrentFrameworkForWriting() {
     const sourceText = (workflowState.finalFramework?.final_text || workflowState.newOutlineText || getEl("new-outline-text")?.value || "").trim();
     if (!sourceText) return showError("当前工作流里还没有可带入的最终框架");
-    getEl("rewrite-framework-text").value = sourceText;
+    const rewriteInput = getEl("rewrite-framework-text");
+    rewriteInput.value = sourceText;
+    rewriteInput.scrollTop = 0;
+    if (typeof rewriteInput.setSelectionRange === "function") rewriteInput.setSelectionRange(0, 0);
     workflowState.finalFramework = workflowState.finalFramework || {};
     workflowState.finalFramework.final_text = sourceText;
     if (getEl("novel-title-input") && !getEl("novel-title-input").value.trim()) getEl("novel-title-input").value = inferNovelTitle();

@@ -121,7 +121,12 @@ function applyStep3DraftPayload(payload) {
     workflowState.introText = getCompletedIntroText(workflowState.generatedNovel, payload.novel_text || "");
     if (workflowState.introText) workflowState.generatedNovel.intro_text = workflowState.introText;
 
-    if (getEl("rewrite-framework-text")) getEl("rewrite-framework-text").value = payload.framework_text || "";
+    if (getEl("rewrite-framework-text")) {
+        const frameworkEl = getEl("rewrite-framework-text");
+        frameworkEl.value = payload.framework_text || "";
+        frameworkEl.scrollTop = 0;
+        if (typeof frameworkEl.setSelectionRange === "function") frameworkEl.setSelectionRange(0, 0);
+    }
     if (getEl("novel-title-input")) getEl("novel-title-input").value = payload.novel_title || "";
     if (getEl("novel-model-select")) getEl("novel-model-select").value = payload.model || workflowState.generatedNovel.model || "volc";
     if (getEl("novel-job-status")) getEl("novel-job-status").textContent = payload.current_stage || payload.write_job_status || "等待开始";

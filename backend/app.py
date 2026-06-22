@@ -2912,6 +2912,19 @@ def workflow_generate_characters():
 4. 保持人物之间的冲突关系和情感纠葛的基本结构
 5. 如果用户补充了核心梗改写要求，必须优先吸收进人物身份设定、能力设定或人物动机中，但不要破坏原故事的情绪结构
 6. 如果用户补充了热点融合要求，必须把热点自然落实到冲突来源、社会议题、传播媒介或事件触发机制中，不能只做口头点缀
+7. 输出格式必须尽量对齐原始人物小传的纯文本版式，不要改成 Markdown 列表，不要加标题，不要加“新人物小传”“现代职场·女频”之类总标题
+8. 每个人物都严格使用下面这种纯文本结构输出：
+（人物名）
+定位：核心主角 / 核心反派 / 关键女配 / 关键男配 / 正面配角 等
+标签：标签1、标签2、标签3
+形象：一句话外形或身份形象描述
+性格：一句话性格描述
+关键经历：一句话关键经历描述
+优点：一句话优点概括
+缺点：一句话缺点概括
+最终结局：一句话结局描述
+9. 如果某个人物更适合写“情感变化”，也必须在保持整体纯文本风格前提下输出，不能转成项目符号
+10. 禁止输出 `#`、`*`、`-`、`**`、编号列表、Markdown 标题、项目符号
 
 【改编补充要求】
 {adaptation_requirement or "无"}
@@ -2928,7 +2941,7 @@ def workflow_generate_characters():
 【原始大纲参考】
 {original_outline[:2000] if original_outline else "无"}
 
-请直接输出新的人物小传文本，不需要 JSON 格式。"""
+请直接输出新的人物小传文本，不需要 JSON 格式；务必保持与原始人物小传相同的纯文本排版风格。"""
 
     try:
         system_prompt = "你是一个专业的小说创作专家，擅长根据不同的世界观和题材设定来创造生动的人物。"
@@ -2946,6 +2959,80 @@ def workflow_generate_characters():
     except Exception as e:
         print(f"[Error] 候选人物生成失败: {e}", flush=True)
         return jsonify({"error": f"候选人物生成失败: {str(e)}"}), 500
+
+
+@app.route("/api/workflow/ai_replace_character_names", methods=["POST"])
+def workflow_ai_replace_character_names():
+    """AI 智能匹配并一键替换人物姓名"""
+    data = request.get_json()
+    if not data:
+        return bad_request("请提供请求数据")
+
+    target_type = (data.get("target_type") or "generated").strip()
+    target_text = (data.get("target_text") or "").strip()
+    original_characters = (data.get("original_characters") or "").strip()
+    generated_characters = (data.get("generated_characters") or "").strip()
+    worldview = (data.get("worldview") or "").strip()
+    genre = (data.get("genre") or "").strip()
+    audience = (data.get("audience") or "").strip()
+    core_scene = (data.get("core_scene") or "").strip()
+    adaptation_requirement = (data.get("adaptation_requirement") or "").strip()
+    original_outline = (data.get("original_outline") or "").strip()
+    model = data.get("model", "volcengine")
+
+    if not target_text:
+        return bad_request("缺少待替换的人物小传文本")
+
+    result = get_extractor().smart_replace_character_names(
+        target_type=target_type,
+        target_text=target_text,
+        original_characters=original_characters,
+        generated_characters=generated_characters,
+        worldview=worldview,
+        genre=genre,
+        audience=audience,
+        core_scene=core_scene,
+        adaptation_requirement=adaptation_requirement,
+        original_outline=original_outline,
+        model=model,
+    )
+
+    if "error" in result:
+        return jsonify(result), 500
+
+    reserved_labels = {
+        "定位",
+        "标签",
+        "形象",
+        "性格",
+        "关键经历",
+        "优点",
+        "缺点",
+        "最终结局",
+        "情感变化",
+        "人物小传",
+        "年龄",
+        "身份",
+        "身份/职业",
+        "性格特点",
+    }
+
+    sanitized_mappings = []
+    for item in result.get("name_mappings") or []:
+        if not isinstance(item, dict):
+            continue
+        old_name = str(item.get("old_name") or "").strip()
+        new_name = str(item.get("new_name") or "").strip()
+        if not old_name or not new_name:
+            continue
+        if old_name == new_name:
+            continue
+        if old_name in reserved_labels or new_name in reserved_labels:
+            continue
+        sanitized_mappings.append(item)
+
+    result["name_mappings"] = sanitized_mappings
+    return jsonify(result)
 
 
 @app.route("/api/workflow/generate_new_outline", methods=["POST"])

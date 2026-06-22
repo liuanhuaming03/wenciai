@@ -1822,6 +1822,240 @@ JSON 格式如下：
         except Exception as e:
             return {"error": f"人物替换失败: {str(e)}"}
 
+    def smart_replace_character_names(
+        self,
+        *,
+        target_type: str,
+        target_text: str,
+        original_characters: str = "",
+        generated_characters: str = "",
+        worldview: str = "",
+        genre: str = "",
+        audience: str = "",
+        core_scene: str = "",
+        adaptation_requirement: str = "",
+        original_outline: str = "",
+        model: str = "volcengine",
+    ) -> dict:
+        target_type = "generated"
+        def _extract_character_names(text: str) -> list[str]:
+            names: list[str] = []
+            if not text:
+                return names
+            patterns = [
+                r"^（([^（）\n]{1,20})）",
+                r"^\(([^()\n]{1,20})\)",
+                r"^\*\*\d+\.\s*([^*\n]{1,20})\*\*",
+                r"^\*\*([^*\n]{1,20})\*\*$",
+            ]
+            for raw_line in text.splitlines():
+                line = raw_line.strip()
+                if not line:
+                    continue
+                for pattern in patterns:
+                    match = re.match(pattern, line)
+                    if not match:
+                        continue
+                    name = match.group(1).strip()
+                    if not name:
+                        continue
+                    if name not in names:
+                        names.append(name)
+                    break
+            return names
+
+        def _shares_name_core(name_a: str, name_b: str) -> bool:
+            a = (name_a or "").strip()
+            b = (name_b or "").strip()
+            if not a or not b:
+                return False
+            if a == b:
+                return True
+            if len(a) >= 2 and len(b) >= 2 and (a[-2:] == b[-2:] or a[:2] == b[:2]):
+                return True
+            if len(a) >= 1 and len(b) >= 1 and (a[-1] == b[-1] or a[0] == b[0]):
+                return True
+            return False
+
+        original_names = _extract_character_names(original_characters)
+        current_target_names = _extract_character_names(target_text)
+        carried_over_old_names = [name for name in original_names if name and name in target_text]
+        old_names_hint = "、".join(carried_over_old_names) if carried_over_old_names else "无明确残留旧名"
+        current_names_hint = "、".join(current_target_names[:8]) if current_target_names else "未识别到候选人物名"
+        protagonist_original_name = original_names[0] if original_names else ""
+        protagonist_current_name = current_target_names[0] if current_target_names else ""
+
+        prompt = f"""
+你是一个擅长小说角色校对与姓名一致性修正的编辑助手。
+
+你的任务是：只处理“AI候选人物小传”这段文本中的人物姓名问题，并在需要时智能重命名。
+
+请根据当前改编设定、原始人物小传和 AI候选人物小传，检查 AI候选人物小传里是否残留原始旧人名、是否混用了旧名和新名、是否存在同一人物前后名字不一致的问题；然后把候选人物小传统一修正为当前应使用的最新名字体系。
+
+这次不是简单校对，而是要把当前候选人物小传里的名字体系真正刷新一遍，尤其是主角姓名必须完成替换，不能停留在当前候选稿里的临时名字。
+
+如果候选人物小传里仍然沿用了原始人物名字，你必须基于人物功能位、人物关系、身份职业、世界观和场景，智能生成一套新的名字，并替换到候选人物小传里。
+
+请严格输出 JSON，格式如下：
+{{
+  "replaced_text": "替换后的完整文本",
+  "name_mappings": [
+    {{
+      "old_name": "旧名字",
+      "new_name": "新名字",
+      "reason": "为什么这样匹配"
+    }}
+  ],
+  "summary": "一句简短总结"
+}}
+
+规则：
+1. 只替换“人物姓名”，不要改人物关系、经历、标签、结构、段落顺序。
+2. 旧名字和新名字的匹配，必须以“人物功能位、关系、经历、定位”一致为准，不能只看字面相似。
+3. 以 AI候选人物小传为替换对象，但不要默认它现在的人名就是最终版；你可以把候选稿里的现有人名视为“待刷新临时名”。
+4. 主角姓名必须替换成一个新的完整姓名，不能与当前候选稿主角名完全相同，也不能只改姓不改名、或只改名不改姓。
+5. 如果 AI候选人物小传里仍然沿用了原始人物名字，必须为这些角色重新命名，生成符合当前世界观、题材、身份和人物关系的新名字。
+6. 新名字必须与人物的身份、阶层、年龄感、文化环境相匹配，且人物之间的亲缘/婚姻/上下级关系要协调自然。
+7. 重点修复 AI候选人物小传里残留的旧名字、串名、混名问题，并在必要时把临时名字刷新成更合理的一套新名字。
+8. name_mappings 必须明确列出所有实际发生的“当前文本里的旧名/临时名 → 最终新名”映射。
+9. 如果无法确定，不要硬编；但主角姓名必须完成替换。
+10. `replaced_text` 必须返回完整正文，不得省略。
+11. 只输出 JSON，不要输出解释性正文。
+
+特别提醒：
+- 当前检测到仍沿用原始名字的候选人物名：{old_names_hint}
+- 当前候选人物小传中识别到的人物名：{current_names_hint}
+- 原始主角名：{protagonist_original_name or "未识别"}
+- 当前候选稿主角名：{protagonist_current_name or "未识别"}
+- 如果上面这组名字仍出现在候选人物小传里，说明还没有完成智能替换，必须改掉。
+- 你的目标不是“只做校对”，而是“在保留人物关系与设定对应的前提下，智能替换出一套新的名字体系”。
+- 请优先确保主角名完成真正更新，再处理姐妹、伴侣、长辈、对手等人物的名字协调。
+
+【当前目标类型】
+{target_type}
+
+【当前改编设定】
+- 世界观：{worldview or "未提供"}
+- 题材：{genre or "未提供"}
+- 目标读者：{audience or "未提供"}
+- 核心场景：{core_scene or "未提供"}
+- 改编补充要求：{adaptation_requirement or "无"}
+
+【目标文本（需要替换姓名的文本）】
+{target_text}
+
+【原始人物小传】
+{original_characters or "无"}
+
+【AI候选人物小传】
+{generated_characters or "无"}
+
+【原始大纲参考】
+{(original_outline or "无")[:2500]}
+"""
+
+        try:
+            result_text = self._chat(
+                model=model,
+                system_prompt="你是一个严谨的中文小说编辑，只输出合法 JSON。",
+                user_prompt=prompt,
+                temperature=0.2,
+                max_tokens=4096,
+            )
+            try:
+                result = self._extract_json(result_text)
+            except (ValueError, json.JSONDecodeError) as parse_err:
+                print(f"  [智能姓名替换] 首次 JSON 解析失败，尝试 LLM 自修复: {str(parse_err)}", flush=True)
+                result = self._llm_fix_json(result_text, str(parse_err), model=model)
+
+            if not isinstance(result, dict):
+                return {"error": "AI 智能替换返回格式错误"}
+
+            result.setdefault("replaced_text", target_text)
+            result.setdefault("name_mappings", [])
+            result.setdefault("summary", "AI 已完成姓名智能替换")
+
+            replaced_text = str(result.get("replaced_text") or target_text)
+            mappings = result.get("name_mappings") or []
+            unresolved_old_names = [name for name in carried_over_old_names if name and name in replaced_text]
+            replaced_names = _extract_character_names(replaced_text)
+            protagonist_replaced_name = replaced_names[0] if replaced_names else ""
+            protagonist_not_changed = bool(
+                protagonist_current_name
+                and protagonist_replaced_name
+                and protagonist_replaced_name == protagonist_current_name
+            )
+            protagonist_only_partial_change = bool(
+                protagonist_current_name
+                and protagonist_replaced_name
+                and protagonist_replaced_name != protagonist_current_name
+                and _shares_name_core(protagonist_replaced_name, protagonist_current_name)
+            )
+
+            if (
+                replaced_text.strip() == target_text.strip()
+                or not mappings
+                or unresolved_old_names
+                or protagonist_not_changed
+                or protagonist_only_partial_change
+            ):
+                retry_prompt = f"""
+你上一轮没有完成有效的人物重命名。
+
+这次请直接修正“AI候选人物小传”中的姓名，目标是：
+1. 把这些仍然沿用原始版本的旧名字全部替换掉：{old_names_hint}
+2. 当前候选稿主角名“{protagonist_current_name or '未识别'}”必须替换成新的完整姓名
+3. 主角不能保留原名，不能只改姓不改名，也不能只改名不改姓
+4. 新名字必须结合人物功能位、亲缘关系、婚姻关系、身份职业、世界观和场景智能生成
+5. 不能只做格式修补，必须真正完成旧名/临时名 → 新名替换
+6. 不要改人物经历、关系结构、设定逻辑，只改名字
+7. 返回完整 JSON：
+{{
+  "replaced_text": "替换后的完整文本",
+  "name_mappings": [
+    {{"old_name": "旧名字", "new_name": "新名字", "reason": "原因"}}
+  ],
+  "summary": "一句简短总结"
+}}
+
+【当前改编设定】
+- 世界观：{worldview or "未提供"}
+- 题材：{genre or "未提供"}
+- 目标读者：{audience or "未提供"}
+- 核心场景：{core_scene or "未提供"}
+- 改编补充要求：{adaptation_requirement or "无"}
+
+【原始人物小传】
+{original_characters or "无"}
+
+【当前 AI候选人物小传】
+{target_text}
+
+【原始大纲参考】
+{(original_outline or "无")[:2500]}
+"""
+                retry_text = self._chat(
+                    model=model,
+                    system_prompt="你是一个严谨的中文小说编辑，只输出合法 JSON。",
+                    user_prompt=retry_prompt,
+                    temperature=0.2,
+                    max_tokens=4096,
+                )
+                try:
+                    retry_result = self._extract_json(retry_text)
+                except (ValueError, json.JSONDecodeError) as parse_err:
+                    print(f"  [智能姓名替换] 二次重命名 JSON 解析失败，尝试 LLM 自修复: {str(parse_err)}", flush=True)
+                    retry_result = self._llm_fix_json(retry_text, str(parse_err), model=model)
+                if isinstance(retry_result, dict):
+                    retry_result.setdefault("replaced_text", target_text)
+                    retry_result.setdefault("name_mappings", [])
+                    retry_result.setdefault("summary", "AI 已完成姓名智能替换")
+                    result = retry_result
+
+            return result
+        except Exception as e:
+            return {"error": f"AI 智能替换失败: {str(e)}"}
+
     def generate_environment_characters_bundle(
         self,
         original_outline_text: str,

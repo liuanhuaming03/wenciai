@@ -349,6 +349,8 @@ def test_generate_characters_splits_adaptation_requirement_into_prompt(client, m
     assert "把喵喵语改成文具心声" in captured["user_prompt"]
     assert "【热点融合要求】" in captured["user_prompt"]
     assert "切入高考热点" in captured["user_prompt"]
+    assert "输出格式必须尽量对齐原始人物小传的纯文本版式" in captured["user_prompt"]
+    assert "禁止输出 `#`、`*`、`-`、`**`" in captured["user_prompt"]
 
 
 def test_generate_new_outline_passes_split_requirements(client, monkeypatch: pytest.MonkeyPatch):
@@ -386,6 +388,128 @@ def test_generate_new_outline_passes_split_requirements(client, monkeypatch: pyt
     assert captured["adaptation_requirement"] == "切入高考热点，把喵喵语改成文具心声"
     assert captured["core_hook_requirement"] == "把喵喵语改成文具心声"
     assert captured["hot_topic_requirement"] == "切入高考热点"
+
+
+def test_ai_replace_character_names_route(client, monkeypatch: pytest.MonkeyPatch):
+    def fake_smart_replace_character_names(**kwargs):
+        assert kwargs["target_type"] == "generated"
+        assert "穆长宁" in kwargs["target_text"]
+        assert "林清风" in kwargs["generated_characters"]
+        return {
+            "replaced_text": "（林清风）\n定位：核心主角",
+            "name_mappings": [
+                {"old_name": "穆长宁", "new_name": "林清风", "reason": "主角功能位一致"}
+            ],
+            "summary": "已将旧主角名替换为当前改编后的新名字",
+        }
+
+    monkeypatch.setattr(backend_app.get_extractor(), "smart_replace_character_names", fake_smart_replace_character_names)
+
+    response = client.post(
+        "/api/workflow/ai_replace_character_names",
+        json={
+            "target_type": "generated",
+            "target_text": "（穆长宁）\n定位：核心主角",
+            "original_characters": "（穆长宁）\n定位：核心主角",
+            "generated_characters": "（林清风）\n定位：核心主角",
+            "worldview": "现代",
+            "genre": "恋爱婚姻",
+            "audience": "女频",
+            "core_scene": "小区广场",
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["replaced_text"].startswith("（林清风）")
+    assert payload["name_mappings"][0]["old_name"] == "穆长宁"
+
+
+def test_ai_replace_character_names_route_can_return_renamed_candidate_set(client, monkeypatch: pytest.MonkeyPatch):
+    def fake_smart_replace_character_names(**kwargs):
+        assert kwargs["target_type"] == "generated"
+        assert "沈清蘅" in kwargs["target_text"]
+        return {
+            "replaced_text": "（林清蘅）\n定位：核心主角\n\n（林知柔）\n定位：核心反派/对立角色",
+            "name_mappings": [
+                {"old_name": "沈清蘅", "new_name": "林清蘅", "reason": "现代职场女主命名更贴合身份"},
+                {"old_name": "沈知柔", "new_name": "林知柔", "reason": "与主角保持姐妹姓氏对应"},
+            ],
+            "summary": "已根据人物关系与现代职场设定，智能替换候选人物姓名",
+        }
+
+    monkeypatch.setattr(backend_app.get_extractor(), "smart_replace_character_names", fake_smart_replace_character_names)
+
+    response = client.post(
+        "/api/workflow/ai_replace_character_names",
+        json={
+            "target_type": "generated",
+            "target_text": "（沈清蘅）\n定位：核心主角\n\n（沈知柔）\n定位：核心反派/对立角色",
+            "original_characters": "（沈清蘅）\n定位：核心主角\n\n（沈知柔）\n定位：核心反派/对立角色",
+            "generated_characters": "（沈清蘅）\n定位：核心主角\n\n（沈知柔）\n定位：核心反派/对立角色",
+            "worldview": "现代",
+            "genre": "职场奋斗",
+            "audience": "女频",
+            "core_scene": "会议室",
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert "林清蘅" in payload["replaced_text"]
+    assert "林知柔" in payload["replaced_text"]
+    assert len(payload["name_mappings"]) == 2
+
+
+def test_smart_replace_character_names_retries_when_protagonist_name_does_not_change(monkeypatch: pytest.MonkeyPatch):
+    extractor = backend_app.get_extractor()
+    chat_calls = []
+    parsed_payloads = iter(
+        [
+            {
+                "replaced_text": "（林清蘅）\n定位：核心主角\n\n（林知柔）\n定位：核心反派/对立角色",
+                "name_mappings": [
+                    {"old_name": "谢临序", "new_name": "陆承宇", "reason": "男配现代化重命名"}
+                ],
+                "summary": "只替换了部分角色",
+            },
+            {
+                "replaced_text": "（苏晚蘅）\n定位：核心主角\n\n（苏知柔）\n定位：核心反派/对立角色",
+                "name_mappings": [
+                    {"old_name": "林清蘅", "new_name": "苏晚蘅", "reason": "主角需生成新的完整姓名"},
+                    {"old_name": "林知柔", "new_name": "苏知柔", "reason": "姐妹关系保持同姓体系"},
+                ],
+                "summary": "已完成主角及关联角色的完整换名",
+            },
+        ]
+    )
+
+    def fake_chat(**kwargs):
+        chat_calls.append(kwargs["user_prompt"])
+        return "stubbed-json"
+
+    def fake_extract_json(_text):
+        return next(parsed_payloads)
+
+    monkeypatch.setattr(extractor, "_chat", fake_chat)
+    monkeypatch.setattr(extractor, "_extract_json", fake_extract_json)
+
+    result = extractor.smart_replace_character_names(
+        target_type="generated",
+        target_text="（林清蘅）\n定位：核心主角\n\n（林知柔）\n定位：核心反派/对立角色",
+        original_characters="（沈清蘅）\n定位：核心主角\n\n（沈知柔）\n定位：核心反派/对立角色",
+        generated_characters="（林清蘅）\n定位：核心主角\n\n（林知柔）\n定位：核心反派/对立角色",
+        worldview="现代",
+        genre="职场奋斗",
+        audience="女频",
+        core_scene="会议室",
+        model="volcengine",
+    )
+
+    assert result["replaced_text"].startswith("（苏晚蘅）")
+    assert len(chat_calls) == 2
+    assert "主角姓名必须完成替换" in chat_calls[0]
+    assert "当前候选稿主角名“林清蘅”必须替换成新的完整姓名" in chat_calls[1]
 
 
 def test_pipeline_write_start_reuses_canonical_job_id_for_task(client, monkeypatch: pytest.MonkeyPatch):

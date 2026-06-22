@@ -422,8 +422,11 @@
                                 <span id="original-scene-text">—</span>
                             </div>
                             <input id="core-scene-input" class="workflow-input" type="text" placeholder="输入或选择新的核心场景" oninput="onCoreSceneInputChange(this)">
-                            <div class="adaptation-field__hint">已从分析结果自动匹配</div>
+                            <div class="adaptation-field__hint">可直接输入自定义场景，也可以从下方候选场景中点击选择</div>
                             <div class="scene-match-row">
+                                <button class="btn btn-secondary scene-match-btn" type="button" onclick="applyManualCoreScene()">
+                                    <span class="btn-text">使用当前输入场景</span>
+                                </button>
                                 <button class="btn btn-secondary scene-match-btn" type="button" onclick="matchScenesFromLibrary()">
                                     <span class="btn-text">从场景库匹配相似场景</span>
                                 </button>
@@ -499,6 +502,9 @@
                                 <input id="new-name-input-generated" class="workflow-input" type="text" placeholder="新名">
                                 <button class="btn btn-secondary" onclick="batchReplaceName('generated')">
                                     <span class="btn-text">替换</span>
+                                </button>
+                                <button class="btn btn-secondary name-replace-ai-btn" type="button" onclick="smartReplaceCharacterNames('generated')">
+                                    <span class="btn-text">AI一键智能替换原有人物名称</span>
                                 </button>
                             </div>
                             <div class="name-replace-result" id="name-replace-result-generated"></div>

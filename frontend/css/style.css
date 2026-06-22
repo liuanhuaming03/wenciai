@@ -7384,11 +7384,13 @@ textarea:focus,
 }
 
 #stage-4 .scene-match-btn {
-    width: 164px;
+    width: auto;
+    min-width: 0;
     height: var(--stage4-button-height);
     min-height: var(--stage4-button-height);
+    flex: 0 1 auto;
     justify-content: center;
-    padding: 0 12px !important;
+    padding: 0 16px !important;
     font-size: 12px;
     white-space: nowrap;
 }
@@ -7439,6 +7441,14 @@ textarea:focus,
     line-height: 14px;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+#stage-4 .scene-option__tag {
+    flex: 0 0 auto;
+    color: var(--figma-blue);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 12px;
 }
 
 #stage-4 .scene-option__score {
@@ -7560,7 +7570,7 @@ textarea:focus,
 
 #stage-4 .name-replace-row {
     display: grid;
-    grid-template-columns: minmax(0, 120px) 18px minmax(0, 120px) 70px;
+    grid-template-columns: minmax(0, 120px) 18px minmax(0, 120px) 70px auto;
     gap: 8px;
     align-items: center;
     margin-top: 8px;
@@ -7578,6 +7588,12 @@ textarea:focus,
     min-height: var(--stage4-button-height);
     justify-content: center;
     padding: 0 10px !important;
+}
+
+#stage-4 .name-replace-ai-btn {
+    min-width: 0;
+    padding: 0 14px !important;
+    white-space: nowrap;
 }
 
 #stage-4 .name-replace-arrow {

@@ -41,7 +41,8 @@ function renderSavedSceneSelection() {
     const matchedArea = getEl("matched-scenes-area");
     const selection = getEl("new-scene-selection");
     if (!matchedArea || !selection) return;
-    if (!workflowState.selectedCoreScene || workflowState.keptOriginalScene) {
+    const matchedScenes = Array.isArray(workflowState.matchedScenes) ? workflowState.matchedScenes : [];
+    if ((!workflowState.selectedCoreScene && !matchedScenes.length) || workflowState.keptOriginalScene) {
         matchedArea.style.display = "none";
         matchedArea.classList.remove("is-visible");
         selection.innerHTML = "";
@@ -49,11 +50,70 @@ function renderSavedSceneSelection() {
     }
     matchedArea.style.display = "block";
     matchedArea.classList.add("is-visible");
-    selection.innerHTML = `
-        <div class="scene-option scene-option--selected" data-value="${escapeHTML(workflowState.selectedCoreScene)}">
-            <div class="scene-option__name">${escapeHTML(workflowState.selectedCoreScene)}</div>
+    renderSceneSelectionOptions(matchedScenes, workflowState.selectedCoreScene || "");
+}
+
+function normalizeMatchedScenes(items) {
+    const seen = new Set();
+    const result = [];
+    (Array.isArray(items) ? items : []).forEach((item) => {
+        const name = typeof item === "string"
+            ? item.trim()
+            : String(item?.name || item?.scene_name || item?.value || "").trim();
+        if (!name || seen.has(name)) return;
+        seen.add(name);
+        result.push(name);
+    });
+    return result;
+}
+
+function renderSceneSelectionOptions(items, selectedScene = "") {
+    const selection = getEl("new-scene-selection");
+    const matchedArea = getEl("matched-scenes-area");
+    if (!selection || !matchedArea) return;
+
+    const normalized = normalizeMatchedScenes(items);
+    const currentInput = (getEl("core-scene-input")?.value || "").trim();
+    const selected = String(selectedScene || "").trim();
+    const customScene = selected && !normalized.includes(selected) ? selected : "";
+
+    const chips = [];
+    if (customScene) {
+        chips.push({ name: customScene, tag: "自定义" });
+    }
+    normalized.forEach((name) => chips.push({ name, tag: "候选" }));
+
+    if (!chips.length) {
+        matchedArea.style.display = "none";
+        matchedArea.classList.remove("is-visible");
+        selection.innerHTML = "";
+        return;
+    }
+
+    matchedArea.style.display = "block";
+    matchedArea.classList.add("is-visible");
+    selection.innerHTML = chips.map((item) => `
+        <div class="scene-option ${item.name === selected ? "scene-option--selected" : ""}" data-value="${escapeHTML(item.name)}">
+            <div class="scene-option__name">${escapeHTML(item.name)}</div>
+            <div class="scene-option__tag">${escapeHTML(item.tag)}</div>
         </div>
-    `;
+    `).join("");
+
+    selection.querySelectorAll(".scene-option").forEach((el) => {
+        el.addEventListener("click", () => {
+            const sceneName = el.dataset.value || "";
+            workflowState.selectedCoreScene = sceneName;
+            workflowState.keptOriginalScene = false;
+            if (getEl("core-scene-input")) getEl("core-scene-input").value = sceneName;
+            getEl("skip-scene-info")?.classList.remove("is-visible");
+            renderSceneSelectionOptions(workflowState.matchedScenes || [], sceneName);
+            updateAdaptationConfirmButton();
+        });
+    });
+
+    if (currentInput && currentInput !== selected && !normalized.includes(currentInput)) {
+        workflowState.selectedCoreScene = selected || workflowState.selectedCoreScene;
+    }
 }
 
 function renderStep2SummaryLabels() {
@@ -146,6 +206,8 @@ function collectStep2DraftPayload() {
         matched_scenes_json: {
             selected_core_scene: workflowState.selectedCoreScene || "",
             selected_genres: workflowState.selectedGenres || [],
+            items: workflowState.matchedScenes || [],
+            custom_scene_input: getEl("core-scene-input")?.value?.trim() || "",
         },
         original_characters_text: originalCharactersText,
         ai_generated_characters_text: aiCharactersText,
@@ -178,6 +240,7 @@ function applyStep2DraftPayload(payload) {
     workflowState.selectedGenres = payload.selected_genre ? [payload.selected_genre] : [];
     workflowState.targetAudience = payload.target_audience || "";
     workflowState.selectedCoreScene = payload.selected_core_scene || "";
+    workflowState.matchedScenes = normalizeMatchedScenes(payload.matched_scenes_json?.items || []);
     workflowState.adaptationRequirement = payload.adaptation_requirement || payload.core_hook_requirement || "";
     workflowState.keptOriginalWorldview = Boolean(payload.kept_original_worldview);
     workflowState.keptOriginalGenre = Boolean(payload.kept_original_genre);
@@ -192,7 +255,12 @@ function applyStep2DraftPayload(payload) {
     if (getEl("new-character-bios")) getEl("new-character-bios").value = payload.ai_generated_characters_text || "";
     if (getEl("new-outline-text")) getEl("new-outline-text").value = workflowState.newOutlineText;
     if (getEl("original-scene-text")) getEl("original-scene-text").textContent = workflowState.outlineAnalysis?.original_core_scene || "未知";
-    if (getEl("core-scene-input")) getEl("core-scene-input").value = workflowState.selectedCoreScene || "";
+    if (getEl("core-scene-input")) {
+        getEl("core-scene-input").value =
+            payload.matched_scenes_json?.custom_scene_input ||
+            workflowState.selectedCoreScene ||
+            "";
+    }
     if (getEl("adaptation-user-note")) getEl("adaptation-user-note").value = workflowState.adaptationRequirement;
 
     const worldviewSelect = getEl("worldview-select");
@@ -475,6 +543,7 @@ function keepOriginalScene() {
     const originalScene = analysis.original_core_scene || "";
     if (!originalScene) return showError("未找到原始核心场景信息");
     workflowState.selectedCoreScene = originalScene;
+    workflowState.matchedScenes = [];
     workflowState.keptOriginalScene = true;
     if (getEl("core-scene-input")) getEl("core-scene-input").value = originalScene;
     getEl("skip-scene-value").textContent = originalScene;
@@ -492,6 +561,19 @@ function onCoreSceneInputChange(inputEl) {
     updateAdaptationConfirmButton();
 }
 
+function applyManualCoreScene() {
+    const inputEl = getEl("core-scene-input");
+    const sceneName = (inputEl?.value || "").trim();
+    if (!sceneName) return showError("请先输入核心场景");
+    workflowState.selectedCoreScene = sceneName;
+    workflowState.keptOriginalScene = false;
+    workflowState.matchedScenes = normalizeMatchedScenes([sceneName, ...(workflowState.matchedScenes || [])]);
+    getEl("skip-scene-info")?.classList.remove("is-visible");
+    renderSceneSelectionOptions(workflowState.matchedScenes, sceneName);
+    updateAdaptationConfirmButton();
+    showSuccess(`已使用自定义场景：${sceneName}`);
+}
+
 async function matchScenesFromLibrary() {
     const analysis = workflowState.outlineAnalysis || {};
     const originalScene = analysis.original_core_scene || getEl("core-scene-input")?.value?.trim() || "";
@@ -501,34 +583,19 @@ async function matchScenesFromLibrary() {
     try {
         const data = await postJSON("/api/workflow/match_scenes", { original_scene: originalScene, worldview: worldview, top_k: 10 });
         const container = getEl("new-scene-selection");
-        container.innerHTML = "";
         const scenes = data.matched_scenes || [];
         if (!scenes.length) {
-            container.innerHTML = '<div class="scene-selection__empty">未匹配到相似场景，可直接手动输入核心场景。</div>';
+            workflowState.matchedScenes = [];
+            const fallbackScene = workflowState.selectedCoreScene || getEl("core-scene-input")?.value?.trim() || "";
+            renderSceneSelectionOptions([], fallbackScene);
+            if (container) {
+                container.insertAdjacentHTML("beforeend", '<div class="scene-selection__empty">未匹配到相似场景，可直接手动输入核心场景。</div>');
+            }
+            showSuccess("未匹配到相似场景，已保留当前输入场景");
+            return;
         }
-        scenes.forEach(scene => {
-            const el = document.createElement("div");
-            el.className = "scene-option";
-            el.dataset.value = scene.name || scene.scene_name || "";
-            el.innerHTML = `
-                <div class="scene-option__name">${escapeHTML(scene.name || scene.scene_name || "")}</div>
-                ${scene.score != null ? `<div class="scene-option__score">匹配 ${escapeHTML(String(scene.score))}</div>` : ""}
-            `;
-            el.addEventListener("click", () => {
-                const sceneName = scene.name || scene.scene_name || "";
-                workflowState.selectedCoreScene = sceneName;
-                workflowState.keptOriginalScene = false;
-                if (getEl("core-scene-input")) getEl("core-scene-input").value = sceneName;
-                getEl("skip-scene-info").classList.remove("is-visible");
-                document.querySelectorAll("#new-scene-selection .scene-option").forEach(opt => {
-                    opt.classList.toggle("scene-option--selected", opt.dataset.value === sceneName);
-                });
-                updateAdaptationConfirmButton();
-            });
-            container.appendChild(el);
-        });
-        getEl("matched-scenes-area").classList.add("is-visible");
-        getEl("matched-scenes-area").style.display = "block";
+        workflowState.matchedScenes = normalizeMatchedScenes(scenes);
+        renderSceneSelectionOptions(workflowState.matchedScenes, workflowState.selectedCoreScene || "");
         showSuccess(`匹配到 ${scenes.length} 个相似场景`);
     } catch (err) { showError(err.message || "场景匹配失败"); }
     finally { hidePageLoading(); }
@@ -731,4 +798,80 @@ function batchReplaceName(target = "generated") {
     }
     if (totalCount > 0) showSuccess(`已替换 ${totalCount} 处「${oldName}」→「${newName}」`);
     else showError(`未找到「${oldName}」`);
+}
+
+async function smartReplaceCharacterNames(target = "generated") {
+    const normalizedTarget = "generated";
+    const targetTextareaId = "new-character-bios";
+    const targetEl = getEl(targetTextareaId);
+    const targetText = targetEl?.value?.trim() || "";
+    const originalCharacters = getEl("original-characters-display")?.value?.trim() || "";
+    const generatedCharacters = getEl("new-character-bios")?.value?.trim() || workflowState.newCharacterBios || "";
+    const worldview = workflowState.selectedWorldview || "";
+    const genre = workflowState.selectedGenres[0] || "";
+    const audience = workflowState.targetAudience || "";
+    const scene = workflowState.selectedCoreScene || "";
+    const adaptationRequirement = getAdaptationRequirement();
+    const resultEl = getEl(`name-replace-result-${normalizedTarget}`) || getEl("name-replace-result");
+
+    if (!targetText) return showError("当前人物小传为空，无法执行 AI 智能替换");
+
+    workflowState.adaptationRequirement = adaptationRequirement;
+
+    if (resultEl) {
+        resultEl.textContent = "AI 正在检查候选人物小传中的旧名、混名与串名...";
+        resultEl.className = "name-replace-result";
+    }
+
+    try {
+        const data = await postJSON("/api/workflow/ai_replace_character_names", {
+            target_type: normalizedTarget,
+            target_text: targetText,
+            original_characters: originalCharacters,
+            generated_characters: generatedCharacters,
+            worldview,
+            genre,
+            audience,
+            core_scene: scene,
+            adaptation_requirement: adaptationRequirement,
+            original_outline: workflowState.originalOutlineText || "",
+        });
+
+        const replacedText = (data.replaced_text || "").trim();
+        const mappings = Array.isArray(data.name_mappings) ? data.name_mappings : [];
+        if (!replacedText) throw new Error("AI 未返回替换结果");
+
+        const textChanged = replacedText !== targetText;
+        const hasMappings = mappings.length > 0;
+
+        if (targetEl) targetEl.value = replacedText;
+        workflowState.newCharacterBios = replacedText;
+        workflowState.keptOriginalCharacters = false;
+
+        updateAllTextareaCounters();
+
+        const summary = hasMappings
+            ? mappings
+                .map(item => `「${item.old_name || "?"}」→「${item.new_name || "?"}」`)
+                .join("，")
+            : "未检测到需要替换的旧名或混名";
+
+        if (resultEl) {
+            resultEl.textContent = `${hasMappings || textChanged ? "✓ " : ""}${summary}`;
+            resultEl.className = hasMappings || textChanged
+                ? "name-replace-result is-success"
+                : "name-replace-result is-empty";
+        }
+        if (hasMappings || textChanged) {
+            showSuccess(data.summary || `AI 已完成智能替换，共处理 ${mappings.length || 0} 组姓名`);
+        } else {
+            showSuccess(data.summary || "AI 检查完成，当前候选人物小传未发现需要替换的旧名或混名");
+        }
+    } catch (err) {
+        if (resultEl) {
+            resultEl.textContent = err.message || "AI 智能替换失败";
+            resultEl.className = "name-replace-result is-empty";
+        }
+        showError(err.message || "AI 智能替换失败");
+    }
 }
