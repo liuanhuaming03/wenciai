@@ -530,8 +530,8 @@ class ReverseIntroService:
             r"(?m)^主线事件[:：]\s*(.+)\s*$",
             r"(?m)^结局[:：]\s*(.+)\s*$",
             r"(?m)^关系总述[:：]\s*(.+)\s*$",
-            r"(?m)^核心人物\s*$",
-            r"(?m)^核心关系\s*$",
+            r"(?m)^核心人物(?:[:：]\s*)?$",
+            r"(?m)^核心关系(?:[:：]\s*)?$",
         ]
         for pattern in required_line_patterns:
             if not re.search(pattern, text):
