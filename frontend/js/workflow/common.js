@@ -97,6 +97,7 @@ const workflowState = {
     historicalReferenceDates: [],
     historicalReferenceBooks: [],
     historicalReferenceDetail: null,
+    selectedHistoricalSource: "weekly_hot",
     selectedHistoricalDate: "",
     selectedHistoricalBookId: "",
     currentInputMode: "raw_text",
@@ -107,6 +108,49 @@ const workflowState = {
         frameworkText: "",
     },
 };
+
+const HISTORY_REFERENCE_SOURCES = [
+    {
+        key: "weekly_hot",
+        label: "近7日爆款书籍",
+        shortLabel: "近7日爆款",
+        title: "历史爆款参考",
+        badge: "近7天",
+        summary: "从近一周上榜次数=1且已拆解完成的历史爆款中选取参考样本，完成查看、对比和一键带入。",
+        dateLabel: "近一周日期",
+        bookLabel: "当天爆款书",
+        emptyDates: "近7日暂无可用历史爆款参考",
+        emptyBooks: "该日期暂无已拆解完成的历史爆款",
+        statusWithData: "当前展示的是已落盘的近7日爆款参考数据。",
+        statusEmpty: "近7日暂无可用的历史爆款参考数据。",
+        previewPlaceholder: "请选择日期和历史爆款书名，系统会自动展示已拆解好的框架...",
+    },
+    {
+        key: "hourly_top",
+        label: "今日小时Top书籍",
+        shortLabel: "今日小时Top",
+        title: "小时Top参考",
+        badge: "今日小时Top",
+        summary: "从天芷「书籍小时top-汇总」同步的小时榜书籍中，选取已拆解完成的样本，供拆解框架查看和一键带入。",
+        dateLabel: "小时榜日期",
+        bookLabel: "小时Top书籍",
+        emptyDates: "今日暂无已拆解完成的小时Top参考",
+        emptyBooks: "该日期暂无已拆解完成的小时Top书籍",
+        statusWithData: "当前展示的是今日小时Top中已落盘的拆解框架。",
+        statusEmpty: "今日暂无可用的小时Top拆解框架。",
+        previewPlaceholder: "请选择小时Top书籍，系统会展示该书已拆解好的框架...",
+    },
+];
+
+function normaliseHistoryReferenceSource(source) {
+    const key = String(source || "").trim().replace(/-/g, "_");
+    return HISTORY_REFERENCE_SOURCES.some((item) => item.key === key) ? key : "weekly_hot";
+}
+
+function getHistoryReferenceSourceConfig(source = workflowState.selectedHistoricalSource) {
+    const key = normaliseHistoryReferenceSource(source);
+    return HISTORY_REFERENCE_SOURCES.find((item) => item.key === key) || HISTORY_REFERENCE_SOURCES[0];
+}
 
 // ========================================
 // 粒子背景
@@ -608,10 +652,6 @@ function resetWorkflowForNewTask() {
         const el = getEl(id);
         if (el) el.value = "";
     });
-    ["reverse-intro-contract", "reverse-intro-setting"].forEach((id) => {
-        const el = getEl(id);
-        if (el) el.textContent = "";
-    });
     if (getEl("reverse-intro-status")) getEl("reverse-intro-status").textContent = "等待输入";
     ["novel-generation-card", "generated-novel-card"].forEach((id) => {
         const el = getEl(id);
@@ -843,11 +883,13 @@ function resetStep1Workspace() {
     workflowState.relationshipData = null;
     workflowState.outlineAnalysis = null;
     workflowState.currentInputMode = "raw_text";
+    workflowState.selectedHistoricalSource = "weekly_hot";
     workflowState.selectedHistoricalDate = "";
     workflowState.selectedHistoricalBookId = "";
     workflowState.historicalReferenceDetail = null;
     if (getEl("raw-novel-text")) getEl("raw-novel-text").value = "";
     if (getEl("input-outline-text")) getEl("input-outline-text").value = "";
+    renderHistoryReferenceSources();
     renderHistoryReferenceDates();
     renderHistoryReferenceBooks();
     renderHistoryReferenceDetail();
@@ -964,6 +1006,9 @@ async function loadTaskSidebarList(options = {}) {
 function getTaskModuleFromItem(item) {
     const entryStep = String(item?.entry_step || "").trim().toLowerCase();
     if (entryStep === "reverse_intro" || entryStep === "reverse-intro") return "reverse_intro";
+    if (entryStep === "intro") return "step4";
+    if (entryStep === "write") return "step3";
+    if (entryStep === "adapt") return "step2";
     const currentStep = String(item?.current_step || "").trim().toLowerCase();
     if (currentStep === "reverse_intro" || currentStep.startsWith("reverse_intro")) return "reverse_intro";
     if (currentStep === "step4" || currentStep.startsWith("step4")) return "step4";
@@ -986,6 +1031,7 @@ function applyStep1DraftPayload(payload) {
     workflowState.parsedOutline = payload.parsed_outline_json || null;
     workflowState.relationshipData = payload.relationship_data_json || null;
     workflowState.outlineAnalysis = payload.outline_analysis_json || null;
+    workflowState.selectedHistoricalSource = normaliseHistoryReferenceSource(payload.reference_meta_json?.source || "");
     workflowState.selectedHistoricalDate = payload.reference_date || "";
     workflowState.selectedHistoricalBookId = payload.reference_book_id || "";
     workflowState.historicalReferenceDetail = payload.reference_title
@@ -993,10 +1039,12 @@ function applyStep1DraftPayload(payload) {
             title: payload.reference_title || "",
             split_result: payload.outline_source_text || payload.split_result_text || "",
             ...(payload.reference_meta_json || {}),
+            source: workflowState.selectedHistoricalSource,
         }
         : null;
     if (getEl("raw-novel-text")) getEl("raw-novel-text").value = workflowState.rawNovelText;
     if (getEl("input-outline-text")) getEl("input-outline-text").value = workflowState.originalOutlineText || workflowState.splitterResultText;
+    renderHistoryReferenceSources();
     renderHistoryReferenceDates();
     renderHistoryReferenceBooks();
     renderHistoryReferenceStatus();
@@ -1994,6 +2042,7 @@ function renderHistoryReferencePanel() {
 
 function closeHistoryReferenceFilters(except = "") {
     const filters = [
+        { key: "source", el: getEl("history-reference-source-menu")?.closest(".history-reference-filter") },
         { key: "date", el: getEl("history-reference-date-menu")?.closest(".history-reference-filter") },
         { key: "book", el: getEl("history-reference-book-menu")?.closest(".history-reference-filter") },
     ];
@@ -2003,8 +2052,13 @@ function closeHistoryReferenceFilters(except = "") {
 }
 
 function toggleHistoryReferenceFilter(kind) {
-    const key = kind === "book" ? "book" : "date";
-    const menu = getEl(key === "book" ? "history-reference-book-menu" : "history-reference-date-menu");
+    const key = ["source", "date", "book"].includes(kind) ? kind : "date";
+    const menuMap = {
+        source: "history-reference-source-menu",
+        date: "history-reference-date-menu",
+        book: "history-reference-book-menu",
+    };
+    const menu = getEl(menuMap[key]);
     const filter = menu?.closest(".history-reference-filter");
     if (!filter) return;
     const willOpen = !filter.classList.contains("is-open");
@@ -2013,16 +2067,31 @@ function toggleHistoryReferenceFilter(kind) {
 }
 
 function renderHistoryReferenceStatus() {
+    const config = getHistoryReferenceSourceConfig();
+    const sourceEl = getEl("history-reference-current-source");
     const dateEl = getEl("history-reference-current-date");
     const bookEl = getEl("history-reference-current-book");
     const autoStatusEl = getEl("history-reference-auto-status");
+    const titleEl = getEl("history-reference-workbench-title");
+    const badgeEl = getEl("history-reference-source-badge");
+    const summaryEl = getEl("history-reference-summary");
+    const dateLabelEl = getEl("history-reference-date-label");
+    const bookLabelEl = getEl("history-reference-book-label");
+    const previewEl = getEl("history-reference-preview");
+    if (sourceEl) sourceEl.textContent = config.label;
     if (dateEl) dateEl.textContent = workflowState.selectedHistoricalDate || "未选择";
     if (bookEl) bookEl.textContent = workflowState.historicalReferenceDetail?.title || "未选择";
+    if (titleEl) titleEl.textContent = config.title;
+    if (badgeEl) badgeEl.textContent = config.badge;
+    if (summaryEl) summaryEl.textContent = config.summary;
+    if (dateLabelEl) dateLabelEl.textContent = config.dateLabel;
+    if (bookLabelEl) bookLabelEl.textContent = config.bookLabel;
+    if (previewEl && !previewEl.value) previewEl.placeholder = config.previewPlaceholder;
     if (autoStatusEl) {
         if (workflowState.historicalReferenceDates.length) {
-            autoStatusEl.textContent = "当前展示的是已落盘的历史爆款参考数据。";
+            autoStatusEl.textContent = config.statusWithData;
         } else {
-            autoStatusEl.textContent = "近一周暂无可用的历史爆款参考数据。";
+            autoStatusEl.textContent = config.statusEmpty;
         }
     }
 }
@@ -2041,9 +2110,10 @@ function closeHistoryReferencePanel() {
 function renderHistoryReferenceDates() {
     const container = getEl("history-reference-dates");
     if (!container) return;
+    const config = getHistoryReferenceSourceConfig();
     const dates = workflowState.historicalReferenceDates || [];
     if (!dates.length) {
-        container.innerHTML = '<div class="history-reference-empty">近一周暂无可用历史爆款参考</div>';
+        container.innerHTML = `<div class="history-reference-empty">${escapeHTML(config.emptyDates)}</div>`;
         renderHistoryReferenceStatus();
         return;
     }
@@ -2054,7 +2124,7 @@ function renderHistoryReferenceDates() {
             onclick="selectHistoricalDate('${escapeHTML(item.date)}')"
         >
             <span class="history-reference-item__title">${escapeHTML(item.date)}</span>
-            <span class="history-reference-item__meta">${escapeHTML(item.available_count + " 本")}${item.is_priority ? " · 前一日" : ""}</span>
+            <span class="history-reference-item__meta">${escapeHTML(item.available_count + " 本")}${item.is_today ? " · 今日" : ""}${item.is_priority ? " · 前一日" : ""}</span>
         </button>
     `).join("");
 }
@@ -2062,6 +2132,8 @@ function renderHistoryReferenceDates() {
 function renderHistoryReferenceBooks() {
     const container = getEl("history-reference-books");
     if (!container) return;
+    const config = getHistoryReferenceSourceConfig();
+    const isHourlyTop = workflowState.selectedHistoricalSource === "hourly_top";
     const books = workflowState.historicalReferenceBooks || [];
     if (!workflowState.selectedHistoricalDate) {
         container.innerHTML = '<div class="history-reference-empty">请先选择日期</div>';
@@ -2069,7 +2141,7 @@ function renderHistoryReferenceBooks() {
         return;
     }
     if (!books.length) {
-        container.innerHTML = '<div class="history-reference-empty">该日期暂无已拆解完成的历史爆款</div>';
+        container.innerHTML = `<div class="history-reference-empty">${escapeHTML(config.emptyBooks)}</div>`;
         renderHistoryReferenceStatus();
         return;
     }
@@ -2079,8 +2151,23 @@ function renderHistoryReferenceBooks() {
             class="history-reference-item ${workflowState.selectedHistoricalBookId === item.book_id ? "is-active" : ""}"
             onclick="selectHistoricalBook('${escapeHTML(item.book_id)}')"
         >
-            <span class="history-reference-item__title">TOP${escapeHTML(String(item.rank))} · ${escapeHTML(item.title)}</span>
-            <span class="history-reference-item__meta">书籍ID：${escapeHTML(item.book_id)}</span>
+            <span class="history-reference-item__title">${isHourlyTop ? "小时TOP" : "TOP"}${escapeHTML(String(item.rank || ""))} · ${escapeHTML(item.title)}</span>
+            <span class="history-reference-item__meta">${isHourlyTop && item.first_rank_hour !== undefined && item.first_rank_hour !== "" ? `首次上榜小时：${escapeHTML(String(item.first_rank_hour))} · ` : ""}书籍ID：${escapeHTML(item.book_id)}</span>
+        </button>
+    `).join("");
+}
+
+function renderHistoryReferenceSources() {
+    const container = getEl("history-reference-sources");
+    if (!container) return;
+    container.innerHTML = HISTORY_REFERENCE_SOURCES.map((item) => `
+        <button
+            type="button"
+            class="history-reference-item ${workflowState.selectedHistoricalSource === item.key ? "is-active" : ""}"
+            onclick="selectHistoricalSource('${escapeHTML(item.key)}')"
+        >
+            <span class="history-reference-item__title">${escapeHTML(item.label)}</span>
+            <span class="history-reference-item__meta">${escapeHTML(item.summary)}</span>
         </button>
     `).join("");
 }
@@ -2106,10 +2193,12 @@ function renderHistoryReferenceDetail() {
 
 async function loadHistoricalReferenceDates(options = {}) {
     const { preserveSelection = true, silent = false } = options;
+    workflowState.selectedHistoricalSource = normaliseHistoryReferenceSource(workflowState.selectedHistoricalSource);
     const previousDate = preserveSelection ? workflowState.selectedHistoricalDate : "";
     const previousBookId = preserveSelection ? workflowState.selectedHistoricalBookId : "";
     try {
-        const res = await fetch(API_BASE + appendUserQuery('/api/history_reference/dates?max_days=7'));
+        const source = workflowState.selectedHistoricalSource;
+        const res = await fetch(API_BASE + appendUserQuery(`/api/history_reference/dates?max_days=7&source=${encodeURIComponent(source)}`));
         const data = await parseJSONResponse(res, "加载日期失败");
         workflowState.historicalReferenceDates = data.dates || [];
         renderHistoryReferenceDates();
@@ -2140,7 +2229,8 @@ async function selectHistoricalDate(dateText, options = {}) {
     renderHistoryReferenceBooks();
     renderHistoryReferenceDetail();
     try {
-        const res = await fetch(API_BASE + appendUserQuery(`/api/history_reference/books?date=${encodeURIComponent(dateText)}`));
+        const source = workflowState.selectedHistoricalSource;
+        const res = await fetch(API_BASE + appendUserQuery(`/api/history_reference/books?date=${encodeURIComponent(dateText)}&source=${encodeURIComponent(source)}`));
         const data = await parseJSONResponse(res, "加载书单失败");
         workflowState.historicalReferenceBooks = data.books || [];
         renderHistoryReferenceBooks();
@@ -2167,13 +2257,40 @@ async function selectHistoricalBook(bookId, options = {}) {
     renderHistoryReferenceDetail();
     try {
         const dateText = workflowState.selectedHistoricalDate;
-        const res = await fetch(API_BASE + appendUserQuery(`/api/history_reference/detail?date=${encodeURIComponent(dateText)}&book_id=${encodeURIComponent(bookId)}`));
+        const source = workflowState.selectedHistoricalSource;
+        const res = await fetch(API_BASE + appendUserQuery(`/api/history_reference/detail?date=${encodeURIComponent(dateText)}&book_id=${encodeURIComponent(bookId)}&source=${encodeURIComponent(source)}`));
         const data = await parseJSONResponse(res, "加载详情失败");
         workflowState.historicalReferenceDetail = data;
         renderHistoryReferenceDetail();
         if (!silent) closeHistoryReferenceFilters();
     } catch (err) {
         if (!silent) showError(err.message || "加载历史爆款详情失败");
+    }
+}
+
+async function selectHistoricalSource(source, options = {}) {
+    const { silent = false } = options;
+    const nextSource = normaliseHistoryReferenceSource(source);
+    if (workflowState.selectedHistoricalSource === nextSource && workflowState.historicalReferenceDates.length) {
+        closeHistoryReferenceFilters("date");
+        getEl("history-reference-date-menu")?.closest(".history-reference-filter")?.classList.add("is-open");
+        return;
+    }
+    workflowState.selectedHistoricalSource = nextSource;
+    workflowState.selectedHistoricalDate = "";
+    workflowState.selectedHistoricalBookId = "";
+    workflowState.historicalReferenceDates = [];
+    workflowState.historicalReferenceBooks = [];
+    workflowState.historicalReferenceDetail = null;
+    renderHistoryReferenceSources();
+    renderHistoryReferenceDates();
+    renderHistoryReferenceBooks();
+    renderHistoryReferenceDetail();
+    renderHistoryReferenceStatus();
+    await loadHistoricalReferenceDates({ preserveSelection: false, silent });
+    if (!silent) {
+        closeHistoryReferenceFilters("date");
+        getEl("history-reference-date-menu")?.closest(".history-reference-filter")?.classList.add("is-open");
     }
 }
 

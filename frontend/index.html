@@ -202,21 +202,31 @@
                             <div class="history-reference-workbench__intro">
                                 <div class="history-reference-workbench__eyebrow">Reference Console</div>
                                 <div class="history-reference-workbench__title-row">
-                                    <div class="field-label history-reference-workbench__title">历史爆款参考</div>
-                                    <span class="history-reference-badge history-reference-badge--highlight">近7天</span>
+                                    <div class="field-label history-reference-workbench__title" id="history-reference-workbench-title">历史爆款参考</div>
+                                    <span class="history-reference-badge history-reference-badge--highlight" id="history-reference-source-badge">近7天</span>
                                     <span class="history-reference-badge">已拆解</span>
                                     <span class="history-reference-badge">可直接带入</span>
                                 </div>
-                                <p class="summary-text history-reference-workbench__summary">从近一周上榜次数=1且已拆解完成的历史爆款中选取参考样本，完成查看、对比和一键带入。</p>
+                                <p class="summary-text history-reference-workbench__summary" id="history-reference-summary">从近一周上榜次数=1且已拆解完成的历史爆款中选取参考样本，完成查看、对比和一键带入。</p>
                             </div>
                             <div class="history-reference-workbench__status">
+                                <div class="history-reference-filter history-reference-filter--source">
+                                    <button type="button" class="history-reference-status-card" onclick="toggleHistoryReferenceFilter('source')">
+                                        <span class="history-reference-status-card__label">参考来源</span>
+                                        <strong class="history-reference-status-card__value" id="history-reference-current-source">近7日爆款书籍</strong>
+                                    </button>
+                                    <div class="history-reference-filter__popover" id="history-reference-source-menu">
+                                        <div class="history-reference-catalog__label">参考来源</div>
+                                        <div id="history-reference-sources" class="history-reference-list history-reference-list--sources"></div>
+                                    </div>
+                                </div>
                                 <div class="history-reference-filter">
                                     <button type="button" class="history-reference-status-card" onclick="toggleHistoryReferenceFilter('date')">
                                         <span class="history-reference-status-card__label">当前日期</span>
                                         <strong class="history-reference-status-card__value" id="history-reference-current-date">未选择</strong>
                                     </button>
                                     <div class="history-reference-filter__popover" id="history-reference-date-menu">
-                                        <div class="history-reference-catalog__label">近一周日期</div>
+                                        <div class="history-reference-catalog__label" id="history-reference-date-label">近一周日期</div>
                                         <div id="history-reference-dates" class="history-reference-list history-reference-list--dates"></div>
                                     </div>
                                 </div>
@@ -226,7 +236,7 @@
                                         <strong class="history-reference-status-card__value" id="history-reference-current-book">未选择</strong>
                                     </button>
                                     <div class="history-reference-filter__popover history-reference-filter__popover--book" id="history-reference-book-menu">
-                                        <div class="history-reference-catalog__label">当天爆款书</div>
+                                        <div class="history-reference-catalog__label" id="history-reference-book-label">当天爆款书</div>
                                         <div id="history-reference-books" class="history-reference-list history-reference-list--books"></div>
                                     </div>
                                 </div>
@@ -898,6 +908,7 @@
                     </section>
                 </div>
             </section>
+
             </div>
 
             <aside class="editor-assist-panel" id="editor-assist-panel" aria-label="编辑辅助面板">
@@ -1077,12 +1088,12 @@
         </div>
     </div>
 
-    <script src="js/workflow/common.js?v=20260622-reverse-intro-nav"></script>
+    <script src="js/workflow/common.js?v=20260623-workflow-main"></script>
     <script src="js/workflow/task1-split.js?v=20260617-split-guard"></script>
     <script src="js/workflow/task2-adapt.js?v=20260617-split-guard"></script>
     <script src="js/workflow/task3-write.js?v=20260617-split-guard"></script>
     <script src="js/workflow/task4-intro-edit.js?v=20260617-split-guard"></script>
-    <script src="js/workflow/reverse-intro/index.js?v=20260622-reverse-intro-10ch-doubao"></script>
+    <script src="js/workflow/reverse-intro/index.js?v=20260623-reverse-intro-merge"></script>
     <script src="js/workflow/init.js?v=20260617-split-guard"></script>
 </body>
 </html>

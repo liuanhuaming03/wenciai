@@ -107,7 +107,6 @@ STEP1_SPLITTER_LOG_PATH = BASE_DIR / "output" / "logs" / "step1-splitter.log"
 # LLM 提取器懒加载。无 key 的测试/部署检查不应在导入 app 时失败。
 _EXTRACTOR = None
 _REVERSE_INTRO_SERVICE = None
-_REVERSE_INTRO_RAG_SERVICE = None
 _SPLITTER_MODULE = None
 _WRITER_MODULE = None
 _STEP1_SPLITTER_LOGGER = None
@@ -135,208 +134,8 @@ def get_extractor() -> LLMExtractor:
 def get_reverse_intro_service() -> ReverseIntroService:
     global _REVERSE_INTRO_SERVICE
     if _REVERSE_INTRO_SERVICE is None:
-        _REVERSE_INTRO_SERVICE = ReverseIntroService(
-            chat=get_extractor()._chat,
-            reference_retriever=retrieve_reverse_intro_references,
-        )
+        _REVERSE_INTRO_SERVICE = ReverseIntroService(chat=get_extractor()._chat)
     return _REVERSE_INTRO_SERVICE
-
-
-def get_reverse_intro_rag_service() -> RagLibraryService:
-    global _REVERSE_INTRO_RAG_SERVICE
-    if _REVERSE_INTRO_RAG_SERVICE is None:
-        _REVERSE_INTRO_RAG_SERVICE = RagLibraryService(RAG_EXPORT_DIR)
-    return _REVERSE_INTRO_RAG_SERVICE
-
-
-def retrieve_reverse_intro_references(*, intro_text: str, contract: dict, limit: int = 6) -> list[dict]:
-    """Lightweight local RAG recall for reverse-intro planning."""
-    qdrant_refs = retrieve_reverse_intro_qdrant_references(
-        intro_text=intro_text,
-        contract=contract,
-        limit=limit,
-    )
-    if qdrant_refs:
-        return qdrant_refs
-
-    try:
-        lib = get_reverse_intro_rag_service().load()
-    except FileNotFoundError:
-        return []
-
-    contract_text = "\n".join(
-        str(item)
-        for value in (contract or {}).values()
-        for item in (value if isinstance(value, list) else [value])
-    )
-    seed_text = f"{intro_text}\n{contract_text}"
-    base_terms = [
-        "毒舌", "刻薄", "嘴硬", "说话", "后悔", "补偿", "依赖", "救赎",
-        "身份秘密", "黑户", "户口", "拐卖", "童养夫", "年龄差", "反转",
-        "当众", "羞辱", "玩笑", "深情", "关系转折", "保护",
-    ]
-    query_terms = [term for term in base_terms if term in seed_text]
-    query_terms.extend(["毒舌", "补偿", "身份秘密", "关系反转", "救赎"])
-    query_terms = list(dict.fromkeys(query_terms))
-
-    route_bonus = {
-        "dialogue": 3.0,
-        "conflict": 2.6,
-        "emotion": 2.2,
-        "progression": 2.0,
-        "action": 1.8,
-        "hook": 1.5,
-    }
-    scored: list[tuple[float, dict]] = []
-    records = list(lib.get("chunk_records") or []) + list(lib.get("outline_records") or [])
-    for record in records:
-        meta = record.get("metadata") if isinstance(record.get("metadata"), dict) else {}
-        document = str(record.get("document") or record.get("preview") or "")
-        retrieval_text = str(meta.get("retrieval_text") or "")
-        haystack = "\n".join([document, retrieval_text, str(meta.get("title") or ""), str(meta.get("source") or "")])
-        if not haystack.strip():
-            continue
-        score = 0.0
-        hits = []
-        for term in query_terms:
-            if term and term in haystack:
-                score += 1.0 + min(haystack.count(term), 3) * 0.25
-                hits.append(term)
-        route = str(meta.get("snippet_route") or "")
-        score += route_bonus.get(route, 0.0)
-        if any(term in haystack for term in ["嘴", "说", "眼神", "停顿", "沉默", "动作", "递", "握", "挡"]):
-            score += 0.8
-        if any(term in haystack for term in ["后悔", "歉", "补偿", "保护", "害怕", "失去"]):
-            score += 1.1
-        if score <= 0:
-            continue
-        scored.append(
-            (
-                score,
-                {
-                    "id": str(meta.get("chunk_id") or record.get("id") or f"rag_{len(scored) + 1}"),
-                    "title": str(meta.get("title") or meta.get("source") or "参考片段"),
-                    "route": route or str(meta.get("stage_label") or ""),
-                    "reason": "、".join(hits[:4]) or "人物行为一致性参考",
-                    "text": re.sub(r"\s+", " ", document).strip()[:500],
-                },
-            )
-        )
-    scored.sort(key=lambda item: item[0], reverse=True)
-    return [item for _score, item in scored[: max(1, min(int(limit or 6), 10))]]
-
-
-def retrieve_reverse_intro_qdrant_references(*, intro_text: str, contract: dict, limit: int = 6) -> list[dict]:
-    qdrant_url = str(os.getenv("QDRANT_URL", "") or "").strip().rstrip("/")
-    if not qdrant_url:
-        return []
-
-    contract_text = "\n".join(
-        str(item)
-        for value in (contract or {}).values()
-        for item in (value if isinstance(value, list) else [value])
-    )
-    seed_text = f"{intro_text}\n{contract_text}"
-    base_terms = [
-        "毒舌", "刻薄", "嘴硬", "说话", "后悔", "补偿", "依赖", "救赎",
-        "身份秘密", "黑户", "户口", "拐卖", "童养夫", "年龄差", "反转",
-        "当众", "羞辱", "玩笑", "深情", "关系转折", "保护",
-    ]
-    query_terms = [term for term in base_terms if term in seed_text]
-    query_terms.extend(["毒舌", "补偿", "身份秘密", "关系反转", "救赎"])
-    query_terms = list(dict.fromkeys(query_terms))
-
-    headers = {}
-    api_key = str(os.getenv("QDRANT_API_KEY", "") or "").strip()
-    if api_key:
-        headers["api-key"] = api_key
-
-    max_scan = int(os.getenv("REVERSE_INTRO_QDRANT_MAX_SCAN", "1200") or 1200)
-    page_limit = min(256, max(32, max_scan))
-    scored: list[tuple[float, dict]] = []
-    seen_texts: set[str] = set()
-    scanned = 0
-    offset = None
-    while scanned < max_scan:
-        payload = {
-            "limit": min(page_limit, max_scan - scanned),
-            "with_payload": True,
-            "with_vector": False,
-        }
-        if offset is not None:
-            payload["offset"] = offset
-        try:
-            resp = http_requests.post(
-                f"{qdrant_url}/collections/tomato_novels/points/scroll",
-                json=payload,
-                headers=headers,
-                timeout=8,
-            )
-            resp.raise_for_status()
-            data = resp.json()
-        except Exception as exc:
-            print(f"[Warn] 导语定制 Qdrant 召回失败: {exc}", flush=True)
-            return []
-
-        result = data.get("result") if isinstance(data, dict) else {}
-        points = result.get("points") if isinstance(result, dict) else []
-        if not points:
-            break
-        scanned += len(points)
-        for point in points:
-            meta = point.get("payload") if isinstance(point.get("payload"), dict) else {}
-            document = str(meta.get("_document") or meta.get("document") or meta.get("preview") or "")
-            retrieval_text = str(meta.get("retrieval_text") or meta.get("_search_text") or "")
-            haystack = "\n".join([document, retrieval_text, str(meta.get("title") or ""), str(meta.get("source") or "")])
-            text_key = re.sub(r"\s+", "", document)[:240]
-            if not haystack.strip() or text_key in seen_texts:
-                continue
-            score, hits = score_reverse_intro_reference(haystack, meta, query_terms)
-            if score <= 0:
-                continue
-            seen_texts.add(text_key)
-            scored.append(
-                (
-                    score,
-                    {
-                        "id": str(meta.get("_record_id") or meta.get("chunk_id") or point.get("id") or f"rag_{len(scored) + 1}"),
-                        "title": str(meta.get("title") or meta.get("source") or "参考片段"),
-                        "route": str(meta.get("snippet_route") or meta.get("stage_label") or ""),
-                        "reason": "、".join(hits[:4]) or "云端 RAG 参考",
-                        "text": re.sub(r"\s+", " ", document).strip()[:500],
-                    },
-                )
-            )
-        offset = result.get("next_page_offset") if isinstance(result, dict) else None
-        if offset is None:
-            break
-
-    scored.sort(key=lambda item: item[0], reverse=True)
-    return [item for _score, item in scored[: max(1, min(int(limit or 6), 10))]]
-
-
-def score_reverse_intro_reference(haystack: str, meta: dict, query_terms: list[str]) -> tuple[float, list[str]]:
-    route_bonus = {
-        "dialogue": 3.0,
-        "conflict": 2.6,
-        "emotion": 2.2,
-        "progression": 2.0,
-        "action": 1.8,
-        "hook": 1.5,
-    }
-    score = 0.0
-    hits = []
-    for term in query_terms:
-        if term and term in haystack:
-            score += 1.0 + min(haystack.count(term), 3) * 0.25
-            hits.append(term)
-    route = str(meta.get("snippet_route") or "")
-    score += route_bonus.get(route, 0.0)
-    if any(term in haystack for term in ["嘴", "说", "眼神", "停顿", "沉默", "动作", "递", "握", "挡"]):
-        score += 0.8
-    if any(term in haystack for term in ["后悔", "歉", "补偿", "保护", "害怕", "失去"]):
-        score += 1.1
-    return score, hits
 
 
 # ========================================
@@ -1943,6 +1742,8 @@ def task_list():
 def workflow_task_create():
     data = request.get_json() or {}
     entry_step = str(data.get("entry_step") or "split").strip() or "split"
+    if entry_step not in {"split", "adapt", "write", "intro", "reverse_intro"}:
+        entry_step = "split"
     task_id = str(data.get("task_id") or "").strip()
     user = get_current_user_payload()
     if not task_id:
@@ -2085,53 +1886,29 @@ def workflow_metadata():
     return jsonify(ANALYSIS_METADATA)
 
 
-@app.route("/api/reverse-intro/analyze", methods=["POST"])
-def reverse_intro_analyze():
-    """导语定制模式：从导语样例抽取故事契约。"""
-    data = request.get_json() or {}
-    intro_text = str(data.get("intro_text") or "").strip()
-    model = str(data.get("model") or "volcengine").strip() or "volcengine"
-
-    if len(intro_text) < 40:
-        return bad_request("导语内容过短，请至少提供一段完整导语")
-
-    try:
-        return jsonify(get_reverse_intro_service().analyze_intro(intro_text, model=model))
-    except json.JSONDecodeError as e:
-        print(f"[Error] 导语契约解析失败: {e}", flush=True)
-        return jsonify({"error": f"导语契约解析失败: {str(e)}"}), 500
-    except Exception as e:
-        print(f"[Error] 导语契约生成失败: {e}", flush=True)
-        return jsonify({"error": f"导语契约生成失败: {str(e)}"}), 500
-
-
 @app.route("/api/reverse-intro/plan", methods=["POST"])
 def reverse_intro_plan():
-    """导语定制模式：基于导语契约生成设定与 6/10 章框架。"""
+    """导语定制模式：单次调用生成与第一步同格式的10章拆解稿。"""
     data = request.get_json() or {}
     intro_text = str(data.get("intro_text") or "").strip()
-    contract = data.get("contract") or {}
     model = str(data.get("model") or "volcengine").strip() or "volcengine"
-    chapter_count = int(data.get("chapter_count") or 6)
+    chapter_count = int(data.get("chapter_count") or 10)
 
     if len(intro_text) < 40:
         return bad_request("导语内容过短，请至少提供一段完整导语")
-    if not isinstance(contract, dict) or not contract:
-        return bad_request("请先生成或提供导语契约")
-    if chapter_count not in (6, 10):
-        return bad_request("章节数仅支持 6 或 10")
+    if chapter_count != 10:
+        return bad_request("当前仅支持与第一步一致的10章拆解格式")
 
     try:
         return jsonify(
             get_reverse_intro_service().generate_plan(
                 intro_text=intro_text,
-                contract=contract,
                 chapter_count=chapter_count,
                 model=model,
             )
         )
     except json.JSONDecodeError as e:
-        print(f"[Error] 导语框架解析失败: {e}", flush=True)
+        print(f"[Error] 导语框架 JSON 解析失败: {e}", flush=True)
         return jsonify({"error": f"导语框架解析失败: {str(e)}"}), 500
     except Exception as e:
         print(f"[Error] 导语框架生成失败: {e}", flush=True)
